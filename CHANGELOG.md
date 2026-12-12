@@ -33,6 +33,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
+- The theme now declares Obsidian 1.4.5 as its minimum (was a provisional 1.9.0), the first public release with Properties. The minimums are researched, not tested: only 1.15.1 is tested. Use a current Obsidian installer; on iPhone and iPad, iOS 16.4 or later.
 - Folded properties show as one quiet line with the number of properties and a muted chevron, closed by the same hairline as the open block; the heading shows a focus ring when reached with Tab.
 - Code blocks stand apart from quotes, heading bands and callouts: a slightly darker, cooler surface with a hairline in light mode, a recessed well in dark mode; syntax colours still meet WCAG AA.
 - List bullets are round in every presentation, Technical included, on screen and in PDF export.

@@ -21,7 +21,7 @@ A release is blocked until:
 
 ## Support boundaries
 
-Desktop on macOS is tested during development. Windows, Linux, iOS and Android are untested until someone records evidence; say so in the release notes. Minimum Obsidian version is the one in `manifest.json`, set from testing rather than chosen arbitrarily.
+Desktop on macOS is tested during development. Windows, Linux, iOS and Android are untested until someone records evidence; say so in the release notes. Minimum Obsidian version is the one in `manifest.json` (1.4.5 for the theme, 1.4.4 for the plugin), set from research into the features each needs (COM-35); only 1.15.1 is tested, so the release notes say the minimum is researched, not tested, and name the installer and iOS limits recorded in the decision log.
 
 ## Publishing
 
