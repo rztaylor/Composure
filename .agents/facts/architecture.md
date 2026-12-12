@@ -1,6 +1,6 @@
 # Architecture
 
-- `src/*.css`: the theme's source partials, concatenated in file-name order by `scripts/build.mjs`. Numeric prefixes set the order. One concern per partial: header, fonts, palette tokens, typography, presets, Reading View adapter, editor (Live Preview and Source) adapter, components (quotes, tables, code, callouts, links, images, properties), app chrome, mobile, print, Style Settings definitions.
+- `src/*.css`: the theme's source partials, concatenated in file-name order by `scripts/build.mjs`. Numeric prefixes set the order. One concern per partial: header, fonts, palette tokens, typography, presets, Reading View adapter, editor (Live Preview and Source) adapter, components (quotes, tables, code, callouts, links, images, properties), app chrome, mobile, print, Style Settings definitions. In use: `00-header`, `10-fonts`, `20-palette`, `30-typography` (tokens and their mapping at the note wrapper), `40-reading-view`, `50-editor`.
 - `src/fonts/`: font files embedded at build time through `url("embed:fonts/<file>")`. Each needs a verified licence recorded in `docs/dev/decisions.md`.
 - `theme.css` and `manifest.json` (root): the shipped theme. `theme.css` is generated; never edit it by hand. It is committed because Obsidian's directory reads it from the repository root.
 - `scripts/`: `build.mjs` (build and `--check`), `install-to-vault.mjs` (copy into the test vault).
@@ -14,6 +14,7 @@
 - Use Obsidian's official CSS variables first; add `--composure-*` variables for anything the theme owns.
 - Presets set tokens at the note wrapper (the element carrying the `cssclasses` class), never on `body`, so split panes with different notes do not leak. Body-level variables may only provide inherited defaults.
 - Keep specificity low with `:where()`. Scope custom rules to Markdown views.
+- Observed DOM, where `cssclasses` land and which official variables exist: `docs/dev/guides/Obsidian-DOM-notes.md`.
 - Reading View (`.markdown-preview-view`) and the CodeMirror editor (`.markdown-source-view`) have different DOM; give each its own adapter and verify selectors in the running app.
 - No `@import`, no remote `url()`.
 
