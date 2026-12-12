@@ -81,6 +81,16 @@
   margin-bottom: 0;
 }
 
+/* Live Preview: Obsidian's own nested-callout margin (0,4,0) would win over
+   the rules above; match Reading View. */
+.markdown-source-view.mod-cm6 .callout-content .callout {
+  margin-block: 0.75em;
+}
+
+.markdown-source-view.mod-cm6 .callout-content > .callout:last-child {
+  margin-bottom: 0;
+}
+
 /* The Live Preview widget's hover outline and corners follow the square
    geometry. */
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-callout {
