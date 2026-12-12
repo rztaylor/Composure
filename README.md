@@ -48,15 +48,15 @@ The presentation only changes how a note looks. It never changes the note's cont
 
 A quotation sits on a light fill with a rule on its left; Portfolio sets it a little larger, in italic. A quote inside a quote keeps a plain rule.
 
-For the odd quotation that should stand out, use a pull quote, in any presentation. Like a hero image, it is meant to be used sparingly. Write a quote callout with `pull` after the pipe:
+For the odd quotation that should stand out, use a featured quote, in any presentation. Like a hero image, it is meant to be used sparingly. Write a quote callout with `feature` after the pipe:
 
 ```markdown
-> [!quote|pull]
+> [!quote|feature]
 > The world is a book, and those who do not travel read only one page.
 > - Augustine
 ```
 
-It is set larger, in italic, with no rule, fill, icon or title, between a pair of rounded quotation marks hanging in the margins, level with its first line. A pull quote that folds (`> [!quote|pull]-`) keeps its title, which holds the fold arrow. Plain `>` quotations are unchanged.
+It is set larger, in italic, with no rule, fill, icon or title, between a pair of rounded quotation marks hanging in the margins, level with its first line. A featured quote that folds (`> [!quote|feature]-`) keeps its title, which holds the fold arrow. Plain `>` quotations are unchanged.
 
 To credit a quotation, in any presentation, end it with a one-item list, or put the name in `<cite>`:
 
@@ -68,7 +68,7 @@ To credit a quotation, in any presentation, end it with a one-item list, or put 
 > <cite>Attributed to Augustine</cite>
 ```
 
-Both are set small and muted under the quotation, and the list form gets a dash in place of its bullet. Live Preview does not draw lists inside plain quotations, so there the list form shows as typed (`- Mark Twain`); Reading View, PDF export and pull quotes in either view show the attribution. `<cite>` looks the same in both views. A quote ending in a longer list is left as a list.
+Both are set small and muted under the quotation, and the list form gets a dash in place of its bullet. Live Preview does not draw lists inside plain quotations, so there the list form shows as typed (`- Mark Twain`); Reading View, PDF export and featured quotes in either view show the attribution. `<cite>` looks the same in both views. A quote ending in a longer list is left as a list.
 
 ### Images
 

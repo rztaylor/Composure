@@ -27,8 +27,8 @@ A paragraph of body text before the quotes, so the quote mark and the text edge 
 
 Body text after the quotes.
 
-> [!quote|pull]
-> A pull quote works in every presentation, used sparingly.
+> [!quote|feature]
+> A featured quote works in every presentation, used sparingly.
 > - Someone
 
-Body text after the pull quote.
+Body text after the featured quote.

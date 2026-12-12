@@ -6,7 +6,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Added
 
-- Pull quotes, in any presentation: `> [!quote|pull]` sets a quotation larger and in italic between rounded two-tone quotation marks hanging in the margins, with no rule, fill, icon or title. Plain quotations are unchanged. In every presentation, a quotation that ends in a one-item list (`> - Name`) or contains `<cite>` shows its attribution small and muted; in plain quotations the list form shows in Reading View and PDF only, in pull quotes in both views.
+- Featured quotes, in any presentation: `> [!quote|feature]` sets a quotation larger and in italic between rounded two-tone quotation marks hanging in the margins, with no rule, fill, icon or title. Plain quotations are unchanged. In every presentation, a quotation that ends in a one-item list (`> - Name`) or contains `<cite>` shows its attribution small and muted; in plain quotations the list form shows in Reading View and PDF only, in featured quotes in both views.
 - Style Settings: Page title (Title, Ruled title, Quiet) sets how the file name above the note looks, on screen and in PDF export. Quiet lets a note's own first heading be its title.
 - Repository foundation: specification and design documents, test vault with fixture notes, and a deterministic build that produces `theme.css` from `src/`.
 - Composure palette (soft paper and blue-grey ink) in light and dark mode, with link, rule and muted colours; text colours meet WCAG AA, checked by an automated test.

@@ -19,16 +19,16 @@
  * (`> - Name`) shows that line as a byline, and <cite> inside a quote is
  * set small and muted. Live Preview draws a list inside a quote as plain
  * text, so the list form is styled in Reading View (and PDF) only; <cite>
- * works in both views. In a pull quote (below) both forms work in both views.
+ * works in both views. In a featured quote (below) both forms work in both views.
  *
- * Pull quotes, in every presentation, used sparingly like hero images: the
- * callout option `pull` (`> [!quote|pull]`) sets the callout as a larger
+ * Featured quotes, in every presentation, used sparingly like hero images: the
+ * callout option `feature` (`> [!quote|feature]`) sets the callout as a larger
  * italic quotation with no rule, fill, icon or title, between a pair of
  * dimmed quotation marks: "66" hanging before the text and "99" after it,
- * both level with the first line, each in a space --composure-pull-hang
+ * both level with the first line, each in a space --composure-feature-hang
  * wide. The text starts and ends at the measure, or further in on a pane
  * whose side margin cannot hold a mark, so the marks never leave the pane.
- * A callout renders as the same div.callout in both views. A pull quote that
+ * A callout renders as the same div.callout in both views. A featured quote that
  * folds keeps its title, which holds the arrow. Plain `>` quotes are
  * unchanged.
  */
@@ -75,13 +75,13 @@
 }
 
 /* Attribution: a closing one-item list, as a byline. */
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-content) > ul:last-child:has(> li:only-child) {
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) {
   margin-block-start: 0.5em;
   padding-inline-start: 0;
   list-style: none;
 }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-content) > ul:last-child:has(> li:only-child) > li {
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li {
   margin-inline-start: 0;
   padding-inline-start: 0;
   font-size: 0.8em;
@@ -89,22 +89,22 @@
   color: var(--composure-muted);
 }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-content) > ul:last-child:has(> li:only-child) > li > .list-bullet {
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li > .list-bullet {
   display: none;
 }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-content) > ul:last-child:has(> li:only-child) > li::before {
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li::before {
   content: "\2014\2002";
 }
 
-/* Attribution: <cite> in a quote or pull quote. */
-:is(.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote .cm-html-embed, .markdown-rendered .callout[data-callout-metadata~="pull" i]) cite {
+/* Attribution: <cite> in a quote or featured quote. */
+:is(.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote .cm-html-embed, .markdown-rendered .callout[data-callout-metadata~="feature" i]) cite {
   font-size: 0.8em;
   font-style: normal;
   color: var(--composure-muted);
 }
 
-/* Pull quotes. The marks are two background images: round "66" and "99"
+/* Featured quotes. The marks are two background images: round "66" and "99"
    shapes (inline SVG) in two tones, the muted ink softened into the paper
    over an offset shadow in the rule colour. SVG images cannot read custom
    properties, so each theme has its own pair, with colours taken from
@@ -119,13 +119,13 @@
   --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%234E606E' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%237A858E'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
-.markdown-rendered .callout[data-callout-metadata~="pull" i] {
-  --composure-pull-hang: 1.95em;
-  --composure-pull-pad: max(0px, calc(var(--composure-pull-hang) + 0.3em - var(--composure-margin-x, 16px)));
+.markdown-rendered .callout[data-callout-metadata~="feature" i] {
+  --composure-feature-hang: 1.95em;
+  --composure-feature-pad: max(0px, calc(var(--composure-feature-hang) + 0.3em - var(--composure-margin-x, 16px)));
   position: relative;
   overflow: visible;
   margin-block: 1.25em;
-  padding: 6px var(--composure-pull-pad);
+  padding: 6px var(--composure-feature-pad);
   border: 0;
   background: transparent;
   font-size: calc(var(--font-text-size) * 1.125);
@@ -133,28 +133,28 @@
   color: var(--composure-ink);
 }
 
-.markdown-rendered .callout[data-callout-metadata~="pull" i][data-callout-fold=""] > .callout-title {
+.markdown-rendered .callout[data-callout-metadata~="feature" i][data-callout-fold=""] > .callout-title {
   display: none;
 }
 
-.markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-title {
+.markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-title {
   font-style: normal;
   color: var(--composure-muted);
 }
 
-.markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-title > .callout-icon {
+.markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-title > .callout-icon {
   display: none;
 }
 
-.markdown-rendered .callout[data-callout-metadata~="pull" i][data-callout-fold=""] > .callout-content > :first-child {
+.markdown-rendered .callout[data-callout-metadata~="feature" i][data-callout-fold=""] > .callout-content > :first-child {
   margin-top: 0;
 }
 
 /* The marks, decorative and level with the first line. */
-.markdown-rendered .callout[data-callout-metadata~="pull" i]::after {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]::after {
   content: "";
   position: absolute;
-  inset-inline: calc(var(--composure-pull-pad) - var(--composure-pull-hang));
+  inset-inline: calc(var(--composure-feature-pad) - var(--composure-feature-hang));
   top: calc(6px + 0.32em);
   height: 1.15em;
   background: var(--composure-quote-marks-open) left top / auto 100% no-repeat, var(--composure-quote-marks-close) right top / auto 100% no-repeat;
@@ -163,17 +163,17 @@
 
 /* Live Preview: Obsidian gives every widget `contain: paint !important`
    (.cm-content > [contenteditable="false"]), which clips the hanging marks.
-   Lift it for pull quotes only; only !important can. */
-.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout[data-callout-metadata~="pull" i]) {
+   Lift it for featured quotes only; only !important can. */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout[data-callout-metadata~="feature" i]) {
   contain: none !important;
 }
 
 /* The widget already spaces blocks; Reading View's margins would double it. */
-.markdown-source-view.mod-cm6 .cm-embed-block > .markdown-rendered > .callout[data-callout-metadata~="pull" i] {
+.markdown-source-view.mod-cm6 .cm-embed-block > .markdown-rendered > .callout[data-callout-metadata~="feature" i] {
   margin-block: 0;
 }
 
 /* Right to left: the opening mark comes first, on the right. */
-.markdown-rendered .callout[data-callout-metadata~="pull" i]:dir(rtl)::after {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:dir(rtl)::after {
   background: var(--composure-quote-marks-open) right top / auto 100% no-repeat, var(--composure-quote-marks-close) left top / auto 100% no-repeat;
 }
