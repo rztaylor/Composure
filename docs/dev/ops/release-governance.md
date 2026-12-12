@@ -16,7 +16,7 @@ A release is blocked until:
 
 - `npm run validate` passes on the tagged commit;
 - the acceptance matrix in `docs/dev/specs/Acceptance.md` has recorded evidence from actual Obsidian, with untested platforms named;
-- the owner has approved the font, spacing and H2 treatment from real screenshots;
+- the owner has approved the font, spacing and H2 treatment from real screenshots (done 2026-12-12, COM-33);
 - no private reference image or unlicensed asset is in the repository, and embedded fonts carry their licence notice.
 
 ## Support boundaries
