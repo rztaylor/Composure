@@ -9,12 +9,9 @@ photographer: Composure demo
 camera: Compact, 28–105 mm
 season: Spring
 location: Beijing and the water towns of the Yangtze delta
-patchwork-captions: under
-patchwork-radius: 0
-patchwork-gap: 6
 ---
 > [!info] This page uses Patchwork
-> The galleries, the collage and the floated moon gate are laid out by [Patchwork](https://github.com/rztaylor/Patchwork), a separate plugin for picture layouts, enabled in this vault. Composure does not need it; it only makes sure the two work together. Without Patchwork, every picture is still here, in order, one under another. Compare [[The long way to Machu Picchu]], which uses Composure alone.
+> The galleries and the floated moon gate are laid out by [Patchwork](https://github.com/rztaylor/Patchwork), a separate plugin for picture layouts, enabled in this vault. Composure does not need it; it only makes sure the two work together. Without Patchwork, every picture is still here, in order, one under another. Compare [[The long way to Machu Picchu]], which uses Composure alone.
 
 *A photo journal in two halves: the imperial capital, where everything is built to be seen from far away, and the old canal towns of the south, where nothing can be seen from further than the next bridge.*
 
@@ -24,9 +21,8 @@ patchwork-gap: 6
 
 The water towns of the Yangtze delta were built when the canals were the roads. Houses turn their backs to the water and their fronts to the lanes; every few hundred metres a stone bridge arches high enough for a laden boat to pass beneath. In the early morning, before the tour groups, the only sounds are a broom on the flagstones and an oar knocking against a step.
 
-> [!collage|pw:radius=0 pw:gap=6 pw:captions=overlay]
-> ![[china-canal-bridge.jpg|A covered bridge joins two houses over a side canal]]
-> ![[china-canal-square.jpg|Back canals, whitewash streaked by a century of rain]]
+![[china-canal-square.jpg|Back canals, whitewash streaked by a century of rain]]
+![[china-canal-bridge.jpg|A covered bridge joins two houses over a side canal]]
 
 Look up from the water and the walls are whitewashed plaster, streaked grey by a century of rain, with dark timber shutters and roofs of curved black tile. Laundry hangs between the eaves. A covered bridge links two houses across the canal, high enough to walk under, low enough to talk across.
 
@@ -71,12 +67,12 @@ Every photograph from this journal, in sequence. Click one to open it full size 
 
 ---
 
-| Frame | Place | Light |
-| --- | --- | --- |
+| Frame                 | Place                            | Light            |
+| --------------------- | -------------------------------- | ---------------- |
 | Canal through an arch | Water town, south of the Yangtze | Overcast morning |
-| Covered bridge | Water town | Overcast morning |
-| Canal houses | Water town | Soft side light |
-| Moon gate | Scholar's garden | Open shade |
-| Lotus lanterns | Garden trellis | Midday, diffused |
-| Palace hall | Forbidden City, Beijing | Hazy afternoon |
-| Park pavilion | Beijing | Late morning |
+| Covered bridge        | Water town                       | Overcast morning |
+| Canal houses          | Water town                       | Soft side light  |
+| Moon gate             | Scholar's garden                 | Open shade       |
+| Lotus lanterns        | Garden trellis                   | Midday, diffused |
+| Palace hall           | Forbidden City, Beijing          | Hazy afternoon   |
+| Park pavilion         | Beijing                          | Late morning     |

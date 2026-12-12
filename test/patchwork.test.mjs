@@ -50,3 +50,14 @@ test('the Patchwork override outranks the general image rule', () => {
   assert.ok(greater(specificity(OVERRIDE), specificity(GENERAL)), 'override must be more specific');
   assert.ok(override.index > general.index, 'override must come after the general rule');
 });
+
+// COM-49: Patchwork stretches a height-capped gallery row across the full
+// width, so a wider canvas crops short rows heavily (Patchwork PAT-193).
+// Galleries stay at the text width; collages keep the Portfolio canvas.
+test('Patchwork galleries are not widened onto the Portfolio canvas; collages are', () => {
+  const all = rules(build());
+  const widening = all.filter((r) => /--composure-breakout\s*:/.test(r.body) && /width\s*:\s*var\(--composure-breakout\)/.test(r.body));
+  for (const r of widening) assert.doesNotMatch(r.selector, /patchwork-gallery/, `gallery widened: ${r.selector}`);
+  assert.ok(widening.some((r) => /patchwork-collage-callout/.test(r.selector) && /markdown-preview-sizer/.test(r.selector)), 'Reading View collage keeps the canvas');
+  assert.ok(widening.some((r) => /patchwork-collage-callout/.test(r.selector) && /cm-content/.test(r.selector)), 'Live Preview collage keeps the canvas');
+});
