@@ -56,6 +56,17 @@ To let one image run the full width of the pane, in any presentation, write `her
 
 This uses the image's alt text, so a screen reader reads "hero". Captions come from `<figure>` and `<figcaption>`, or from Patchwork; alt text is never shown as a caption.
 
+### Callouts
+
+Callouts take the note's presentation, with a coloured rule and a faint tint. For the look of a printed manual (the icon in a column of its own, a thin rule, then the text, with no title) add `bare` after the callout type:
+
+```markdown
+> [!tip|bare]
+> Keep a copy of the configuration before you upgrade.
+```
+
+`bare` can share the option text with other words, separated by spaces. A callout that folds (`> [!tip|bare]-`) keeps its title, which holds the fold arrow. To give every callout the manual layout, with titles kept, turn on Printed-manual callouts in [Settings](#settings-optional). Patchwork collages keep their own layout.
+
 ## Settings (optional)
 
 Composure needs no plugin. With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin installed, a **Composure** section offers a few vault-wide choices. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
@@ -70,6 +81,7 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Page title | `composure-title` | Title, Ruled title, Quiet | The file name above the note. Ruled title adds the presentation's H1 rule; Quiet sets it as a small muted label so the note's own first heading reads as its title. Hide it with Obsidian's Show inline title. |
 | Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
 | Monochrome callouts | `composure-callouts-monochrome` | Off, On | Every callout type in the muted ink; icons and titles still tell them apart. |
+| Printed-manual callouts | `composure-callouts-manual` | Off, On | Every callout as icon, thin rule, then text, with its title in bold beside the icon and no tint. See [Callouts](#callouts). |
 
 - **A class on a note always wins.** A note with `composure-technical`, `composure-editorial` or `composure-portfolio` keeps that presentation whatever the default; the default applies only to notes without one (and to notes embedded in them, which follow the host note).
 - **Obsidian's own settings come first.** A text font chosen in Settings → Appearance overrides the Font choice. Text size is Obsidian's Font size setting (Appearance); headings, spacing and widths follow it, so Composure has no separate size setting. Obsidian's accent colour still colours the interface (selection, toggles, buttons); the Link colour setting only changes links in notes.
