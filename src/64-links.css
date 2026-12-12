@@ -9,7 +9,7 @@
 
 :where(.markdown-preview-view, .markdown-source-view) {
   --link-decoration-thickness: 1px;
-  --link-unresolved-decoration-color: var(--composure-link);
+  --link-unresolved-decoration-color: var(--link-unresolved-color);
   --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
 }
 

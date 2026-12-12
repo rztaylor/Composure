@@ -19,7 +19,9 @@
   --metadata-label-font-size: 0.8125em;
   --metadata-label-text-color: var(--composure-muted);
   --metadata-label-text-color-hover: var(--composure-ink);
-  --metadata-label-width: 8.5em;
+  /* Narrower on narrow panes (container units; 85-responsive.css) so values
+     keep room on a phone. */
+  --metadata-label-width: clamp(7em, 32cqi, 8.5em);
   --metadata-input-font: var(--font-text);
   --metadata-input-font-size: 0.875em;
   --metadata-input-text-color: var(--composure-ink);
@@ -82,4 +84,11 @@
 /* Collapsed: only the label remains; no closing rule under it. */
 :where(.markdown-preview-view, .markdown-source-view) .metadata-container.is-collapsed {
   background-image: none;
+}
+
+/* Phones and tablets: Obsidian sets the properties on a card with a 24px
+   radius (--touch-radius-xxs); keep the card, square it like the rest of
+   the note. */
+.is-mobile :where(.markdown-preview-view, .markdown-source-view) .metadata-content {
+  border-radius: var(--radius-l);
 }
