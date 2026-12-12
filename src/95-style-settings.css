@@ -15,6 +15,8 @@
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
  * - Link colour: --composure-user-link, used in 20-palette.css.
+ * - Page title: body.composure-title-* in 30-typography.css (and print in
+ *   90-print.css).
  * - Heading treatments: the token sets below (vault-wide, every
  *   presentation), drawn by 40-reading-view.css and 50-editor.css.
  * - Monochrome callouts: body.composure-callouts-monochrome in
@@ -109,6 +111,19 @@ settings:
     type: heading
     level: 1
     collapsed: true
+  - id: composure-title
+    title: Page title
+    description: The file name shown above the note (and printed with "Include file name as title"). Quiet steps back so a note's own first heading reads as its title. To hide it, turn off Show inline title in Settings, Appearance.
+    type: class-select
+    allowEmpty: false
+    default: composure-title-full
+    options:
+      - label: Title
+        value: composure-title-full
+      - label: Ruled title
+        value: composure-title-ruled
+      - label: Quiet
+        value: composure-title-quiet
   - id: composure-headings-info
     title: Heading treatments
     description: Each choice applies to every presentation. Presentation default keeps the look of the note's presentation.
