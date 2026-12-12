@@ -12,10 +12,13 @@ const TEXT = ['ink', 'muted', 'link', 'link-hover', 'code-ink'];
 const SURFACES = ['paper', 'section-fill', 'quote-fill'];
 const AA = 4.5;
 
-// Syntax colours appear only in code blocks, on the code surface. Comments,
-// punctuation and operators use the muted ink, covered above.
+// Code blocks have their own surface (COM-26). Syntax colours appear only
+// there; code text is the ink, and comments, punctuation and operators use
+// the muted ink, so those are checked on it too. Inline code keeps the quote
+// fill (covered above with the code ink).
 const SYNTAX = ['keyword', 'string', 'function', 'value', 'property', 'tag'].map((n) => `syntax-${n}`);
-const CODE_SURFACE = 'quote-fill';
+const CODE_SURFACE = 'code-fill';
+const CODE_TEXT = ['ink', 'muted', ...SYNTAX];
 const codeSource = readSource('63-code.css');
 
 // Callouts: each hue is the title, icon and rule colour of its callout, and
@@ -35,7 +38,7 @@ for (const mode of ['light', 'dark']) {
   const palette = readPalette(source, mode);
 
   test(`${mode} palette defines every text and surface token`, () => {
-    for (const name of [...TEXT, ...SURFACES, ...SYNTAX]) {
+    for (const name of [...TEXT, ...SURFACES, ...SYNTAX, CODE_SURFACE]) {
       assert.ok(palette[name], `--composure-${name} missing from .theme-${mode}`);
     }
   });
@@ -52,7 +55,7 @@ for (const mode of ['light', 'dark']) {
     }
   }
 
-  for (const token of SYNTAX) {
+  for (const token of CODE_TEXT) {
     test(`${mode}: ${token} on the code surface reaches ${AA}:1`, () => {
       const ratio = contrast(palette[token], palette[CODE_SURFACE]);
       assert.ok(
@@ -96,6 +99,10 @@ test('callout surfaces are the hue mixed into the paper at the tested tint', () 
 
 test('code blocks sit on the surface the syntax colours are checked against', () => {
   assert.match(codeSource, new RegExp(`--code-background:\\s*var\\(--composure-${CODE_SURFACE}\\)`));
+});
+
+test('inline code keeps the quote fill its code ink is checked against', () => {
+  assert.match(codeSource, /span\.cm-inline-code \{\s*color: var\(--composure-code-ink\);\s*background-color: var\(--composure-quote-fill\);/);
 });
 
 // Interface states (80-chrome.css). Non-text indicators need 3:1 against
