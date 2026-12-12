@@ -1604,9 +1604,21 @@ body.composure-callouts-monochrome {
   max-height: var(--composure-image-max-height);
 }
 
-/* Patchwork's galleries and collages size their own pictures. */
+/* Patchwork's galleries and collages size their own pictures: each fills
+   its cell and is cropped to it (object-fit: cover). The rule above is more
+   specific than Patchwork's, so hand the size back, or a picture whose
+   shape differs from its cell leaves a band of the cell empty. In Live
+   Preview a gallery's pictures sit in .patchwork-cell, outside both rules
+   above; its collages are rendered in .markdown-rendered, as in Reading
+   View, so this one selector covers both views. */
 :is(.patchwork-gallery, .patchwork-collage) img {
   max-height: none;
+}
+
+.markdown-rendered :is(.patchwork-gallery, .patchwork-collage) img:not([width]) {
+  width: 100%;
+  height: 100%;
+  max-width: none;
 }
 
 /* An SVG without a width and height of its own has no natural size, only a
