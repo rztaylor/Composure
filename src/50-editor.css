@@ -1,0 +1,37 @@
+/*
+ * Editor adapter (CodeMirror 6). In Live Preview each heading is a
+ * .cm-line.HyperMD-header.HyperMD-header-N line whose text sits in
+ * span.cm-header-N; Obsidian sizes the line from the --hN-* variables.
+ * Rules are a border on the line itself (no transforms, no positioning),
+ * so caret, selection, folding and wrapping stay native. Source Mode keeps
+ * Obsidian's plainer heading styling.
+ */
+
+/* Space above a heading matches Reading View when, as usual, one blank line
+   precedes it: the blank line supplies one body line, padding the rest. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header {
+  padding-top: max(
+    0px,
+    calc(var(--heading-spacing) - var(--line-height-normal) * var(--font-text-size))
+  );
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child {
+  padding-top: var(--p-spacing);
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1 {
+  border-bottom: var(--composure-h1-rule);
+  padding-bottom: var(--composure-h1-rule-gap);
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
+  border-bottom: var(--composure-h2-rule);
+  padding-bottom: var(--composure-h2-rule-gap);
+  background-color: var(--composure-h2-fill);
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+  border-bottom: var(--composure-h3-rule);
+  padding-bottom: var(--composure-h3-rule-gap);
+}

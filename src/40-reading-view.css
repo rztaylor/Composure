@@ -1,0 +1,28 @@
+/*
+ * Reading View adapter. Headings render as h1-h6 inside .el-hN wrappers in
+ * .markdown-preview-sizer (see docs/dev/guides/Obsidian-DOM-notes.md).
+ * Sizes, weights, variants and spacing come from Obsidian's variables set in
+ * 30-typography.css; only the rules and fills are drawn here.
+ */
+
+.markdown-rendered h1 {
+  border-bottom: var(--composure-h1-rule);
+  padding-bottom: var(--composure-h1-rule-gap);
+}
+
+.markdown-rendered h2 {
+  border-bottom: var(--composure-h2-rule);
+  padding-bottom: var(--composure-h2-rule-gap);
+  background-color: var(--composure-h2-fill);
+}
+
+.markdown-rendered h3 {
+  border-bottom: var(--composure-h3-rule);
+  padding-bottom: var(--composure-h3-rule-gap);
+}
+
+/* A large heading keeps a little more room beneath it than a paragraph gap;
+   in Live Preview the conventional blank line after a heading does this. */
+.markdown-rendered :is(h1, h2, h3) {
+  margin-block-end: max(var(--p-spacing), 0.55em);
+}

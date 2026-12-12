@@ -1,0 +1,117 @@
+/*
+ * Typography tokens. Body-level values are the Editorial defaults and are
+ * only inherited; the note wrapper (the element that carries `cssclasses`:
+ * .markdown-preview-view in Reading View, .markdown-source-view in the
+ * editor) maps them onto Obsidian's variables, so a preset class on that
+ * same element can override any --composure-* token (COM-3).
+ *
+ * Sizes are relative to the body text size (16px by default), so Obsidian's
+ * font-size setting scales the whole hierarchy.
+ */
+
+body {
+  /* Body and rhythm */
+  --composure-line-height: 1.65;
+  --composure-line-width: min(78ch, 800px); /* ~725px of Public Sans at 16px */
+  --composure-p-gap: 0.9;             /* x body size */
+  --composure-section-gap: 1.7;       /* x heading size, above a heading */
+
+  /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body */
+  --composure-h1-size: clamp(1.875em, 1.2em + 3vw, 2.5em);
+  --composure-h2-size: clamp(1.625em, 1.05em + 2.4vw, 2em);
+  --composure-h3-size: 1.625em;
+  --composure-h4-size: 1.3125em;
+  --composure-h5-size: 1.0625em;
+  --composure-h6-size: 1em;
+
+  --composure-h1-weight: 720;
+  --composure-h2-weight: 700;
+  --composure-h3-weight: 680;
+  --composure-h4-weight: 700;
+  --composure-h5-weight: 650;
+  --composure-h6-weight: 700;
+
+  --composure-h1-line-height: 1.15;
+  --composure-h2-line-height: 1.2;
+  --composure-h3-line-height: 1.25;
+  --composure-h4-line-height: 1.3;
+  --composure-h5-line-height: 1.4;
+  --composure-h6-line-height: 1.4;
+
+  --composure-h1-tracking: -0.02em;
+  --composure-h2-tracking: -0.015em;
+  --composure-h3-tracking: -0.01em;
+  --composure-h4-tracking: -0.005em;
+  --composure-h5-tracking: 0.06em;
+  --composure-h6-tracking: 0;
+
+  /* Heading treatments (Editorial): H1 thin rule, H3 subtle rule. */
+  --composure-h1-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-rule-gap: 0.28em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0;
+  --composure-h3-rule: 1px solid var(--composure-rule);
+  --composure-h3-rule-gap: 0.3em;
+  --composure-h2-fill: transparent;
+}
+
+.theme-light,
+.theme-dark {
+  /* A thin H1 rule a step stronger than decorative separators. */
+  --composure-rule-strong: color-mix(in srgb, var(--composure-rule) 60%, var(--composure-muted));
+}
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --line-height-normal: var(--composure-line-height);
+  --file-line-width: var(--composure-line-width);
+  --p-spacing: calc(var(--font-text-size) * var(--composure-p-gap));
+  --heading-spacing: calc(var(--composure-section-gap) * 1em);
+
+  --h1-size: var(--composure-h1-size);
+  --h2-size: var(--composure-h2-size);
+  --h3-size: var(--composure-h3-size);
+  --h4-size: var(--composure-h4-size);
+  --h5-size: var(--composure-h5-size);
+  --h6-size: var(--composure-h6-size);
+
+  --h1-weight: var(--composure-h1-weight);
+  --h2-weight: var(--composure-h2-weight);
+  --h3-weight: var(--composure-h3-weight);
+  --h4-weight: var(--composure-h4-weight);
+  --h5-weight: var(--composure-h5-weight);
+  --h6-weight: var(--composure-h6-weight);
+
+  --h1-line-height: var(--composure-h1-line-height);
+  --h2-line-height: var(--composure-h2-line-height);
+  --h3-line-height: var(--composure-h3-line-height);
+  --h4-line-height: var(--composure-h4-line-height);
+  --h5-line-height: var(--composure-h5-line-height);
+  --h6-line-height: var(--composure-h6-line-height);
+
+  --h1-letter-spacing: var(--composure-h1-tracking);
+  --h2-letter-spacing: var(--composure-h2-tracking);
+  --h3-letter-spacing: var(--composure-h3-tracking);
+  --h4-letter-spacing: var(--composure-h4-tracking);
+  --h5-letter-spacing: var(--composure-h5-tracking);
+  --h6-letter-spacing: var(--composure-h6-tracking);
+
+  /* Public Sans has no small-caps glyphs; Chromium synthesises them. */
+  --h5-variant: small-caps;
+  --h6-style: italic;
+
+  --h1-color: var(--composure-ink);
+  --h2-color: var(--composure-ink);
+  --h3-color: var(--composure-ink);
+  --h4-color: var(--composure-ink);
+  --h5-color: var(--composure-ink);
+  --h6-color: var(--composure-ink);
+
+  /* The inline filename title is set as a page title, like H1 without its
+     rule, so a note with both does not show two ruled titles. */
+  --inline-title-size: var(--composure-h1-size);
+  --inline-title-weight: var(--composure-h1-weight);
+  --inline-title-line-height: var(--composure-h1-line-height);
+  --inline-title-letter-spacing: var(--composure-h1-tracking);
+  --inline-title-color: var(--composure-ink);
+  --inline-title-margin-bottom: 0.5em;
+}

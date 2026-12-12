@@ -17,7 +17,7 @@ Public Sans is the proposed default, Inter the equally valid alternative. Offer 
 | Section fill | #E4E9ED | #333D46 |
 | Quote fill | #EDF0F2 | #293138 |
 | Decorative rule | #CDD5DB | #4E606E |
-| Links | #006FCC | #82B6E8 |
+| Links | #0068C0 (specified #006FCC failed AA on fills; see decisions) | #82B6E8 |
 | Inline code ink | #C7254E | #E8A1B2 |
 | Muted text (proposed) | #526372 | #AAB8C4 |
 
