@@ -179,6 +179,32 @@ Observed with `Fixtures/Callouts and embeds*.md`, `Fixtures/Properties.md` and `
 - Search: Reading View draws `.search-highlight > div` boxes (2px `--text-normal` at 0.3 opacity; the active one 3px `--text-accent`). Live Preview marks only the active match, `span.obsidian-search-match-highlight` (3px `--text-accent` box shadow).
 - Backlinks in document: command `backlink:toggle-backlinks-in-document` (a toggle of the Backlinks core plugin); footer `div.embedded-backlinks` after the content in both views.
 
+## Images (COM-6)
+
+Observed with `Fixtures/Images*.md`, the travel journals and `Fixtures/Patchwork*.md` in Obsidian 1.15.1.
+
+### Obsidian's own images
+
+- Reading View: `div.el-p > p > span.internal-embed.media-embed.image-embed[src][alt] > img`. Images on consecutive source lines share one `p` with a `<br>` between embeds; images on one source line share one `p` separated by a space text node. A `<figure>` in raw HTML renders as `div.el-figure > figure`.
+- The text after the pipe becomes the alt attribute in both views (`![[a.jpg|hero]]` → `alt="hero"`); a number becomes `width` (`|300`), `WxH` becomes `width` and `height`. A sized wikilink embed in Live Preview has no `alt`.
+- Live Preview: `div.cm-line > img.cm-widgetBuffer + div.internal-embed.media-embed.image-embed(.no-hover-actions)[alt] > div.image-wrapper > img + div.image-resize-corner, div.embed-actions` + a trailing `img.cm-widgetBuffer`, one line per source line. `.cm-line > .image-embed` is `position: relative; display: inline-flex`, `.cm-content .image-embed` is `width: fit-content`. Making the embed a block pushes each widget buffer onto its own line box (+54px per image line): keep inline-flex. An embed wider than the line wraps the trailing buffer unless the line is `white-space: nowrap`.
+- Native image CSS: `.internal-embed img { border-radius: var(--image-radius) }` (4px), raised to 8px on `.image-embed.is-selected` / `.has-active-menu` in a focused editor; Live Preview `.image-wrapper img:not([width]) { width: 100% }`; Reading View `img { max-width: 100% }`. No image filter in dark mode.
+- Raw HTML in Live Preview: `.cm-content > div.cm-html-embed.cm-embed-block > figure`, outside `.markdown-rendered`.
+- Audio, video and PDF embeds are `.internal-embed.media-embed` / `.pdf-embed`, not `.image-embed`.
+
+### Editing an image in Live Preview
+
+- In 1.15.1 putting the caret on an image line does not reveal its source. The source appears when the selection is inside the link (for example after the edit button or arrow keys into the link): the line becomes text spans (`cm-formatting-embed`, …), Obsidian inserts `div.cm-image-reveal-gap` (a block reserving the previous embed's height) and shows the image in `div.cm-image-reveal-tooltip.cm-tooltip`, a child of `.cm-editor` (outside the scroller), holding `.image-embed > .image-wrapper > img[style="max-width: …px"]`.
+- With several embeds on one line the reveal adds `span.cm-image-reveal-spacer` elements as high as the images; the layout is the same in the default theme.
+
+### Patchwork (local build)
+
+- Gallery, Reading View: `.el-p > div.patchwork-gallery.patchwork-captions-under > div.patchwork-row > div.patchwork-cell > span.image-embed > img + span.patchwork-sr-only + div.patchwork-cell-caption`. Live Preview: `.cm-content > div.patchwork-gallery` (a block widget; cells hold bare `img`, plus a toolbar).
+- Collage: `.el-div > div.callout.patchwork-collage-callout[data-callout^="collage"] > .callout-content > div.patchwork-collage > div.patchwork-collage-band > div.patchwork-collage-cell`; in Live Preview inside `div.cm-embed-block.cm-callout > div.markdown-rendered`. The callout's padding is `var(--patchwork-block-margin, 14px) 0` and its title is hidden.
+- Floated picture: `span.image-embed.patchwork-float.patchwork-float-right` (`div` in Live Preview) with `--patchwork-float-width` and `width: … !important`. Centred: `.patchwork-center.patchwork-captioned` with `div.patchwork-single-caption.is-under`. Cropped: `.patchwork-crop`. `patchwork: false` in the frontmatter adds `.patchwork-off` to the `.el-*` blocks.
+- Radius `--patchwork-radius` (8px) on galleries, collages and Reading View floats; captions 13px in the muted text colour. Patchwork's stylesheet loads before the theme's.
+- Measured (window 1414px, pane 1399px, sidebar collapsed; default theme forced to the same 764px measure): gallery cells, collage cells (template `collage-3g` 176/396/176 × 270, gaps 8px; callout 298px tall), float (290px wide at x=474) and centred picture (360px at x=202, caption 13px) identical with Composure in Editorial, both views. In Portfolio Composure gives galleries and collages the canvas (1035px in this pane); Patchwork lays them out again and the cells match the default theme at a 1035px measure. The lightbox (`div.patchwork-lightbox`, full window) opens and is legible with Composure in light and dark.
+
 ## CSS variables checked
 
 Computed in the app (default theme, dark mode) before Composure overrode them, and checked against https://docs.obsidian.md/Reference/CSS+variables:

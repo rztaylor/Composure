@@ -30,6 +30,18 @@ The presentation only changes how a note looks. It never changes the note's cont
 - An embedded note (`![[Note]]`) takes the presentation of the note that embeds it. Hover previews show the linked note's own presentation.
 - With Obsidian's **Readable line length** turned off, notes fill the pane in every presentation, as they do natively.
 
+### Images
+
+Images are shown whole, with square corners, never wider than the note. Put images on consecutive lines to stack them, or on one line to set them side by side. In Portfolio, images may be wider than the text, up to 1100px.
+
+To let one image run the full width of the pane, in any presentation, write `hero` after the pipe:
+
+```markdown
+![[harbour.jpg|hero]]
+```
+
+This uses the image's alt text, so a screen reader reads "hero". Captions come from `<figure>` and `<figcaption>`, or from Patchwork; alt text is never shown as a caption.
+
 ## Install (development)
 
 ```bash
