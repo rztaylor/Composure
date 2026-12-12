@@ -81,9 +81,43 @@
   color: var(--composure-ink);
 }
 
-/* Collapsed: only the label remains; no closing rule under it. */
+/* Folded: one quiet line, "PROPERTIES · 4", with the fold chevron, closed
+   by the same hairline as the open block, so the fold reads as a deliberate
+   part of the page (COM-19). The folded heading is inline-block and the
+   rest of the block is hidden, so the count, generated after the block's
+   content from Obsidian's own data-property-count, sits on the heading's
+   line. The count is not part of the heading: clicking it does not unfold
+   (the heading, chevron and keyboard behaviour are Obsidian's). A note
+   with no properties shows no count. Space under the line leaves room for
+   properties the companion plugin may keep shown when folded. */
 :where(.markdown-preview-view, .markdown-source-view) .metadata-container.is-collapsed {
-  background-image: none;
+  padding-bottom: 0.5em;
+}
+
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container.is-collapsed .metadata-properties-heading {
+  margin-bottom: 0;
+}
+
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container.is-collapsed:not([data-property-count="0"])::after {
+  content: "\00B7\2002" attr(data-property-count);
+  margin-inline-start: 0.5em;
+  font-family: var(--font-text);
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--composure-muted);
+}
+
+/* The chevron in the muted ink, the ink on hover, like the label; folded
+   too (Obsidian gives a folded arrow the accent colour). */
+:where(.markdown-preview-view, .markdown-source-view) .metadata-properties-heading {
+  --collapse-icon-color: var(--composure-muted);
+  --collapse-icon-color-collapsed: var(--composure-muted);
+}
+
+:where(.markdown-preview-view, .markdown-source-view) .metadata-properties-heading:hover {
+  --collapse-icon-color: var(--composure-ink);
+  --collapse-icon-color-collapsed: var(--composure-ink);
 }
 
 /* Phones and tablets: Obsidian sets the properties on a card with a 24px
