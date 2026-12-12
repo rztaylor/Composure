@@ -280,6 +280,18 @@ body.theme-light (plus the app's other body classes)
 
 See `.agents/facts/testing.md`: the modal instance can be captured and `modal.printToPdf({…, open: false, filepath})` called directly, which runs the real export without the save dialog. `modal.testPrint()` builds the print DOM in the main window for inspection.
 
+## Style Settings (COM-9)
+
+Observed with Style Settings 1.0.9 (`obsidian-style-settings`) in Obsidian 1.15.1.
+
+- The plugin reads `/* @settings … */` (also `/*! @settings`) YAML comments from every loaded stylesheet, the theme included; the build keeps comments. Parse errors would appear in the plugin's `errorList` and the console; Composure's block parsed with none (15 entries).
+- `body` gets `css-settings-manager`. A class-select adds its current option's value to `body`, **including the default option** when nothing is saved; a class-toggle adds its id when on. Classes are removed and re-added on every change.
+- Variables go into `<style id="css-settings-manager">` as `body.css-settings-manager { --id: value }` (themed colours: `body.theme-light.css-settings-manager` / `body.theme-dark.css-settings-manager`). Only settings present in the saved data are written: an untouched variable setting writes nothing, so `var(--id, fallback)` falls back. A variable-text left empty writes an empty value, which a `var()` fallback does not replace.
+- Changing a setting triggers `css-change`; the Style Settings view re-renders on theme change with its sections collapsed.
+- `--font-text-size` is always written inline on `body` by Obsidian (the Font size setting), so a theme cannot offer a body size that coexists with it.
+- Obsidian 1.15.1 includes `@font-face { font-family: "Inter" }` (variable, 100–900, upright loaded, italic on demand) in its own stylesheet; `"Inter"` in a font stack resolves to it without a local install. `document.fonts.check()` is not a reliable test for local fonts (it returns true for any family it does not have to load); compare rendered widths instead.
+- PDF export copies the body classes and stylesheets, including the Style Settings style element, into the export window: default presentation, heading treatments, monochrome callouts, the light link colour and the Inter font all appeared in exported PDFs.
+
 ## CSS variables checked
 
 Computed in the app (default theme, dark mode) before Composure overrode them, and checked against https://docs.obsidian.md/Reference/CSS+variables:
