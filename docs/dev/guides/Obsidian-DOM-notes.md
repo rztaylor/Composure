@@ -205,6 +205,45 @@ Observed with `Fixtures/Images*.md`, the travel journals and `Fixtures/Patchwork
 - Radius `--patchwork-radius` (8px) on galleries, collages and Reading View floats; captions 13px in the muted text colour. Patchwork's stylesheet loads before the theme's.
 - Measured (window 1414px, pane 1399px, sidebar collapsed; default theme forced to the same 764px measure): gallery cells, collage cells (template `collage-3g` 176/396/176 × 270, gaps 8px; callout 298px tall), float (290px wide at x=474) and centred picture (360px at x=202, caption 13px) identical with Composure in Editorial, both views. In Portfolio Composure gives galleries and collages the canvas (1035px in this pane); Patchwork lays them out again and the cells match the default theme at a 1035px measure. The lightbox (`div.patchwork-lightbox`, full window) opens and is legible with Composure in light and dark.
 
+## App chrome, focus and narrow panes (COM-7)
+
+Observed in Obsidian 1.15.1 on macOS, desktop and with mobile emulation (`dev:mobile on`, which is not a real device).
+
+### Chrome variables
+
+- Many chrome variables are set on `.mod-macos` (a body class, specificity 0,1,0): `--corner-shape: superellipse(1.33)` (squircle corners; also `--tab-corner-shape`, `--menu-corner-shape`, `--tooltip-corner-shape`, `--input-corner-shape`, `--button-corner-shape`, `--search-input-corner-shape`), `--input-radius`, `--clickable-icon-radius`, `--modal-radius: var(--radius-xl)`, `--search-input-radius: 100px`, `--tab-radius`, `--input-shadow: none`, `--interactive-normal` and `--interactive-hover` set to the border colour, `--scrollbar-thumb-bg: gray`, toggle and slider sizes. `.is-mobile`, `.is-phone` and `.is-tablet` set their own. A theme's `body { }` (0,0,1) loses to them; Composure uses `body:is(.theme-light, .theme-dark)` (0,1,1).
+- Neutral greys come from `--color-base-00` … `--color-base-100` on `.theme-light` / `.theme-dark` (pure greys: `#ffffff` … `#222222` light, `#1C1C1C` … `#dadada` dark). `--background-modifier-form-field`, `--background-modifier-border-hover` and `-focus`, `--interactive-*`, `--graph-line`, `--canvas-dot-pattern`, `--slider-track-background` and others derive from them.
+- Radii: `--radius-s/m/l/xl` (4/8/12/24px by default), plus `--nav-item-radius`, `--menu-radius`, `--tooltip-radius`, `--setting-items-radius`, `--tab-radius`, `--tab-radius-active`, `--tab-curve` (the active tab's flared feet), `--status-bar-radius`, `--swatch-radius`, `--toggle-radius`, `--slider-thumb-radius`, `--touch-radius-*`.
+- Shadows: `--shadow-s`, `--shadow-l`, `--menu-shadow`, `--tooltip-shadow`, `--modal-shadow` (none), `--input-shadow` / `-hover`, `--slider-thumb-shadow*`. The command palette (`.prompt`) uses `--shadow-l` and `--radius-l` directly.
+- Surfaces: `--titlebar-*`, `--tab-container-background`, `--tab-background-active`, `--tab-outline-color`, `--tab-divider-color`, `--sidebar-tab-container-background`, `--ribbon-background(-collapsed)` (the ribbon is 0px wide in this layout), `--status-bar-*` (a floating status bar, `--status-bar-position: fixed`), `--menu-background` / `-border-color`, `--modal-background` / `-border-color` / `-sidebar-background`, `--settings-background`, `--setting-items-*`, `--prompt-*`, `--suggestion-background`, `--tooltip-background` / `-color`, `--mobile-sidebar-background`.
+- Text inputs: `input[type=text]` and friends draw `border: var(--input-border-width) solid var(--background-modifier-border)` (0,1,1); `:focus` / `:active` set `border-color: var(--background-modifier-border-focus)` (0,2,1) and `:focus-visible` adds a 2px box shadow in the same colour. Buttons: `button:not(.clickable-icon)` uses `--interactive-normal` and `--input-shadow`; `.mod-cta` the accent. In Settings on macOS, dropdowns are transparent with the chevron on `--interactive-normal`.
+- Toggles (`.checkbox-container`): off track `--background-modifier-border-hover`, on track `--interactive-accent`, thumb `--toggle-thumb-color`; focus is an `outline` in `--background-modifier-border-focus` with no offset.
+
+### Windows, menus and tooltips
+
+- Settings open in their own popout window in 1.15.1 (`app.setting.win`). `dev:screenshot` captures only the main window; `await app.setting.win.electronWindow.webContents.capturePage()` and `require('fs').writeFileSync(path, img.toPNG())` in `eval` capture Settings. `app.workspace.openPopoutLeaf()` also works; the theme applies to both (body classes and variables present).
+- Context menus are native on macOS by default; `app.vault.setConfig('nativeMenus', false)` makes them DOM `.menu` elements (then a `contextmenu` event on `.nav-file-title` opens one).
+- Modal used for evidence: `workspace:export-pdf` (toggles, dropdowns, slider, buttons); nothing is exported until its button is pressed. Escape through `electronWindow.webContents.sendInputEvent({type: 'keyDown', keyCode: 'Escape'})` closes it reliably.
+- Tooltips appear on a real hover only; synthetic `mouseover` events and `sendInputEvent` mouse moves did not show one while the window was not focused, so tooltips were not captured.
+
+### Focus
+
+- Nearly every native focus indicator (`button`, `.clickable-icon`, dropdowns, `.setting-item` (an `::after` inset shadow), `.tree-item-self.has-focus`, vertical tab items, inputs, checkboxes, slider thumbs) is drawn in `--background-modifier-border-focus`, which is `--color-base-40` by default (`#bdbdbd` light, about 1.8:1 on white).
+- Tab stops without any focus style: `.metadata-properties-heading` and the Reading View's `.markdown-preview-view` (scroll container).
+- `el.focus()` from `eval` does not match `:focus-visible`; Tab key events sent with `electronWindow.webContents.sendInputEvent({type: 'keyDown', keyCode: 'Tab'})` do, also in the Settings window (`app.setting.win.electronWindow.webContents`).
+- Selection: `::selection` and `.markdown-source-view.mod-cm6 ::selection` use `--text-selection` (the accent at 33% with transparency, mixed in oklch). Caret: `--caret-color`.
+
+### Narrow panes and side padding
+
+- `--file-margins` is declared on `body` as `var(--file-margins-y) var(--file-margins-x)` (32px each on desktop; `.is-mobile` sets x 24px, y 8px). Because the shorthand is resolved on `body`, overriding `--file-margins-x` on a note also needs `--file-margins` re-declared there. Padding is applied by `.markdown-preview-view` and `.view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller`. Side docks set `--file-margins: var(--size-4-5)` on their own views (0,2,0).
+- Container units resolve against the nearest ancestor that is a size container (never the element itself). Composure makes `.workspace-leaf-content[data-type="markdown"]` an inline-size container, so the note's padding follows the pane. Layout containment makes it the containing block for fixed-position descendants; inside a Markdown leaf the only such element is CodeMirror's off-screen `.cm-announced`, CodeMirror's tooltips detect a containing block and switch to absolute positioning, and Patchwork's lightbox, overlays and popovers are appended to `body`.
+- At a 321px pane (window 642px, two vertical panes, sidebars collapsed) every fixture note in both views had `scrollWidth == clientWidth` on the scroller. Elements reaching past the content edge: the Live Preview table widget (16px, its handles) and hero images (exactly the margin).
+
+### Mobile emulation
+
+- `dev:mobile on` reloads the app; body gets `emulate-mobile is-mobile` and `is-phone` (at a 390px window, set with `electronWindow.setBounds`) or `is-tablet`. Workspace layout changes to the 1.15 phone layout: floating pill buttons (`--navbar-*`, `--touch-radius-*` equal to the `--touch-size-*`, 24–60px), drawers (`.workspace-drawer`, `--mobile-sidebar-*`), and a floating editing toolbar (`.mobile-toolbar`, options 40×44px, view-header actions 44×44px, the same with the default theme).
+- `.is-mobile .metadata-content` puts properties on a card (`--background-primary-alt`, radius `--touch-radius-xxs`, 24px) and `.is-phone .metadata-container` sets taller inputs.
+
 ## CSS variables checked
 
 Computed in the app (default theme, dark mode) before Composure overrode them, and checked against https://docs.obsidian.md/Reference/CSS+variables:
