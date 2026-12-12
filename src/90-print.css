@@ -73,6 +73,18 @@
     padding: 0;
     background-color: transparent;
     font-size: var(--inline-title-size);
+    font-weight: var(--inline-title-weight);
+    line-height: var(--inline-title-line-height);
+    letter-spacing: var(--inline-title-letter-spacing);
+    color: var(--inline-title-color);
+  }
+
+  /* The Page title setting follows into the export (the export copies the
+     body classes): Ruled title adds the H1 rule; Quiet comes through the
+     --inline-title-* values above. */
+  body.composure-title-ruled .print .markdown-preview-view > h1:first-child {
+    border-bottom: var(--composure-h1-rule);
+    padding-bottom: var(--composure-h1-rule-gap);
   }
 
   /* ---- Text -------------------------------------------------------------- */
