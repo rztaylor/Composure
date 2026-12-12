@@ -15,9 +15,9 @@
   --tag-background-hover: transparent;
   --tag-border-width: 1px;
   --tag-border-color: var(--composure-rule-strong);
-  --tag-border-color-hover: var(--composure-link);
+  --tag-border-color-hover: var(--link-color);
   --tag-color: var(--composure-muted);
-  --tag-color-hover: var(--composure-link);
+  --tag-color-hover: var(--link-color);
   --tag-radius: 2px;
   --tag-padding-x: 0.4em;
   --tag-padding-y: 0.05em;

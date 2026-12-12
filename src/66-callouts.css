@@ -8,8 +8,9 @@
  * Colour: Obsidian resolves each type to --callout-color from the
  * --callout-<type> variables, mapped here onto the --composure-callout-*
  * hues in 20-palette.css. Each hue reaches AA as text on its own surface
- * (test/contrast.test.mjs). A monochrome option (COM-9) only needs to set
- * those hues to the muted ink.
+ * (test/contrast.test.mjs). The optional monochrome setting (Style
+ * Settings, body.composure-callouts-monochrome) sets those hues to the
+ * muted ink; types then differ by icon and title only.
  *
  * Both views: Reading View renders div.callout inside .el-callout; Live
  * Preview renders the same div.callout inside .cm-embed-block.cm-callout >
@@ -42,6 +43,17 @@
   --callout-content-padding: 0;
 }
 
+/* Monochrome callouts: every type in the muted ink, on a muted tint. */
+body.composure-callouts-monochrome {
+  --composure-callout-blue: var(--composure-muted);
+  --composure-callout-teal: var(--composure-muted);
+  --composure-callout-green: var(--composure-muted);
+  --composure-callout-ochre: var(--composure-muted);
+  --composure-callout-orange: var(--composure-muted);
+  --composure-callout-red: var(--composure-muted);
+  --composure-callout-purple: var(--composure-muted);
+}
+
 /* The surface is opaque (the hue mixed into the paper, not a translucent
    wash), so nested callouts do not compound and the title contrast is the
    one the test checks. */
@@ -72,7 +84,9 @@
   margin-block: 0.75em;
 }
 
-.markdown-rendered .callout-content > :first-child {
+/* Not before a Patchwork collage: the plugin hides the title and sets the
+   collage's own spacing. */
+.markdown-rendered .callout-content > :first-child:not(.patchwork-collage) {
   margin-top: var(--composure-callout-title-gap);
 }
 

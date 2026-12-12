@@ -132,7 +132,7 @@ Observed with the `Fixtures/Elements*.md` notes.
 
 - Reading View: `div.el-pre > pre.language-x > code.language-x.is-loaded` plus `button.copy-code-button` (an icon-only `<button>` with no text and no `aria-label`). Prism tokens (`.token.keyword` …) take `--code-*` variables. `pre` is `white-space: var(--code-white-space)` (pre-wrap) and `overflow-x: auto`, but `code[class*="language-"]` hard-codes `white-space: pre-wrap`. The copy button is `display: none` until `pre:hover`, which also removes it from the keyboard order.
 - `--code-size` is `var(--font-smaller)` = `.875em`, relative: code inside the 16px `pre` is 14px, but the lines' spacing comes from the `pre`'s 16px strut (26.4px at 1.65) unless the `pre` itself takes the code size.
-- Live Preview: every code line is `.cm-line.HyperMD-codeblock.HyperMD-codeblock-bg` (first and last are the fence lines, `-begin` / `-end`), with CodeMirror token classes (`.cm-keyword`, `.cm-string`, `.cm-def`, `.cm-comment` …) mapped to the same `--code-*` variables. Lines wrap (`.cm-lineWrapping`); horizontal scrolling per block is impossible because each line is a separate block in the editor. The language label `span.code-block-flair[aria-label="Copy"]` (absolute, top right) copies on click; it is not focusable.
+- Live Preview: every code line is `.cm-line.HyperMD-codeblock.HyperMD-codeblock-bg` (first and last are the fence lines, `-begin` / `-end`), with CodeMirror token classes (`.cm-keyword`, `.cm-string`, `.cm-def`, `.cm-comment` …) mapped to the same `--code-*` variables. Lines wrap (`.cm-lineWrapping`); horizontal scrolling per block is impossible because each line is a separate block in the editor. The language label `span.code-block-flair[aria-label="Copy"]` (absolute, top right) copies on click; it is not focusable. It sits inside the opening fence line (`.HyperMD-codeblock-begin`, 21px at 14px code), `top: 6px; right: 6px`, padding `var(--size-4-1) var(--size-4-2)`, `font-size: var(--font-ui-smaller)`: 26px tall on desktop and 27px on the emulated phone, so it always reaches into the first code line (defect D4). Obsidian removes the label while the caret is in the block and shows the fence text instead.
 - Inline code: `code` in Reading View, `span.cm-inline-code` (plus `.cm-formatting` backtick spans when the caret is near) in Live Preview; both use `--code-normal` for colour, so a distinct inline colour needs its own rule.
 
 ### Links, tags, footnotes, rules
@@ -178,6 +178,128 @@ Observed with `Fixtures/Callouts and embeds*.md`, `Fixtures/Properties.md` and `
 - Raw HTML in Live Preview is rendered outside `.markdown-rendered`, so `mark` there takes the browser default unless a rule targets the editor.
 - Search: Reading View draws `.search-highlight > div` boxes (2px `--text-normal` at 0.3 opacity; the active one 3px `--text-accent`). Live Preview marks only the active match, `span.obsidian-search-match-highlight` (3px `--text-accent` box shadow).
 - Backlinks in document: command `backlink:toggle-backlinks-in-document` (a toggle of the Backlinks core plugin); footer `div.embedded-backlinks` after the content in both views.
+
+## Images (COM-6)
+
+Observed with `Fixtures/Images*.md`, the travel journals and `Fixtures/Patchwork*.md` in Obsidian 1.15.1.
+
+### Obsidian's own images
+
+- Reading View: `div.el-p > p > span.internal-embed.media-embed.image-embed[src][alt] > img`. Images on consecutive source lines share one `p` with a `<br>` between embeds; images on one source line share one `p` separated by a space text node. A `<figure>` in raw HTML renders as `div.el-figure > figure`.
+- The text after the pipe becomes the alt attribute in both views (`![[a.jpg|hero]]` → `alt="hero"`); a number becomes `width` (`|300`), `WxH` becomes `width` and `height`. A sized wikilink embed in Live Preview has no `alt`.
+- Live Preview: `div.cm-line > img.cm-widgetBuffer + div.internal-embed.media-embed.image-embed(.no-hover-actions)[alt] > div.image-wrapper > img + div.image-resize-corner, div.embed-actions` + a trailing `img.cm-widgetBuffer`, one line per source line. `.cm-line > .image-embed` is `position: relative; display: inline-flex`, `.cm-content .image-embed` is `width: fit-content`. Making the embed a block pushes each widget buffer onto its own line box (+54px per image line): keep inline-flex. An embed wider than the line wraps the trailing buffer unless the line is `white-space: nowrap`.
+- Native image CSS: `.internal-embed img { border-radius: var(--image-radius) }` (4px), raised to 8px on `.image-embed.is-selected` / `.has-active-menu` in a focused editor; Live Preview `.image-wrapper img:not([width]) { width: 100% }`; Reading View `img { max-width: 100% }`. No image filter in dark mode.
+- Raw HTML in Live Preview: `.cm-content > div.cm-html-embed.cm-embed-block > figure`, outside `.markdown-rendered`.
+- Audio, video and PDF embeds are `.internal-embed.media-embed` / `.pdf-embed`, not `.image-embed`.
+
+### Editing an image in Live Preview
+
+- In 1.15.1 putting the caret on an image line does not reveal its source. The source appears when the selection is inside the link (for example after the edit button or arrow keys into the link): the line becomes text spans (`cm-formatting-embed`, …), Obsidian inserts `div.cm-image-reveal-gap` (a block reserving the previous embed's height) and shows the image in `div.cm-image-reveal-tooltip.cm-tooltip`, a child of `.cm-editor` (outside the scroller), holding `.image-embed > .image-wrapper > img[style="max-width: …px"]`.
+- With several embeds on one line the reveal adds `span.cm-image-reveal-spacer` elements as high as the images; the layout is the same in the default theme.
+
+### Patchwork (local build)
+
+- Gallery, Reading View: `.el-p > div.patchwork-gallery.patchwork-captions-under > div.patchwork-row > div.patchwork-cell > span.image-embed > img + span.patchwork-sr-only + div.patchwork-cell-caption`. Live Preview: `.cm-content > div.patchwork-gallery` (a block widget; cells hold bare `img`, plus a toolbar).
+- Collage: `.el-div > div.callout.patchwork-collage-callout[data-callout^="collage"] > .callout-content > div.patchwork-collage > div.patchwork-collage-band > div.patchwork-collage-cell`; in Live Preview inside `div.cm-embed-block.cm-callout > div.markdown-rendered`. The callout's padding is `var(--patchwork-block-margin, 14px) 0` and its title is hidden.
+- Floated picture: `span.image-embed.patchwork-float.patchwork-float-right` (`div` in Live Preview) with `--patchwork-float-width` and `width: … !important`. Centred: `.patchwork-center.patchwork-captioned` with `div.patchwork-single-caption.is-under`. Cropped: `.patchwork-crop`. `patchwork: false` in the frontmatter adds `.patchwork-off` to the `.el-*` blocks.
+- Radius `--patchwork-radius` (8px) on galleries, collages and Reading View floats; captions 13px in the muted text colour. Patchwork's stylesheet loads before the theme's.
+- Measured (window 1414px, pane 1399px, sidebar collapsed; default theme forced to the same 764px measure): gallery cells, collage cells (template `collage-3g` 176/396/176 × 270, gaps 8px; callout 298px tall), float (290px wide at x=474) and centred picture (360px at x=202, caption 13px) identical with Composure in Editorial, both views. In Portfolio Composure gives galleries and collages the canvas (1035px in this pane); Patchwork lays them out again and the cells match the default theme at a 1035px measure. The lightbox (`div.patchwork-lightbox`, full window) opens and is legible with Composure in light and dark.
+
+## App chrome, focus and narrow panes (COM-7)
+
+Observed in Obsidian 1.15.1 on macOS, desktop and with mobile emulation (`dev:mobile on`, which is not a real device).
+
+### Chrome variables
+
+- Many chrome variables are set on `.mod-macos` (a body class, specificity 0,1,0): `--corner-shape: superellipse(1.33)` (squircle corners; also `--tab-corner-shape`, `--menu-corner-shape`, `--tooltip-corner-shape`, `--input-corner-shape`, `--button-corner-shape`, `--search-input-corner-shape`), `--input-radius`, `--clickable-icon-radius`, `--modal-radius: var(--radius-xl)`, `--search-input-radius: 100px`, `--tab-radius`, `--input-shadow: none`, `--interactive-normal` and `--interactive-hover` set to the border colour, `--scrollbar-thumb-bg: gray`, toggle and slider sizes. `.is-mobile`, `.is-phone` and `.is-tablet` set their own. A theme's `body { }` (0,0,1) loses to them; Composure uses `body:is(.theme-light, .theme-dark)` (0,1,1).
+- Neutral greys come from `--color-base-00` … `--color-base-100` on `.theme-light` / `.theme-dark` (pure greys: `#ffffff` … `#222222` light, `#1C1C1C` … `#dadada` dark). `--background-modifier-form-field`, `--background-modifier-border-hover` and `-focus`, `--interactive-*`, `--graph-line`, `--canvas-dot-pattern`, `--slider-track-background` and others derive from them.
+- Radii: `--radius-s/m/l/xl` (4/8/12/24px by default), plus `--nav-item-radius`, `--menu-radius`, `--tooltip-radius`, `--setting-items-radius`, `--tab-radius`, `--tab-radius-active`, `--tab-curve` (the active tab's flared feet), `--status-bar-radius`, `--swatch-radius`, `--toggle-radius`, `--slider-thumb-radius`, `--touch-radius-*`.
+- Shadows: `--shadow-s`, `--shadow-l`, `--menu-shadow`, `--tooltip-shadow`, `--modal-shadow` (none), `--input-shadow` / `-hover`, `--slider-thumb-shadow*`. The command palette (`.prompt`) uses `--shadow-l` and `--radius-l` directly.
+- Surfaces: `--titlebar-*`, `--tab-container-background`, `--tab-background-active`, `--tab-outline-color`, `--tab-divider-color`, `--sidebar-tab-container-background`, `--ribbon-background(-collapsed)` (the ribbon is 0px wide in this layout), `--status-bar-*` (a floating status bar, `--status-bar-position: fixed`), `--menu-background` / `-border-color`, `--modal-background` / `-border-color` / `-sidebar-background`, `--settings-background`, `--setting-items-*`, `--prompt-*`, `--suggestion-background`, `--tooltip-background` / `-color`, `--mobile-sidebar-background`.
+- Text inputs: `input[type=text]` and friends draw `border: var(--input-border-width) solid var(--background-modifier-border)` (0,1,1); `:focus` / `:active` set `border-color: var(--background-modifier-border-focus)` (0,2,1) and `:focus-visible` adds a 2px box shadow in the same colour. Buttons: `button:not(.clickable-icon)` uses `--interactive-normal` and `--input-shadow`; `.mod-cta` the accent. In Settings on macOS, dropdowns are transparent with the chevron on `--interactive-normal`.
+- Toggles (`.checkbox-container`): off track `--background-modifier-border-hover`, on track `--interactive-accent`, thumb `--toggle-thumb-color`; focus is an `outline` in `--background-modifier-border-focus` with no offset.
+
+### Windows, menus and tooltips
+
+- Settings open in their own popout window in 1.15.1 (`app.setting.win`). `dev:screenshot` captures only the main window; `await app.setting.win.electronWindow.webContents.capturePage()` and `require('fs').writeFileSync(path, img.toPNG())` in `eval` capture Settings. `app.workspace.openPopoutLeaf()` also works; the theme applies to both (body classes and variables present).
+- Context menus are native on macOS by default; `app.vault.setConfig('nativeMenus', false)` makes them DOM `.menu` elements (then a `contextmenu` event on `.nav-file-title` opens one).
+- Modal used for evidence: `workspace:export-pdf` (toggles, dropdowns, slider, buttons); nothing is exported until its button is pressed. Escape through `electronWindow.webContents.sendInputEvent({type: 'keyDown', keyCode: 'Escape'})` closes it reliably.
+- Tooltips appear on a real hover only; synthetic `mouseover` events and `sendInputEvent` mouse moves did not show one while the window was not focused, so tooltips were not captured.
+
+### Focus
+
+- Nearly every native focus indicator (`button`, `.clickable-icon`, dropdowns, `.setting-item` (an `::after` inset shadow), `.tree-item-self.has-focus`, vertical tab items, inputs, checkboxes, slider thumbs) is drawn in `--background-modifier-border-focus`, which is `--color-base-40` by default (`#bdbdbd` light, about 1.8:1 on white).
+- Tab stops without any focus style: `.metadata-properties-heading` and the Reading View's `.markdown-preview-view` (scroll container).
+- `el.focus()` from `eval` does not match `:focus-visible`; Tab key events sent with `electronWindow.webContents.sendInputEvent({type: 'keyDown', keyCode: 'Tab'})` do, also in the Settings window (`app.setting.win.electronWindow.webContents`).
+- Selection: `::selection` and `.markdown-source-view.mod-cm6 ::selection` use `--text-selection` (the accent at 33% with transparency, mixed in oklch). Caret: `--caret-color`.
+
+### Narrow panes and side padding
+
+- The Markdown leaf's content is the named container `composure-leaf` (COM-17), for `@container composure-leaf (…)` queries on the pane width.
+- `--file-margins` is declared on `body` as `var(--file-margins-y) var(--file-margins-x)` (32px each on desktop; `.is-mobile` sets x 24px, y 8px). Because the shorthand is resolved on `body`, overriding `--file-margins-x` on a note also needs `--file-margins` re-declared there. Padding is applied by `.markdown-preview-view` and `.view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller`. Side docks set `--file-margins: var(--size-4-5)` on their own views (0,2,0).
+- Container units resolve against the nearest ancestor that is a size container (never the element itself). Composure makes `.workspace-leaf-content[data-type="markdown"]` an inline-size container, so the note's padding follows the pane. Layout containment makes it the containing block for fixed-position descendants; inside a Markdown leaf the only such element is CodeMirror's off-screen `.cm-announced`, CodeMirror's tooltips detect a containing block and switch to absolute positioning, and Patchwork's lightbox, overlays and popovers are appended to `body`.
+- At a 321px pane (window 642px, two vertical panes, sidebars collapsed) every fixture note in both views had `scrollWidth == clientWidth` on the scroller. Elements reaching past the content edge: the Live Preview table widget (16px, its handles) and hero images (exactly the margin).
+
+### Mobile emulation
+
+- `dev:mobile on` reloads the app; body gets `emulate-mobile is-mobile` and `is-phone` (at a 390px window, set with `electronWindow.setBounds`) or `is-tablet`. Workspace layout changes to the 1.15 phone layout: floating pill buttons (`--navbar-*`, `--touch-radius-*` equal to the `--touch-size-*`, 24–60px), drawers (`.workspace-drawer`, `--mobile-sidebar-*`), and a floating editing toolbar (`.mobile-toolbar`, options 40×44px, view-header actions 44×44px, the same with the default theme).
+- `.is-mobile .metadata-content` puts properties on a card (`--background-primary-alt`, radius `--touch-radius-xxs`, 24px) and `.is-phone .metadata-container` sets taller inputs.
+
+## Print and PDF export (COM-8)
+
+Read from Obsidian 1.15.1's `app.js` and `app.css` and checked by exporting the fixtures (desktop, macOS).
+
+### How the desktop export works
+
+- `workspace:export-pdf` (and the More options menu) calls `view.printToPdf()`, which opens the export modal (Include file name as title, Page size, Landscape, Margin: Default / Minimal / None, Downscale percent). Its Export button saves the options in the vault config (`pdfExportSettings`), asks for a path with `electron.remote.dialog.showSaveDialog`, then runs `modal.printToPdf(options)`.
+- `printToPdfDesktop` opens a **hidden window**, copies the app's stylesheets (the theme included) and the body classes into it, **removes `theme-dark` and adds `theme-light`** on its body, renders the note into `body > div.print`, waits, and asks the main process to call Electron's `webContents.printToPDF(options)` (print media, `printBackground` not set, so the page and body backgrounds are not printed; element backgrounds print because Obsidian sets `-webkit-print-color-adjust: exact`). With `open: true` (always, from the button) the main process then opens the PDF in the default viewer.
+- Mobile (`printToPdfMobile`) builds `div.print.theme-light` in the current document, then clones the body with `theme-light` into an HTML string for the native printer. Not tested.
+
+### The print DOM
+
+```
+body.theme-light (plus the app's other body classes)
+  div.print
+    div.markdown-preview-view.markdown-rendered[.show-properties][.rtl].<the note's cssclasses>
+      h1                                   the file name, only with "Include file name as title"
+      div.mod-frontmatter.mod-ui > pre.frontmatter   (hidden)
+      div > h1 | p | pre | table | blockquote | ul | div.callout | …   one plain div per block
+      hr                                   horizontal rules are not wrapped
+```
+
+- **The note's `cssclasses` are on the wrapper**, so presets apply in print exactly as in Reading View (measured: Technical prints its H2 band and 3px H1 rule, Portfolio its italic quotes and plain headings).
+- No `.markdown-preview-sizer`, no `.el-*` wrappers, no `.is-readable-line-width`, no `.mod-header` / inline title, no `.workspace-leaf-content`. Consequences: Obsidian's heading spacing (keyed on `.el-*`) is missing; the page is the measure; every rule gated on readable line length (Portfolio canvas, wide tables, hero images) does not apply; container units (`cqi`) fall back to the small viewport, which is the page.
+- **Properties are never printed:** the export renders the Markdown body only (no `.metadata-container`), and `app.css` hides `.metadata-container` in print as well. The front matter `pre` is present but hidden.
+- Lists have no `span.list-bullet`: bullets are native markers (`ul` and `li` compute `list-style-type: disc` at every level, the marker in `--list-marker-color`), task items `list-style-type: none`. Variables such as `--list-bullet-radius` do not reach them (COM-16).
+- Folded callouts print open (`.callout-content { display: inherit !important }`); a raw HTML `<details>` prints as it is (closed shows only its summary).
+- Embeds render as in Reading View (`.internal-embed.markdown-embed.inline-embed`); `app.css` removes their height limit and hides `.markdown-embed-link`.
+
+### Obsidian's own print CSS (`@media print`)
+
+`.print .markdown-preview-view { color: initial }` (black text), `.print .external-link { background: none; padding-right: 0 }` (no arrow icon), `body > :not(.print)` and the app chrome hidden, `body { --font-text: var(--font-print) !important }` where `--font-print` is `var(--font-print-override), var(--font-text-override), var(--font-text-theme), "Arial"`, so the theme font prints unless the user picked a text or print font. Scrolling and clipping that remain from screen styles: `pre { overflow-x: auto }`, `.callout { overflow: hidden }`, `.callout-content { overflow-x: auto }`, table cells `overflow: hidden; text-overflow: ellipsis`, and the plain `div` around a table scrolls (`overflow-x: auto`). Chromium prints a scroll container as one unbreakable box and cuts what overflows it: before COM-8 long code lines and the right-hand columns of a wide table were cut off at the page edge, with a scroll bar drawn under them.
+
+### Driving it in tests
+
+See `.agents/facts/testing.md`: the modal instance can be captured and `modal.printToPdf({…, open: false, filepath})` called directly, which runs the real export without the save dialog. `modal.testPrint()` builds the print DOM in the main window for inspection.
+
+## Style Settings (COM-9)
+
+Observed with Style Settings 1.0.9 (`obsidian-style-settings`) in Obsidian 1.15.1.
+
+- The plugin reads `/* @settings … */` (also `/*! @settings`) YAML comments from every loaded stylesheet, the theme included; the build keeps comments. Parse errors would appear in the plugin's `errorList` and the console; Composure's block parsed with none (15 entries).
+- `body` gets `css-settings-manager`. A class-select adds its current option's value to `body`, **including the default option** when nothing is saved; a class-toggle adds its id when on. Classes are removed and re-added on every change.
+- Variables go into `<style id="css-settings-manager">` as `body.css-settings-manager { --id: value }` (themed colours: `body.theme-light.css-settings-manager` / `body.theme-dark.css-settings-manager`). Only settings present in the saved data are written: an untouched variable setting writes nothing, so `var(--id, fallback)` falls back. A variable-text left empty writes an empty value, which a `var()` fallback does not replace.
+- Changing a setting triggers `css-change`; the Style Settings view re-renders on theme change with its sections collapsed.
+- `--font-text-size` is always written inline on `body` by Obsidian (the Font size setting), so a theme cannot offer a body size that coexists with it.
+- Obsidian 1.15.1 includes `@font-face { font-family: "Inter" }` (variable, 100–900, upright loaded, italic on demand) in its own stylesheet; `"Inter"` in a font stack resolves to it without a local install. `document.fonts.check()` is not a reliable test for local fonts (it returns true for any family it does not have to load); compare rendered widths instead.
+- PDF export copies the body classes and stylesheets, including the Style Settings style element, into the export window: default presentation, heading treatments, monochrome callouts, the light link colour and the Inter font all appeared in exported PDFs.
+
+## Acceptance walk-through (COM-10)
+
+- Live Preview with front matter: the first child of `.cm-content` is a zero-height `<div contenteditable="false">` without a class (CodeMirror's widget for the hidden front matter source), before the first heading's `.cm-line`, so `.cm-content > .cm-line:first-child` does not match the first visible line of such a note (defect D1 in `docs/dev/ops/Acceptance-evidence.md`, fixed in COM-14 by also matching `div:first-child:not([class])[contenteditable="false"] + .cm-line`). CodeMirror's viewport gaps are `div.cm-gap` (with an inline height), so that selector does not catch a heading after a gap when a long note is scrolled.
+- Reading View keeps the front matter as a hidden `div.el-pre.mod-frontmatter.mod-ui > pre.frontmatter`; a script looking for the first code block must skip it (`.el-pre:not(.mod-frontmatter)`). Reading View also renders sections lazily: scroll (`view.previewMode.applyScroll(line)`) before querying blocks further down.
+- `app.workspace.trigger('hover-link', …)` shows a page preview from Reading View only when the event carries the modifier (`metaKey` / `ctrlKey`), with the Page preview core plugin on.
+- Hero images (before COM-15): Reading View scaled a `|hero` image to the full pane even past its natural width, because the theme set the `img` to `width: 100%` of a pane-wide embed; Live Preview kept the natural width because Obsidian's `.image-wrapper` there is sized by the image (measured at a 2240px pane; D2). Since COM-15 both views size the embed `max-content` up to the pane width, as for other images.
 
 ## CSS variables checked
 
