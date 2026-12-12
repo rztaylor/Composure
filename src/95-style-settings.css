@@ -9,8 +9,9 @@
  * class to body; a variable-* setting writes a custom property on body,
  * only once it has been changed. The CSS that acts on them sits with the
  * feature it changes:
- * - Default presentation: body.composure-default-* in 35-presets.css. Only
- *   inherited values; a note with a recognised class keeps its own.
+ * - Default presentation and default width: body.composure-default-* in
+ *   35-presets.css. Only inherited values; a note with a recognised class
+ *   keeps its own.
  * - Font: body.composure-font-* in 10-fonts.css (Appearance still wins).
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
@@ -46,6 +47,20 @@ settings:
         value: composure-default-technical
       - label: Portfolio
         value: composure-default-portfolio
+
+  - id: composure-default-width
+    title: Default width
+    description: For notes without a width class in cssclasses (composure-standard, composure-wide, composure-full). Applies while Readable line length is on.
+    type: class-select
+    allowEmpty: false
+    default: composure-default-width-standard
+    options:
+      - label: Standard
+        value: composure-default-width-standard
+      - label: Wider
+        value: composure-default-width-wide
+      - label: Full width
+        value: composure-default-width-full
 
   - id: composure-section-text
     title: Text
@@ -85,7 +100,7 @@ settings:
         value: '0.2'
   - id: composure-user-width-scale
     title: Text width
-    description: Scales each presentation's own text width (Technical 850px, Editorial and Portfolio about 760px). Applies while Readable line length is on.
+    description: Scales the Standard (about 760px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
     type: variable-select
     default: '1'
     options:

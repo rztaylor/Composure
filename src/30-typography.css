@@ -80,7 +80,9 @@ body {
      are 0 and 1 and the preset values pass through unchanged. */
   --composure-leading: calc(var(--composure-line-height) + var(--composure-user-line-spacing, 0));
   --line-height-normal: var(--composure-leading);
-  --composure-measure: calc(var(--composure-line-width) * var(--composure-user-width-scale, 1));
+  /* The note's width (35-presets.css, Widths), scaled by the optional Text
+     width adjustment unless the width is Full. */
+  --composure-measure: calc(var(--composure-note-width) * (1 + var(--composure-width-scaled) * (var(--composure-user-width-scale, 1) - 1)));
   --file-line-width: var(--composure-measure);
   --p-spacing: calc(var(--font-text-size) * var(--composure-p-gap));
   --heading-spacing: calc(var(--composure-section-gap) * 1em);

@@ -33,8 +33,10 @@
   --image-radius: 0;
   /* A portrait without an explicit size fits on the screen. */
   --composure-image-max-height: 80vh;
-  /* The canvas wide content may use: the measure, or wider in Portfolio. */
-  --composure-canvas: var(--composure-canvas-width, var(--composure-measure));
+  /* The canvas wide content may use: the measure, or wider in Portfolio
+     while the note is narrower than its canvas (never narrower than the
+     measure, so a Full-width note's images may fill its text width). */
+  --composure-canvas: max(var(--composure-canvas-width, var(--composure-measure)), var(--composure-measure));
 }
 
 /* ---- Every image: square, whole, never taller than the screen ---------- */
