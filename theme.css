@@ -884,6 +884,22 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   color: var(--composure-code-ink);
 }
 
+/* Live Preview's language label sits 6px from the top of the opening fence
+   line but is taller than it (27px on a phone against a 21px line), so it
+   reaches into the first code line. On a narrow pane, where that line
+   usually runs to the edge, the fence line is made tall enough to hold the
+   label, so the label sits above the code whatever its length. Every
+   opening fence line gets the height, with or without a label: Obsidian
+   removes the label while the caret is in the block, and a line that
+   shrank then would make the code jump under the pointer. Height on a
+   .cm-line is measured by CodeMirror; the label itself is unchanged. Wider
+   panes keep Obsidian's layout. */
+@container composure-leaf (max-width: 600px) {
+  .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-codeblock-begin {
+    min-height: calc(6px + 2 * var(--size-4-1) + 1.5 * var(--font-ui-smaller) + 4px);
+  }
+}
+
 /* ---- 64-links.css ---- */
 /*
  * Links. Always underlined, with a slightly offset, softened underline that
@@ -1823,7 +1839,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  */
 
 :where(.workspace-leaf-content[data-type="markdown"]) {
-  container-type: inline-size;
+  container: composure-leaf / inline-size;
 }
 
 /* ---- Large titles ------------------------------------------------------ */
