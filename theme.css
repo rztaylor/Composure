@@ -1212,7 +1212,7 @@ body.composure-callouts-monochrome {
  * Grid: icon | rule (the callout's ::before) | title | fold arrow (just
  * after the title), then the content under the title. The icon column narrows with the pane.
  */
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout) {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) {
   --composure-manual-icon: clamp(1.25em, 5cqi, 1.75em);
   --composure-manual-gap: clamp(0.5em, 2cqi, 0.875em);
   display: grid;
@@ -1224,18 +1224,18 @@ body.composure-callouts-monochrome {
   background-color: transparent;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout)::before {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="pull" i])::before {
   content: "";
   grid-column: 2;
   grid-row: 1 / -1;
   background-color: var(--callout-color);
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout) > .callout-title {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-title {
   display: contents;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout) > .callout-title > .callout-icon {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-title > .callout-icon {
   grid-column: 1;
   grid-row: 1 / -1;
   align-self: start;
@@ -1246,19 +1246,19 @@ body.composure-callouts-monochrome {
   align-items: center;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout) > .callout-title > .callout-icon .svg-icon {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-title > .callout-icon .svg-icon {
   width: 1.15em;
   height: 1.15em;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout) > .callout-title > .callout-title-inner {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-title > .callout-title-inner {
   grid-column: 3;
   grid-row: 1;
   font-size: 1em;
   line-height: var(--line-height-normal);
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout) > .callout-title > .callout-fold {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-title > .callout-fold {
   grid-column: 4;
   grid-row: 1;
   align-self: start;
@@ -1269,21 +1269,21 @@ body.composure-callouts-monochrome {
   align-items: center;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout) > .callout-content {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-content {
   grid-column: 3 / -1;
   grid-row: 2;
 }
 
 /* Bare: no title (unless it folds); the text starts on the icon's line. */
-.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout) > .callout-title > .callout-title-inner {
+.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-title > .callout-title-inner {
   display: none;
 }
 
-.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout) > .callout-content {
+.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-content {
   grid-row: 1 / -1;
 }
 
-.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout) > .callout-content > :first-child {
+.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="pull" i]) > .callout-content > :first-child {
   margin-top: 0;
 }
 
