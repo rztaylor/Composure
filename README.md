@@ -8,7 +8,7 @@ Composure is a document-first theme. The same theme makes an engineering runbook
 
 ## Screenshots
 
-Obsidian 1.15.1 on macOS, Reading View, sidebars collapsed. The notes are fixtures from `composure-test-vault/`; the photographs are the author's.
+Obsidian 1.15.1 on macOS, Reading View, sidebars collapsed. The notes are fixtures from `composure-test-vault/`; the photographs are the author's (CC BY-NC 4.0, see [Licence](#licence)).
 
 ![Technical presentation, light: a runbook with a ruled title, a shaded second-level heading, a numbered list, a code block and a quotation](docs/media/technical-light.png)
 
@@ -131,4 +131,7 @@ This builds `theme.css` and copies it into `composure-test-vault/.obsidian/theme
 
 ## Licence
 
-[MIT](LICENSE). Embedded fonts, where present, keep their own licences, noted in `theme.css` and the decision log.
+The theme and the companion plugin: [MIT](LICENSE), © 2026 Robert Taylor.
+
+- **Public Sans**, embedded in `theme.css`: © 2015 The Public Sans Project Authors, [SIL Open Font License 1.1](src/fonts/OFL.txt). The full licence travels inside `theme.css`.
+- **Photographs** in `composure-test-vault/images` and in the screenshots: © 2026 Robert Taylor, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit, non-commercial), not MIT. See [the notice](composure-test-vault/images/LICENSE.md).
