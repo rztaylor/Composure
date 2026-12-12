@@ -6,6 +6,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Added
 
+- A note's width is its own choice: `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, with a vault default in Style Settings. Full width fills the pane from its left margin. Technical notes now default to the same width as the other presentations.
 - Style Settings: Page title (Title, Ruled title, Quiet) sets how the file name above the note looks, on screen and in PDF export. Quiet lets a note's own first heading be its title.
 - Repository foundation: specification and design documents, test vault with fixture notes, and a deterministic build that produces `theme.css` from `src/`.
 - Composure palette (soft paper and blue-grey ink) in light and dark mode, with link, rule and muted colours; text colours meet WCAG AA, checked by an automated test.
@@ -26,6 +27,8 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 - Companion plugin prototype, Composure Presets, in `plugin/` (separately packaged and versioned, not released): the rules for changing a note's Composure class in `cssclasses` (one Composure class at a time, unrelated classes kept in order, Use default removing only Composure classes, unsupported values refused rather than overwritten), with unit tests and its own CI job. It has no menus or commands yet.
 - Composure Presets (prototype): pick a note's presentation from a layout icon in the note's header, the file menu or the command palette (Use default, Technical, Editorial, Portfolio; the current choice is ticked, the default in effect is named, several Composure classes are flagged). Only the note the menu was opened for is changed, only its Composure class, and only when you choose; no change, unsupported values, unreadable properties and failed writes are reported in a notice and nothing is written. Obsidian may reformat the note's frontmatter when it writes (comments, quotes, number formats); see `plugin/README.md`.
+- Composure Presets (prototype): pick a note's width (Use default, Standard, Wider, Full width) from the same menu, the file menu or the command palette, independently of its presentation. Only the width class changes; several width classes are flagged and repaired only when you choose.
+- Composure Presets (prototype): Properties stay out of the way. Notes open with Properties folded (unfold to edit), and a rule per property chooses whether it is always shown (kept on the folded line), shown if not empty, or never shown; `cssclasses` is hidden by default. Show all, on the Properties line or as a command, brings everything back. Display only: nothing is written to a note.
 
 ### Changed
 

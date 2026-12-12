@@ -33,9 +33,9 @@ cssclasses:
 
 | Class | For | Looks |
 |---|---|---|
-| `composure-technical` | Runbooks, specifications, meeting and reference notes | Denser rhythm, wider measure, strong rule under H1, shaded band behind H2 |
+| `composure-technical` | Runbooks, specifications, meeting and reference notes | Denser rhythm, strong rule under H1, shaded band behind H2 |
 | `composure-editorial` | Essays, journals, general knowledge (the default) | Calm rhythm, thin rule under H1, plain H2, subtle rule under H3 |
-| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, prose at a comfortable measure, images may use a wider canvas |
+| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, images may use a wider canvas |
 
 The presentation only changes how a note looks. It never changes the note's content.
 
@@ -44,9 +44,29 @@ The presentation only changes how a note looks. It never changes the note's cont
 - An embedded note (`![[Note]]`) takes the presentation of the note that embeds it. Hover previews show the linked note's own presentation.
 - With Obsidian's **Readable line length** turned off, notes fill the pane in every presentation, as they do natively.
 
+### Width
+
+Width is a separate choice from the presentation, made the same way: add one width class to `cssclasses`. Notes without one use Standard, or the default width chosen in [Settings](#settings-optional).
+
+| Class | Width |
+|---|---|
+| `composure-standard` | About 78 characters, at most 800px, centred (the default) |
+| `composure-wide` | A wider centred column, at most 1050px |
+| `composure-full` | Fills the pane from its left margin, with no maximum; you set the line length by sizing the window or pane |
+
+```yaml
+---
+cssclasses:
+  - composure-technical
+  - composure-full
+---
+```
+
+If a note lists several width classes, Full wins over Wider, and Wider over Standard. Embedded notes follow the note that embeds them. Width classes apply while **Readable line length** is on; with it off, every note fills the pane.
+
 ### Images
 
-Images are shown whole, with square corners, never wider than the note. Put images on consecutive lines to stack them, or on one line to set them side by side. In Portfolio, images may be wider than the text, up to 1100px.
+Images are shown whole, with square corners, never wider than the note. Put images on consecutive lines to stack them, or on one line to set them side by side. In Portfolio, images may be wider than the text, up to 1100px (or the text width, if that is wider).
 
 To let one image run the full width of the pane, in any presentation, write `hero` after the pipe. A hero image is never enlarged past its own size: on a pane wider than the photograph it keeps its natural width, centred (so export heroes at least as wide as the widest screen you care about, for example 2400px):
 
@@ -63,9 +83,10 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Setting | Id | Choices (default first) | What it does |
 |---|---|---|---|
 | Default presentation | `composure-default` | Editorial, Technical, Portfolio | Presentation of notes without a Composure class. |
+| Default width | `composure-default-width` | Standard, Wider, Full width | Width of notes without a width class. |
 | Font | `composure-font` | Public Sans (built in), Inter, System font | Font of note text and headings. Inter is the copy Obsidian ships, or an installed Inter. |
 | Line spacing | `composure-user-line-spacing` | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's line height (1.5, 1.65, 1.7). |
-| Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales each presentation's text width, while Readable line length is on. |
+| Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths (not Full), while Readable line length is on. |
 | Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
 | Page title | `composure-title` | Title, Ruled title, Quiet | The file name above the note. Ruled title adds the presentation's H1 rule; Quiet sets it as a small muted label so the note's own first heading reads as its title. Hide it with Obsidian's Show inline title. |
 | Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
