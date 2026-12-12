@@ -1746,3 +1746,176 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   --file-margins-x: var(--composure-margin-x);
   --file-margins: var(--file-margins-y) var(--file-margins-x);
 }
+
+/* ---- 90-print.css ---- */
+/*
+ * Print and PDF export. Obsidian's "Export to PDF" renders the note into a
+ * hidden window and prints it there (DOM notes, "Print and PDF export"):
+ *
+ *   body.theme-light > div.print
+ *     > div.markdown-preview-view.markdown-rendered.<cssclasses>
+ *       > [h1 (the file name, when "Include file name as title" is on)]
+ *       > div.mod-frontmatter (hidden)
+ *       > div > h1 | p | pre | table | blockquote | div.callout | …
+ *       > hr
+ *
+ * Obsidian forces the light mode (it swaps theme-dark for theme-light on the
+ * export window's body), so the light palette applies whatever mode the app
+ * is in. The note's cssclasses are on the wrapper, so each presentation
+ * prints with its own rhythm and heading treatments. There is no
+ * .markdown-preview-sizer, no .el-* wrappers and no readable-line-width
+ * class: the page width is the measure, and the Portfolio canvas, wide
+ * tables and hero images (which key on those) print at the page width.
+ *
+ * Here: white paper with the palette's ink, the light fills kept as quiet
+ * shading, nothing scrolled or clipped (code and table cells wrap, overflow
+ * is visible), headings kept with what follows, small blocks kept whole,
+ * interactive leftovers hidden. Page size, margins and scale stay with
+ * Obsidian's export options; no @page rules.
+ */
+
+@media print {
+  /* ---- Paper and ink --------------------------------------------------- */
+
+  /* White paper: a tinted page wastes ink and looks grey on paper. The
+     shaded fills (H2 band, quotes, code, table headers, callouts) stay,
+     because they carry structure, and are pale enough to print well.
+     Tokens declared on the note wrapper (callout surfaces, checkbox marks)
+     resolve against this paper. */
+  .print {
+    --composure-paper: #FFFFFF;
+    --background-primary: #FFFFFF;
+    background-color: #FFFFFF;
+  }
+
+  /* Obsidian prints text in black (color: initial); Composure prints in its
+     ink, as headings already are, so body text and headings match. */
+  .print .markdown-preview-view {
+    color: var(--composure-ink);
+    overflow: visible;
+  }
+
+  /* ---- Headings ---------------------------------------------------------- */
+
+  /* Obsidian gives a heading its section gap through the .el-* wrappers,
+     which the export does not have; restore it after any content block,
+     as on screen (not after another heading, the title or front matter). */
+  .print .markdown-preview-view > div:not(.mod-frontmatter):not(:has(> :is(h1, h2, h3, h4, h5, h6))) + div > :is(h1, h2, h3, h4, h5, h6),
+  .print .markdown-preview-view > hr + div > :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: var(--heading-spacing);
+  }
+
+  /* Keep a heading with the text after it, and whole. Each block is in its
+     own div, so the div carries the request too. */
+  .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+  .print .markdown-preview-view > div:has(> :is(h1, h2, h3, h4, h5, h6)) {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  /* The file name, printed as a title when "Include file name as title" is
+     on, is set like the inline title: H1 type without the rule, so a note
+     that starts with its own H1 does not show two ruled titles. */
+  .print .markdown-preview-view > h1:first-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: var(--inline-title-size);
+  }
+
+  /* ---- Text -------------------------------------------------------------- */
+
+  .print .markdown-rendered :is(p, li) {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* ---- Blocks: kept whole when they fit, never clipped -------------------- */
+
+  /* Pictures, figures, table rows, formulas and diagrams are kept whole.
+     Code, quotes and callouts may break between lines: Chromium moves a
+     block that must not break to the next page even when it is longer than
+     a page, which left most of a page empty before a long code block or
+     callout. Orphans and widows keep at least two lines together. */
+  .print .markdown-rendered :is(figure, tr, .image-embed, img, .math-block, mjx-container[display="true"], .mermaid) {
+    break-inside: avoid;
+  }
+
+  .print .markdown-rendered :is(pre, blockquote, .callout) {
+    orphans: 2;
+    widows: 2;
+  }
+
+  /* A callout's title stays with its first lines. */
+  .print .markdown-rendered .callout-title {
+    break-after: avoid;
+  }
+
+  /* Scrolling and clipping containers print everything: Chromium prints a
+     scroll container as one unbreakable piece and cuts what overflows it. */
+  .print .markdown-rendered :is(.callout, .callout-content, pre, .table-wrapper, .markdown-embed-content),
+  .print .markdown-preview-view > div:has(> table) {
+    overflow: visible;
+  }
+
+  /* Code wraps instead of scrolling; long tokens break where they must. */
+  .print .markdown-rendered pre,
+  .print .markdown-rendered pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tables fit the page: cells wrap instead of overflowing or being cut off
+     with an ellipsis. Links and code in cells (URLs, paths) may break
+     anywhere, so they never force the table wider than the page; ordinary
+     words break only when a word alone is wider than its column (breaking
+     every word anywhere let the table squeeze columns mid-word). A table
+     of six or more columns rarely fits by wrapping words alone, so it
+     takes the page width in equal columns and its cells may break
+     anywhere. The header row repeats on every page. */
+  .print .markdown-rendered table {
+    max-width: 100%;
+  }
+
+  .print .markdown-rendered table:has(tr > :nth-child(6)) {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .print .markdown-rendered table:has(tr > :nth-child(6)) :is(th, td) {
+    overflow-wrap: anywhere;
+  }
+
+  .print .markdown-rendered :is(th, td) {
+    overflow: visible;
+    overflow-wrap: break-word;
+    text-overflow: clip;
+  }
+
+  .print .markdown-rendered :is(th, td) :is(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  .print .markdown-rendered thead {
+    display: table-header-group;
+  }
+
+  /* Images are never taller than a page, so none is cut at its foot. */
+  .print .markdown-rendered img {
+    max-height: 95vh;
+    object-fit: contain;
+  }
+
+  /* ---- Interactive leftovers --------------------------------------------- */
+
+  /* Copy buttons, fold arrows, the embed's open-link button (Obsidian
+     hides that one too) and audio players mean nothing on paper. Folded
+     callouts print open (Obsidian's rule). */
+  .print .markdown-rendered :is(.copy-code-button, .callout-fold, .heading-collapse-indicator, .collapse-indicator, .markdown-embed-link, .metadata-add-button, .media-embed audio) {
+    display: none !important;
+  }
+
+  /* No room needs keeping for the open-link button. */
+  .print .markdown-preview-view {
+    --embed-padding: 0 0 0 var(--size-4-5);
+  }
+}
