@@ -6,6 +6,20 @@ Composure is a document-first theme. The same theme makes an engineering runbook
 
 > **Status: in development.** Not yet released or submitted to the community theme directory.
 
+## Screenshots
+
+Obsidian 1.15.1 on macOS, Reading View, sidebars collapsed. The notes are fixtures from `composure-test-vault/`; the photographs are the author's.
+
+![Technical presentation, light: a runbook with a ruled title, a shaded second-level heading, a numbered list, a code block and a quotation](docs/media/technical-light.png)
+
+![Editorial presentation, light: an essay with a calm measure, a thin rule under the title and a quotation](docs/media/editorial-light.png)
+
+![Portfolio presentation, light: a travel journal with an italic standfirst and a photograph wider than the text](docs/media/portfolio-light.jpg)
+
+![Technical presentation, dark: the same runbook in dark mode](docs/media/technical-dark.png)
+
+Acceptance testing, with what was and was not tested: [Acceptance evidence](docs/dev/ops/Acceptance-evidence.md).
+
 ## Three presentations, chosen per note
 
 Add one class to a note's `cssclasses` property. Notes without one use Editorial, or the default chosen in [Settings](#settings-optional).
