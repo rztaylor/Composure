@@ -105,6 +105,47 @@ The setting (`app.vault.getConfig('readableLineLength')`) adds `is-readable-line
 - `.cm-scroller` is `display: flex`, `position: relative`, padded by the file margins (32px observed); its children are `.cm-sizer` and the cursor and selection layers (absolutely positioned). Making it an inline-size container (`container-type: inline-size`) left caret, selection and click mapping working in testing.
 - CodeMirror's height map matched the DOM height of a padded, wrapped H2 line exactly (150px), and `posAtCoords` inside the band returned the heading line.
 
+## Elements (COM-4)
+
+Observed with the `Fixtures/Elements*.md` notes.
+
+### Quotations
+
+- Reading View: `div.el-blockquote > blockquote`, nested quotes as `blockquote blockquote`. Obsidian: `border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color)`, `background-color: var(--blockquote-background-color)`, `padding-inline-start: var(--size-4-6)`, no vertical padding; `> :first-child` / `> :last-child` lose their margins.
+- Live Preview: one `div.cm-line.HyperMD-quote.HyperMD-quote-N` per source line, carrying an **inline style** `text-indent: -Xpx; padding-inline-start: Xpx` where X is the width of the `> ` prefix (12px for `> ` at 16px, 8px for a bare `>`, 25px at level 2). The prefix is `span.cm-formatting-quote` with a transparent `>`; deeper levels add `span.cm-blockquote-border` (inline-block) whose `::before` draws that level's rule. The level-1 rule is the line's own `::before` (absolute, `inset-inline-start: 0`, top and bottom 0). Background from `--blockquote-background-color`, style from `--blockquote-style` (not `--blockquote-font-style`, which only Reading View reads).
+- There is no class for the first or last line of a quote; `:not(.HyperMD-quote + .HyperMD-quote)` and `:not(:has(+ .HyperMD-quote))` select them. Vertical padding on those lines and a transparent start border on every quote line kept CodeMirror's height map equal to the DOM height (81px, and 124px after an edit in Portfolio) and `posAtCoords` round-tripping.
+
+### Lists and tasks
+
+- Reading View: `ul.has-list-bullet > li`, indent from the list's margin (29px at level 1); task items `li.task-list-item[.is-checked] > input.task-list-item-checkbox`.
+- Live Preview: `.cm-line.HyperMD-list-line.HyperMD-list-line-N[.HyperMD-task-line]` with an inline `text-indent` / `padding-inline-start` (21px for `- `, 31px for `1. `, 30px for a task, plus 36px per level). The bullet sits closer to the text and the first level is less indented than in Reading View. That is Obsidian's own geometry (same in the default theme); Composure leaves it, since changing the marker width would desynchronise the inline hanging indent.
+- Variables: `--list-marker-color`, `--list-bullet-radius`, `--list-bullet-size`, `--list-spacing`, `--list-indent`, `--checkbox-radius`, `--checkbox-size`, `--checkbox-color`, `--checkbox-border-color`, `--checkbox-marker-color`, `--checklist-done-color`, `--checklist-done-decoration`.
+
+### Tables
+
+- Reading View: `div.el-table > table` (the `.el-table` wrapper already has `overflow: auto`). Cells: `padding: var(--size-2-2) var(--size-4-2)` and a full `border` from `--table-border-*`; first/last column and last row borders have their own width variables.
+- Live Preview: `div.cm-embed-block.cm-table-widget.markdown-rendered > div.table-wrapper > table.table-editor`. The widget scrolls (`overflow: auto`); a 10-column table measured 1226px inside a 796px widget. Cells have `padding: 0`; the padding is on `div.table-cell-wrapper` inside each cell (selector `.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper`, 0,3,0). Because the widget carries `.markdown-rendered`, Reading View's cell rules reach it too. Clicking a cell (or putting the selection inside the table's source) opens a nested CodeMirror editor in the cell; `document.activeElement` is then that `.cm-content`, not the note's.
+- Alignment from `:---:` / `---:` is an `align` attribute in both views, mapped to `text-align` by Obsidian.
+- No `--table-cell-padding` variable exists in 1.15.1.
+
+### Code
+
+- Reading View: `div.el-pre > pre.language-x > code.language-x.is-loaded` plus `button.copy-code-button` (an icon-only `<button>` with no text and no `aria-label`). Prism tokens (`.token.keyword` …) take `--code-*` variables. `pre` is `white-space: var(--code-white-space)` (pre-wrap) and `overflow-x: auto`, but `code[class*="language-"]` hard-codes `white-space: pre-wrap`. The copy button is `display: none` until `pre:hover`, which also removes it from the keyboard order.
+- `--code-size` is `var(--font-smaller)` = `.875em`, relative: code inside the 16px `pre` is 14px, but the lines' spacing comes from the `pre`'s 16px strut (26.4px at 1.65) unless the `pre` itself takes the code size.
+- Live Preview: every code line is `.cm-line.HyperMD-codeblock.HyperMD-codeblock-bg` (first and last are the fence lines, `-begin` / `-end`), with CodeMirror token classes (`.cm-keyword`, `.cm-string`, `.cm-def`, `.cm-comment` …) mapped to the same `--code-*` variables. Lines wrap (`.cm-lineWrapping`); horizontal scrolling per block is impossible because each line is a separate block in the editor. The language label `span.code-block-flair[aria-label="Copy"]` (absolute, top right) copies on click; it is not focusable.
+- Inline code: `code` in Reading View, `span.cm-inline-code` (plus `.cm-formatting` backtick spans when the caret is near) in Live Preview; both use `--code-normal` for colour, so a distinct inline colour needs its own rule.
+
+### Links, tags, footnotes, rules
+
+- Internal: `a.internal-link[.is-unresolved]` in Reading View; `span.cm-hmd-internal-link > [span.is-unresolved >] span.cm-underline` in Live Preview (`.is-unresolved` wraps the underline span, it is not on the outer span). External: `a.external-link` with a background-image arrow; in Live Preview the arrow is the hidden URL span `span.cm-url.external-link`. Bare URLs are `a.external-link` / `span.cm-url`.
+- Tags: `a.tag` (focusable link, `href="#tag"`) in Reading View; in Live Preview a run of `span.cm-hashtag` with `-begin` / `-end` spans carrying the start and end borders. Both read `--tag-*` (background, border width and colour, radius, padding, colour, size).
+- Footnotes: Reading View `sup.footnote-ref > a.footnote-link` and a final `section.footnotes` (an `hr`, then an `ol`); Live Preview keeps `[^1]` as small text and the definitions as `.cm-line.HyperMD-footnote`.
+- `hr`: Reading View `div.el-hr > hr` (border-top from `--hr-thickness`, `--hr-color`, margin 2rem); Live Preview `div.cm-line.hr` (flex) containing an `hr`.
+
+### Measure units in Live Preview
+
+Custom properties are substituted unresolved, so `--file-line-width: min(78ch, 800px)` resolved `ch` again on every `.cm-line` in that line's own font: code lines (14px monospace) were limited to 657px while prose lines were 764px. Composure registers `--composure-measure` as a `<length>` (`@property`), so the measure computes to pixels once at the note wrapper; code and prose lines now both measure 764px.
+
 ## CSS variables checked
 
 Computed in the app (default theme, dark mode) before Composure overrode them, and checked against https://docs.obsidian.md/Reference/CSS+variables:
