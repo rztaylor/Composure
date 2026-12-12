@@ -404,6 +404,10 @@ body.composure-default-editorial,
   --composure-quote-pad-inline: 16px;
   --composure-quote-scale: 1;
   --composure-quote-style: normal;
+  --composure-quote-rule-width: 4px;
+  --composure-quote-surface: var(--composure-quote-fill);
+  --composure-quote-mark: none;
+  --composure-quote-hang: 0px;
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
@@ -450,6 +454,10 @@ body.composure-default-technical,
   --composure-quote-pad-inline: 16px;
   --composure-quote-scale: 1;
   --composure-quote-style: normal;
+  --composure-quote-rule-width: 4px;
+  --composure-quote-surface: var(--composure-quote-fill);
+  --composure-quote-mark: none;
+  --composure-quote-hang: 0px;
   --composure-table-pad-block: 6px;
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
@@ -491,12 +499,18 @@ body.composure-default-portfolio,
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* Elements: editorial quotes (a little larger, italic), standard tables. */
+  /* Elements: pull quotes (a little larger, italic, a hanging opening mark),
+     standard tables. The inline padding is the width Live Preview's hidden
+     `> ` takes, so the text starts at the same place in both views. */
   --composure-quote-rule-color: var(--composure-rule-strong);
-  --composure-quote-pad-block: 16px;
-  --composure-quote-pad-inline: 20px;
+  --composure-quote-pad-block: 6px;
+  --composure-quote-pad-inline: 0.75em;
   --composure-quote-scale: 1.125;
   --composure-quote-style: italic;
+  --composure-quote-rule-width: 0px;           /* a pull quote: no rule, no fill, */
+  --composure-quote-surface: transparent;
+  --composure-quote-mark: "\201C";              /* a large opening mark in the margin */
+  --composure-quote-hang: 1.75em;
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
@@ -748,21 +762,71 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
  * transparent start border (the fill paints under it), so Obsidian's inline
  * hanging indent stays intact; vertical padding goes on the first and last
  * line of a quote only. No margins or transforms on lines.
+ *
+ * Portfolio sets a pull quote through the same tokens: no rule
+ * (--composure-quote-rule-width: 0), no fill (--composure-quote-surface),
+ * and a large dimmed opening mark (--composure-quote-mark) hanging before
+ * the text in a space --composure-quote-hang wide. The text starts
+ * 0.75em in (the width of Live Preview's hidden `> `) or further on a
+ * pane whose side margin cannot hold the mark, so the mark never leaves
+ * the pane. Nested quotes get no mark and keep a plain rule.
+ *
+ * Attribution, in every presentation: a quote ending in a one-item list
+ * (`> - Name`) shows that line as a byline, and <cite> inside a quote is
+ * set small and muted. Live Preview draws a list inside a quote as plain
+ * text, so the list form is styled in Reading View (and PDF) only; <cite>
+ * works in both views.
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  --blockquote-border-thickness: 4px;
+  --blockquote-border-thickness: var(--composure-quote-rule-width);
   --blockquote-border-color: var(--composure-quote-rule-color);
-  --blockquote-background-color: var(--composure-quote-fill);
+  --blockquote-background-color: var(--composure-quote-surface);
   --blockquote-color: inherit;
   --blockquote-font-style: var(--composure-quote-style); /* Reading View */
   --blockquote-style: var(--composure-quote-style);      /* Live Preview */
   --composure-quote-size: calc(var(--font-text-size) * var(--composure-quote-scale));
 }
 
+/* Lengths computed on the quote (or quote line), so the mark, drawn at 3.5em,
+   can use them as they are. */
+@property --composure-quote-text-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --composure-quote-hang-len {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Where the quote's text starts, after its rule: the preset's padding, or
+   more when the side margin cannot hold the hanging mark. In the quote's em. */
+:is(.markdown-rendered blockquote, .cm-s-obsidian .cm-line.HyperMD-quote) {
+  --composure-quote-pad-start: max(var(--composure-quote-pad-inline), calc(var(--composure-quote-hang) - var(--composure-margin-x, 16px)));
+  --composure-quote-hang-len: var(--composure-quote-hang);
+}
+
 .markdown-rendered blockquote {
+  --composure-quote-text-x: var(--composure-quote-pad-start);
+  position: relative;
   padding: var(--composure-quote-pad-block) var(--composure-quote-pad-inline);
+  padding-inline-start: var(--composure-quote-pad-start);
   font-size: var(--composure-quote-size);
+}
+
+/* Live Preview: the text starts after the hidden `> ` inside the line's
+   padding box (the extra start border is outside it). */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote {
+  --composure-quote-text-x: 0.75em;
+}
+
+/* A nested quote: plain, with its own rule in every presentation. */
+.markdown-rendered blockquote blockquote,
+.markdown-source-view.mod-cm6 .cm-blockquote-border {
+  --blockquote-border-thickness: 4px;
 }
 
 .markdown-rendered blockquote blockquote {
@@ -770,10 +834,61 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   padding-inline-end: 0;
 }
 
+/* The hanging opening mark, on the outermost quote (or a quote's first line
+   in Live Preview). Decorative, so hidden from assistive technology. */
+.markdown-rendered blockquote:not(blockquote blockquote)::before,
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote-1:not(.HyperMD-quote + .HyperMD-quote)::after {
+  content: var(--composure-quote-mark) / "";
+  position: absolute;
+  inset-inline-start: calc(var(--composure-quote-text-x) - var(--composure-quote-hang-len));
+  top: calc(var(--composure-quote-pad-block) - 0.06em);
+  width: calc(var(--composure-quote-hang-len) * 0.85);
+  font-family: var(--font-text);
+  font-size: 3.5em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  text-align: end;
+  text-indent: 0;
+  color: var(--composure-muted);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Attribution: a quote's closing one-item list, as a byline. */
+.markdown-rendered blockquote > ul:last-child:has(> li:only-child) {
+  margin-block-start: 0.5em;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.markdown-rendered blockquote > ul:last-child:has(> li:only-child) > li {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  font-size: 0.8em;
+  font-style: normal;
+  color: var(--composure-muted);
+}
+
+.markdown-rendered blockquote > ul:last-child:has(> li:only-child) > li > .list-bullet {
+  display: none;
+}
+
+.markdown-rendered blockquote > ul:last-child:has(> li:only-child) > li::before {
+  content: "\2014\2002";
+}
+
+/* Attribution: <cite> in a quote. */
+:is(.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote .cm-html-embed) cite {
+  font-size: 0.8em;
+  font-style: normal;
+  color: var(--composure-muted);
+}
+
 /* The hidden `> ` takes about 0.75em; the border adds the rest of the
    inline padding after the 4px rule. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote {
-  --composure-quote-extra: max(0px, calc(var(--blockquote-border-thickness) + var(--composure-quote-pad-inline) - 0.75em));
+  --composure-quote-extra: max(0px, calc(var(--blockquote-border-thickness) + var(--composure-quote-pad-start) - 0.75em));
   border-inline-start: var(--composure-quote-extra) solid transparent;
   padding-inline-end: var(--composure-quote-pad-inline);
   font-size: var(--composure-quote-size);

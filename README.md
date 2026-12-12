@@ -35,7 +35,7 @@ cssclasses:
 |---|---|---|
 | `composure-technical` | Runbooks, specifications, meeting and reference notes | Denser rhythm, wider measure, strong rule under H1, shaded band behind H2 |
 | `composure-editorial` | Essays, journals, general knowledge (the default) | Calm rhythm, thin rule under H1, plain H2, subtle rule under H3 |
-| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, prose at a comfortable measure, images may use a wider canvas |
+| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, prose at a comfortable measure, images may use a wider canvas, quotations as pull quotes |
 
 The presentation only changes how a note looks. It never changes the note's content.
 
@@ -43,6 +43,22 @@ The presentation only changes how a note looks. It never changes the note's cont
 - If a note lists more than one Composure class, Portfolio wins over Technical, and Technical over Editorial.
 - An embedded note (`![[Note]]`) takes the presentation of the note that embeds it. Hover previews show the linked note's own presentation.
 - With Obsidian's **Readable line length** turned off, notes fill the pane in every presentation, as they do natively.
+
+### Quotations
+
+In Technical and Editorial a quotation sits on a light fill with a rule on its left. In Portfolio it is a pull quote: a little larger, in italic, with a large dimmed opening mark in the margin and no rule or fill. A quote inside a quote keeps a plain rule.
+
+To credit a quotation, in any presentation, end it with a one-item list, or put the name in `<cite>`:
+
+```markdown
+> Travel is fatal to prejudice, bigotry, and narrow-mindedness.
+> - Mark Twain
+
+> The world is a book, and those who do not travel read only one page.
+> <cite>Attributed to Augustine</cite>
+```
+
+Both are set small and muted under the quotation, and the list form gets a dash in place of its bullet. Live Preview does not draw lists inside quotations, so there the list form shows as typed (`- Mark Twain`); Reading View and PDF export show the attribution. `<cite>` looks the same in both views. A quote ending in a longer list is left as a list.
 
 ### Images
 

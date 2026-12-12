@@ -53,6 +53,10 @@ body.composure-default-editorial,
   --composure-quote-pad-inline: 16px;
   --composure-quote-scale: 1;
   --composure-quote-style: normal;
+  --composure-quote-rule-width: 4px;
+  --composure-quote-surface: var(--composure-quote-fill);
+  --composure-quote-mark: none;
+  --composure-quote-hang: 0px;
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
@@ -99,6 +103,10 @@ body.composure-default-technical,
   --composure-quote-pad-inline: 16px;
   --composure-quote-scale: 1;
   --composure-quote-style: normal;
+  --composure-quote-rule-width: 4px;
+  --composure-quote-surface: var(--composure-quote-fill);
+  --composure-quote-mark: none;
+  --composure-quote-hang: 0px;
   --composure-table-pad-block: 6px;
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
@@ -140,12 +148,18 @@ body.composure-default-portfolio,
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* Elements: editorial quotes (a little larger, italic), standard tables. */
+  /* Elements: pull quotes (a little larger, italic, a hanging opening mark),
+     standard tables. The inline padding is the width Live Preview's hidden
+     `> ` takes, so the text starts at the same place in both views. */
   --composure-quote-rule-color: var(--composure-rule-strong);
-  --composure-quote-pad-block: 16px;
-  --composure-quote-pad-inline: 20px;
+  --composure-quote-pad-block: 6px;
+  --composure-quote-pad-inline: 0.75em;
   --composure-quote-scale: 1.125;
   --composure-quote-style: italic;
+  --composure-quote-rule-width: 0px;           /* a pull quote: no rule, no fill, */
+  --composure-quote-surface: transparent;
+  --composure-quote-mark: "\201C";              /* a large opening mark in the margin */
+  --composure-quote-hang: 1.75em;
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
