@@ -30,3 +30,12 @@ test('the manifest names the theme and a version', () => {
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   assert.match(manifest.minAppVersion, /^\d+\.\d+\.\d+$/);
 });
+
+test('the embedded font carries its full licence text', () => {
+  const css = build();
+  const ofl = readFileSync(join(root, 'src/fonts/OFL.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+  for (const line of ofl.split('\n').filter(Boolean)) {
+    assert.ok(css.includes(` * ${line}\n`), `theme.css lacks the OFL line: ${line}`);
+  }
+  assert.doesNotMatch(css, /@licence-text/, 'every licence placeholder is replaced');
+});
