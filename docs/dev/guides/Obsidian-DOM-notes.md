@@ -244,6 +244,42 @@ Observed in Obsidian 1.15.1 on macOS, desktop and with mobile emulation (`dev:mo
 - `dev:mobile on` reloads the app; body gets `emulate-mobile is-mobile` and `is-phone` (at a 390px window, set with `electronWindow.setBounds`) or `is-tablet`. Workspace layout changes to the 1.15 phone layout: floating pill buttons (`--navbar-*`, `--touch-radius-*` equal to the `--touch-size-*`, 24–60px), drawers (`.workspace-drawer`, `--mobile-sidebar-*`), and a floating editing toolbar (`.mobile-toolbar`, options 40×44px, view-header actions 44×44px, the same with the default theme).
 - `.is-mobile .metadata-content` puts properties on a card (`--background-primary-alt`, radius `--touch-radius-xxs`, 24px) and `.is-phone .metadata-container` sets taller inputs.
 
+## Print and PDF export (COM-8)
+
+Read from Obsidian 1.15.1's `app.js` and `app.css` and checked by exporting the fixtures (desktop, macOS).
+
+### How the desktop export works
+
+- `workspace:export-pdf` (and the More options menu) calls `view.printToPdf()`, which opens the export modal (Include file name as title, Page size, Landscape, Margin: Default / Minimal / None, Downscale percent). Its Export button saves the options in the vault config (`pdfExportSettings`), asks for a path with `electron.remote.dialog.showSaveDialog`, then runs `modal.printToPdf(options)`.
+- `printToPdfDesktop` opens a **hidden window**, copies the app's stylesheets (the theme included) and the body classes into it, **removes `theme-dark` and adds `theme-light`** on its body, renders the note into `body > div.print`, waits, and asks the main process to call Electron's `webContents.printToPDF(options)` (print media, `printBackground` not set, so the page and body backgrounds are not printed; element backgrounds print because Obsidian sets `-webkit-print-color-adjust: exact`). With `open: true` (always, from the button) the main process then opens the PDF in the default viewer.
+- Mobile (`printToPdfMobile`) builds `div.print.theme-light` in the current document, then clones the body with `theme-light` into an HTML string for the native printer. Not tested.
+
+### The print DOM
+
+```
+body.theme-light (plus the app's other body classes)
+  div.print
+    div.markdown-preview-view.markdown-rendered[.show-properties][.rtl].<the note's cssclasses>
+      h1                                   the file name, only with "Include file name as title"
+      div.mod-frontmatter.mod-ui > pre.frontmatter   (hidden)
+      div > h1 | p | pre | table | blockquote | ul | div.callout | …   one plain div per block
+      hr                                   horizontal rules are not wrapped
+```
+
+- **The note's `cssclasses` are on the wrapper**, so presets apply in print exactly as in Reading View (measured: Technical prints its H2 band and 3px H1 rule, Portfolio its italic quotes and plain headings).
+- No `.markdown-preview-sizer`, no `.el-*` wrappers, no `.is-readable-line-width`, no `.mod-header` / inline title, no `.workspace-leaf-content`. Consequences: Obsidian's heading spacing (keyed on `.el-*`) is missing; the page is the measure; every rule gated on readable line length (Portfolio canvas, wide tables, hero images) does not apply; container units (`cqi`) fall back to the small viewport, which is the page.
+- **Properties are never printed:** the export renders the Markdown body only (no `.metadata-container`), and `app.css` hides `.metadata-container` in print as well. The front matter `pre` is present but hidden.
+- Folded callouts print open (`.callout-content { display: inherit !important }`); a raw HTML `<details>` prints as it is (closed shows only its summary).
+- Embeds render as in Reading View (`.internal-embed.markdown-embed.inline-embed`); `app.css` removes their height limit and hides `.markdown-embed-link`.
+
+### Obsidian's own print CSS (`@media print`)
+
+`.print .markdown-preview-view { color: initial }` (black text), `.print .external-link { background: none; padding-right: 0 }` (no arrow icon), `body > :not(.print)` and the app chrome hidden, `body { --font-text: var(--font-print) !important }` where `--font-print` is `var(--font-print-override), var(--font-text-override), var(--font-text-theme), "Arial"`, so the theme font prints unless the user picked a text or print font. Scrolling and clipping that remain from screen styles: `pre { overflow-x: auto }`, `.callout { overflow: hidden }`, `.callout-content { overflow-x: auto }`, table cells `overflow: hidden; text-overflow: ellipsis`, and the plain `div` around a table scrolls (`overflow-x: auto`). Chromium prints a scroll container as one unbreakable box and cuts what overflows it: before COM-8 long code lines and the right-hand columns of a wide table were cut off at the page edge, with a scroll bar drawn under them.
+
+### Driving it in tests
+
+See `.agents/facts/testing.md`: the modal instance can be captured and `modal.printToPdf({…, open: false, filepath})` called directly, which runs the real export without the save dialog. `modal.testPrint()` builds the print DOM in the main window for inspection.
+
 ## CSS variables checked
 
 Computed in the app (default theme, dark mode) before Composure overrode them, and checked against https://docs.obsidian.md/Reference/CSS+variables:

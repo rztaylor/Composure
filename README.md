@@ -42,6 +42,18 @@ To let one image run the full width of the pane, in any presentation, write `her
 
 This uses the image's alt text, so a screen reader reads "hero". Captions come from `<figure>` and `<figcaption>`, or from Patchwork; alt text is never shown as a caption.
 
+## Printing and PDF
+
+Use Obsidian's **Export to PDF** (command palette, or the note's More options menu). The PDF keeps the note's presentation (Technical, Editorial or Portfolio) and is always light, on white paper with the theme's ink, even when Obsidian is in dark mode. Headings stay with the text that follows them where the page allows; code wraps instead of being cut off; tables wrap to fit the page and repeat their header row; images are never taller than a page; copy buttons, fold arrows and other controls are left out. Page size, margins, landscape and scale are Obsidian's export options.
+
+Known limits, most of them Obsidian's:
+
+- Properties are not part of the export. "Include file name as title" prints the file name as a title above the note, even when the note starts with its own H1.
+- The page is the measure: Portfolio's wide image canvas and hero images print at the page width.
+- Wide tables (six or more columns) are fitted to the page in equal columns, so a long word in a narrow column can break mid-word. A block that must stay whole (an image, a table row) moves to the next page and can leave space at the foot of the previous one.
+- Folded callouts print open; a raw HTML `<details>` element prints as it is shown. Links keep their underline, but URLs are not printed.
+- A font chosen in Obsidian's Appearance settings is used in print instead of Public Sans. Tested on macOS desktop only; the mobile export is not tested.
+
 ## Install (development)
 
 ```bash
