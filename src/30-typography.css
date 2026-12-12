@@ -10,6 +10,18 @@
  * font-size setting scales the whole hierarchy.
  */
 
+/* The measure is computed once, at the note wrapper, in the body font.
+   Unregistered custom properties are substituted unresolved, so a `ch`
+   measure would otherwise resolve again on every Live Preview line in that
+   line's own font: code lines (14px monospace) came out about 100px narrower
+   than prose lines. A registered <length> computes to pixels where it is
+   declared and inherits as pixels. */
+@property --composure-measure {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 700px;
+}
+
 body {
   /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body */
   --composure-h1-size: clamp(1.875em, 1.2em + 3vw, 2.5em);
@@ -49,7 +61,8 @@ body {
 
 :where(.markdown-preview-view, .markdown-source-view) {
   --line-height-normal: var(--composure-line-height);
-  --file-line-width: var(--composure-line-width);
+  --composure-measure: var(--composure-line-width);
+  --file-line-width: var(--composure-measure);
   --p-spacing: calc(var(--font-text-size) * var(--composure-p-gap));
   --heading-spacing: calc(var(--composure-section-gap) * 1em);
 

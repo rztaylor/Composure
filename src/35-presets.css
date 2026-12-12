@@ -43,6 +43,17 @@ body,
   --composure-h2-pad-inline: 0em;
   --composure-h3-rule: 1px solid var(--composure-rule);
   --composure-h3-rule-gap: 0.3em;
+
+  /* Elements: understated quotes, standard tables. */
+  --composure-quote-rule-color: var(--composure-rule-strong);
+  --composure-quote-pad-block: 14px;
+  --composure-quote-pad-inline: 16px;
+  --composure-quote-scale: 1;
+  --composure-quote-style: normal;
+  --composure-table-pad-block: 10px;
+  --composure-table-pad-inline: 12px;
+  --composure-table-scale: 1;
+  --composure-bullet-radius: 50%;
 }
 
 /* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
@@ -61,6 +72,17 @@ body,
   --composure-h2-pad-inline: 0.4em;
   --composure-h3-rule: 1px solid var(--composure-rule-strong);
   --composure-h3-rule-gap: 0.25em;
+
+  /* Elements: structured quotes, compact tables, square bullets. */
+  --composure-quote-rule-color: var(--composure-muted);
+  --composure-quote-pad-block: 12px;
+  --composure-quote-pad-inline: 16px;
+  --composure-quote-scale: 1;
+  --composure-quote-style: normal;
+  --composure-table-pad-block: 6px;
+  --composure-table-pad-inline: 8px;
+  --composure-table-scale: 0.9375;
+  --composure-bullet-radius: 0;
 }
 
 /* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
@@ -81,4 +103,15 @@ body,
   --composure-h2-pad-inline: 0em;
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
+
+  /* Elements: editorial quotes (a little larger, italic), standard tables. */
+  --composure-quote-rule-color: var(--composure-rule-strong);
+  --composure-quote-pad-block: 16px;
+  --composure-quote-pad-inline: 20px;
+  --composure-quote-scale: 1.125;
+  --composure-quote-style: italic;
+  --composure-table-pad-block: 10px;
+  --composure-table-pad-inline: 12px;
+  --composure-table-scale: 1;
+  --composure-bullet-radius: 50%;
 }

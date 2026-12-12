@@ -20,6 +20,14 @@
   --composure-code-ink: #C7254E;
   --composure-chrome: #EDF0F2;
 
+  /* Syntax colours: restrained, AA on the code surface (the quote fill). */
+  --composure-syntax-keyword: #8B3A8F;
+  --composure-syntax-string: #3A6B1F;
+  --composure-syntax-function: #7A5200;
+  --composure-syntax-value: #9C4A0B;
+  --composure-syntax-property: #1E6470;
+  --composure-syntax-tag: #B02A3A;
+
   /* Default accent near the link blue. Obsidian applies a user-chosen
      accent inline on body, which overrides these. */
   --accent-h: 208;
@@ -38,6 +46,13 @@
   --composure-link-hover: #A9CDF0;
   --composure-code-ink: #E8A1B2;
   --composure-chrome: #1B2024;
+
+  --composure-syntax-keyword: #D9A7E0;
+  --composure-syntax-string: #A9CF8C;
+  --composure-syntax-function: #E6C27A;
+  --composure-syntax-value: #F0AC7D;
+  --composure-syntax-property: #83CBD6;
+  --composure-syntax-tag: #F2A0AB;
 
   --accent-h: 210;
   --accent-s: 68%;

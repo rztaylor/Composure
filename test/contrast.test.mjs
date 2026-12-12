@@ -15,6 +15,12 @@ const TEXT = ['ink', 'muted', 'link', 'link-hover', 'code-ink'];
 const SURFACES = ['paper', 'section-fill', 'quote-fill'];
 const AA = 4.5;
 
+// Syntax colours appear only in code blocks, on the code surface. Comments,
+// punctuation and operators use the muted ink, covered above.
+const SYNTAX = ['keyword', 'string', 'function', 'value', 'property', 'tag'].map((n) => `syntax-${n}`);
+const CODE_SURFACE = 'quote-fill';
+const codeSource = readFileSync(join(root, 'src', '63-code.css'), 'utf8');
+
 function readPalette(css, mode) {
   const block = css.match(new RegExp(`\\.theme-${mode}\\s*\\{([^}]*)\\}`));
   if (!block) throw new Error(`No .theme-${mode} block in the palette partial`);
@@ -47,7 +53,7 @@ for (const mode of ['light', 'dark']) {
   const palette = readPalette(source, mode);
 
   test(`${mode} palette defines every text and surface token`, () => {
-    for (const name of [...TEXT, ...SURFACES]) {
+    for (const name of [...TEXT, ...SURFACES, ...SYNTAX]) {
       assert.ok(palette[name], `--composure-${name} missing from .theme-${mode}`);
     }
   });
@@ -63,4 +69,18 @@ for (const mode of ['light', 'dark']) {
       });
     }
   }
+
+  for (const token of SYNTAX) {
+    test(`${mode}: ${token} on the code surface reaches ${AA}:1`, () => {
+      const ratio = contrast(palette[token], palette[CODE_SURFACE]);
+      assert.ok(
+        ratio >= AA,
+        `${token} ${palette[token]} on ${CODE_SURFACE} ${palette[CODE_SURFACE]} is ${ratio.toFixed(2)}:1`,
+      );
+    });
+  }
 }
+
+test('code blocks sit on the surface the syntax colours are checked against', () => {
+  assert.match(codeSource, new RegExp(`--code-background:\\s*var\\(--composure-${CODE_SURFACE}\\)`));
+});

@@ -70,6 +70,14 @@ body {
   --composure-code-ink: #C7254E;
   --composure-chrome: #EDF0F2;
 
+  /* Syntax colours: restrained, AA on the code surface (the quote fill). */
+  --composure-syntax-keyword: #8B3A8F;
+  --composure-syntax-string: #3A6B1F;
+  --composure-syntax-function: #7A5200;
+  --composure-syntax-value: #9C4A0B;
+  --composure-syntax-property: #1E6470;
+  --composure-syntax-tag: #B02A3A;
+
   /* Default accent near the link blue. Obsidian applies a user-chosen
      accent inline on body, which overrides these. */
   --accent-h: 208;
@@ -88,6 +96,13 @@ body {
   --composure-link-hover: #A9CDF0;
   --composure-code-ink: #E8A1B2;
   --composure-chrome: #1B2024;
+
+  --composure-syntax-keyword: #D9A7E0;
+  --composure-syntax-string: #A9CF8C;
+  --composure-syntax-function: #E6C27A;
+  --composure-syntax-value: #F0AC7D;
+  --composure-syntax-property: #83CBD6;
+  --composure-syntax-tag: #F2A0AB;
 
   --accent-h: 210;
   --accent-s: 68%;
@@ -134,6 +149,18 @@ body {
  * font-size setting scales the whole hierarchy.
  */
 
+/* The measure is computed once, at the note wrapper, in the body font.
+   Unregistered custom properties are substituted unresolved, so a `ch`
+   measure would otherwise resolve again on every Live Preview line in that
+   line's own font: code lines (14px monospace) came out about 100px narrower
+   than prose lines. A registered <length> computes to pixels where it is
+   declared and inherits as pixels. */
+@property --composure-measure {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 700px;
+}
+
 body {
   /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body */
   --composure-h1-size: clamp(1.875em, 1.2em + 3vw, 2.5em);
@@ -173,7 +200,8 @@ body {
 
 :where(.markdown-preview-view, .markdown-source-view) {
   --line-height-normal: var(--composure-line-height);
-  --file-line-width: var(--composure-line-width);
+  --composure-measure: var(--composure-line-width);
+  --file-line-width: var(--composure-measure);
   --p-spacing: calc(var(--font-text-size) * var(--composure-p-gap));
   --heading-spacing: calc(var(--composure-section-gap) * 1em);
 
@@ -272,6 +300,17 @@ body,
   --composure-h2-pad-inline: 0em;
   --composure-h3-rule: 1px solid var(--composure-rule);
   --composure-h3-rule-gap: 0.3em;
+
+  /* Elements: understated quotes, standard tables. */
+  --composure-quote-rule-color: var(--composure-rule-strong);
+  --composure-quote-pad-block: 14px;
+  --composure-quote-pad-inline: 16px;
+  --composure-quote-scale: 1;
+  --composure-quote-style: normal;
+  --composure-table-pad-block: 10px;
+  --composure-table-pad-inline: 12px;
+  --composure-table-scale: 1;
+  --composure-bullet-radius: 50%;
 }
 
 /* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
@@ -290,6 +329,17 @@ body,
   --composure-h2-pad-inline: 0.4em;
   --composure-h3-rule: 1px solid var(--composure-rule-strong);
   --composure-h3-rule-gap: 0.25em;
+
+  /* Elements: structured quotes, compact tables, square bullets. */
+  --composure-quote-rule-color: var(--composure-muted);
+  --composure-quote-pad-block: 12px;
+  --composure-quote-pad-inline: 16px;
+  --composure-quote-scale: 1;
+  --composure-quote-style: normal;
+  --composure-table-pad-block: 6px;
+  --composure-table-pad-inline: 8px;
+  --composure-table-scale: 0.9375;
+  --composure-bullet-radius: 0;
 }
 
 /* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
@@ -310,6 +360,17 @@ body,
   --composure-h2-pad-inline: 0em;
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
+
+  /* Elements: editorial quotes (a little larger, italic), standard tables. */
+  --composure-quote-rule-color: var(--composure-rule-strong);
+  --composure-quote-pad-block: 16px;
+  --composure-quote-pad-inline: 20px;
+  --composure-quote-scale: 1.125;
+  --composure-quote-style: italic;
+  --composure-table-pad-block: 10px;
+  --composure-table-pad-inline: 12px;
+  --composure-table-scale: 1;
+  --composure-bullet-radius: 50%;
 }
 
 /* ---- 40-reading-view.css ---- */
@@ -431,4 +492,277 @@ body,
   width: var(--composure-breakout);
   max-width: none;
   margin-inline: calc((100% - var(--composure-breakout)) / 2);
+}
+
+/* ---- 60-quotes.css ---- */
+/*
+ * Quotations. A 4px square rule on the left, the quote fill and generous
+ * padding; the rule colour, padding, size and style come from the preset
+ * (structured in Technical, understated in Editorial, editorial in
+ * Portfolio). Obsidian draws both views from the --blockquote-* variables.
+ *
+ * Reading View: a real blockquote, padded. Nested quotes keep their own rule
+ * and drop their vertical padding, as the lines do in Live Preview.
+ *
+ * Live Preview: each quoted line is .cm-line.HyperMD-quote, with an inline
+ * style (padding-inline-start, negative text-indent) that hangs wrapped text
+ * after the hidden `> `. The rule is the line's ::before; deeper levels are
+ * span.cm-blockquote-border::before inside the line. Extra inline space is a
+ * transparent start border (the fill paints under it), so Obsidian's inline
+ * hanging indent stays intact; vertical padding goes on the first and last
+ * line of a quote only. No margins or transforms on lines.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --blockquote-border-thickness: 4px;
+  --blockquote-border-color: var(--composure-quote-rule-color);
+  --blockquote-background-color: var(--composure-quote-fill);
+  --blockquote-color: inherit;
+  --blockquote-font-style: var(--composure-quote-style); /* Reading View */
+  --blockquote-style: var(--composure-quote-style);      /* Live Preview */
+  --composure-quote-size: calc(var(--font-text-size) * var(--composure-quote-scale));
+}
+
+.markdown-rendered blockquote {
+  padding: var(--composure-quote-pad-block) var(--composure-quote-pad-inline);
+  font-size: var(--composure-quote-size);
+}
+
+.markdown-rendered blockquote blockquote {
+  padding-block: 0;
+  padding-inline-end: 0;
+}
+
+/* The hidden `> ` takes about 0.75em; the border adds the rest of the
+   inline padding after the 4px rule. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote {
+  --composure-quote-extra: max(0px, calc(var(--blockquote-border-thickness) + var(--composure-quote-pad-inline) - 0.75em));
+  border-inline-start: var(--composure-quote-extra) solid transparent;
+  padding-inline-end: var(--composure-quote-pad-inline);
+  font-size: var(--composure-quote-size);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote::before {
+  inset-inline-start: calc(-1 * var(--composure-quote-extra));
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote) {
+  padding-top: var(--composure-quote-pad-block);
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) {
+  padding-bottom: var(--composure-quote-pad-block);
+}
+
+/* ---- 61-lists.css ---- */
+/*
+ * Lists and tasks. Obsidian's own markers and indentation are kept (no
+ * generated markers); only their colour, shape and rhythm change. Bullets are
+ * square in Technical and round elsewhere. Task checkboxes are nearly square;
+ * a completed task is checked, struck through and muted, so its state never
+ * depends on colour alone. Both views read the same variables.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --list-marker-color: var(--composure-muted);
+  --list-marker-color-hover: var(--composure-ink);
+  --list-bullet-radius: var(--composure-bullet-radius);
+  --list-spacing: 0.15em;
+
+  --checkbox-radius: 2px;
+  --checkbox-border-color: var(--composure-muted);
+  --checkbox-border-color-hover: var(--composure-ink);
+  --checkbox-color: var(--composure-ink);
+  --checkbox-color-hover: var(--composure-ink);
+  --checkbox-marker-color: var(--composure-paper);
+  --checklist-done-color: var(--composure-muted);
+  --checklist-done-decoration: line-through;
+}
+
+/* ---- 62-tables.css ---- */
+/*
+ * Tables. A shaded header, horizontal dividers and no vertical borders; text
+ * starts at the left unless the Markdown sets alignment (Obsidian maps the
+ * `align` attribute in both views). Cell padding and text size come from the
+ * preset: compact in Technical, standard elsewhere.
+ *
+ * Reading View: table inside div.el-table, which scrolls sideways when the
+ * table is wider than the measure. Live Preview: div.cm-table-widget (it also
+ * carries .markdown-rendered, so the cell rules below reach it), which
+ * scrolls the same way; there the cell is padded through .table-cell-wrapper
+ * and the th/td themselves have no padding.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --table-border-width: 1px;
+  --table-border-color: var(--composure-rule);
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-header-background: var(--composure-section-fill);
+  --table-header-background-hover: var(--composure-section-fill);
+  --table-header-border-color: var(--composure-rule-strong);
+  --table-header-color: var(--composure-ink);
+  --table-header-weight: 650;
+  --table-text-size: calc(var(--font-text-size) * var(--composure-table-scale));
+  --table-header-size: var(--table-text-size);
+}
+
+.markdown-rendered :is(th, td) {
+  border-inline-width: 0;
+  padding: var(--composure-table-pad-block) var(--composure-table-pad-inline);
+}
+
+/* No border above the header: the shading is its top edge. */
+.markdown-rendered thead th {
+  border-top-width: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: var(--composure-table-pad-block) var(--composure-table-pad-inline);
+}
+
+/* ---- 63-code.css ---- */
+/*
+ * Code. Blocks sit on the quote fill with square corners, in the monospace
+ * font, with restrained syntax colours (each AA on that surface in both
+ * modes; test/contrast.test.mjs). Inline code is lightly shaded with the
+ * muted red code ink.
+ *
+ * Reading View keeps whitespace exactly and scrolls long lines inside the
+ * block (`pre` already scrolls; the code element stops wrapping). Live
+ * Preview cannot: every code line is its own .cm-line, so an unwrapped line
+ * would scroll the whole editor sideways. There Obsidian's wrapping stays.
+ *
+ * Obsidian hides the Reading View copy button with display:none until the
+ * pointer is over the block, which also takes it out of the keyboard order.
+ * Composure keeps it in the layout, invisible until hover or focus. In Live
+ * Preview the language label (.code-block-flair) is the copy control and is
+ * always shown.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --code-background: var(--composure-quote-fill);
+  --code-normal: var(--composure-ink);
+  --code-radius: 0;
+  --code-comment: var(--composure-muted);
+  --code-punctuation: var(--composure-muted);
+  --code-operator: var(--composure-muted);
+  --code-keyword: var(--composure-syntax-keyword);
+  --code-string: var(--composure-syntax-string);
+  --code-function: var(--composure-syntax-function);
+  --code-value: var(--composure-syntax-value);
+  --code-important: var(--composure-syntax-value);
+  --code-property: var(--composure-syntax-property);
+  --code-tag: var(--composure-syntax-tag);
+  --code-white-space: pre;
+}
+
+/* The block takes the code size itself, so its line spacing is the code
+   line height, as in Live Preview, not that of the larger body strut. */
+.markdown-rendered pre {
+  font-size: var(--code-size);
+}
+
+.markdown-rendered pre code {
+  font-size: 1em;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* An opaque surface, so the icon never sits on top of code. */
+.markdown-rendered button.copy-code-button,
+.markdown-rendered button.copy-code-button:hover {
+  background-color: var(--composure-section-fill);
+  border-radius: 0;
+}
+
+.markdown-rendered pre:not(:hover) > button.copy-code-button {
+  display: block;
+  opacity: 0;
+}
+
+.markdown-rendered pre > button.copy-code-button:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--composure-link);
+  outline-offset: -2px;
+}
+
+/* Inline code: muted red ink on a light shade. */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) span.cm-inline-code {
+  color: var(--composure-code-ink);
+}
+
+/* ---- 64-links.css ---- */
+/*
+ * Links. Always underlined, with a slightly offset, softened underline that
+ * strengthens on hover. Kinds differ in more than colour: internal links
+ * have a solid underline, unresolved links a dotted one (20-palette.css),
+ * external links Obsidian's arrow icon. Keyboard focus in Reading View gets a
+ * visible outline. In Live Preview links are spans inside the editor and are
+ * reached with the caret, not with Tab.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --link-decoration-thickness: 1px;
+  --link-unresolved-decoration-color: var(--composure-link);
+  --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline,
+.cm-s-obsidian span.cm-url {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.markdown-rendered a:is(.internal-link, .external-link):not(.is-unresolved),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:not(.is-unresolved .cm-underline),
+.cm-s-obsidian span.cm-url {
+  text-decoration-color: var(--composure-link-underline);
+}
+
+.markdown-rendered a:is(.internal-link, .external-link):hover,
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:hover,
+.cm-s-obsidian span.cm-url:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+.markdown-rendered a:focus-visible {
+  outline: 2px solid var(--composure-link);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* ---- 65-misc.css ---- */
+/*
+ * Small elements: horizontal rules, tags, keyboard keys. Footnotes keep
+ * Obsidian's smaller size and structure; their divider is the rule colour.
+ *
+ * Tags are a restrained outline in the muted ink and turn to the link colour
+ * on hover; they stay links (Reading View) and Obsidian's clickable tag spans
+ * (Live Preview), drawn from the same --tag-* variables.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --hr-thickness: 1px;
+  --hr-color: var(--composure-rule);
+
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 1px;
+  --tag-border-color: var(--composure-rule-strong);
+  --tag-border-color-hover: var(--composure-link);
+  --tag-color: var(--composure-muted);
+  --tag-color-hover: var(--composure-link);
+  --tag-radius: 2px;
+  --tag-padding-x: 0.4em;
+  --tag-padding-y: 0.05em;
+}
+
+:where(.markdown-preview-view, .markdown-source-view) kbd {
+  border: 1px solid var(--composure-rule-strong);
+  border-radius: 2px;
+  color: var(--composure-ink);
 }
