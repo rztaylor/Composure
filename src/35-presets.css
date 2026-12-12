@@ -1,0 +1,84 @@
+/*
+ * Presentations. A note chooses one with the native `cssclasses` property:
+ * composure-technical, composure-editorial or composure-portfolio. Each block
+ * sets the complete set of tokens that differ between presentations; the
+ * mapping onto Obsidian's variables is in 30-typography.css and the drawing
+ * of rules, fills and the Portfolio canvas in the view adapters.
+ *
+ * Where the tokens live:
+ * - `body` holds the vault default (Editorial), only as inherited values.
+ *   Hook for COM-9: a vault-wide default chosen in Style Settings adds a
+ *   class to body; a rule such as `body.composure-default-technical` repeats
+ *   that preset's tokens there. Explicit note classes still win, because
+ *   they are set on the note wrapper, closer to the content than body.
+ * - A recognised class sets the tokens on the note wrapper itself
+ *   (.markdown-preview-view or .markdown-source-view), so split panes never
+ *   share them. Explicit composure-editorial re-asserts the Editorial values
+ *   there, overriding any vault default.
+ *
+ * Conflicts: every selector has zero specificity, so source order decides
+ * when a note lists several recognised classes: Portfolio beats Technical
+ * beats Editorial.
+ *
+ * Embeds: a note wrapper nested inside another (a transcluded note) ignores
+ * its own class and inherits the host note's tokens, so an embed reads as
+ * part of the note that shows it. Hover previews and canvas cards are not
+ * nested in a note and keep their own presentation.
+ */
+
+/* Editorial: the default, and explicit composure-editorial. */
+body,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.65;
+  --composure-line-width: min(78ch, 800px);
+  --composure-p-gap: 0.9;          /* x body size */
+  --composure-section-gap: 1.7;    /* x heading size, above a heading */
+
+  --composure-h1-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-rule-gap: 0.28em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h3-rule: 1px solid var(--composure-rule);
+  --composure-h3-rule-gap: 0.3em;
+}
+
+/* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.5;
+  --composure-line-width: 850px;
+  --composure-p-gap: 0.65;
+  --composure-section-gap: 1.4;
+
+  --composure-h1-rule: 3px solid var(--composure-ink);
+  --composure-h1-rule-gap: 0.25em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: var(--composure-section-fill);
+  --composure-h2-pad-block: 0.22em;
+  --composure-h2-pad-inline: 0.4em;
+  --composure-h3-rule: 1px solid var(--composure-rule-strong);
+  --composure-h3-rule-gap: 0.25em;
+}
+
+/* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
+   and a wider canvas that images may use. */
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.7;
+  --composure-line-width: min(78ch, 800px); /* the prose measure */
+  --composure-canvas-width: 1100px;         /* images may break out to this */
+  --composure-p-gap: 1;
+  --composure-section-gap: 2;
+
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+}

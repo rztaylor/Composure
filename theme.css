@@ -123,23 +123,18 @@ body {
 
 /* ---- 30-typography.css ---- */
 /*
- * Typography tokens. Body-level values are the Editorial defaults and are
- * only inherited; the note wrapper (the element that carries `cssclasses`:
- * .markdown-preview-view in Reading View, .markdown-source-view in the
- * editor) maps them onto Obsidian's variables, so a preset class on that
- * same element can override any --composure-* token (COM-3).
+ * Typography tokens. The heading scale is the same in every presentation and
+ * is inherited from body. Tokens that differ between presentations (rhythm,
+ * width, heading treatments) are in 35-presets.css. The note wrapper (the
+ * element that carries `cssclasses`: .markdown-preview-view in Reading View,
+ * .markdown-source-view in the editor) maps all of them onto Obsidian's
+ * variables, so a preset class on that same element wins over body defaults.
  *
  * Sizes are relative to the body text size (16px by default), so Obsidian's
  * font-size setting scales the whole hierarchy.
  */
 
 body {
-  /* Body and rhythm */
-  --composure-line-height: 1.65;
-  --composure-line-width: min(78ch, 800px); /* ~725px of Public Sans at 16px */
-  --composure-p-gap: 0.9;             /* x body size */
-  --composure-section-gap: 1.7;       /* x heading size, above a heading */
-
   /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body */
   --composure-h1-size: clamp(1.875em, 1.2em + 3vw, 2.5em);
   --composure-h2-size: clamp(1.625em, 1.05em + 2.4vw, 2em);
@@ -168,15 +163,6 @@ body {
   --composure-h4-tracking: -0.005em;
   --composure-h5-tracking: 0.06em;
   --composure-h6-tracking: 0;
-
-  /* Heading treatments (Editorial): H1 thin rule, H3 subtle rule. */
-  --composure-h1-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-rule-gap: 0.28em;
-  --composure-h2-rule: none;
-  --composure-h2-rule-gap: 0;
-  --composure-h3-rule: 1px solid var(--composure-rule);
-  --composure-h3-rule-gap: 0.3em;
-  --composure-h2-fill: transparent;
 }
 
 .theme-light,
@@ -240,6 +226,92 @@ body {
   --inline-title-margin-bottom: 0.5em;
 }
 
+/* ---- 35-presets.css ---- */
+/*
+ * Presentations. A note chooses one with the native `cssclasses` property:
+ * composure-technical, composure-editorial or composure-portfolio. Each block
+ * sets the complete set of tokens that differ between presentations; the
+ * mapping onto Obsidian's variables is in 30-typography.css and the drawing
+ * of rules, fills and the Portfolio canvas in the view adapters.
+ *
+ * Where the tokens live:
+ * - `body` holds the vault default (Editorial), only as inherited values.
+ *   Hook for COM-9: a vault-wide default chosen in Style Settings adds a
+ *   class to body; a rule such as `body.composure-default-technical` repeats
+ *   that preset's tokens there. Explicit note classes still win, because
+ *   they are set on the note wrapper, closer to the content than body.
+ * - A recognised class sets the tokens on the note wrapper itself
+ *   (.markdown-preview-view or .markdown-source-view), so split panes never
+ *   share them. Explicit composure-editorial re-asserts the Editorial values
+ *   there, overriding any vault default.
+ *
+ * Conflicts: every selector has zero specificity, so source order decides
+ * when a note lists several recognised classes: Portfolio beats Technical
+ * beats Editorial.
+ *
+ * Embeds: a note wrapper nested inside another (a transcluded note) ignores
+ * its own class and inherits the host note's tokens, so an embed reads as
+ * part of the note that shows it. Hover previews and canvas cards are not
+ * nested in a note and keep their own presentation.
+ */
+
+/* Editorial: the default, and explicit composure-editorial. */
+body,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.65;
+  --composure-line-width: min(78ch, 800px);
+  --composure-p-gap: 0.9;          /* x body size */
+  --composure-section-gap: 1.7;    /* x heading size, above a heading */
+
+  --composure-h1-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-rule-gap: 0.28em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h3-rule: 1px solid var(--composure-rule);
+  --composure-h3-rule-gap: 0.3em;
+}
+
+/* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.5;
+  --composure-line-width: 850px;
+  --composure-p-gap: 0.65;
+  --composure-section-gap: 1.4;
+
+  --composure-h1-rule: 3px solid var(--composure-ink);
+  --composure-h1-rule-gap: 0.25em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: var(--composure-section-fill);
+  --composure-h2-pad-block: 0.22em;
+  --composure-h2-pad-inline: 0.4em;
+  --composure-h3-rule: 1px solid var(--composure-rule-strong);
+  --composure-h3-rule-gap: 0.25em;
+}
+
+/* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
+   and a wider canvas that images may use. */
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.7;
+  --composure-line-width: min(78ch, 800px); /* the prose measure */
+  --composure-canvas-width: 1100px;         /* images may break out to this */
+  --composure-p-gap: 1;
+  --composure-section-gap: 2;
+
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+}
+
 /* ---- 40-reading-view.css ---- */
 /*
  * Reading View adapter. Headings render as h1-h6 inside .el-hN wrappers in
@@ -253,9 +325,12 @@ body {
   padding-bottom: var(--composure-h1-rule-gap);
 }
 
+/* The H2 band (Technical) is a fill with modest padding inside the heading
+   box, so it wraps with the heading and never extends past the measure. */
 .markdown-rendered h2 {
   border-bottom: var(--composure-h2-rule);
-  padding-bottom: var(--composure-h2-rule-gap);
+  padding: var(--composure-h2-pad-block) var(--composure-h2-pad-inline);
+  padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
   background-color: var(--composure-h2-fill);
 }
 
@@ -268,6 +343,26 @@ body {
    in Live Preview the conventional blank line after a heading does this. */
 .markdown-rendered :is(h1, h2, h3) {
   margin-block-end: max(var(--p-spacing), 0.55em);
+}
+
+/* Portfolio canvas. The measure (--file-line-width) is the prose width, so
+   text, the inline title and properties stay as Obsidian lays them out. A
+   paragraph that holds only an image breaks out to the canvas, centred on the
+   prose column and never wider than the pane: the view is a size container,
+   so 100cqi is the pane's content width. Only with readable line length on,
+   and only for the note's own blocks (not inside embedded notes). Gated on
+   the class rather than a token; a vault-wide Portfolio default (COM-9)
+   needs matching body-scoped selectors. */
+:where(.markdown-preview-view.composure-portfolio.is-readable-line-width) {
+  container-type: inline-size;
+}
+
+:where(.markdown-preview-view.composure-portfolio.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > :is(.image-embed, img):only-child) {
+  --composure-breakout: min(var(--composure-canvas-width), 100cqi);
+  width: var(--composure-breakout);
+  max-width: none;
+  margin-inline: calc((100% - var(--composure-breakout)) / 2);
+  text-align: center;
 }
 
 /* ---- 50-editor.css ---- */
@@ -283,14 +378,15 @@ body {
 /* Space above a heading matches Reading View when, as usual, one blank line
    precedes it: the blank line supplies one body line, padding the rest. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header {
-  padding-top: max(
+  --composure-gap-above: max(
     0px,
     calc(var(--heading-spacing) - var(--line-height-normal) * var(--font-text-size))
   );
+  padding-top: var(--composure-gap-above);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child {
-  padding-top: var(--p-spacing);
+  --composure-gap-above: var(--p-spacing);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1 {
@@ -298,13 +394,41 @@ body {
   padding-bottom: var(--composure-h1-rule-gap);
 }
 
+/* The H2 band (Technical) is painted as a background image that starts
+   below the space above the heading, so that space stays unshaded without
+   vertical margins on the line (CodeMirror measures line heights). The
+   padding sits inside the line box, so the band wraps with the heading and
+   never extends past the measure; the fold arrow and the `##` markers stay
+   in the line's normal flow. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
   border-bottom: var(--composure-h2-rule);
-  padding-bottom: var(--composure-h2-rule-gap);
-  background-color: var(--composure-h2-fill);
+  padding-top: calc(var(--composure-gap-above) + var(--composure-h2-pad-block));
+  padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
+  padding-inline: var(--composure-h2-pad-inline);
+  background-image: linear-gradient(var(--composure-h2-fill), var(--composure-h2-fill));
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% calc(100% - var(--composure-gap-above));
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
   border-bottom: var(--composure-h3-rule);
   padding-bottom: var(--composure-h3-rule-gap);
+}
+
+/* Portfolio canvas (see 40-reading-view.css). Obsidian forbids margins on
+   the children of .cm-content, so the image embed inside its line breaks
+   out instead; the scroller is the size container. Lines, caret and
+   selection keep the prose measure. */
+:where(.markdown-source-view.composure-portfolio.is-live-preview.is-readable-line-width) .cm-scroller {
+  container-type: inline-size;
+}
+
+:where(.markdown-source-view.composure-portfolio.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed {
+  --composure-breakout: min(var(--composure-canvas-width), 100cqi);
+  display: flex;
+  justify-content: center;
+  width: var(--composure-breakout);
+  max-width: none;
+  margin-inline: calc((100% - var(--composure-breakout)) / 2);
 }

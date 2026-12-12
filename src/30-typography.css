@@ -1,21 +1,16 @@
 /*
- * Typography tokens. Body-level values are the Editorial defaults and are
- * only inherited; the note wrapper (the element that carries `cssclasses`:
- * .markdown-preview-view in Reading View, .markdown-source-view in the
- * editor) maps them onto Obsidian's variables, so a preset class on that
- * same element can override any --composure-* token (COM-3).
+ * Typography tokens. The heading scale is the same in every presentation and
+ * is inherited from body. Tokens that differ between presentations (rhythm,
+ * width, heading treatments) are in 35-presets.css. The note wrapper (the
+ * element that carries `cssclasses`: .markdown-preview-view in Reading View,
+ * .markdown-source-view in the editor) maps all of them onto Obsidian's
+ * variables, so a preset class on that same element wins over body defaults.
  *
  * Sizes are relative to the body text size (16px by default), so Obsidian's
  * font-size setting scales the whole hierarchy.
  */
 
 body {
-  /* Body and rhythm */
-  --composure-line-height: 1.65;
-  --composure-line-width: min(78ch, 800px); /* ~725px of Public Sans at 16px */
-  --composure-p-gap: 0.9;             /* x body size */
-  --composure-section-gap: 1.7;       /* x heading size, above a heading */
-
   /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body */
   --composure-h1-size: clamp(1.875em, 1.2em + 3vw, 2.5em);
   --composure-h2-size: clamp(1.625em, 1.05em + 2.4vw, 2em);
@@ -44,15 +39,6 @@ body {
   --composure-h4-tracking: -0.005em;
   --composure-h5-tracking: 0.06em;
   --composure-h6-tracking: 0;
-
-  /* Heading treatments (Editorial): H1 thin rule, H3 subtle rule. */
-  --composure-h1-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-rule-gap: 0.28em;
-  --composure-h2-rule: none;
-  --composure-h2-rule-gap: 0;
-  --composure-h3-rule: 1px solid var(--composure-rule);
-  --composure-h3-rule-gap: 0.3em;
-  --composure-h2-fill: transparent;
 }
 
 .theme-light,

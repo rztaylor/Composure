@@ -10,9 +10,12 @@
   padding-bottom: var(--composure-h1-rule-gap);
 }
 
+/* The H2 band (Technical) is a fill with modest padding inside the heading
+   box, so it wraps with the heading and never extends past the measure. */
 .markdown-rendered h2 {
   border-bottom: var(--composure-h2-rule);
-  padding-bottom: var(--composure-h2-rule-gap);
+  padding: var(--composure-h2-pad-block) var(--composure-h2-pad-inline);
+  padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
   background-color: var(--composure-h2-fill);
 }
 
@@ -25,4 +28,24 @@
    in Live Preview the conventional blank line after a heading does this. */
 .markdown-rendered :is(h1, h2, h3) {
   margin-block-end: max(var(--p-spacing), 0.55em);
+}
+
+/* Portfolio canvas. The measure (--file-line-width) is the prose width, so
+   text, the inline title and properties stay as Obsidian lays them out. A
+   paragraph that holds only an image breaks out to the canvas, centred on the
+   prose column and never wider than the pane: the view is a size container,
+   so 100cqi is the pane's content width. Only with readable line length on,
+   and only for the note's own blocks (not inside embedded notes). Gated on
+   the class rather than a token; a vault-wide Portfolio default (COM-9)
+   needs matching body-scoped selectors. */
+:where(.markdown-preview-view.composure-portfolio.is-readable-line-width) {
+  container-type: inline-size;
+}
+
+:where(.markdown-preview-view.composure-portfolio.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > :is(.image-embed, img):only-child) {
+  --composure-breakout: min(var(--composure-canvas-width), 100cqi);
+  width: var(--composure-breakout);
+  max-width: none;
+  margin-inline: calc((100% - var(--composure-breakout)) / 2);
+  text-align: center;
 }

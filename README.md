@@ -17,13 +17,18 @@ cssclasses:
 ---
 ```
 
-| Class | For |
-|---|---|
-| `composure-technical` | Runbooks, specifications, meeting and reference notes |
-| `composure-editorial` | Essays, journals, general knowledge (the default) |
-| `composure-portfolio` | Travel and photo journals, galleries, visual notes |
+| Class | For | Looks |
+|---|---|---|
+| `composure-technical` | Runbooks, specifications, meeting and reference notes | Denser rhythm, wider measure, strong rule under H1, shaded band behind H2 |
+| `composure-editorial` | Essays, journals, general knowledge (the default) | Calm rhythm, thin rule under H1, plain H2, subtle rule under H3 |
+| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, prose at a comfortable measure, images may use a wider canvas |
 
 The presentation only changes how a note looks. It never changes the note's content.
+
+- Other classes in `cssclasses` are left alone. Class names are case-sensitive.
+- If a note lists more than one Composure class, Portfolio wins over Technical, and Technical over Editorial.
+- An embedded note (`![[Note]]`) takes the presentation of the note that embeds it. Hover previews show the linked note's own presentation.
+- With Obsidian's **Readable line length** turned off, notes fill the pane in every presentation, as they do natively.
 
 ## Install (development)
 
