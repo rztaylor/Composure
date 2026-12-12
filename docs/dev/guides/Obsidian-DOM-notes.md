@@ -294,7 +294,7 @@ Observed with Style Settings 1.0.9 (`obsidian-style-settings`) in Obsidian 1.15.
 
 ## Acceptance walk-through (COM-10)
 
-- Live Preview with front matter: the first child of `.cm-content` is a zero-height element without a class, before the first heading's `.cm-line`, so `.cm-content > .cm-line:first-child` does not match the first visible line of such a note (defect D1 in `docs/dev/ops/Acceptance-evidence.md`).
+- Live Preview with front matter: the first child of `.cm-content` is a zero-height `<div contenteditable="false">` without a class (CodeMirror's widget for the hidden front matter source), before the first heading's `.cm-line`, so `.cm-content > .cm-line:first-child` does not match the first visible line of such a note (defect D1 in `docs/dev/ops/Acceptance-evidence.md`, fixed in COM-14 by also matching `div:first-child:not([class])[contenteditable="false"] + .cm-line`). CodeMirror's viewport gaps are `div.cm-gap` (with an inline height), so that selector does not catch a heading after a gap when a long note is scrolled.
 - Reading View keeps the front matter as a hidden `div.el-pre.mod-frontmatter.mod-ui > pre.frontmatter`; a script looking for the first code block must skip it (`.el-pre:not(.mod-frontmatter)`). Reading View also renders sections lazily: scroll (`view.previewMode.applyScroll(line)`) before querying blocks further down.
 - `app.workspace.trigger('hover-link', …)` shows a page preview from Reading View only when the event carries the modifier (`metaKey` / `ctrlKey`), with the Page preview core plugin on.
 - Hero images: Reading View scales a `|hero` image to the full pane even past its natural width; Live Preview keeps the natural width (measured at a 2240px pane; D2).

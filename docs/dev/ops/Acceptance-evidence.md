@@ -19,11 +19,11 @@ Result keys: **PASS** (checked and met), **PARTIAL** (checked, but part of the l
 
 | # | Matrix line (abridged) | Result | Evidence |
 |---|---|---|---|
-| 1 | 3 presets × light/dark × Reading View/Live Preview; Source Mode usability | PASS, with parity defects D1, D2 | [Presets and views](#1-presets-modes-and-views) |
+| 1 | 3 presets × light/dark × Reading View/Live Preview; Source Mode usability | PASS, with parity defects D1 (fixed in COM-14), D2 | [Presets and views](#1-presets-modes-and-views) |
 | 2 | macOS, Windows, iOS, Android, Linux | PARTIAL: macOS desktop only | [Platforms](#2-platforms) |
 | 3 | Narrow split panes, wide displays, zoom and text scaling, readable line length on/off, sidebar open/closed, popouts | PARTIAL: all exercised; defect D2 at wide panes | [Widths, scaling, popouts](#3-widths-scaling-and-popouts) |
 | 4 | H1–H6 in greyscale, wrapping headings, inline title, all modes, no duplicated titles | PASS | [Headings](#4-headings-in-greyscale) |
-| 5 | Consistent proportions and spacing; no horizontal page scroll at ~320 CSS px | PARTIAL: no sideways scroll anywhere; spacing differs between views (D1, limitation L1) | [Proportions and 320px](#5-proportions-spacing-and-320-px) |
+| 5 | Consistent proportions and spacing; no horizontal page scroll at ~320 CSS px | PARTIAL: no sideways scroll anywhere; spacing differs between views (D1, fixed in COM-14; limitation L1) | [Proportions and 320px](#5-proportions-spacing-and-320-px) |
 | 6 | Contrast AA, links not colour-only, keyboard focus, selection and caret, search highlights, touch targets | PASS (touch targets in mobile emulation only) | [Accessibility](#6-contrast-focus-selection-search-touch) |
 | 7 | Lists, tasks, tables, code, quotes, nested callouts, footnotes, math, Mermaid, properties, tags, embeds, links functional; images keep ratio, consistent gaps, no cropping | PASS | [Functional checks](#7-elements-remain-functional) |
 | 8 | Patchwork fixture with the installed plugin; no broad selectors overriding gallery widths or spacing | PASS | [Patchwork](#8-patchwork) |
@@ -54,7 +54,7 @@ Text colour `rgb(41, 60, 77)` on paper `rgb(245, 246, 247)` (light), `rgb(220, 2
 
 Source Mode, one note in each mode: [light](../../media/evidence/technical-light-source-mode.jpg), [dark](../../media/evidence/technical-dark-source-mode.jpg). Front matter, `#` markers, fences and table pipes are visible in the monospace and body fonts; headings keep their size and weight without the rules and band; nothing overlaps. Usable.
 
-Parity differences found: the first heading of a note sits lower in Live Preview (D1), and at very wide panes the hero image differs (D2). Paragraph gaps differ by design (L1).
+Parity differences found: the first heading of a note sits lower in Live Preview (D1, fixed in COM-14), and at very wide panes the hero image differs (D2). Paragraph gaps differ by design (L1).
 
 ## 2. Platforms
 
@@ -93,7 +93,7 @@ All six levels are distinct without colour: size steps 40/32/26/21/17/16px, the 
 
 - **No horizontal page scroll at 320px.** Every one of the 26 fixture notes, in Reading View and Live Preview, scrolled from top to bottom in a 320px pane: `scrollWidth` never exceeded `clientWidth` on the Reading View or the editor scroller. Tables and Reading View code scroll inside themselves. Also none for all fixtures at 350px, and none in the spot checks at the 390px phone emulation (Editorial essay, Live Preview), at a 2240px pane (Technical and Portfolio, both views) and at zoom 83% and 120% (Technical, both views).
 - **Proportions.** The heading scale is in `em` of the body and identical in both views (section 1 table).
-- **Spacing between views.** Live Preview spaces paragraphs by the blank source line, so presets differ less there than in Reading View (limitation L1). The first heading of a note is placed lower in Live Preview (defect D1).
+- **Spacing between views.** Live Preview spaces paragraphs by the blank source line, so presets differ less there than in Reading View (limitation L1). The first heading of a note is placed lower in Live Preview (defect D1, fixed in COM-14).
 
 ## 6. Contrast, focus, selection, search, touch
 
@@ -291,14 +291,14 @@ White paper and the light ink in every export, no app chrome, properties not pri
 
 ## Defects found
 
-Recorded for tickets; none fixed in COM-10.
+Found in COM-10 (the measurements in Actual are from that walk, on the theme of `afa3d5f`) and fixed in later tickets, as the Status column records. A fix is measured again with the same method; the after image is linked there.
 
-| Id | Title | Reproduce | Expected | Actual (measured) | Evidence | Severity |
-|---|---|---|---|---|---|---|
-| D1 | The first heading of a note sits lower in Live Preview than in Reading View | Any preset, light or dark: open a note whose body starts with a heading, compare the views | Same gap between the properties (or inline title) and the first heading | Gap from the properties hairline to the H1 glyphs: Reading View 31px in all presets; Live Preview 61px (Technical runbook), 70px (Editorial essay), 81px (Portfolio travel journal). Without front matter (`Headings`) Live Preview is 14px lower. Cause seen in the DOM: with front matter, the first child of `.cm-content` is a zero-height element, so the theme's `.cm-line.HyperMD-header:first-child` rule never matches and the heading gets the full section gap | [image](../../media/evidence/defect-first-heading-gap-portfolio-light.jpg) | Medium (visible at the top of most notes; parity) |
-| D2 | Portfolio hero image differs between views in wide panes | Window 2540px, sidebars collapsed, readable line length on, `Portfolio travel journal` (`![[…|hero]]`, natural size 1600 × 533) | Same size in both views | Reading View: 2525 × 841px, scaled up past its natural size, from x = 0. Live Preview: 1600 × 533px centred at x = 463. At 1414px both are the pane width | [image](../../media/evidence/defect-hero-wide-reading-vs-live.jpg) | Low to medium (only panes wider than the photo; upscaling softens it) |
-| D3 | List bullets are round in the Technical PDF, square on screen | Export `Elements technical` (or any Technical note with a bullet list) to PDF, light or dark | Square bullets as in Reading View | Round bullets in the PDF | [image](../../media/evidence/defect-pdf-technical-round-bullets.png) | Low |
-| D4 | On a phone, the code block's language label touches the end of the first code line in Live Preview | Mobile emulation, 390px window, light, Live Preview, `Technical runbook` (`sh` block) | Label clear of the code | Label box x 300–346, y 376–404; first code line's text reaches x 334 at y 393–409, so they overlap by 34 × 11px. **Identical in the default theme** (label 300–345, text to 335): Obsidian's layout; the theme could add room | [Composure](../../media/evidence/defect-phone-code-label-composure.png), [default theme](../../media/evidence/defect-phone-code-label-default-theme.png) | Low (native) |
+| Id | Title | Reproduce | Expected | Actual (measured) | Evidence | Severity | Status |
+|---|---|---|---|---|---|---|---|
+| D1 | The first heading of a note sits lower in Live Preview than in Reading View | Any preset, light or dark: open a note whose body starts with a heading, compare the views | Same gap between the properties (or inline title) and the first heading | Gap from the properties hairline to the H1 glyphs: Reading View 31px in all presets; Live Preview 61px (Technical runbook), 70px (Editorial essay), 81px (Portfolio travel journal). Without front matter (`Headings`) Live Preview is 14px lower. Cause seen in the DOM: with front matter, the first child of `.cm-content` is a zero-height element, so the theme's `.cm-line.HyperMD-header:first-child` rule never matches and the heading gets the full section gap | [image](../../media/evidence/defect-first-heading-gap-portfolio-light.jpg) | Medium (visible at the top of most notes; parity) | **Fixed in COM-14.** The first heading after the hidden front matter widget (and a heading on the very first line) gets no space above it in Live Preview, as in Reading View. Gap from the hairline to the top of the H1 text box, Reading View / Live Preview: before 31 / 64, 31 / 74, 31 / 85px (Technical runbook, Editorial essay, Portfolio travel journal) and 19 / 34px (`Headings`, no front matter); after 31 / 32px in all three presets, light and dark, and 19 / 20px for `Headings`. CodeMirror's height map equals the DOM heights; caret, click mapping, selection and folding on the first heading unchanged. [After](../../media/evidence/fixed-first-heading-gap-portfolio-light.jpg) |
+| D2 | Portfolio hero image differs between views in wide panes | Window 2540px, sidebars collapsed, readable line length on, `Portfolio travel journal` (`![[…|hero]]`, natural size 1600 × 533) | Same size in both views | Reading View: 2525 × 841px, scaled up past its natural size, from x = 0. Live Preview: 1600 × 533px centred at x = 463. At 1414px both are the pane width | [image](../../media/evidence/defect-hero-wide-reading-vs-live.jpg) | Low to medium (only panes wider than the photo; upscaling softens it) | Open |
+| D3 | List bullets are round in the Technical PDF, square on screen | Export `Elements technical` (or any Technical note with a bullet list) to PDF, light or dark | Square bullets as in Reading View | Round bullets in the PDF | [image](../../media/evidence/defect-pdf-technical-round-bullets.png) | Low | Open |
+| D4 | On a phone, the code block's language label touches the end of the first code line in Live Preview | Mobile emulation, 390px window, light, Live Preview, `Technical runbook` (`sh` block) | Label clear of the code | Label box x 300–346, y 376–404; first code line's text reaches x 334 at y 393–409, so they overlap by 34 × 11px. **Identical in the default theme** (label 300–345, text to 335): Obsidian's layout; the theme could add room | [Composure](../../media/evidence/defect-phone-code-label-composure.png), [default theme](../../media/evidence/defect-phone-code-label-default-theme.png) | Low (native) | Open |
 
 ## Known limitations (not defects)
 

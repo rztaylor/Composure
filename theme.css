@@ -572,8 +572,15 @@ body.composure-default-portfolio,
   padding-top: var(--composure-gap-above);
 }
 
-.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child {
-  --composure-gap-above: var(--p-spacing);
+/* A heading on the first line of the note has no space above it, as in
+   Reading View (where the first heading's margin collapses away). With front
+   matter the first child of .cm-content is CodeMirror's empty, zero-height
+   widget for the hidden properties source (a bare div with
+   contenteditable="false"; viewport gaps are div.cm-gap), so the first
+   heading is its next sibling. */
+.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child,
+.cm-s-obsidian:where(.is-live-preview) .cm-content > div:first-child:not([class])[contenteditable="false"] + .cm-line.HyperMD-header {
+  --composure-gap-above: 0px;
 }
 
 /* H1-H3 treatments: a bottom rule is a border on the line; padding sits
