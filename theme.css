@@ -996,3 +996,45 @@ body,
 :where(.markdown-preview-view, .markdown-source-view) .metadata-container.is-collapsed {
   background-image: none;
 }
+
+/* ---- 68-embeds.css ---- */
+/*
+ * Embedded notes and block or heading transclusions. A quiet 2px rule in
+ * the strong rule colour on the start edge, square, no fill: clearly
+ * bounded without looking like a quote (4px rule and fill) or a callout
+ * (coloured rule and tint). The embed title, when Obsidian shows one, is a
+ * small muted label. Content keeps the host note's presentation (decision
+ * log, COM-3); Obsidian's open-link button, scrolling (--embed-max-height)
+ * and the Live Preview edit button stay native.
+ *
+ * Note embeds are .internal-embed.markdown-embed.inline-embed in both views
+ * (a span in Reading View, a block widget in Live Preview). Image, PDF,
+ * audio and video embeds are not touched here.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --embed-border-start: 2px solid var(--composure-rule-strong);
+  --embed-border-end: none;
+  --embed-border-top: none;
+  --embed-border-bottom: none;
+  --embed-background: transparent;
+  /* End padding keeps text clear of the open-link button in the corner. */
+  --embed-padding: 0 28px 0 var(--size-4-5);
+}
+
+.markdown-embed .markdown-embed-title {
+  font-family: var(--font-text);
+  font-size: 0.8125em;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--composure-muted);
+}
+
+/* The open-link control sits in the corner of the bounded area. */
+.markdown-embed .markdown-embed-link {
+  border-radius: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.internal-embed {
+  border-radius: 0;
+}
