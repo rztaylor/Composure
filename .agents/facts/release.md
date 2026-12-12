@@ -1,0 +1,12 @@
+# Release
+
+- Maturity: unreleased; working version `0.1.0`. Policy in `docs/dev/ops/release-governance.md`.
+- Versioning: semver. Git tag equals `manifest.json` `version` exactly, no `v` prefix. Keep `package.json` `version` equal to it.
+- Minimum Obsidian: `minAppVersion` in `manifest.json` is provisional (`1.9.0`) until testing settles it. Developed against 1.15.1.
+- Release assets: `theme.css`, `manifest.json`, attached to a GitHub release named after the tag. `screenshot.png` (512 × 288) in the root for the directory listing.
+- Changelog: `CHANGELOG.md`; the release notes for a version are its changelog section.
+- Validation before tagging: `npm run validate` and the acceptance matrix in `docs/dev/specs/Acceptance.md` with evidence from actual Obsidian.
+- Blockers: owner approval of font, spacing and H2 treatment; name recheck; no private references or unlicensed assets; untested platforms named.
+- Hosted release workflow: none yet. Manual release and rollback steps are in the governance document.
+- Not used: checksums, signing, SBOM, attestation (revisit with the release workflow).
+- The companion plugin, when it exists, is versioned and released separately from the theme.
