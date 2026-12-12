@@ -1,0 +1,47 @@
+/*
+ * Narrow panes and phones. Large titles and the note's side padding follow
+ * the width of the PANE, not the window, so a narrow split pane on a wide
+ * screen gets the same treatment as a phone. Nothing here hides content or
+ * changes native touch targets.
+ *
+ * Containers (each an inline-size container; DOM notes, "Narrow panes"):
+ * - The Markdown leaf's content (.workspace-leaf-content[data-type=
+ *   "markdown"]): its width is the pane. The note's side padding is
+ *   measured against it.
+ * - The note itself (Reading View wrapper, Live Preview scroller), with
+ *   readable line length on (40-reading-view.css, 50-editor.css). Heading
+ *   sizes resolve against the nearest container, so against the note's
+ *   content width with readable line length on and the pane otherwise.
+ * Outside a Markdown leaf (hover previews, canvas cards) container units
+ * fall back to the small viewport, as the earlier vw sizes did.
+ */
+
+:where(.workspace-leaf-content[data-type="markdown"]) {
+  container-type: inline-size;
+}
+
+/* ---- Large titles ------------------------------------------------------ */
+
+/* The heading sizes themselves are in 30-typography.css (inline title, H1,
+   H2, H3 in container units); the Portfolio image space in 35-presets.css. */
+
+/* ---- Side padding ------------------------------------------------------ */
+
+/* Obsidian pads the note by --file-margins (32px on desktop, 24px on
+   phones). It tightens with the pane: 6% of the pane's width, between 16px
+   and 32px (19px at 320px, 23px at 390px, 32px from 533px). The value is
+   registered as a length so it computes to pixels on the note and its
+   descendants (the hero image's full-bleed width uses it) see the same
+   number. Only top-level notes in a Markdown leaf; sidebars, embeds and
+   hover previews keep Obsidian's margins. */
+@property --composure-margin-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 32px;
+}
+
+:where(.workspace-leaf-content[data-type="markdown"]) :where(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller):not(:where(.markdown-embed *, .mod-sidedock *)) {
+  --composure-margin-x: clamp(16px, 6cqi, 32px);
+  --file-margins-x: var(--composure-margin-x);
+  --file-margins: var(--file-margins-y) var(--file-margins-x);
+}

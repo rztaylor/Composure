@@ -151,8 +151,10 @@ body,
   --composure-callout-title-weight: 600;
   --composure-callout-title-gap: 0.6em;
 
-  /* Images: generous space, centred on the canvas, gallery gutters. */
-  --composure-image-space: 3.5em;
+  /* Images: generous space, centred on the canvas, gallery gutters. The
+     space eases from 3.5em (a column of about 700px or more) to 2em on a
+     phone (container units; see 85-responsive.css). */
+  --composure-image-space: clamp(2em, 0.8em + 6.2cqi, 3.5em);
   --composure-image-gutter: 12px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
