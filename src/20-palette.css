@@ -26,7 +26,10 @@
   /* Text selection: the accent at this strength over the paper. */
   --composure-selection-tint: 20%;
 
-  /* Syntax colours: restrained, AA on the code surface (the quote fill). */
+  /* Code blocks: their own surface, a step darker and cooler than the
+     section and quote fills, with a hairline (63-code.css). Syntax colours
+     are restrained and AA on it. */
+  --composure-code-fill: #DCE3EB;
   --composure-syntax-keyword: #8B3A8F;
   --composure-syntax-string: #3A6B1F;
   --composure-syntax-function: #7A5200;
@@ -68,6 +71,8 @@
   --composure-control-border: #7A8D9C;
   --composure-selection-tint: 25%;
 
+  /* Dark code blocks sit a step below the paper, a recessed well. */
+  --composure-code-fill: #1A1F25;
   --composure-syntax-keyword: #D9A7E0;
   --composure-syntax-string: #A9CF8C;
   --composure-syntax-function: #E6C27A;
