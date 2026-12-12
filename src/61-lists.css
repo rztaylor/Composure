@@ -1,7 +1,7 @@
 /*
  * Lists and tasks. Obsidian's own markers and indentation are kept (no
  * generated markers); only their colour, shape and rhythm change. Bullets are
- * square in Technical and round elsewhere. Task checkboxes are nearly square;
+ * round in every presentation (COM-24). Task checkboxes are nearly square;
  * a completed task is checked, struck through and muted, so its state never
  * depends on colour alone. Both views read the same variables.
  */
