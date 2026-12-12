@@ -20,3 +20,8 @@ composure-test-vault/.obsidian/app.json
 # Local agent and app state
 .claude/
 composure-test-vault/.obsidian/graph.json
+
+# Companion plugin: dependencies and build output
+plugin/node_modules/
+plugin/main.js
+plugin/*.map
