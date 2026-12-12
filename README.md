@@ -89,7 +89,7 @@ Known limits, most of them Obsidian's:
 
 ## Companion plugin (prototype)
 
-Composure needs no plugin: a presentation is a class in the note's `cssclasses` property. An optional companion plugin, **Composure Presets**, is being prototyped in [`plugin/`](plugin/README.md) to pick a presentation without typing class names. It only edits the Composure classes in `cssclasses`, is versioned separately and is not released yet.
+Composure needs no plugin: a presentation is a class in the note's `cssclasses` property. An optional companion plugin, **Composure Presets**, is being prototyped in [`plugin/`](plugin/README.md): a layout icon in each note's header, the file menu and five commands let you pick Use default, Technical, Editorial or Portfolio without typing class names. It only changes the Composure class in `cssclasses` of the note you chose it for, never writes on its own, and is versioned separately; it is not released yet. Its README lists what Obsidian may reformat in a note's properties when it writes.
 
 ## Install (development)
 
