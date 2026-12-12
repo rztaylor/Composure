@@ -1,5 +1,7 @@
 # Acceptance criteria and verification
 
+Results against this matrix, with versions, measurements and screenshots: [`docs/dev/ops/Acceptance-evidence.md`](../ops/Acceptance-evidence.md).
+
 Record actual version, OS/device, mode, preset and screenshot for each test. Do not mark pass based on HTML preview.
 
 ## Theme matrix

@@ -64,11 +64,14 @@
   }
 
   /* The file name, printed as a title when "Include file name as title" is
-     on, is set like the inline title: H1 type without the rule, so a note
-     that starts with its own H1 does not show two ruled titles. */
+     on, is set like the inline title: H1 type without the rule (or any H1
+     band or border chosen in Style Settings), so a note that starts with
+     its own H1 does not show two ruled titles. */
   .print .markdown-preview-view > h1:first-child {
     border-bottom: none;
-    padding-bottom: 0;
+    border-inline-start: none;
+    padding: 0;
+    background-color: transparent;
     font-size: var(--inline-title-size);
   }
 
@@ -77,6 +80,16 @@
   .print .markdown-rendered :is(p, li) {
     orphans: 3;
     widows: 3;
+  }
+
+  /* The export has no .list-bullet spans: bullets are the browser's own
+     markers (disc at every level, in the muted ink), so the screen's
+     --list-bullet-radius cannot reach them. Technical prints square markers
+     like its square bullets on screen; Editorial and Portfolio leave the
+     token invalid, so items inherit the list's round marker. Task items keep
+     Obsidian's none. */
+  .print .markdown-preview-view ul > li:not(.task-list-item) {
+    list-style-type: var(--composure-print-bullet);
   }
 
   /* ---- Blocks: kept whole when they fit, never clipped -------------------- */
