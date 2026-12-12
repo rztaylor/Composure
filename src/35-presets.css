@@ -93,7 +93,7 @@ body.composure-default-technical,
   --composure-h3-rule: 1px solid var(--composure-rule-strong);
   --composure-h3-rule-gap: 0.25em;
 
-  /* Elements: structured quotes, compact tables, square bullets. */
+  /* Elements: structured quotes, compact tables. */
   --composure-quote-rule-color: var(--composure-muted);
   --composure-quote-pad-block: 12px;
   --composure-quote-pad-inline: 16px;
@@ -102,8 +102,8 @@ body.composure-default-technical,
   --composure-table-pad-block: 6px;
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
-  --composure-bullet-radius: 0;
-  --composure-print-bullet: square; /* the export draws native markers */
+  --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
 
   /* Callouts: structured and compact, like its quotes. */
   --composure-callout-rule-width: 4px;

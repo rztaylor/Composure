@@ -418,7 +418,7 @@ body.composure-default-technical,
   --composure-h3-rule: 1px solid var(--composure-rule-strong);
   --composure-h3-rule-gap: 0.25em;
 
-  /* Elements: structured quotes, compact tables, square bullets. */
+  /* Elements: structured quotes, compact tables. */
   --composure-quote-rule-color: var(--composure-muted);
   --composure-quote-pad-block: 12px;
   --composure-quote-pad-inline: 16px;
@@ -427,8 +427,8 @@ body.composure-default-technical,
   --composure-table-pad-block: 6px;
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
-  --composure-bullet-radius: 0;
-  --composure-print-bullet: square; /* the export draws native markers */
+  --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
 
   /* Callouts: structured and compact, like its quotes. */
   --composure-callout-rule-width: 4px;
@@ -769,7 +769,7 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
 /*
  * Lists and tasks. Obsidian's own markers and indentation are kept (no
  * generated markers); only their colour, shape and rhythm change. Bullets are
- * square in Technical and round elsewhere. Task checkboxes are nearly square;
+ * round in every presentation (COM-24). Task checkboxes are nearly square;
  * a completed task is checked, struck through and muted, so its state never
  * depends on colour alone. Both views read the same variables.
  */
@@ -2008,10 +2008,10 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
 
   /* The export has no .list-bullet spans: bullets are the browser's own
      markers (disc at every level, in the muted ink), so the screen's
-     --list-bullet-radius cannot reach them. Technical prints square markers
-     like its square bullets on screen; Editorial and Portfolio leave the
-     token invalid, so items inherit the list's round marker. Task items keep
-     Obsidian's none. */
+     --list-bullet-radius cannot reach them. Every presentation now leaves the
+     token invalid (round bullets, COM-24), so items inherit the list's round
+     marker; the token stays so a presentation can print another marker.
+     Task items keep Obsidian's none. */
   .print .markdown-preview-view ul > li:not(.task-list-item) {
     list-style-type: var(--composure-print-bullet);
   }
