@@ -13,4 +13,5 @@
 - Check each change in light and dark, Reading View and Live Preview, and each preset it touches; widths of about 390, 768 and desktop. Save screenshots as files and attach them to the ticket.
 - Never test in another vault. Other vaults may be open in Obsidian at the same time; leave them alone.
 - Not covered: Windows, Linux, iOS, Android, real mobile devices. Mobile emulation is not a real device; say so in evidence.
-- CI: `.github/workflows/ci.yml` runs `npm run validate` on pull requests and pushes to `main`.
+- Companion plugin (`plugin/`, separate dependencies): `cd plugin && npm ci`, then `npm test` (`node --test "test/**/*.test.ts"`, TypeScript run directly, Node 22.18+ or 24), `npm run build` (`tsc --noEmit`, then esbuild to `plugin/main.js`), `npm run vault` (build and copy `main.js` and `manifest.json` into `composure-test-vault/.obsidian/plugins/composure-presets/`; enable in eval with `app.plugins.enablePluginAndSave('composure-presets')`). Root `npm run validate` does not touch `plugin/`. Scratch notes for plugin tests go in `composure-test-vault/Scratch/plugin/`.
+- CI: `.github/workflows/ci.yml` runs `npm run validate` on pull requests and pushes to `main` (job `test`), and the plugin's `npm ci`, `npm test`, `npm run build` (job `plugin`, Node 24).

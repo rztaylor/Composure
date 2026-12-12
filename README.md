@@ -87,6 +87,10 @@ Known limits, most of them Obsidian's:
 - Folded callouts print open; a raw HTML `<details>` element prints as it is shown. Links keep their underline, but URLs are not printed.
 - A font chosen in Obsidian's Appearance settings is used in print instead of Public Sans. Tested on macOS desktop only; the mobile export is not tested.
 
+## Companion plugin (prototype)
+
+Composure needs no plugin: a presentation is a class in the note's `cssclasses` property. An optional companion plugin, **Composure Presets**, is being prototyped in [`plugin/`](plugin/README.md) to pick a presentation without typing class names. It only edits the Composure classes in `cssclasses`, is versioned separately and is not released yet.
+
 ## Install (development)
 
 ```bash

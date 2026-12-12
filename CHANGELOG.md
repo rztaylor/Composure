@@ -23,6 +23,8 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 - Optional settings with the Style Settings plugin: the default presentation for notes without a Composure class (a class on a note always wins), the font (built-in Public Sans, Inter or the system font; a font chosen in Appearance still takes precedence), line spacing and text width relative to each presentation, a link colour for light and dark, a treatment for each of H1, H2 and H3 (presentation default, plain, rule below, shaded band or left border) and monochrome callouts. The theme looks exactly the same without the plugin or with nothing changed. The ids are listed in the README.
 
+- Companion plugin prototype, Composure Presets, in `plugin/` (separately packaged and versioned, not released): the rules for changing a note's Composure class in `cssclasses` (one Composure class at a time, unrelated classes kept in order, Use default removing only Composure classes, unsupported values refused rather than overwritten), with unit tests and its own CI job. It has no menus or commands yet.
+
 ### Changed
 
 - Long code lines scroll inside the block in Reading View instead of wrapping (Live Preview still wraps them).

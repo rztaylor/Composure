@@ -6,7 +6,7 @@
 - `scripts/`: `build.mjs` (build and `--check`), `install-to-vault.mjs` (copy into the test vault), `contrast.mjs` (palette parsing and WCAG arithmetic shared with `test/contrast.test.mjs`), `contrast-report.mjs` (prints the contrast tables for the acceptance evidence).
 - `test/`: `node --test` checks.
 - `composure-test-vault/`: the only vault used for testing. `Fixtures/` holds notes that exercise the theme; `images/` holds fixture images (the owner's photographs, approved for the repository); `media/` holds a generated audio tone and a one-page PDF for embed fixtures. Installed themes and plugins inside it are ignored by git.
-- `plugin/` (later): the optional companion plugin, a self-contained TypeScript subproject with its own `package.json`. Nothing in the theme build depends on it.
+- `plugin/`: the optional companion plugin (Composure Presets, prototype), a self-contained TypeScript subproject with its own `package.json`, `package-lock.json`, `tsconfig.json`, `esbuild.config.mjs`, `manifest.json` and `versions.json`. `plugin/src/core/` is pure logic with no Obsidian imports (`presets.ts`: owned classes, parsing `cssclasses`, conflict priority, change plans), tested in `plugin/test/`; `plugin/src/main.ts` (and later `plugin/src/ui/`) wire it into Obsidian. Boundary document: `plugin/README.md`. Nothing in the theme build or root tests depends on it; `plugin/node_modules/` and `plugin/main.js` are not committed.
 - `docs/dev/design/mockups/`: the offline design prototype. `docs/dev/design/references/` is private and ignored by git.
 
 ## CSS rules
@@ -21,4 +21,4 @@
 
 ## Boundary documents
 
-The repository is small; this file is the boundary document for the theme. `plugin/` gets its own `README.md` when it is created.
+The repository is small; this file is the boundary document for the theme. `plugin/README.md` is the boundary document for the companion plugin (what it owns and does not own, accepted `cssclasses` values).
