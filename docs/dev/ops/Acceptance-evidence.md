@@ -295,7 +295,7 @@ White paper and the light ink in every export, no app chrome, properties not pri
 
 ## Companion plugin
 
-Composure Presets 0.1.0 (prototype, `plugin/`), build of branch `COM-12-plugin-menu`, Obsidian 1.15.1 on macOS 26.6.2, Composure theme, light unless stated, window 1414 × 1145. Menus were driven with Obsidian's own menus (`nativeMenus` off; macOS uses native menus by default, not captured). Every case used a note in `Scratch/plugin/` and compared the file before and after from the shell (`diff`, modification times). Unit tests: 119 (`cd plugin && npm test`).
+Composure Companion 0.1.0 (prototype, `plugin/`; then named Composure Presets, id `composure-presets`, renamed in COM-43), build of branch `COM-12-plugin-menu`, Obsidian 1.15.1 on macOS 26.6.2, Composure theme, light unless stated, window 1414 × 1145. Menus were driven with Obsidian's own menus (`nativeMenus` off; macOS uses native menus by default, not captured). Every case used a note in `Scratch/plugin/` and compared the file before and after from the shell (`diff`, modification times). Unit tests: 119 (`cd plugin && npm test`).
 
 | # | `Acceptance.md` line (abridged) | Result | Facts |
 |---|---|---|---|
