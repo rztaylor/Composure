@@ -82,6 +82,16 @@
     widows: 3;
   }
 
+  /* The export has no .list-bullet spans: bullets are the browser's own
+     markers (disc at every level, in the muted ink), so the screen's
+     --list-bullet-radius cannot reach them. Technical prints square markers
+     like its square bullets on screen; Editorial and Portfolio leave the
+     token invalid, so items inherit the list's round marker. Task items keep
+     Obsidian's none. */
+  .print .markdown-preview-view ul > li:not(.task-list-item) {
+    list-style-type: var(--composure-print-bullet);
+  }
+
   /* ---- Blocks: kept whole when they fit, never clipped -------------------- */
 
   /* Pictures, figures, table rows, formulas and diagrams are kept whole.
