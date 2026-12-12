@@ -17,7 +17,7 @@
  */
 
 :where(.workspace-leaf-content[data-type="markdown"]) {
-  container-type: inline-size;
+  container: composure-leaf / inline-size;
 }
 
 /* ---- Large titles ------------------------------------------------------ */
