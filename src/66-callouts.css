@@ -1,0 +1,88 @@
+/*
+ * Callouts. Square, with a rule on the start edge in the callout's colour
+ * and a faint tint of that colour as the surface; the icon and the title
+ * carry the same colour, so type stays distinguishable in colour, icon and
+ * title text. Rule width, padding and title weight come from the preset
+ * (compact in Technical, standard in Editorial, airy in Portfolio).
+ *
+ * Colour: Obsidian resolves each type to --callout-color from the
+ * --callout-<type> variables, mapped here onto the --composure-callout-*
+ * hues in 20-palette.css. Each hue reaches AA as text on its own surface
+ * (test/contrast.test.mjs). A monochrome option (COM-9) only needs to set
+ * those hues to the muted ink.
+ *
+ * Both views: Reading View renders div.callout inside .el-callout; Live
+ * Preview renders the same div.callout inside .cm-embed-block.cm-callout >
+ * .markdown-rendered, so one set of rules covers both. When the caret
+ * enters, the widget becomes quoted source lines and takes the quote style.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --callout-default: var(--composure-callout-blue);
+  --callout-info: var(--composure-callout-blue);
+  --callout-todo: var(--composure-callout-blue);
+  --callout-summary: var(--composure-callout-teal);
+  --callout-tip: var(--composure-callout-teal);
+  --callout-important: var(--composure-callout-teal);
+  --callout-success: var(--composure-callout-green);
+  --callout-question: var(--composure-callout-ochre);
+  --callout-warning: var(--composure-callout-orange);
+  --callout-fail: var(--composure-callout-red);
+  --callout-error: var(--composure-callout-red);
+  --callout-bug: var(--composure-callout-red);
+  --callout-example: var(--composure-callout-purple);
+  --callout-quote: var(--composure-muted);
+
+  --callout-radius: 0;
+  --callout-border-width: 0;
+  --callout-blend-mode: normal;
+  --callout-padding: var(--composure-callout-pad-block) var(--composure-callout-pad-inline);
+  --callout-title-size: calc(var(--composure-callout-title-scale) * 1em);
+  --callout-title-weight: var(--composure-callout-title-weight);
+  --callout-content-padding: 0;
+}
+
+/* The surface is opaque (the hue mixed into the paper, not a translucent
+   wash), so nested callouts do not compound and the title contrast is the
+   one the test checks. */
+.markdown-rendered .callout {
+  border-inline-start: var(--composure-callout-rule-width) solid var(--callout-color);
+  background-color: color-mix(in srgb, var(--callout-color) var(--composure-callout-tint), var(--composure-paper));
+}
+
+.markdown-rendered .callout-title {
+  align-items: center;
+  gap: 0.45em;
+  line-height: 1.3;
+}
+
+.markdown-rendered .callout-icon .svg-icon {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.25;
+}
+
+.markdown-rendered .callout-fold {
+  padding-inline-start: 0.25em;
+  color: var(--callout-color);
+}
+
+/* Nested callouts: a little room, same family. */
+.markdown-rendered .callout-content .callout {
+  margin-block: 0.75em;
+}
+
+.markdown-rendered .callout-content > :first-child {
+  margin-top: var(--composure-callout-title-gap);
+}
+
+.markdown-rendered .callout-content > :last-child,
+.markdown-rendered .callout-content > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+/* The Live Preview widget's hover outline and corners follow the square
+   geometry. */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout {
+  border-radius: 0;
+}

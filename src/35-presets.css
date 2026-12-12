@@ -54,6 +54,14 @@ body,
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
   --composure-bullet-radius: 50%;
+
+  /* Callouts: a 3px rule, standard padding. */
+  --composure-callout-rule-width: 3px;
+  --composure-callout-pad-block: 14px;
+  --composure-callout-pad-inline: 18px;
+  --composure-callout-title-scale: 1;
+  --composure-callout-title-weight: 650;
+  --composure-callout-title-gap: 0.45em;
 }
 
 /* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
@@ -83,6 +91,14 @@ body,
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
   --composure-bullet-radius: 0;
+
+  /* Callouts: structured and compact, like its quotes. */
+  --composure-callout-rule-width: 4px;
+  --composure-callout-pad-block: 10px;
+  --composure-callout-pad-inline: 14px;
+  --composure-callout-title-scale: 0.9375;
+  --composure-callout-title-weight: 700;
+  --composure-callout-title-gap: 0.3em;
 }
 
 /* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
@@ -114,4 +130,12 @@ body,
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
   --composure-bullet-radius: 50%;
+
+  /* Callouts: airy, a lighter title. */
+  --composure-callout-rule-width: 3px;
+  --composure-callout-pad-block: 18px;
+  --composure-callout-pad-inline: 22px;
+  --composure-callout-title-scale: 1;
+  --composure-callout-title-weight: 600;
+  --composure-callout-title-gap: 0.6em;
 }

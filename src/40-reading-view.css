@@ -49,3 +49,11 @@
   margin-inline: calc((100% - var(--composure-breakout)) / 2);
   text-align: center;
 }
+
+/* Obsidian gives a heading its section gap only after paragraphs, code,
+   tables, lists and quotes. Callouts, math blocks and raw HTML blocks
+   (.el-div, .el-details) get the same gap, so a section never starts tight
+   against a callout. */
+.markdown-rendered div:is(.el-div, .el-details) + div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--heading-spacing);
+}
