@@ -404,10 +404,6 @@ body.composure-default-editorial,
   --composure-quote-pad-inline: 16px;
   --composure-quote-scale: 1;
   --composure-quote-style: normal;
-  --composure-quote-rule-width: 4px;
-  --composure-quote-surface: var(--composure-quote-fill);
-  --composure-quote-mark: none;
-  --composure-quote-hang: 0px;
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
@@ -454,10 +450,6 @@ body.composure-default-technical,
   --composure-quote-pad-inline: 16px;
   --composure-quote-scale: 1;
   --composure-quote-style: normal;
-  --composure-quote-rule-width: 4px;
-  --composure-quote-surface: var(--composure-quote-fill);
-  --composure-quote-mark: none;
-  --composure-quote-hang: 0px;
   --composure-table-pad-block: 6px;
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
@@ -499,18 +491,12 @@ body.composure-default-portfolio,
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* Elements: pull quotes (a little larger, italic, a hanging opening mark),
-     standard tables. The inline padding is the width Live Preview's hidden
-     `> ` takes, so the text starts at the same place in both views. */
+  /* Elements: editorial quotes (a little larger, italic), standard tables. */
   --composure-quote-rule-color: var(--composure-rule-strong);
-  --composure-quote-pad-block: 6px;
-  --composure-quote-pad-inline: 0.75em;
+  --composure-quote-pad-block: 16px;
+  --composure-quote-pad-inline: 20px;
   --composure-quote-scale: 1.125;
   --composure-quote-style: italic;
-  --composure-quote-rule-width: 0px;           /* a pull quote: no rule, no fill, */
-  --composure-quote-surface: transparent;
-  --composure-quote-mark: "\201C";              /* a large opening mark in the margin */
-  --composure-quote-hang: 1.75em;
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
@@ -763,70 +749,37 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
  * hanging indent stays intact; vertical padding goes on the first and last
  * line of a quote only. No margins or transforms on lines.
  *
- * Portfolio sets a pull quote through the same tokens: no rule
- * (--composure-quote-rule-width: 0), no fill (--composure-quote-surface),
- * and a large dimmed opening mark (--composure-quote-mark) hanging before
- * the text in a space --composure-quote-hang wide. The text starts
- * 0.75em in (the width of Live Preview's hidden `> `) or further on a
- * pane whose side margin cannot hold the mark, so the mark never leaves
- * the pane. Nested quotes get no mark and keep a plain rule.
- *
  * Attribution, in every presentation: a quote ending in a one-item list
  * (`> - Name`) shows that line as a byline, and <cite> inside a quote is
  * set small and muted. Live Preview draws a list inside a quote as plain
  * text, so the list form is styled in Reading View (and PDF) only; <cite>
- * works in both views.
+ * works in both views. In a pull quote (below) both forms work in both views.
+ *
+ * Pull quotes, in every presentation, used sparingly like hero images: the
+ * callout option `pull` (`> [!quote|pull]`) sets the callout as a larger
+ * italic quotation with no rule, fill, icon or title, between a pair of
+ * dimmed quotation marks: "66" hanging before the text and "99" after it,
+ * both level with the first line, each in a space --composure-pull-hang
+ * wide. The text starts and ends at the measure, or further in on a pane
+ * whose side margin cannot hold a mark, so the marks never leave the pane.
+ * A callout renders as the same div.callout in both views. A pull quote that
+ * folds keeps its title, which holds the arrow. Plain `>` quotes are
+ * unchanged.
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  --blockquote-border-thickness: var(--composure-quote-rule-width);
+  --blockquote-border-thickness: 4px;
   --blockquote-border-color: var(--composure-quote-rule-color);
-  --blockquote-background-color: var(--composure-quote-surface);
+  --blockquote-background-color: var(--composure-quote-fill);
   --blockquote-color: inherit;
   --blockquote-font-style: var(--composure-quote-style); /* Reading View */
   --blockquote-style: var(--composure-quote-style);      /* Live Preview */
   --composure-quote-size: calc(var(--font-text-size) * var(--composure-quote-scale));
 }
 
-/* Lengths computed on the quote (or quote line), so the mark, drawn at 3.5em,
-   can use them as they are. */
-@property --composure-quote-text-x {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --composure-quote-hang-len {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-/* Where the quote's text starts, after its rule: the preset's padding, or
-   more when the side margin cannot hold the hanging mark. In the quote's em. */
-:is(.markdown-rendered blockquote, .cm-s-obsidian .cm-line.HyperMD-quote) {
-  --composure-quote-pad-start: max(var(--composure-quote-pad-inline), calc(var(--composure-quote-hang) - var(--composure-margin-x, 16px)));
-  --composure-quote-hang-len: var(--composure-quote-hang);
-}
-
 .markdown-rendered blockquote {
-  --composure-quote-text-x: var(--composure-quote-pad-start);
-  position: relative;
   padding: var(--composure-quote-pad-block) var(--composure-quote-pad-inline);
-  padding-inline-start: var(--composure-quote-pad-start);
   font-size: var(--composure-quote-size);
-}
-
-/* Live Preview: the text starts after the hidden `> ` inside the line's
-   padding box (the extra start border is outside it). */
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote {
-  --composure-quote-text-x: 0.75em;
-}
-
-/* A nested quote: plain, with its own rule in every presentation. */
-.markdown-rendered blockquote blockquote,
-.markdown-source-view.mod-cm6 .cm-blockquote-border {
-  --blockquote-border-thickness: 4px;
 }
 
 .markdown-rendered blockquote blockquote {
@@ -834,61 +787,10 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   padding-inline-end: 0;
 }
 
-/* The hanging opening mark, on the outermost quote (or a quote's first line
-   in Live Preview). Decorative, so hidden from assistive technology. */
-.markdown-rendered blockquote:not(blockquote blockquote)::before,
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote-1:not(.HyperMD-quote + .HyperMD-quote)::after {
-  content: var(--composure-quote-mark) / "";
-  position: absolute;
-  inset-inline-start: calc(var(--composure-quote-text-x) - var(--composure-quote-hang-len));
-  top: calc(var(--composure-quote-pad-block) - 0.06em);
-  width: calc(var(--composure-quote-hang-len) * 0.85);
-  font-family: var(--font-text);
-  font-size: 3.5em;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1;
-  text-align: end;
-  text-indent: 0;
-  color: var(--composure-muted);
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-/* Attribution: a quote's closing one-item list, as a byline. */
-.markdown-rendered blockquote > ul:last-child:has(> li:only-child) {
-  margin-block-start: 0.5em;
-  padding-inline-start: 0;
-  list-style: none;
-}
-
-.markdown-rendered blockquote > ul:last-child:has(> li:only-child) > li {
-  margin-inline-start: 0;
-  padding-inline-start: 0;
-  font-size: 0.8em;
-  font-style: normal;
-  color: var(--composure-muted);
-}
-
-.markdown-rendered blockquote > ul:last-child:has(> li:only-child) > li > .list-bullet {
-  display: none;
-}
-
-.markdown-rendered blockquote > ul:last-child:has(> li:only-child) > li::before {
-  content: "\2014\2002";
-}
-
-/* Attribution: <cite> in a quote. */
-:is(.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote .cm-html-embed) cite {
-  font-size: 0.8em;
-  font-style: normal;
-  color: var(--composure-muted);
-}
-
 /* The hidden `> ` takes about 0.75em; the border adds the rest of the
    inline padding after the 4px rule. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote {
-  --composure-quote-extra: max(0px, calc(var(--blockquote-border-thickness) + var(--composure-quote-pad-start) - 0.75em));
+  --composure-quote-extra: max(0px, calc(var(--blockquote-border-thickness) + var(--composure-quote-pad-inline) - 0.75em));
   border-inline-start: var(--composure-quote-extra) solid transparent;
   padding-inline-end: var(--composure-quote-pad-inline);
   font-size: var(--composure-quote-size);
@@ -904,6 +806,110 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) {
   padding-bottom: var(--composure-quote-pad-block);
+}
+
+/* Attribution: a closing one-item list, as a byline. */
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-content) > ul:last-child:has(> li:only-child) {
+  margin-block-start: 0.5em;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-content) > ul:last-child:has(> li:only-child) > li {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  font-size: 0.8em;
+  font-style: normal;
+  color: var(--composure-muted);
+}
+
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-content) > ul:last-child:has(> li:only-child) > li > .list-bullet {
+  display: none;
+}
+
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-content) > ul:last-child:has(> li:only-child) > li::before {
+  content: "\2014\2002";
+}
+
+/* Attribution: <cite> in a quote or pull quote. */
+:is(.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote .cm-html-embed, .markdown-rendered .callout[data-callout-metadata~="pull" i]) cite {
+  font-size: 0.8em;
+  font-style: normal;
+  color: var(--composure-muted);
+}
+
+/* Pull quotes. The marks are two background images: round "66" and "99"
+   shapes (inline SVG) in two tones, the muted ink softened into the paper
+   over an offset shadow in the rule colour. SVG images cannot read custom
+   properties, so each theme has its own pair, with colours taken from
+   20-palette.css. */
+.theme-light {
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23CDD5DB' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%238B979F'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23CDD5DB' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%238B979F'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.theme-dark {
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%234E606E' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%237A858E'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%234E606E' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%237A858E'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.markdown-rendered .callout[data-callout-metadata~="pull" i] {
+  --composure-pull-hang: 1.95em;
+  --composure-pull-pad: max(0px, calc(var(--composure-pull-hang) + 0.3em - var(--composure-margin-x, 16px)));
+  position: relative;
+  overflow: visible;
+  margin-block: 1.25em;
+  padding: 6px var(--composure-pull-pad);
+  border: 0;
+  background: transparent;
+  font-size: calc(var(--font-text-size) * 1.125);
+  font-style: italic;
+  color: var(--composure-ink);
+}
+
+.markdown-rendered .callout[data-callout-metadata~="pull" i][data-callout-fold=""] > .callout-title {
+  display: none;
+}
+
+.markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-title {
+  font-style: normal;
+  color: var(--composure-muted);
+}
+
+.markdown-rendered .callout[data-callout-metadata~="pull" i] > .callout-title > .callout-icon {
+  display: none;
+}
+
+.markdown-rendered .callout[data-callout-metadata~="pull" i][data-callout-fold=""] > .callout-content > :first-child {
+  margin-top: 0;
+}
+
+/* The marks, decorative and level with the first line. */
+.markdown-rendered .callout[data-callout-metadata~="pull" i]::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--composure-pull-pad) - var(--composure-pull-hang));
+  top: calc(6px + 0.32em);
+  height: 1.15em;
+  background: var(--composure-quote-marks-open) left top / auto 100% no-repeat, var(--composure-quote-marks-close) right top / auto 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Live Preview: Obsidian gives every widget `contain: paint !important`
+   (.cm-content > [contenteditable="false"]), which clips the hanging marks.
+   Lift it for pull quotes only; only !important can. */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout[data-callout-metadata~="pull" i]) {
+  contain: none !important;
+}
+
+/* The widget already spaces blocks; Reading View's margins would double it. */
+.markdown-source-view.mod-cm6 .cm-embed-block > .markdown-rendered > .callout[data-callout-metadata~="pull" i] {
+  margin-block: 0;
+}
+
+/* Right to left: the opening mark comes first, on the right. */
+.markdown-rendered .callout[data-callout-metadata~="pull" i]:dir(rtl)::after {
+  background: var(--composure-quote-marks-open) right top / auto 100% no-repeat, var(--composure-quote-marks-close) left top / auto 100% no-repeat;
 }
 
 /* ---- 61-lists.css ---- */

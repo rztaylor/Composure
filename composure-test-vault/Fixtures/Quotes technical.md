@@ -26,3 +26,9 @@ A paragraph of body text before the quotes, so the quote mark and the text edge 
 > Callouts are not quotes and keep their own style.
 
 Body text after the quotes.
+
+> [!quote|pull]
+> A pull quote works in every presentation, used sparingly.
+> - Someone
+
+Body text after the pull quote.

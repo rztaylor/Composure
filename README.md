@@ -35,7 +35,7 @@ cssclasses:
 |---|---|---|
 | `composure-technical` | Runbooks, specifications, meeting and reference notes | Denser rhythm, wider measure, strong rule under H1, shaded band behind H2 |
 | `composure-editorial` | Essays, journals, general knowledge (the default) | Calm rhythm, thin rule under H1, plain H2, subtle rule under H3 |
-| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, prose at a comfortable measure, images may use a wider canvas, quotations as pull quotes |
+| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, prose at a comfortable measure, images may use a wider canvas, larger italic quotations |
 
 The presentation only changes how a note looks. It never changes the note's content.
 
@@ -46,7 +46,17 @@ The presentation only changes how a note looks. It never changes the note's cont
 
 ### Quotations
 
-In Technical and Editorial a quotation sits on a light fill with a rule on its left. In Portfolio it is a pull quote: a little larger, in italic, with a large dimmed opening mark in the margin and no rule or fill. A quote inside a quote keeps a plain rule.
+A quotation sits on a light fill with a rule on its left; Portfolio sets it a little larger, in italic. A quote inside a quote keeps a plain rule.
+
+For the odd quotation that should stand out, use a pull quote, in any presentation. Like a hero image, it is meant to be used sparingly. Write a quote callout with `pull` after the pipe:
+
+```markdown
+> [!quote|pull]
+> The world is a book, and those who do not travel read only one page.
+> - Augustine
+```
+
+It is set larger, in italic, with no rule, fill, icon or title, between a pair of rounded quotation marks hanging in the margins, level with its first line. A pull quote that folds (`> [!quote|pull]-`) keeps its title, which holds the fold arrow. Plain `>` quotations are unchanged.
 
 To credit a quotation, in any presentation, end it with a one-item list, or put the name in `<cite>`:
 
@@ -58,7 +68,7 @@ To credit a quotation, in any presentation, end it with a one-item list, or put 
 > <cite>Attributed to Augustine</cite>
 ```
 
-Both are set small and muted under the quotation, and the list form gets a dash in place of its bullet. Live Preview does not draw lists inside quotations, so there the list form shows as typed (`- Mark Twain`); Reading View and PDF export show the attribution. `<cite>` looks the same in both views. A quote ending in a longer list is left as a list.
+Both are set small and muted under the quotation, and the list form gets a dash in place of its bullet. Live Preview does not draw lists inside plain quotations, so there the list form shows as typed (`- Mark Twain`); Reading View, PDF export and pull quotes in either view show the attribution. `<cite>` looks the same in both views. A quote ending in a longer list is left as a list.
 
 ### Images
 

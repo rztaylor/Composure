@@ -22,6 +22,24 @@ A paragraph of body text before the quotes, so the quote mark and the text edge 
 > > A nested quote stays plain.
 > - Someone
 
+## Pull quotes
+
+Body text before a pull quote, to judge where the marks hang against the text edge on both sides.
+
+> [!quote|pull]
+> Travel is fatal to prejudice, bigotry, and narrow-mindedness, and many of our people need it sorely on these accounts.
+> - Mark Twain
+
+> [!quote|pull]
+> The world is a book, and those who do not travel read only one page.
+> <cite>Attributed to Augustine</cite>
+
+> [!quote|pull]
+> A short pull quote.
+
+> [!quote|pull]- A pull quote that folds keeps its title
+> The text inside a folding pull quote.
+
 > [!quote] A quote callout
 > Callouts are not quotes and keep their own style.
 
