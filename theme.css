@@ -503,15 +503,26 @@ body.composure-default-portfolio,
  */
 
 /* H1-H3 treatments. A preset sets a bottom rule and, for the Technical H2,
-   a band: a fill with modest padding inside the heading box, so it wraps
-   with the heading and never extends past the measure. The fill, padding
-   and start rule of H1 and H3, and the start rule of H2, are only set by a
-   vault-wide heading treatment (95-style-settings.css); the fallbacks are
-   the preset look. */
+   a band: a fill with modest padding inside the heading box. The fill,
+   padding and start rule of H1 and H3, and the start rule of H2, are only
+   set by a vault-wide heading treatment (95-style-settings.css); the
+   fallbacks are the preset look.
+
+   A heading of the note itself (not one in an embed, callout or list) is
+   pulled out into the side margin by its start rule and padding
+   (--composure-heading-pull, below), so its text starts at the same edge as
+   the body text and only the band or the rule sits outside it. The pull
+   never exceeds the note's side margin (--composure-margin-x, at least
+   16px; 85-responsive.css), so the band stays inside the pane; on a margin
+   narrower than the rule and padding the gap to the text shrinks instead.
+   The end of a band reaches past the text by its padding too, so the text
+   wraps at the measure. COM-25. */
 .markdown-rendered h1 {
   border-bottom: var(--composure-h1-rule);
   border-inline-start: var(--composure-h1-edge-width, 0px) var(--composure-h1-edge-style, none) var(--composure-h1-edge-color, currentcolor);
-  padding: var(--composure-h1-pad-block, 0em) var(--composure-h1-pad-inline, 0em);
+  --composure-pad-x: var(--composure-h1-pad-inline, 0em);
+  --composure-edge-x: var(--composure-h1-edge-width, 0px);
+  padding: var(--composure-h1-pad-block, 0em) var(--composure-pad-x);
   padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
   background-color: var(--composure-h1-fill, transparent);
 }
@@ -519,7 +530,9 @@ body.composure-default-portfolio,
 .markdown-rendered h2 {
   border-bottom: var(--composure-h2-rule);
   border-inline-start: var(--composure-h2-edge-width, 0px) var(--composure-h2-edge-style, none) var(--composure-h2-edge-color, currentcolor);
-  padding: var(--composure-h2-pad-block) var(--composure-h2-pad-inline);
+  --composure-pad-x: var(--composure-h2-pad-inline);
+  --composure-edge-x: var(--composure-h2-edge-width, 0px);
+  padding: var(--composure-h2-pad-block) var(--composure-pad-x);
   padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
   background-color: var(--composure-h2-fill);
 }
@@ -527,9 +540,28 @@ body.composure-default-portfolio,
 .markdown-rendered h3 {
   border-bottom: var(--composure-h3-rule);
   border-inline-start: var(--composure-h3-edge-width, 0px) var(--composure-h3-edge-style, none) var(--composure-h3-edge-color, currentcolor);
-  padding: var(--composure-h3-pad-block, 0em) var(--composure-h3-pad-inline, 0em);
+  --composure-pad-x: var(--composure-h3-pad-inline, 0em);
+  --composure-edge-x: var(--composure-h3-edge-width, 0px);
+  padding: var(--composure-h3-pad-block, 0em) var(--composure-pad-x);
   padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
   background-color: var(--composure-h3-fill, transparent);
+}
+
+/* The pull. --composure-pull-start is how far the box reaches out at the
+   start (rule and padding, capped at the margin); the start padding is what
+   is left of it after the rule. Elsewhere the pull is 0 and nothing moves. */
+.markdown-rendered :is(h1, h2, h3) {
+  --composure-pull-start: calc(var(--composure-heading-pull, 0) * min(var(--composure-pad-x) + var(--composure-edge-x), var(--composure-margin-x)));
+  --composure-pull-end: calc(var(--composure-heading-pull, 0) * min(var(--composure-pad-x), var(--composure-margin-x)));
+  margin-inline: calc(-1 * var(--composure-pull-start)) calc(-1 * var(--composure-pull-end));
+  padding-inline-start: max(0px, var(--composure-pad-x) - var(--composure-heading-pull, 0) * (var(--composure-pad-x) + var(--composure-edge-x)) + var(--composure-pull-start));
+}
+
+/* Headings of the note: direct sections of the sizer in Reading View, of
+   the note in the print DOM (which has no sizer). Embedded notes have their
+   own sizer and are left alone. */
+:where(.markdown-preview-sizer, .print .markdown-preview-view) > div > :where(h1, h2, h3):not(:where(.markdown-embed *)) {
+  --composure-heading-pull: 1;
 }
 
 /* A large heading keeps a little more room beneath it than a paragraph gap;
@@ -586,12 +618,17 @@ body.composure-default-portfolio,
   --composure-gap-above: 0px;
 }
 
-/* H1-H3 treatments: a bottom rule is a border on the line; padding sits
-   inside the line box, so a band wraps with the heading and never extends
-   past the measure, and the fold arrow and `#` markers stay in the line's
-   normal flow. As in Reading View, only a vault-wide heading treatment
-   (95-style-settings.css) sets the H1 and H3 fill and padding and any start
-   rule; the fallbacks are the preset look. */
+/* H1-H3 treatments: a bottom rule is a border on the line; vertical padding
+   sits inside the line box, so the fold arrow and `#` markers stay in the
+   line's normal flow. As in Reading View, only a vault-wide heading
+   treatment (95-style-settings.css) sets the H1 and H3 fill and padding and
+   any start rule; the fallbacks are the preset look.
+
+   The heading text starts at the line's own edge, like body text, and the
+   band and start rule are painted outside the line, out into the side
+   margin by the padding (COM-25; capped at the margin as in Reading View).
+   CodeMirror lines cannot take margins (DOM notes), so nothing outside the
+   line is laid out: only painted. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1 {
   --composure-band-fill: var(--composure-h1-fill, transparent);
   --composure-edge-width: var(--composure-h1-edge-width, 0px);
@@ -599,7 +636,7 @@ body.composure-default-portfolio,
   border-bottom: var(--composure-h1-rule);
   padding-top: calc(var(--composure-gap-above) + var(--composure-h1-pad-block, 0em));
   padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
-  padding-inline: calc(var(--composure-h1-pad-inline, 0em) + var(--composure-edge-width)) var(--composure-h1-pad-inline, 0em);
+  --composure-pad-x: var(--composure-h1-pad-inline, 0em);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
@@ -609,7 +646,7 @@ body.composure-default-portfolio,
   border-bottom: var(--composure-h2-rule);
   padding-top: calc(var(--composure-gap-above) + var(--composure-h2-pad-block));
   padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
-  padding-inline: calc(var(--composure-h2-pad-inline) + var(--composure-edge-width)) var(--composure-h2-pad-inline);
+  --composure-pad-x: var(--composure-h2-pad-inline);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
@@ -619,14 +656,21 @@ body.composure-default-portfolio,
   border-bottom: var(--composure-h3-rule);
   padding-top: calc(var(--composure-gap-above) + var(--composure-h3-pad-block, 0em));
   padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
-  padding-inline: calc(var(--composure-h3-pad-inline, 0em) + var(--composure-edge-width)) var(--composure-h3-pad-inline, 0em);
+  --composure-pad-x: var(--composure-h3-pad-inline, 0em);
 }
 
 /* Bands (the Technical H2, or a band chosen for any level) and start rules
-   are painted as background images that start below the space above the
-   heading, so that space stays unshaded without vertical margins on the
-   line (CodeMirror measures line heights). The start rule is a strip as
-   wide as the edge width, inside the start padding. */
+   are painted from below the space above the heading, so that space stays
+   unshaded without vertical margins on the line (CodeMirror measures line
+   heights). Inside the line the band is a background image; the parts out
+   in the margin are two box shadows, each the line's box moved out by the
+   pull and shrunk by the space above (--composure-gap-above, g): a shadow
+   with spread -g/2 moved down by g/2 covers exactly the shaded rows. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) {
+  --composure-pull-start: min(var(--composure-pad-x) + var(--composure-edge-width), var(--composure-margin-x));
+  --composure-pull-end: min(var(--composure-pad-x), var(--composure-margin-x));
+}
+
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
 body.composure-h1-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
 body.composure-h3-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
@@ -634,15 +678,24 @@ body.composure-h3-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-h
   background-repeat: no-repeat;
   background-position: bottom;
   background-size: 100% calc(100% - var(--composure-gap-above));
+  box-shadow:
+    calc(-1 * var(--composure-pull-start) - var(--composure-gap-above) / 2) calc(var(--composure-gap-above) / 2) 0 calc(var(--composure-gap-above) / -2) var(--composure-band-fill),
+    calc(var(--composure-pull-end) + var(--composure-gap-above) / 2) calc(var(--composure-gap-above) / 2) 0 calc(var(--composure-gap-above) / -2) var(--composure-band-fill);
 }
 
+/* The start rule is a border image reaching out of the line by the pull:
+   only its start edge is drawn, as wide as the rule, from below the space
+   above the heading. */
 body.composure-h1-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
 body.composure-h2-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
 body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
-  background-image: linear-gradient(var(--composure-edge-color), var(--composure-edge-color));
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: var(--composure-edge-width) calc(100% - var(--composure-gap-above));
+  background-image: none;
+  box-shadow: none;
+  border-image-source: linear-gradient(transparent var(--composure-gap-above), var(--composure-edge-color) var(--composure-gap-above));
+  border-image-slice: 0 0 0 100%;
+  border-image-width: 0 0 0 var(--composure-edge-width);
+  border-image-outset: 0 0 0 var(--composure-pull-start);
+  border-image-repeat: stretch;
 }
 
 /* The scroller is the inline-size container in the editor (see
