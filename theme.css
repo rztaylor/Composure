@@ -382,6 +382,7 @@ body.composure-default-editorial,
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
   --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
 
   /* Callouts: a 3px rule, standard padding. */
   --composure-callout-rule-width: 3px;
@@ -427,6 +428,7 @@ body.composure-default-technical,
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
   --composure-bullet-radius: 0;
+  --composure-print-bullet: square; /* the export draws native markers */
 
   /* Callouts: structured and compact, like its quotes. */
   --composure-callout-rule-width: 4px;
@@ -473,6 +475,7 @@ body.composure-default-portfolio,
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
   --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
 
   /* Callouts: airy, a lighter title. */
   --composure-callout-rule-width: 3px;
@@ -572,8 +575,15 @@ body.composure-default-portfolio,
   padding-top: var(--composure-gap-above);
 }
 
-.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child {
-  --composure-gap-above: var(--p-spacing);
+/* A heading on the first line of the note has no space above it, as in
+   Reading View (where the first heading's margin collapses away). With front
+   matter the first child of .cm-content is CodeMirror's empty, zero-height
+   widget for the hidden properties source (a bare div with
+   contenteditable="false"; viewport gaps are div.cm-gap), so the first
+   heading is its next sibling. */
+.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child,
+.cm-s-obsidian:where(.is-live-preview) .cm-content > div:first-child:not([class])[contenteditable="false"] + .cm-line.HyperMD-header {
+  --composure-gap-above: 0px;
 }
 
 /* H1-H3 treatments: a bottom rule is a border on the line; padding sits
@@ -872,6 +882,22 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
 .markdown-rendered :not(pre) > code,
 .cm-s-obsidian .cm-line:not(.HyperMD-codeblock) span.cm-inline-code {
   color: var(--composure-code-ink);
+}
+
+/* Live Preview's language label sits 6px from the top of the opening fence
+   line but is taller than it (27px on a phone against a 21px line), so it
+   reaches into the first code line. On a narrow pane, where that line
+   usually runs to the edge, the fence line is made tall enough to hold the
+   label, so the label sits above the code whatever its length. Every
+   opening fence line gets the height, with or without a label: Obsidian
+   removes the label while the caret is in the block, and a line that
+   shrank then would make the code jump under the pointer. Height on a
+   .cm-line is measured by CodeMirror; the label itself is unchanged. Wider
+   panes keep Obsidian's layout. */
+@container composure-leaf (max-width: 600px) {
+  .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-codeblock-begin {
+    min-height: calc(6px + 2 * var(--size-4-1) + 1.5 * var(--font-ui-smaller) + 4px);
+  }
 }
 
 /* ---- 64-links.css ---- */
@@ -1501,10 +1527,13 @@ body.composure-callouts-monochrome {
 /* ---- Hero: an explicit opt-in --------------------------------------------- */
 
 /* `![[photo.jpg|hero]]` or `![hero](photo.jpg)`: Obsidian puts the text
-   after the pipe in the alt attribute, in both views. A hero image fills the
-   pane from edge to edge, into the file margins, in any presentation, and is
-   not limited in height. Never applied automatically. Only alone in its
-   paragraph and with readable line length on. */
+   after the pipe in the alt attribute, in both views. A hero image may use
+   the pane from edge to edge, into the file margins, in any presentation,
+   and is not limited in height. It is never enlarged past its natural width:
+   on a pane wider than the photograph it keeps its own size, centred on the
+   pane (an image without a natural size, an SVG, fills the width). Never
+   applied automatically. Only alone in its paragraph and with readable line
+   length on. */
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > .image-embed[alt="hero"]:only-child):not(:has(> p > :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
   --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
 }
@@ -1516,14 +1545,12 @@ body.composure-callouts-monochrome {
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child,
 :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type {
   --composure-image-shift: 50%;
-  width: var(--composure-breakout);
-  max-width: none;
+  width: max-content;
+  max-width: var(--composure-breakout);
 }
 
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child > img,
-:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type .image-wrapper,
 :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type img {
-  width: 100%;
   max-height: none;
 }
 
@@ -1812,7 +1839,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  */
 
 :where(.workspace-leaf-content[data-type="markdown"]) {
-  container-type: inline-size;
+  container: composure-leaf / inline-size;
 }
 
 /* ---- Large titles ------------------------------------------------------ */
@@ -1924,6 +1951,16 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   .print .markdown-rendered :is(p, li) {
     orphans: 3;
     widows: 3;
+  }
+
+  /* The export has no .list-bullet spans: bullets are the browser's own
+     markers (disc at every level, in the muted ink), so the screen's
+     --list-bullet-radius cannot reach them. Technical prints square markers
+     like its square bullets on screen; Editorial and Portfolio leave the
+     token invalid, so items inherit the list's round marker. Task items keep
+     Obsidian's none. */
+  .print .markdown-preview-view ul > li:not(.task-list-item) {
+    list-style-type: var(--composure-print-bullet);
   }
 
   /* ---- Blocks: kept whole when they fit, never clipped -------------------- */
