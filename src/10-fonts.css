@@ -32,3 +32,18 @@ body {
   --font-monospace-theme: ui-monospace, "SF Mono", SFMono-Regular, Menlo,
     "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 }
+
+/* Font choice in Style Settings (95-style-settings.css). Inter is not
+   embedded: Obsidian 1.15.1 ships Inter with the app (its own @font-face),
+   and a locally installed Inter or Inter Variable also matches; where
+   neither exists the stack falls back to the embedded Public Sans. System
+   is Obsidian's default sans-serif stack (the platform UI font). Both only
+   change the theme font, so a text font set in Settings > Appearance
+   still wins. */
+body.composure-font-inter {
+  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
+}
+
+body.composure-font-system {
+  --font-text-theme: var(--font-default);
+}

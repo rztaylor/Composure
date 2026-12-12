@@ -47,6 +47,21 @@ body {
     "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 }
 
+/* Font choice in Style Settings (95-style-settings.css). Inter is not
+   embedded: Obsidian 1.15.1 ships Inter with the app (its own @font-face),
+   and a locally installed Inter or Inter Variable also matches; where
+   neither exists the stack falls back to the embedded Public Sans. System
+   is Obsidian's default sans-serif stack (the platform UI font). Both only
+   change the theme font, so a text font set in Settings > Appearance
+   still wins. */
+body.composure-font-inter {
+  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
+}
+
+body.composure-font-system {
+  --font-text-theme: var(--font-default);
+}
+
 /* ---- 20-palette.css ---- */
 /*
  * Palette. Composure tokens first, then Obsidian's official variables mapped
@@ -155,11 +170,15 @@ body {
   --text-faint: var(--composure-faint);
   --heading-formatting: var(--composure-faint);
 
-  --link-color: var(--composure-link);
-  --link-color-hover: var(--composure-link-hover);
-  --link-external-color: var(--composure-link);
-  --link-external-color-hover: var(--composure-link-hover);
-  --link-unresolved-color: var(--composure-link);
+  /* Links in notes. An optional link colour from Style Settings
+     (--composure-user-link, light and dark) replaces the palette's; it then
+     keeps its colour on hover, where the underline still thickens. The
+     focus colour stays the palette's (80-chrome.css). */
+  --link-color: var(--composure-user-link, var(--composure-link));
+  --link-color-hover: var(--composure-user-link, var(--composure-link-hover));
+  --link-external-color: var(--composure-user-link, var(--composure-link));
+  --link-external-color-hover: var(--composure-user-link, var(--composure-link-hover));
+  --link-unresolved-color: var(--composure-user-link, var(--composure-link));
   /* Native unresolved links fade to 0.7 opacity, which fails AA; keep full
      strength and mark them with a dotted underline instead. */
   --link-unresolved-opacity: 1;
@@ -189,6 +208,15 @@ body {
   syntax: "<length>";
   inherits: true;
   initial-value: 700px;
+}
+
+/* Body line height, also registered so it computes once at the note
+   wrapper: the preset's value plus the optional Line spacing adjustment
+   (Style Settings, --composure-user-line-spacing; 0 when unset). */
+@property --composure-leading {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1.65;
 }
 
 body {
@@ -234,8 +262,13 @@ body {
 }
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  --line-height-normal: var(--composure-line-height);
-  --composure-measure: var(--composure-line-width);
+  /* The optional Style Settings adjustments (95-style-settings.css) are
+     relative, so each preset keeps its own character: a line spacing added
+     to the preset's line height and a scale for its measure. Unset, they
+     are 0 and 1 and the preset values pass through unchanged. */
+  --composure-leading: calc(var(--composure-line-height) + var(--composure-user-line-spacing, 0));
+  --line-height-normal: var(--composure-leading);
+  --composure-measure: calc(var(--composure-line-width) * var(--composure-user-width-scale, 1));
   --file-line-width: var(--composure-measure);
   --p-spacing: calc(var(--font-text-size) * var(--composure-p-gap));
   --heading-spacing: calc(var(--composure-section-gap) * 1em);
@@ -298,31 +331,34 @@ body {
  * of rules, fills and the Portfolio canvas in the view adapters.
  *
  * Where the tokens live:
- * - `body` holds the vault default (Editorial), only as inherited values.
- *   Hook for COM-9: a vault-wide default chosen in Style Settings adds a
- *   class to body; a rule such as `body.composure-default-technical` repeats
- *   that preset's tokens there. Explicit note classes still win, because
- *   they are set on the note wrapper, closer to the content than body.
+ * - `body` holds the vault default, only as inherited values: Editorial, or
+ *   the presentation chosen in Style Settings, which adds
+ *   composure-default-technical or composure-default-portfolio to body
+ *   (95-style-settings.css). A note without a recognised class inherits it.
  * - A recognised class sets the tokens on the note wrapper itself
  *   (.markdown-preview-view or .markdown-source-view), so split panes never
- *   share them. Explicit composure-editorial re-asserts the Editorial values
- *   there, overriding any vault default.
+ *   share them, and an explicit class always beats the vault default: the
+ *   wrapper is closer to the content than body. Explicit
+ *   composure-editorial re-asserts the Editorial values there. A default
+ *   class never selects a wrapper (test/presets.test.mjs).
  *
- * Conflicts: every selector has zero specificity, so source order decides
- * when a note lists several recognised classes: Portfolio beats Technical
- * beats Editorial.
+ * Conflicts: every wrapper selector has zero specificity, so source order
+ * decides when a note lists several recognised classes: Portfolio beats
+ * Technical beats Editorial.
  *
  * Embeds: a note wrapper nested inside another (a transcluded note) ignores
  * its own class and inherits the host note's tokens, so an embed reads as
  * part of the note that shows it. Hover previews and canvas cards are not
- * nested in a note and keep their own presentation.
+ * nested in a note and keep their own presentation (or the vault default).
  */
 
 /* Editorial: the default, and explicit composure-editorial. */
 body,
+body.composure-default-editorial,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.65;
   --composure-line-width: min(78ch, 800px);
+  --composure-canvas-width: initial;       /* no wider canvas: the measure */
   --composure-p-gap: 0.9;          /* x body size */
   --composure-section-gap: 1.7;    /* x heading size, above a heading */
 
@@ -346,6 +382,7 @@ body,
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
   --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
 
   /* Callouts: a 3px rule, standard padding. */
   --composure-callout-rule-width: 3px;
@@ -363,9 +400,11 @@ body,
 }
 
 /* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
+body.composure-default-technical,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.5;
   --composure-line-width: 850px;
+  --composure-canvas-width: initial;
   --composure-p-gap: 0.65;
   --composure-section-gap: 1.4;
 
@@ -389,6 +428,7 @@ body,
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
   --composure-bullet-radius: 0;
+  --composure-print-bullet: square; /* the export draws native markers */
 
   /* Callouts: structured and compact, like its quotes. */
   --composure-callout-rule-width: 4px;
@@ -407,6 +447,7 @@ body,
 
 /* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
    and a wider canvas that images may use. */
+body.composure-default-portfolio,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.7;
   --composure-line-width: min(78ch, 800px); /* the prose measure */
@@ -434,6 +475,7 @@ body,
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
   --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
 
   /* Callouts: airy, a lighter title. */
   --composure-callout-rule-width: 3px;
@@ -460,15 +502,23 @@ body,
  * 30-typography.css; only the rules and fills are drawn here.
  */
 
+/* H1-H3 treatments. A preset sets a bottom rule and, for the Technical H2,
+   a band: a fill with modest padding inside the heading box, so it wraps
+   with the heading and never extends past the measure. The fill, padding
+   and start rule of H1 and H3, and the start rule of H2, are only set by a
+   vault-wide heading treatment (95-style-settings.css); the fallbacks are
+   the preset look. */
 .markdown-rendered h1 {
   border-bottom: var(--composure-h1-rule);
-  padding-bottom: var(--composure-h1-rule-gap);
+  border-inline-start: var(--composure-h1-edge-width, 0px) var(--composure-h1-edge-style, none) var(--composure-h1-edge-color, currentcolor);
+  padding: var(--composure-h1-pad-block, 0em) var(--composure-h1-pad-inline, 0em);
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
+  background-color: var(--composure-h1-fill, transparent);
 }
 
-/* The H2 band (Technical) is a fill with modest padding inside the heading
-   box, so it wraps with the heading and never extends past the measure. */
 .markdown-rendered h2 {
   border-bottom: var(--composure-h2-rule);
+  border-inline-start: var(--composure-h2-edge-width, 0px) var(--composure-h2-edge-style, none) var(--composure-h2-edge-color, currentcolor);
   padding: var(--composure-h2-pad-block) var(--composure-h2-pad-inline);
   padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
   background-color: var(--composure-h2-fill);
@@ -476,7 +526,10 @@ body,
 
 .markdown-rendered h3 {
   border-bottom: var(--composure-h3-rule);
-  padding-bottom: var(--composure-h3-rule-gap);
+  border-inline-start: var(--composure-h3-edge-width, 0px) var(--composure-h3-edge-style, none) var(--composure-h3-edge-color, currentcolor);
+  padding: var(--composure-h3-pad-block, 0em) var(--composure-h3-pad-inline, 0em);
+  padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
+  background-color: var(--composure-h3-fill, transparent);
 }
 
 /* A large heading keeps a little more room beneath it than a paragraph gap;
@@ -522,35 +575,74 @@ body,
   padding-top: var(--composure-gap-above);
 }
 
-.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child {
-  --composure-gap-above: var(--p-spacing);
+/* A heading on the first line of the note has no space above it, as in
+   Reading View (where the first heading's margin collapses away). With front
+   matter the first child of .cm-content is CodeMirror's empty, zero-height
+   widget for the hidden properties source (a bare div with
+   contenteditable="false"; viewport gaps are div.cm-gap), so the first
+   heading is its next sibling. */
+.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child,
+.cm-s-obsidian:where(.is-live-preview) .cm-content > div:first-child:not([class])[contenteditable="false"] + .cm-line.HyperMD-header {
+  --composure-gap-above: 0px;
 }
 
+/* H1-H3 treatments: a bottom rule is a border on the line; padding sits
+   inside the line box, so a band wraps with the heading and never extends
+   past the measure, and the fold arrow and `#` markers stay in the line's
+   normal flow. As in Reading View, only a vault-wide heading treatment
+   (95-style-settings.css) sets the H1 and H3 fill and padding and any start
+   rule; the fallbacks are the preset look. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1 {
+  --composure-band-fill: var(--composure-h1-fill, transparent);
+  --composure-edge-width: var(--composure-h1-edge-width, 0px);
+  --composure-edge-color: var(--composure-h1-edge-color, currentcolor);
   border-bottom: var(--composure-h1-rule);
-  padding-bottom: var(--composure-h1-rule-gap);
+  padding-top: calc(var(--composure-gap-above) + var(--composure-h1-pad-block, 0em));
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
+  padding-inline: calc(var(--composure-h1-pad-inline, 0em) + var(--composure-edge-width)) var(--composure-h1-pad-inline, 0em);
 }
 
-/* The H2 band (Technical) is painted as a background image that starts
-   below the space above the heading, so that space stays unshaded without
-   vertical margins on the line (CodeMirror measures line heights). The
-   padding sits inside the line box, so the band wraps with the heading and
-   never extends past the measure; the fold arrow and the `##` markers stay
-   in the line's normal flow. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
+  --composure-band-fill: var(--composure-h2-fill);
+  --composure-edge-width: var(--composure-h2-edge-width, 0px);
+  --composure-edge-color: var(--composure-h2-edge-color, currentcolor);
   border-bottom: var(--composure-h2-rule);
   padding-top: calc(var(--composure-gap-above) + var(--composure-h2-pad-block));
   padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
-  padding-inline: var(--composure-h2-pad-inline);
-  background-image: linear-gradient(var(--composure-h2-fill), var(--composure-h2-fill));
+  padding-inline: calc(var(--composure-h2-pad-inline) + var(--composure-edge-width)) var(--composure-h2-pad-inline);
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+  --composure-band-fill: var(--composure-h3-fill, transparent);
+  --composure-edge-width: var(--composure-h3-edge-width, 0px);
+  --composure-edge-color: var(--composure-h3-edge-color, currentcolor);
+  border-bottom: var(--composure-h3-rule);
+  padding-top: calc(var(--composure-gap-above) + var(--composure-h3-pad-block, 0em));
+  padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
+  padding-inline: calc(var(--composure-h3-pad-inline, 0em) + var(--composure-edge-width)) var(--composure-h3-pad-inline, 0em);
+}
+
+/* Bands (the Technical H2, or a band chosen for any level) and start rules
+   are painted as background images that start below the space above the
+   heading, so that space stays unshaded without vertical margins on the
+   line (CodeMirror measures line heights). The start rule is a strip as
+   wide as the edge width, inside the start padding. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
+body.composure-h1-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
+body.composure-h3-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+  background-image: linear-gradient(var(--composure-band-fill), var(--composure-band-fill));
   background-repeat: no-repeat;
   background-position: bottom;
   background-size: 100% calc(100% - var(--composure-gap-above));
 }
 
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
-  border-bottom: var(--composure-h3-rule);
-  padding-bottom: var(--composure-h3-rule-gap);
+body.composure-h1-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
+body.composure-h2-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
+body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+  background-image: linear-gradient(var(--composure-edge-color), var(--composure-edge-color));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: var(--composure-edge-width) calc(100% - var(--composure-gap-above));
 }
 
 /* The scroller is the inline-size container in the editor (see
@@ -792,6 +884,22 @@ body,
   color: var(--composure-code-ink);
 }
 
+/* Live Preview's language label sits 6px from the top of the opening fence
+   line but is taller than it (27px on a phone against a 21px line), so it
+   reaches into the first code line. On a narrow pane, where that line
+   usually runs to the edge, the fence line is made tall enough to hold the
+   label, so the label sits above the code whatever its length. Every
+   opening fence line gets the height, with or without a label: Obsidian
+   removes the label while the caret is in the block, and a line that
+   shrank then would make the code jump under the pointer. Height on a
+   .cm-line is measured by CodeMirror; the label itself is unchanged. Wider
+   panes keep Obsidian's layout. */
+@container composure-leaf (max-width: 600px) {
+  .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-codeblock-begin {
+    min-height: calc(6px + 2 * var(--size-4-1) + 1.5 * var(--font-ui-smaller) + 4px);
+  }
+}
+
 /* ---- 64-links.css ---- */
 /*
  * Links. Always underlined, with a slightly offset, softened underline that
@@ -804,7 +912,7 @@ body,
 
 :where(.markdown-preview-view, .markdown-source-view) {
   --link-decoration-thickness: 1px;
-  --link-unresolved-decoration-color: var(--composure-link);
+  --link-unresolved-decoration-color: var(--link-unresolved-color);
   --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
 }
 
@@ -852,9 +960,9 @@ body,
   --tag-background-hover: transparent;
   --tag-border-width: 1px;
   --tag-border-color: var(--composure-rule-strong);
-  --tag-border-color-hover: var(--composure-link);
+  --tag-border-color-hover: var(--link-color);
   --tag-color: var(--composure-muted);
-  --tag-color-hover: var(--composure-link);
+  --tag-color-hover: var(--link-color);
   --tag-radius: 2px;
   --tag-padding-x: 0.4em;
   --tag-padding-y: 0.05em;
@@ -877,8 +985,9 @@ body,
  * Colour: Obsidian resolves each type to --callout-color from the
  * --callout-<type> variables, mapped here onto the --composure-callout-*
  * hues in 20-palette.css. Each hue reaches AA as text on its own surface
- * (test/contrast.test.mjs). A monochrome option (COM-9) only needs to set
- * those hues to the muted ink.
+ * (test/contrast.test.mjs). The optional monochrome setting (Style
+ * Settings, body.composure-callouts-monochrome) sets those hues to the
+ * muted ink; types then differ by icon and title only.
  *
  * Both views: Reading View renders div.callout inside .el-callout; Live
  * Preview renders the same div.callout inside .cm-embed-block.cm-callout >
@@ -909,6 +1018,17 @@ body,
   --callout-title-size: calc(var(--composure-callout-title-scale) * 1em);
   --callout-title-weight: var(--composure-callout-title-weight);
   --callout-content-padding: 0;
+}
+
+/* Monochrome callouts: every type in the muted ink, on a muted tint. */
+body.composure-callouts-monochrome {
+  --composure-callout-blue: var(--composure-muted);
+  --composure-callout-teal: var(--composure-muted);
+  --composure-callout-green: var(--composure-muted);
+  --composure-callout-ochre: var(--composure-muted);
+  --composure-callout-orange: var(--composure-muted);
+  --composure-callout-red: var(--composure-muted);
+  --composure-callout-purple: var(--composure-muted);
 }
 
 /* The surface is opaque (the hue mixed into the paper, not a translucent
@@ -1407,10 +1527,13 @@ body,
 /* ---- Hero: an explicit opt-in --------------------------------------------- */
 
 /* `![[photo.jpg|hero]]` or `![hero](photo.jpg)`: Obsidian puts the text
-   after the pipe in the alt attribute, in both views. A hero image fills the
-   pane from edge to edge, into the file margins, in any presentation, and is
-   not limited in height. Never applied automatically. Only alone in its
-   paragraph and with readable line length on. */
+   after the pipe in the alt attribute, in both views. A hero image may use
+   the pane from edge to edge, into the file margins, in any presentation,
+   and is not limited in height. It is never enlarged past its natural width:
+   on a pane wider than the photograph it keeps its own size, centred on the
+   pane (an image without a natural size, an SVG, fills the width). Never
+   applied automatically. Only alone in its paragraph and with readable line
+   length on. */
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > .image-embed[alt="hero"]:only-child):not(:has(> p > :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
   --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
 }
@@ -1422,14 +1545,12 @@ body,
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child,
 :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type {
   --composure-image-shift: 50%;
-  width: var(--composure-breakout);
-  max-width: none;
+  width: max-content;
+  max-width: var(--composure-breakout);
 }
 
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child > img,
-:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type .image-wrapper,
 :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type img {
-  width: 100%;
   max-height: none;
 }
 
@@ -1718,7 +1839,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  */
 
 :where(.workspace-leaf-content[data-type="markdown"]) {
-  container-type: inline-size;
+  container: composure-leaf / inline-size;
 }
 
 /* ---- Large titles ------------------------------------------------------ */
@@ -1745,4 +1866,498 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   --composure-margin-x: clamp(16px, 6cqi, 32px);
   --file-margins-x: var(--composure-margin-x);
   --file-margins: var(--file-margins-y) var(--file-margins-x);
+}
+
+/* ---- 90-print.css ---- */
+/*
+ * Print and PDF export. Obsidian's "Export to PDF" renders the note into a
+ * hidden window and prints it there (DOM notes, "Print and PDF export"):
+ *
+ *   body.theme-light > div.print
+ *     > div.markdown-preview-view.markdown-rendered.<cssclasses>
+ *       > [h1 (the file name, when "Include file name as title" is on)]
+ *       > div.mod-frontmatter (hidden)
+ *       > div > h1 | p | pre | table | blockquote | div.callout | …
+ *       > hr
+ *
+ * Obsidian forces the light mode (it swaps theme-dark for theme-light on the
+ * export window's body), so the light palette applies whatever mode the app
+ * is in. The note's cssclasses are on the wrapper, so each presentation
+ * prints with its own rhythm and heading treatments. There is no
+ * .markdown-preview-sizer, no .el-* wrappers and no readable-line-width
+ * class: the page width is the measure, and the Portfolio canvas, wide
+ * tables and hero images (which key on those) print at the page width.
+ *
+ * Here: white paper with the palette's ink, the light fills kept as quiet
+ * shading, nothing scrolled or clipped (code and table cells wrap, overflow
+ * is visible), headings kept with what follows, small blocks kept whole,
+ * interactive leftovers hidden. Page size, margins and scale stay with
+ * Obsidian's export options; no @page rules.
+ */
+
+@media print {
+  /* ---- Paper and ink --------------------------------------------------- */
+
+  /* White paper: a tinted page wastes ink and looks grey on paper. The
+     shaded fills (H2 band, quotes, code, table headers, callouts) stay,
+     because they carry structure, and are pale enough to print well.
+     Tokens declared on the note wrapper (callout surfaces, checkbox marks)
+     resolve against this paper. */
+  .print {
+    --composure-paper: #FFFFFF;
+    --background-primary: #FFFFFF;
+    background-color: #FFFFFF;
+  }
+
+  /* Obsidian prints text in black (color: initial); Composure prints in its
+     ink, as headings already are, so body text and headings match. */
+  .print .markdown-preview-view {
+    color: var(--composure-ink);
+    overflow: visible;
+  }
+
+  /* ---- Headings ---------------------------------------------------------- */
+
+  /* Obsidian gives a heading its section gap through the .el-* wrappers,
+     which the export does not have; restore it after any content block,
+     as on screen (not after another heading, the title or front matter). */
+  .print .markdown-preview-view > div:not(.mod-frontmatter):not(:has(> :is(h1, h2, h3, h4, h5, h6))) + div > :is(h1, h2, h3, h4, h5, h6),
+  .print .markdown-preview-view > hr + div > :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: var(--heading-spacing);
+  }
+
+  /* Keep a heading with the text after it, and whole. Each block is in its
+     own div, so the div carries the request too. */
+  .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+  .print .markdown-preview-view > div:has(> :is(h1, h2, h3, h4, h5, h6)) {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  /* The file name, printed as a title when "Include file name as title" is
+     on, is set like the inline title: H1 type without the rule (or any H1
+     band or border chosen in Style Settings), so a note that starts with
+     its own H1 does not show two ruled titles. */
+  .print .markdown-preview-view > h1:first-child {
+    border-bottom: none;
+    border-inline-start: none;
+    padding: 0;
+    background-color: transparent;
+    font-size: var(--inline-title-size);
+  }
+
+  /* ---- Text -------------------------------------------------------------- */
+
+  .print .markdown-rendered :is(p, li) {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* The export has no .list-bullet spans: bullets are the browser's own
+     markers (disc at every level, in the muted ink), so the screen's
+     --list-bullet-radius cannot reach them. Technical prints square markers
+     like its square bullets on screen; Editorial and Portfolio leave the
+     token invalid, so items inherit the list's round marker. Task items keep
+     Obsidian's none. */
+  .print .markdown-preview-view ul > li:not(.task-list-item) {
+    list-style-type: var(--composure-print-bullet);
+  }
+
+  /* ---- Blocks: kept whole when they fit, never clipped -------------------- */
+
+  /* Pictures, figures, table rows, formulas and diagrams are kept whole.
+     Code, quotes and callouts may break between lines: Chromium moves a
+     block that must not break to the next page even when it is longer than
+     a page, which left most of a page empty before a long code block or
+     callout. Orphans and widows keep at least two lines together. */
+  .print .markdown-rendered :is(figure, tr, .image-embed, img, .math-block, mjx-container[display="true"], .mermaid) {
+    break-inside: avoid;
+  }
+
+  .print .markdown-rendered :is(pre, blockquote, .callout) {
+    orphans: 2;
+    widows: 2;
+  }
+
+  /* A callout's title stays with its first lines. */
+  .print .markdown-rendered .callout-title {
+    break-after: avoid;
+  }
+
+  /* Scrolling and clipping containers print everything: Chromium prints a
+     scroll container as one unbreakable piece and cuts what overflows it. */
+  .print .markdown-rendered :is(.callout, .callout-content, pre, .table-wrapper, .markdown-embed-content),
+  .print .markdown-preview-view > div:has(> table) {
+    overflow: visible;
+  }
+
+  /* Code wraps instead of scrolling; long tokens break where they must. */
+  .print .markdown-rendered pre,
+  .print .markdown-rendered pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tables fit the page: cells wrap instead of overflowing or being cut off
+     with an ellipsis. Links and code in cells (URLs, paths) may break
+     anywhere, so they never force the table wider than the page; ordinary
+     words break only when a word alone is wider than its column (breaking
+     every word anywhere let the table squeeze columns mid-word). A table
+     of six or more columns rarely fits by wrapping words alone, so it
+     takes the page width in equal columns and its cells may break
+     anywhere. The header row repeats on every page. */
+  .print .markdown-rendered table {
+    max-width: 100%;
+  }
+
+  .print .markdown-rendered table:has(tr > :nth-child(6)) {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .print .markdown-rendered table:has(tr > :nth-child(6)) :is(th, td) {
+    overflow-wrap: anywhere;
+  }
+
+  .print .markdown-rendered :is(th, td) {
+    overflow: visible;
+    overflow-wrap: break-word;
+    text-overflow: clip;
+  }
+
+  .print .markdown-rendered :is(th, td) :is(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  .print .markdown-rendered thead {
+    display: table-header-group;
+  }
+
+  /* Images are never taller than a page, so none is cut at its foot. */
+  .print .markdown-rendered img {
+    max-height: 95vh;
+    object-fit: contain;
+  }
+
+  /* ---- Interactive leftovers --------------------------------------------- */
+
+  /* Copy buttons, fold arrows, the embed's open-link button (Obsidian
+     hides that one too) and audio players mean nothing on paper. Folded
+     callouts print open (Obsidian's rule). */
+  .print .markdown-rendered :is(.copy-code-button, .callout-fold, .heading-collapse-indicator, .collapse-indicator, .markdown-embed-link, .metadata-add-button, .media-embed audio) {
+    display: none !important;
+  }
+
+  /* No room needs keeping for the open-link button. */
+  .print .markdown-preview-view {
+    --embed-padding: 0 0 0 var(--size-4-5);
+  }
+}
+
+/* ---- 95-style-settings.css ---- */
+/*
+ * Optional settings for the Style Settings plugin. Composure never needs the
+ * plugin: without it, or with it installed and nothing changed, notes look
+ * exactly as they do without it. The block below is read by the plugin from
+ * theme.css; its ids are a public interface (README, "Settings"): renaming
+ * one loses the users' saved choice.
+ *
+ * How the plugin applies a choice: a class-select or class-toggle adds a
+ * class to body; a variable-* setting writes a custom property on body,
+ * only once it has been changed. The CSS that acts on them sits with the
+ * feature it changes:
+ * - Default presentation: body.composure-default-* in 35-presets.css. Only
+ *   inherited values; a note with a recognised class keeps its own.
+ * - Font: body.composure-font-* in 10-fonts.css (Appearance still wins).
+ * - Line spacing and text width: --composure-user-line-spacing and
+ *   --composure-user-width-scale, used in 30-typography.css.
+ * - Link colour: --composure-user-link, used in 20-palette.css.
+ * - Heading treatments: the token sets below (vault-wide, every
+ *   presentation), drawn by 40-reading-view.css and 50-editor.css.
+ * - Monochrome callouts: body.composure-callouts-monochrome in
+ *   66-callouts.css.
+ */
+
+/* @settings
+
+name: Composure
+id: composure
+settings:
+  - id: composure-section-presentation
+    title: Presentation
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-default
+    title: Default presentation
+    description: For notes without a Composure class in cssclasses. A note with composure-technical, composure-editorial or composure-portfolio always keeps its own presentation.
+    type: class-select
+    allowEmpty: false
+    default: composure-default-editorial
+    options:
+      - label: Editorial
+        value: composure-default-editorial
+      - label: Technical
+        value: composure-default-technical
+      - label: Portfolio
+        value: composure-default-portfolio
+
+  - id: composure-section-text
+    title: Text
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-font
+    title: Font
+    description: The font of note text and headings. A text font chosen in Settings, Appearance takes precedence over this.
+    type: class-select
+    allowEmpty: false
+    default: composure-font-public-sans
+    options:
+      - label: Public Sans (built in)
+        value: composure-font-public-sans
+      - label: Inter
+        value: composure-font-inter
+      - label: System font
+        value: composure-font-system
+  - id: composure-body-size-info
+    title: Text size
+    description: Set the size of note text with Font size in Settings, Appearance. Headings, spacing and widths in every presentation follow it.
+    type: info-text
+  - id: composure-user-line-spacing
+    title: Line spacing
+    description: Added to each presentation's own line height (Technical 1.5, Editorial 1.65, Portfolio 1.7).
+    type: variable-select
+    default: '0'
+    options:
+      - label: Tighter (-0.1)
+        value: '-0.1'
+      - label: Presentation default
+        value: '0'
+      - label: Looser (+0.1)
+        value: '0.1'
+      - label: Loosest (+0.2)
+        value: '0.2'
+  - id: composure-user-width-scale
+    title: Text width
+    description: Scales each presentation's own text width (Technical 850px, Editorial and Portfolio about 760px). Applies while Readable line length is on.
+    type: variable-select
+    default: '1'
+    options:
+      - label: Narrower (90%)
+        value: '0.9'
+      - label: Presentation default
+        value: '1'
+      - label: Wider (115%)
+        value: '1.15'
+      - label: Widest (130%)
+        value: '1.3'
+  - id: composure-user-link
+    title: Link colour
+    description: Links in notes. Keep at least 4.5:1 contrast with the page. The accent colour in Settings, Appearance still colours the interface.
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#0068C0'
+    default-dark: '#82B6E8'
+
+  - id: composure-section-headings
+    title: Headings
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-headings-info
+    title: Heading treatments
+    description: Each choice applies to every presentation. Presentation default keeps the look of the note's presentation.
+    type: info-text
+  - id: composure-h1-treatment
+    title: Heading 1
+    type: class-select
+    allowEmpty: false
+    default: composure-h1-preset
+    options:
+      - label: Presentation default
+        value: composure-h1-preset
+      - label: Plain
+        value: composure-h1-plain
+      - label: Rule below
+        value: composure-h1-bottom-rule
+      - label: Shaded band
+        value: composure-h1-band
+      - label: Left border
+        value: composure-h1-left-border
+  - id: composure-h2-treatment
+    title: Heading 2
+    type: class-select
+    allowEmpty: false
+    default: composure-h2-preset
+    options:
+      - label: Presentation default
+        value: composure-h2-preset
+      - label: Plain
+        value: composure-h2-plain
+      - label: Rule below
+        value: composure-h2-bottom-rule
+      - label: Shaded band
+        value: composure-h2-band
+      - label: Left border
+        value: composure-h2-left-border
+  - id: composure-h3-treatment
+    title: Heading 3
+    type: class-select
+    allowEmpty: false
+    default: composure-h3-preset
+    options:
+      - label: Presentation default
+        value: composure-h3-preset
+      - label: Plain
+        value: composure-h3-plain
+      - label: Rule below
+        value: composure-h3-bottom-rule
+      - label: Shaded band
+        value: composure-h3-band
+      - label: Left border
+        value: composure-h3-left-border
+
+  - id: composure-section-callouts
+    title: Callouts
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-callouts-monochrome
+    title: Monochrome callouts
+    description: Every callout type in the muted ink. Types still differ by icon and title.
+    type: class-toggle
+    default: false
+
+*/
+
+/* ---- Heading treatments ------------------------------------------------ */
+
+/* A treatment replaces the heading tokens of every presentation for its
+   level, on every note wrapper (0,1,1 beats the presets' zero-specificity
+   wrapper rules). Each sets the complete set, so nothing of the preset's
+   own treatment is left over. */
+
+body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-fill: transparent;
+  --composure-h1-pad-block: 0em;
+  --composure-h1-pad-inline: 0em;
+  --composure-h1-edge-width: 0px;
+  --composure-h1-edge-style: none;
+}
+
+body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-rule-gap: 0.28em;
+  --composure-h1-fill: transparent;
+  --composure-h1-pad-block: 0em;
+  --composure-h1-pad-inline: 0em;
+  --composure-h1-edge-width: 0px;
+  --composure-h1-edge-style: none;
+}
+
+body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-fill: var(--composure-section-fill);
+  --composure-h1-pad-block: 0.22em;
+  --composure-h1-pad-inline: 0.4em;
+  --composure-h1-edge-width: 0px;
+  --composure-h1-edge-style: none;
+}
+
+body.composure-h1-left-border :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-fill: transparent;
+  --composure-h1-pad-block: 0em;
+  --composure-h1-pad-inline: 0.45em;
+  --composure-h1-edge-width: 5px;
+  --composure-h1-edge-style: solid;
+  --composure-h1-edge-color: var(--composure-ink);
+}
+
+body.composure-h2-plain :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h2-edge-width: 0px;
+  --composure-h2-edge-style: none;
+}
+
+body.composure-h2-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: 1px solid var(--composure-rule-strong);
+  --composure-h2-rule-gap: 0.25em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h2-edge-width: 0px;
+  --composure-h2-edge-style: none;
+}
+
+body.composure-h2-band :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: var(--composure-section-fill);
+  --composure-h2-pad-block: 0.22em;
+  --composure-h2-pad-inline: 0.4em;
+  --composure-h2-edge-width: 0px;
+  --composure-h2-edge-style: none;
+}
+
+body.composure-h2-left-border :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0.45em;
+  --composure-h2-edge-width: 4px;
+  --composure-h2-edge-style: solid;
+  --composure-h2-edge-color: var(--composure-ink);
+}
+
+body.composure-h3-plain :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+  --composure-h3-fill: transparent;
+  --composure-h3-pad-block: 0em;
+  --composure-h3-pad-inline: 0em;
+  --composure-h3-edge-width: 0px;
+  --composure-h3-edge-style: none;
+}
+
+body.composure-h3-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: 1px solid var(--composure-rule);
+  --composure-h3-rule-gap: 0.3em;
+  --composure-h3-fill: transparent;
+  --composure-h3-pad-block: 0em;
+  --composure-h3-pad-inline: 0em;
+  --composure-h3-edge-width: 0px;
+  --composure-h3-edge-style: none;
+}
+
+body.composure-h3-band :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+  --composure-h3-fill: var(--composure-section-fill);
+  --composure-h3-pad-block: 0.22em;
+  --composure-h3-pad-inline: 0.4em;
+  --composure-h3-edge-width: 0px;
+  --composure-h3-edge-style: none;
+}
+
+body.composure-h3-left-border :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+  --composure-h3-fill: transparent;
+  --composure-h3-pad-block: 0em;
+  --composure-h3-pad-inline: 0.45em;
+  --composure-h3-edge-width: 3px;
+  --composure-h3-edge-style: solid;
+  --composure-h3-edge-color: var(--composure-ink);
 }

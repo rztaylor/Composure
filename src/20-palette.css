@@ -105,11 +105,15 @@
   --text-faint: var(--composure-faint);
   --heading-formatting: var(--composure-faint);
 
-  --link-color: var(--composure-link);
-  --link-color-hover: var(--composure-link-hover);
-  --link-external-color: var(--composure-link);
-  --link-external-color-hover: var(--composure-link-hover);
-  --link-unresolved-color: var(--composure-link);
+  /* Links in notes. An optional link colour from Style Settings
+     (--composure-user-link, light and dark) replaces the palette's; it then
+     keeps its colour on hover, where the underline still thickens. The
+     focus colour stays the palette's (80-chrome.css). */
+  --link-color: var(--composure-user-link, var(--composure-link));
+  --link-color-hover: var(--composure-user-link, var(--composure-link-hover));
+  --link-external-color: var(--composure-user-link, var(--composure-link));
+  --link-external-color-hover: var(--composure-user-link, var(--composure-link-hover));
+  --link-unresolved-color: var(--composure-user-link, var(--composure-link));
   /* Native unresolved links fade to 0.7 opacity, which fails AA; keep full
      strength and mark them with a dotted underline instead. */
   --link-unresolved-opacity: 1;
