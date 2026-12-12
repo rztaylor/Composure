@@ -146,6 +146,39 @@ Observed with the `Fixtures/Elements*.md` notes.
 
 Custom properties are substituted unresolved, so `--file-line-width: min(78ch, 800px)` resolved `ch` again on every `.cm-line` in that line's own font: code lines (14px monospace) were limited to 657px while prose lines were 764px. Composure registers `--composure-measure` as a `<length>` (`@property`), so the measure computes to pixels once at the note wrapper; code and prose lines now both measure 764px.
 
+## Callouts, properties, embeds, rich content (COM-5)
+
+Observed with `Fixtures/Callouts and embeds*.md`, `Fixtures/Properties.md` and `Fixtures/Embed source.md`.
+
+### Callouts
+
+- Reading View: `div.el-div > div.callout[data-callout][data-callout-fold] > div.callout-title (div.callout-icon > svg, div.callout-title-inner, [div.callout-fold]) + div.callout-content`. Collapsible callouts get `.is-collapsible`, folded ones `.is-collapsed` (content `display: none`).
+- Live Preview: `div.cm-embed-block.cm-callout > div.markdown-rendered > div.callout`, a direct child of `.cm-content`, plus `div.embed-actions > div.edit-block-button`. The same `div.callout` markup, so `.markdown-rendered .callout` covers both views. With the caret inside, the widget becomes `.cm-line.HyperMD-quote.HyperMD-quote-N`, most lines also `.HyperMD-callout`; no line carries the callout type.
+- Colours in 1.15.1 are hex variables (`--callout-default`, `--callout-info`, `--callout-todo`, `--callout-important`, `--callout-warning`, `--callout-summary`, `--callout-tip`, `--callout-success`, `--callout-question`, `--callout-fail`, `--callout-error`, `--callout-bug`, `--callout-example`, `--callout-quote`), not RGB triplets. `.callout[data-callout=…]` sets `--callout-color` from them; the background is `color-mix(in oklch, var(--callout-color) 10%, transparent)` with `mix-blend-mode: var(--callout-blend-mode)`, the border `color-mix(… var(--callout-border-opacity) …)`.
+- Other variables: `--callout-border-width`, `--callout-border-opacity`, `--callout-padding`, `--callout-radius`, `--callout-blend-mode`, `--callout-title-color` (inherit, so the title takes `--callout-color`), `--callout-title-padding`, `--callout-title-size`, `--callout-title-weight`, `--callout-content-padding`, `--callout-content-background`. No `--callout-icon-size`.
+- Live Preview sets `.markdown-source-view.mod-cm6 .callout { margin: 0 }`; nested callouts get `margin: 1em 0` there and `margin-top: 20px` in Reading View.
+- Reading View gives a heading its section gap only after `.el-p`, `.el-pre`, `.el-table`, `.el-ul`, `.el-ol` and `.el-blockquote`; callouts, block math and raw HTML `div`s are all `.el-div`, `details` is `.el-details`, Mermaid is `.el-pre > div.mermaid`.
+
+### Properties
+
+- `div.metadata-container[data-property-count] > div.metadata-properties-heading (div.collapse-indicator + div.metadata-properties-title) + div.metadata-content > div.metadata-properties > div.metadata-property[data-property-key] (div.metadata-property-key > span.metadata-property-icon + input.metadata-property-key-input) + div.metadata-property-value[data-property-type]`, then `div.metadata-add-button`. Same markup in both views (inside `.mod-header` in Reading View, `.cm-sizer` in the editor).
+- List and tag values are `div.multi-select-container > div.multi-select-pill`; tag pills read `--tag-*` through `--pill-*` (`.metadata-property-value[data-property-type="tags"] .multi-select-pill`).
+- `.markdown-preview-view .metadata-container` / `.markdown-source-view …` are translated `-4px` (`var(--size-4-1)`) towards the start, to line up the icons with the text.
+- Variables: `--metadata-*` (background, padding, border, divider, gap, label font, size, colour and width, input font, size, colour, height and padding, property radius, hover and focus shadows) and `--pill-*`. Properties inside an embed are hidden by Obsidian (`.inline-embed … .metadata-container { display: none }`).
+
+### Embeds
+
+- `--embed-border-start`, `--embed-border-end`, `--embed-border-top`, `--embed-border-bottom`, `--embed-padding`, `--embed-background`, `--embed-max-height` (4000px) apply to note embeds. Default start border: 2px in the accent colour.
+- `.markdown-embed-link` (open-link button) is absolutely positioned top end (4px) over the content; without end padding, the last word of a block embed runs under it.
+
+### Rich content
+
+- Mermaid in 1.15.1 renders through `div.mermaid` with its own `--pele-*` variables, fed from documented-looking `--mermaid-*` variables (`--mermaid-background`, `-text-color`, `-muted-color`, `-line-color`, `-surface`, `-surface-alt`, `-border-color`, `-accent`, `-radius`, `--mermaid-color-1…8`). Edge labels are filled with `--mermaid-background`.
+- Math: `mjx-container` inside `div.math` (block) or inline; Live Preview `.math-block`. Inherits the text colour.
+- Raw HTML in Live Preview is rendered outside `.markdown-rendered`, so `mark` there takes the browser default unless a rule targets the editor.
+- Search: Reading View draws `.search-highlight > div` boxes (2px `--text-normal` at 0.3 opacity; the active one 3px `--text-accent`). Live Preview marks only the active match, `span.obsidian-search-match-highlight` (3px `--text-accent` box shadow).
+- Backlinks in document: command `backlink:toggle-backlinks-in-document` (a toggle of the Backlinks core plugin); footer `div.embedded-backlinks` after the content in both views.
+
 ## CSS variables checked
 
 Computed in the app (default theme, dark mode) before Composure overrode them, and checked against https://docs.obsidian.md/Reference/CSS+variables:
