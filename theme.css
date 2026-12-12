@@ -69,6 +69,12 @@ body {
   --composure-link-hover: #004F94;
   --composure-code-ink: #C7254E;
   --composure-chrome: #EDF0F2;
+  /* Interface states (80-chrome.css): keyboard focus rings and the outline
+     of form controls, at least 3:1 on every chrome and note surface. */
+  --composure-focus: #0068C0;
+  --composure-control-border: #6E7F8C;
+  /* Text selection: the accent at this strength over the paper. */
+  --composure-selection-tint: 20%;
 
   /* Syntax colours: restrained, AA on the code surface (the quote fill). */
   --composure-syntax-keyword: #8B3A8F;
@@ -108,6 +114,9 @@ body {
   --composure-link-hover: #A9CDF0;
   --composure-code-ink: #E8A1B2;
   --composure-chrome: #1B2024;
+  --composure-focus: #82B6E8;
+  --composure-control-border: #7A8D9C;
+  --composure-selection-tint: 25%;
 
   --composure-syntax-keyword: #D9A7E0;
   --composure-syntax-string: #A9CF8C;
@@ -1456,4 +1465,219 @@ body,
   max-width: none;
   position: relative;
   inset-inline-start: calc((100% - var(--composure-breakout)) / 2);
+}
+
+/* ---- 80-chrome.css ---- */
+/*
+ * App chrome. Understated, compact and native: sidebars, tabs, view header,
+ * ribbon, status bar, menus, tooltips, the command palette and quick
+ * switcher, modals and Settings keep Obsidian's layout and behaviour and
+ * only take the palette, small square-ish corners and quiet shadows.
+ * Almost everything here is an assignment to Obsidian's own variables
+ * (checked in 1.15.1; see docs/dev/guides/Obsidian-DOM-notes.md, "App
+ * chrome"). Plugin interfaces are not restyled.
+ *
+ * Specificity: Obsidian sets many chrome variables on `.mod-macos`,
+ * `.is-mobile` and similar body classes (0,1,0). These rules use
+ * `body:is(.theme-light, .theme-dark)` (0,1,1) so they apply on every
+ * platform; nothing here changes sizes, so native touch targets stay.
+ *
+ * Colour: the accent stays the user's. Obsidian's accent setting is applied
+ * inline on body and still tints selected items, toggles, sliders, primary
+ * buttons, checkboxes and the text selection. Focus rings use a fixed,
+ * tested colour (--composure-focus) so they reach 3:1 whatever the accent.
+ */
+
+/* ---- Neutrals: a blue-grey ramp in place of Obsidian's greys ------------ */
+
+/* Obsidian derives its neutral chrome (form fields, hover borders, slider
+   tracks, graph lines, canvas dots, secondary surfaces) from
+   --color-base-00 to -100. Points of the ramp are palette colours where one
+   exists, so chrome and notes share one family. */
+.theme-light {
+  --color-base-00: #FFFFFF;
+  --color-base-05: #FAFBFB;
+  --color-base-10: #F5F6F7;  /* paper */
+  --color-base-20: #EDF0F2;  /* chrome, quote fill */
+  --color-base-25: #E4E9ED;  /* section fill */
+  --color-base-30: #DAE0E5;
+  --color-base-35: #CDD5DB;  /* rule */
+  --color-base-40: #B3BEC7;
+  --color-base-50: #94A2AE;
+  --color-base-60: #6B7B88;
+  --color-base-70: #526372;  /* muted */
+  --color-base-100: #293C4D; /* ink */
+}
+
+.theme-dark {
+  --color-base-00: #171B1F;
+  --color-base-05: #1B2024;  /* chrome */
+  --color-base-10: #1E2327;
+  --color-base-20: #20252A;  /* paper */
+  --color-base-25: #293138;  /* quote fill */
+  --color-base-30: #2E363E;
+  --color-base-35: #333D46;  /* section fill */
+  --color-base-40: #4E606E;  /* rule */
+  --color-base-50: #63737F;
+  --color-base-60: #8D9CA8;
+  --color-base-70: #AAB8C4;  /* muted */
+  --color-base-100: #DCE3EA; /* ink */
+}
+
+body:is(.theme-light, .theme-dark) {
+  /* ---- Geometry: small radii, ordinary (not squircle) corners ---------- */
+  --corner-shape: round;
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --radius-l: 4px;
+  --radius-xl: 6px;
+  --input-radius: var(--radius-m);
+  --input-corner-shape: round;
+  --button-corner-shape: round;
+  --clickable-icon-radius: var(--radius-m);
+  --nav-item-radius: var(--radius-s);
+  --nav-tag-radius: var(--radius-s);
+  --menu-radius: var(--radius-l);
+  --menu-corner-shape: round;
+  --modal-radius: var(--radius-xl);
+  --tooltip-radius: var(--radius-s);
+  --tooltip-corner-shape: round;
+  --setting-items-radius: var(--radius-l);
+  --vault-profile-radius: var(--radius-m);
+  --search-input-radius: var(--radius-m);
+  --search-input-corner-shape: round;
+  --tab-radius: var(--radius-m);
+  --tab-radius-active: var(--radius-l) var(--radius-l) 0 0;
+  --tab-curve: 4px;
+  --tab-corner-shape: round;
+  --tab-switcher-preview-radius: var(--radius-xl);
+  --tab-switcher-preview-corner-shape: round;
+  --status-bar-radius: var(--radius-l) 0 0 0;
+  --swatch-radius: var(--radius-s);
+  /* Toggles and slider thumbs keep their familiar rounded shapes. */
+
+  /* ---- Surfaces and lines -------------------------------------------- */
+  --titlebar-background: var(--composure-chrome);
+  --titlebar-background-focused: var(--composure-chrome);
+  --titlebar-border-color: var(--composure-rule);
+  --tab-container-background: var(--composure-chrome);
+  --tab-background-active: var(--composure-paper);
+  --tab-outline-color: var(--composure-rule);
+  --tab-divider-color: var(--composure-rule);
+  --sidebar-tab-container-background: var(--composure-chrome);
+  --mobile-sidebar-background: var(--composure-chrome);
+  --ribbon-background: var(--composure-chrome);
+  --ribbon-background-collapsed: var(--composure-paper);
+  --status-bar-background: var(--composure-chrome);
+  --status-bar-border-color: var(--composure-rule);
+  --status-bar-text-color: var(--composure-muted);
+  --divider-color: var(--composure-rule);
+  --divider-color-hover: var(--composure-focus);
+  --menu-background: var(--composure-paper);
+  --menu-border-color: var(--composure-rule);
+  --modal-background: var(--composure-paper);
+  --modal-border-color: var(--composure-rule);
+  --modal-sidebar-background: var(--composure-chrome);
+  --settings-background: var(--composure-paper);
+  --setting-items-background: var(--composure-quote-fill);
+  --setting-items-border-color: var(--composure-rule);
+  --setting-items-divider-color: var(--composure-rule);
+  --prompt-background: var(--composure-paper);
+  --prompt-border-color: var(--composure-rule);
+  --suggestion-background: var(--composure-paper);
+  --search-result-background: var(--composure-paper);
+
+  /* Hover and pressed states tinted with the ink rather than pure black or
+     white, so they belong to the palette. */
+  --background-modifier-hover: color-mix(in srgb, var(--composure-ink) 7%, transparent);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: color-mix(in srgb, var(--composure-ink) 10%, transparent);
+  --tab-inner-background-hover: var(--background-modifier-hover);
+  --nav-item-color: var(--composure-muted);
+  --nav-item-color-hover: var(--composure-ink);
+  --nav-item-color-active: var(--composure-ink);
+  --nav-item-color-selected: var(--composure-ink);
+  --nav-heading-color: var(--composure-ink);
+  --icon-color: var(--composure-muted);
+  --icon-color-hover: var(--composure-ink);
+  --icon-color-focused: var(--composure-ink);
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--composure-muted) 40%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--composure-muted) 65%, transparent);
+
+  /* ---- Shadows: hairlines and one soft shadow for floating layers ------ */
+  --shadow-s: 0 1px 2px color-mix(in srgb, var(--composure-ink) 10%, transparent),
+    0 4px 12px color-mix(in srgb, var(--composure-ink) 8%, transparent);
+  --shadow-l: 0 2px 6px color-mix(in srgb, var(--composure-ink) 10%, transparent),
+    0 12px 32px color-mix(in srgb, var(--composure-ink) 12%, transparent);
+  --menu-shadow: var(--shadow-s);
+  --tooltip-shadow: none;
+  --modal-shadow: var(--shadow-l);
+  --tab-stacked-shadow: -4px 0 8px 0 color-mix(in srgb, var(--composure-ink) 6%, transparent);
+  --slider-thumb-shadow: 0 0 0 1px var(--composure-control-border);
+  --slider-thumb-shadow-hover: 0 0 0 1px var(--composure-control-border);
+  --slider-thumb-shadow-active: 0 0 0 1px var(--composure-control-border);
+  --slider-thumb-shadow-focus: 0 0 0 1px var(--composure-control-border), 0 0 0 3px var(--composure-focus);
+
+  /* ---- Controls: outlines that read as controls (3:1) ---------------- */
+  /* Buttons and dropdowns are outlined; on macOS Obsidian removes their
+     shadow and fills them with the border colour, which leaves a button
+     barely distinguishable from a settings row. */
+  --interactive-normal: var(--composure-paper);
+  --interactive-hover: var(--composure-section-fill);
+  --input-shadow: inset 0 0 0 1px var(--composure-control-border);
+  --input-shadow-hover: inset 0 0 0 1px var(--composure-ink);
+  --dropdown-background: var(--composure-paper);
+  --dropdown-background-hover: var(--composure-section-fill);
+  /* Text inputs draw --background-modifier-border; the rule after this
+     block gives inputs outside notes the control border. Hover borders, the
+     toggle's off track (--background-modifier-border-hover) and slider
+     tracks use the control border too. */
+  --background-modifier-form-field: var(--color-base-00);
+  --background-modifier-form-field-hover: var(--color-base-00);
+  --background-modifier-border-hover: var(--composure-control-border);
+  --slider-track-background: var(--composure-control-border);
+  --slider-thumb-border-color: var(--composure-control-border);
+
+  /* ---- Focus, selection, caret -------------------------------------- */
+  /* Obsidian draws nearly every focus ring in --background-modifier-border-
+     focus (a light grey, under 2:1 in the default themes). */
+  --background-modifier-border-focus: var(--composure-focus);
+  --focus-ring-color: var(--composure-focus);
+  --focus-ring-outline: 2px solid var(--composure-focus);
+  --text-selection: color-mix(in srgb, var(--interactive-accent) var(--composure-selection-tint), transparent);
+  --caret-color: var(--composure-ink);
+
+  /* ---- Tooltips: a small ink label ----------------------------------- */
+  --tooltip-background: var(--composure-ink);
+  --tooltip-color: var(--composure-paper);
+}
+
+/* Text inputs, search fields and text areas in the interface (Settings,
+   modals, sidebars) are outlined with the control border. Obsidian's own
+   rule draws --background-modifier-border, which is a decorative rule
+   colour (1.4:1). Inputs that are part of a note (properties, table cells)
+   and the command palette's borderless prompt keep their own look; focus
+   and active states keep Obsidian's (now the focus colour). */
+body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"], [type="date"], [type="datetime-local"])):where(:not(:focus, :active, .metadata-input-text, .prompt-input, .markdown-preview-view *, .markdown-source-view *)) {
+  border-color: var(--composure-control-border);
+}
+
+/* Keyboard focus that Obsidian 1.15.1 reaches but does not draw: the
+   "Properties" heading (Tab stop, toggles the block) and the Reading View
+   itself (a Tab stop for scrolling with the keyboard). Mouse clicks do not
+   match :focus-visible, so these appear only for keyboard users. */
+.metadata-properties-heading:focus-visible {
+  outline: 2px solid var(--composure-focus);
+  outline-offset: 2px;
+}
+
+.markdown-reading-view > .markdown-preview-view:focus-visible {
+  outline: 2px solid var(--composure-focus);
+  outline-offset: -2px;
+}
+
+/* A toggle that is on is filled with the accent, which is close to the
+   focus colour: a ring drawn against its edge would disappear. */
+.checkbox-container:focus-visible {
+  outline-offset: 2px;
 }

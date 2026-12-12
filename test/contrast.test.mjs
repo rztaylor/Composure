@@ -138,3 +138,70 @@ test('callout surfaces are the hue mixed into the paper at the tested tint', () 
 test('code blocks sit on the surface the syntax colours are checked against', () => {
   assert.match(codeSource, new RegExp(`--code-background:\\s*var\\(--composure-${CODE_SURFACE}\\)`));
 });
+
+// Interface states (80-chrome.css). Non-text indicators need 3:1 against
+// every surface they sit on (WCAG 1.4.11): keyboard focus rings and the
+// outline of form controls, on the paper, the chrome (sidebars, tab bar,
+// status bar), the quote fill (settings rows, code) and the section fill
+// (hover and pressed states). The selected-text highlight must keep text
+// legible: the ink reaches 4.5:1 on it, muted ink and links at least 3:1
+// (selection is a passing state; a stronger tint would fade the selection
+// itself, a weaker one makes it hard to see in light mode).
+const NON_TEXT = 3;
+const chromeSource = readFileSync(join(root, 'src', '80-chrome.css'), 'utf8');
+const UI_SURFACES = ['paper', 'chrome', 'quote-fill', 'section-fill'];
+
+function readBase(css, mode, step) {
+  const block = css.match(new RegExp(`\\.theme-${mode}\\s*\\{([^}]*)\\}`));
+  const m = block && block[1].match(new RegExp(`--color-base-${step}:\\s*(#[0-9a-fA-F]{6})`));
+  if (!m) throw new Error(`No --color-base-${step} in .theme-${mode} of 80-chrome.css`);
+  return m[1];
+}
+
+function readAccent(css, mode) {
+  const block = css.match(new RegExp(`\\.theme-${mode}\\s*\\{([^}]*)\\}`))[1];
+  const get = (n) => Number(block.match(new RegExp(`--accent-${n}:\\s*([\\d.]+)%?\\s*;`))[1]);
+  const [h, s, l] = [get('h'), get('s') / 100, get('l') / 100];
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return '#' + [0, 8, 4].map((n) => Math.round(f(n) * 255).toString(16).padStart(2, '0')).join('');
+}
+
+test('chrome maps focus rings, control outlines and selection onto the tested tokens', () => {
+  assert.match(chromeSource, /--background-modifier-border-focus:\s*var\(--composure-focus\)/);
+  assert.match(chromeSource, /--input-shadow:\s*inset 0 0 0 1px var\(--composure-control-border\)/);
+  assert.match(chromeSource, /--background-modifier-border-hover:\s*var\(--composure-control-border\)/);
+  assert.match(chromeSource, /--text-selection:\s*color-mix\(in srgb, var\(--interactive-accent\) var\(--composure-selection-tint\), transparent\)/);
+  assert.match(chromeSource, /--background-modifier-form-field:\s*var\(--color-base-00\)/);
+});
+
+for (const mode of ['light', 'dark']) {
+  const palette = readPalette(source, mode);
+  const field = readBase(chromeSource, mode, '00');
+
+  for (const token of ['focus', 'control-border']) {
+    for (const surface of [...UI_SURFACES, 'form field']) {
+      test(`${mode}: ${token} on ${surface} reaches ${NON_TEXT}:1`, () => {
+        assert.ok(palette[token], `--composure-${token} missing from .theme-${mode}`);
+        const bg = surface === 'form field' ? field : palette[surface];
+        const ratio = contrast(palette[token], bg);
+        assert.ok(ratio >= NON_TEXT, `${token} ${palette[token]} on ${surface} ${bg} is ${ratio.toFixed(2)}:1`);
+      });
+    }
+  }
+
+  // The default accent; a user's own accent replaces it at run time.
+  const selectionTint = Number(source.match(new RegExp(`\\.theme-${mode}\\s*\\{[^}]*--composure-selection-tint:\\s*(\\d+)%`))[1]) / 100;
+  const selection = mix(readAccent(source, mode), palette.paper, selectionTint);
+  for (const [text, min] of [['ink', AA], ['muted', NON_TEXT], ['link', NON_TEXT]]) {
+    test(`${mode}: ${text} on the default text selection reaches ${min}:1`, () => {
+      const ratio = contrast(palette[text], selection);
+      assert.ok(ratio >= min, `${text} ${palette[text]} on selection ${selection} is ${ratio.toFixed(2)}:1`);
+    });
+  }
+
+  test(`${mode}: tooltip text (paper on ink) reaches ${AA}:1`, () => {
+    assert.ok(contrast(palette.paper, palette.ink) >= AA);
+  });
+}

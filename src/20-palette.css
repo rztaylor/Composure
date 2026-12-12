@@ -19,6 +19,12 @@
   --composure-link-hover: #004F94;
   --composure-code-ink: #C7254E;
   --composure-chrome: #EDF0F2;
+  /* Interface states (80-chrome.css): keyboard focus rings and the outline
+     of form controls, at least 3:1 on every chrome and note surface. */
+  --composure-focus: #0068C0;
+  --composure-control-border: #6E7F8C;
+  /* Text selection: the accent at this strength over the paper. */
+  --composure-selection-tint: 20%;
 
   /* Syntax colours: restrained, AA on the code surface (the quote fill). */
   --composure-syntax-keyword: #8B3A8F;
@@ -58,6 +64,9 @@
   --composure-link-hover: #A9CDF0;
   --composure-code-ink: #E8A1B2;
   --composure-chrome: #1B2024;
+  --composure-focus: #82B6E8;
+  --composure-control-border: #7A8D9C;
+  --composure-selection-tint: 25%;
 
   --composure-syntax-keyword: #D9A7E0;
   --composure-syntax-string: #A9CF8C;
