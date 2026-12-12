@@ -1,0 +1,23 @@
+<section id="premise">
+<p class="eyebrow">The premise</p>
+<h2>One theme, three presentations, chosen per note</h2>
+<div class="row">
+<div class="col">
+<p class="lead">A note picks its look with one class in Obsidian’s own <b>cssclasses</b> property. Nothing else is needed.</p>
+<p class="code">---
+cssclasses:
+  - composure-technical
+---</p>
+<p class="note">No class means Editorial (or the vault default from Style Settings). The class only changes how the note looks, never its content.</p>
+</div>
+<div class="col">
+<ul class="pts">
+<li><b>CSS only.</b> No JavaScript, network requests or data writes; one <b>theme.css</b> built from partials in <b>src/</b>.</li>
+<li><b>Native first.</b> Composure sets Obsidian’s own variables wherever one exists, so plugins and settings keep working.</li>
+<li><b>Conflicts are settled.</b> Several Composure classes: Portfolio wins over Technical, Technical over Editorial.</li>
+<li><b>Works alone.</b> Style Settings and the companion plugin are optional extras on top.</li>
+</ul>
+</div>
+</div>
+<aside>The persistence contract came from the spec: native cssclasses, three class names, Editorial when none. Unrelated classes are left alone and names are case-sensitive.</aside>
+</section>

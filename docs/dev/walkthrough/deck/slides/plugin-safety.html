@@ -1,0 +1,20 @@
+<section id="plugin-safety">
+<p class="eyebrow">Options · companion plugin safety</p>
+<h2>It never writes on its own, and never guesses</h2>
+<div class="row">
+<div class="col narrow">
+<ul class="pts">
+<li><b>Captures the note</b> when the menu opens: switching tabs before choosing still changes the right note. A rename is followed; a delete is refused.</li>
+<li><b>No-op means no write.</b> Obsidian rewrites a file even when nothing changes, so the plugin cancels the write instead.</li>
+<li><b>Refuses what it can’t read</b> (a number, a map, broken YAML) with a notice ending “The note was not changed.”</li>
+<li><b>Conflicts shown, repaired only when you choose.</b></li>
+<li>119 unit tests; nothing written at startup or on opening a note (82 notes’ file times unchanged).</li>
+</ul>
+</div>
+<div class="media stack">
+<div class="fig"><img src="../../../../media/walkthrough/pl-conflict.jpg" alt="Menu on a note with two Composure classes, showing a line saying Portfolio is in effect"><p class="cap">Conflict shown in the menu.</p></div>
+<div class="fig"><img src="../../../../media/walkthrough/pl-refusal.jpg" alt="A notice refusing to change a note whose cssclasses value is a number"><p class="cap">Refusal notice for an unsupported value.</p></div>
+</div>
+</div>
+<aside>The first write to a note lets Obsidian’s serializer tidy its YAML (comments dropped, quotes removed, flow lists become block lists). The plugin README discloses it.</aside>
+</section>

@@ -1,0 +1,244 @@
+/* Composure walk-through: the deck borrows the theme's own palette and type. */
+section {
+  padding: 128px;
+  background: #FCFCFB;
+  color: #293C4D;
+  font-family: 'Public Sans', Arial, sans-serif;
+}
+.eyebrow {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0068C0;
+  margin: 0 0 16px;
+}
+h2 {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: #293C4D;
+}
+h3 {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0;
+  color: #293C4D;
+}
+p {
+  font-size: 28px;
+  line-height: 1.4;
+  color: #526372;
+  margin: 0;
+}
+.lead { color: #293C4D; }
+.row {
+  display: flex;
+  gap: 64px;
+  margin-top: 40px;
+  height: 648px;
+}
+.col {
+  width: 600px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.col.narrow { width: 560px; }
+.col.narrow ul.pts li { font-size: 24px; line-height: 1.4; }
+.col.wide { width: 760px; }
+.media {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 32px;
+}
+.media.stack { flex-direction: column; gap: 24px; }
+.fig {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fig img {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center top;
+  filter: drop-shadow(0 4px 14px rgba(41, 60, 77, 0.22));
+}
+.fig .cap {
+  font-size: 24px;
+  line-height: 1.3;
+  color: #526372;
+  flex: none;
+}
+ul.pts {
+  margin: 0;
+  padding-left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+ul.pts li {
+  font-size: 28px;
+  line-height: 1.38;
+  color: #526372;
+}
+ul.pts.small li { font-size: 24px; line-height: 1.35; }
+ul.pts b { color: #293C4D; font-weight: 700; }
+.note {
+  font-size: 24px;
+  line-height: 1.35;
+  color: #526372;
+  border-left: 4px solid #CDD5DB;
+  padding: 8px 0 8px 20px;
+}
+.code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 26px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  background: #EDF0F2;
+  border-left: 4px solid #526372;
+  padding: 24px 28px;
+  color: #293C4D;
+}
+/* Tables drawn the way Composure draws them: shaded header, horizontal rules only. */
+.tbl { border-collapse: collapse; width: 100%; margin-top: 40px; }
+.tbl th {
+  font-size: 24px;
+  text-align: left;
+  font-weight: 700;
+  background: #E4E9ED;
+  color: #293C4D;
+  padding: 14px 18px;
+  border-bottom: 2px solid #8C9AA6;
+}
+.tbl td {
+  font-size: 24px;
+  line-height: 1.3;
+  color: #293C4D;
+  padding: 13px 18px;
+  border-bottom: 1px solid #CDD5DB;
+  vertical-align: top;
+}
+.tbl td.k { color: #526372; font-weight: 600; }
+.tbl.tight th { padding: 10px 16px; }
+.tbl.tight td { padding: 9px 16px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 48px;
+}
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+.card {
+  background: #EDF0F2;
+  border-top: 4px solid #293C4D;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card .num {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0068C0;
+}
+.card p { font-size: 24px; line-height: 1.35; }
+/* Section dividers: the theme's dark mode. */
+section.divider {
+  background: #20252A;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.divider .num {
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 1;
+  color: #82B6E8;
+  margin: 0;
+}
+.divider h2 { color: #DCE3EA; }
+.divider p { color: #AAB8C4; width: 1200px; font-size: 32px; }
+/* Cover */
+section.cover {
+  padding: 0;
+  background: #20252A;
+  display: flex;
+}
+.cover-text {
+  width: 760px;
+  flex: none;
+  padding: 128px 72px 128px 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 28px;
+}
+.cover h1 {
+  font-size: 120px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #DCE3EA;
+  margin: 0;
+}
+.cover .sub { font-size: 32px; line-height: 1.3; color: #DCE3EA; }
+.cover .meta { font-size: 24px; color: #AAB8C4; }
+.cover .eyebrow { color: #82B6E8; margin: 0; }
+.cover-img {
+  flex: 1;
+  min-width: 0;
+  height: 1080px;
+  width: 1160px;
+  object-fit: cover;
+  object-position: center top;
+}
+/* Big numbers */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 56px;
+}
+.stat { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid #293C4D; padding-top: 24px; }
+.stat .n { font-size: 120px; line-height: 1; font-weight: 800; color: #293C4D; }
+.stat .l { font-size: 24px; line-height: 1.35; color: #526372; }
+/* Colour chips */
+.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; }
+.sw { display: flex; gap: 18px; align-items: center; }
+.chip { width: 64px; height: 64px; flex: none; border: 1px solid #CDD5DB; }
+.sw p { font-size: 24px; line-height: 1.25; color: #293C4D; }
+.sw .hex { color: #526372; }
+.pair { display: flex; gap: 32px; }
+.panel { flex: 1; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+.panel.dark { background: #20252A; }
+.panel.light { background: #F5F6F7; border: 1px solid #CDD5DB; }
+.panel.dark .sw p { color: #DCE3EA; }
+.panel.dark .sw .hex { color: #AAB8C4; }
+.panel.dark .chip { border-color: #4E606E; }
+.panel h3 { font-size: 28px; }
+.panel.dark h3 { color: #DCE3EA; }
+.tag {
+  display: inline-block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #293C4D;
+  background: #E4E9ED;
+  padding: 2px 12px;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.row, .cards, .stats, .tbl, .pair { animation: rise 0.6s ease-out both; animation-delay: 0.15s; }

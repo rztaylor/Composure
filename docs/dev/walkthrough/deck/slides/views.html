@@ -1,0 +1,18 @@
+<section id="views">
+<p class="eyebrow">Foundations · two views</p>
+<h2>Reading View and Live Preview, kept in step</h2>
+<div class="row">
+<div class="col narrow">
+<ul class="pts">
+<li><b>Same tokens, two adapters.</b> Every style is written for both views and set on the element that carries the note’s classes.</li>
+<li><b>Same numbers.</b> Line height, text width, rules and heading sizes measure the same in both.</li>
+<li><b>One difference remains.</b> In Live Preview the gap between paragraphs is the blank line you typed; changing it was not safe for the caret.</li>
+</ul>
+</div>
+<div class="media">
+<div class="fig"><img src="../../../../media/walkthrough/type-read.jpg" alt="Headings fixture in Reading View"><p class="cap">Reading View</p></div>
+<div class="fig"><img src="../../../../media/walkthrough/type-live.jpg" alt="The same note in Live Preview, with the ## marker of the H2 showing where the caret is"><p class="cap">Live Preview (caret in the H2)</p></div>
+</div>
+</div>
+<aside>COM-4 fixed a parity bug: the text width resolved per line in Live Preview, so code lines were about 100px narrower. A registered property now computes it once per note. COM-14 later fixed the first heading sitting lower in Live Preview.</aside>
+</section>
