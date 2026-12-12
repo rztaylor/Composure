@@ -56,9 +56,11 @@ Realistic documents, each written for its presentation, built from the same phot
 | Demo | Presentation | Shows off |
 | --- | --- | --- |
 | [[The long way to Machu Picchu]] | Editorial | Long-form essay: standfirst, epigraph, figures with captions, side-by-side photographs, a hero, footnotes, a data table, a callout |
-| [[Water and stone]] | Portfolio | Photo journal: hero, wide canvas, image pairs, a moon gate in a captioned figure, a contact sheet of seven frames |
-| [[Cape field plan]] | Technical | A trip plan as an engineer would write it: itinerary table, Gantt chart, shot list, kit weights, a backup script, a flowchart, exposure maths, a checklist |
+| [[Water and stone]] | Portfolio | Photo journal with **Patchwork**: hero, wide canvas, an overlaid-caption collage, a floated moon gate, a centred captioned picture, a justified contact-sheet gallery |
+| [[Cape field plan]] | Technical | A trip plan as an engineer would write it, with **Patchwork** for the shot list: itinerary table, Gantt chart, a captioned collage and gallery, kit weights, a backup script, a flowchart, exposure maths, a checklist |
 | [[Operating Kubernetes with k9s]] | Technical, Wider | An on-call runbook: seven procedures, keyboard keys, decision tables, warnings and dangers, a triage flowchart, terminal screenshots in light and dark skins |
+
+Two demos use [Patchwork](https://github.com/rztaylor/Patchwork), a separate plugin for galleries and collages that is enabled in this vault; each says so at the top. The others use Composure alone. Composure never needs Patchwork, and the two are built to work together.
 
 Earlier fixtures that also read as finished documents:
 

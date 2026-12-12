@@ -11,8 +11,13 @@ dates: 2027-03-06 to 2027-03-16
 status: booked
 travellers: 2
 budget-zar: 68000
-patchwork: false
+patchwork-captions: overlay
+patchwork-radius: 0
+patchwork-gap: 4
 ---
+> [!info] This page uses Patchwork
+> The collage and the gallery in the shot list are laid out by [Patchwork](https://github.com/rztaylor/Patchwork), a separate plugin for picture layouts, enabled in this vault. Composure does not need it. Without Patchwork the pictures are shown one under another, in order, and nothing is lost.
+
 **Scope.** The working plan for a ten-day photography trip: itinerary, shot list, kit, the nightly backup routine and the light calculations. This is the document we take on the road; the story of the trip will be written afterwards.
 
 > [!info] Status: booked
@@ -54,9 +59,10 @@ gantt
 2. **Cape Point.** From the old lighthouse path, looking down on Dias Beach. Arrive at gate opening; the light is behind you until about 10:00.
 3. **African penguins at Boulders.** Eye level from the boardwalk, long lens, wait for a head turn.
 
-![[south-africa-cape-town.jpg]] ![[south-africa-cape-point.jpg]]
-
-![[south-africa-penguin.jpg]]
+> [!collage|pw:radius=0 pw:gap=4 pw:captions=overlay]
+> ![[south-africa-cape-town.jpg|1 · City Bowl from the upper station]]
+> ![[south-africa-cape-point.jpg|2 · Dias Beach from the lighthouse path]]
+> ![[south-africa-penguin.jpg|3 · African penguin, Boulders]]
 
 > [!warning] Boulders Beach
 > The colony is a protected area. Stay on the boardwalks, no flash, and never step between a penguin and the sea.
@@ -67,7 +73,8 @@ gantt
 5. **Zebra portrait.** Vertical, tight, against dry grass; the stripes do the work.
 6. **Anything at dusk.** Backlit dust after the vehicles stop.
 
-![[south-africa-rhino.jpg]] ![[south-africa-zebra.jpg]]
+![[south-africa-rhino.jpg|4 · White rhino at the waterhole]]
+![[south-africa-zebra.jpg|5 · Plains zebra, vertical frame]]
 
 ## 3. Kit
 
