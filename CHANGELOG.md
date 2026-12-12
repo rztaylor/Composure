@@ -35,3 +35,4 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 - Mermaid edge labels no longer have lines drawn through them, and raw HTML `<mark>` in Live Preview uses the theme's highlight colour.
 - In Live Preview, code blocks used a narrower measure than the surrounding text.
 - In Live Preview, the first heading of a note sat lower than in Reading View (about 30–50px lower below properties, 14px without them); it now sits at the same height in both views.
+- On panes wider than the photograph, a hero image is no longer enlarged past its natural size in Reading View; both views show it at its own width, centred, and fill the pane only up to that width.

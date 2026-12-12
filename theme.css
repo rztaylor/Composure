@@ -1508,10 +1508,13 @@ body.composure-callouts-monochrome {
 /* ---- Hero: an explicit opt-in --------------------------------------------- */
 
 /* `![[photo.jpg|hero]]` or `![hero](photo.jpg)`: Obsidian puts the text
-   after the pipe in the alt attribute, in both views. A hero image fills the
-   pane from edge to edge, into the file margins, in any presentation, and is
-   not limited in height. Never applied automatically. Only alone in its
-   paragraph and with readable line length on. */
+   after the pipe in the alt attribute, in both views. A hero image may use
+   the pane from edge to edge, into the file margins, in any presentation,
+   and is not limited in height. It is never enlarged past its natural width:
+   on a pane wider than the photograph it keeps its own size, centred on the
+   pane (an image without a natural size, an SVG, fills the width). Never
+   applied automatically. Only alone in its paragraph and with readable line
+   length on. */
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > .image-embed[alt="hero"]:only-child):not(:has(> p > :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
   --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
 }
@@ -1523,14 +1526,12 @@ body.composure-callouts-monochrome {
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child,
 :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type {
   --composure-image-shift: 50%;
-  width: var(--composure-breakout);
-  max-width: none;
+  width: max-content;
+  max-width: var(--composure-breakout);
 }
 
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child > img,
-:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type .image-wrapper,
 :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type img {
-  width: 100%;
   max-height: none;
 }
 

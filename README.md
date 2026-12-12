@@ -48,7 +48,7 @@ The presentation only changes how a note looks. It never changes the note's cont
 
 Images are shown whole, with square corners, never wider than the note. Put images on consecutive lines to stack them, or on one line to set them side by side. In Portfolio, images may be wider than the text, up to 1100px.
 
-To let one image run the full width of the pane, in any presentation, write `hero` after the pipe:
+To let one image run the full width of the pane, in any presentation, write `hero` after the pipe. A hero image is never enlarged past its own size: on a pane wider than the photograph it keeps its natural width, centred (so export heroes at least as wide as the widest screen you care about, for example 2400px):
 
 ```markdown
 ![[harbour.jpg|hero]]
