@@ -3,62 +3,71 @@ cssclasses:
   - composure-portfolio
 tags:
   - travel
-  - china
+  - cuba
 patchwork: false
 ---
-# Gardens and gates
+# Old cars and sea walls
 
-*Six days in late October, from the back canals of Suzhou to the courtyards of the Forbidden City. Clear skies, chrysanthemums everywhere, and far more walking than we had planned.*
+*Two weeks at the end of April, from the harbour mouth in Havana to the cobbles of Trinidad and a sandbar off the south coast. Hot days, sudden rain, and a different classic car around every corner.*
 
-![[china-forbidden-panorama.jpg|hero]]
+![[cuba-havana-from-morro.jpg|hero]]
 
-## The back canals
+## Havana
 
-The train from Shanghai takes less than half an hour, and the old town of Suzhou begins almost at the station doors. We left our bags at a guesthouse near Pingjiang Road and spent the first afternoon walking without a map, turning away from the main street whenever a lane looked quieter.
+We crossed the harbour on the first morning and climbed to the lighthouse of the Castillo del Morro, which has watched the entrance to Havana since the Spanish built it at the end of the sixteenth century. From the top the whole city lies along the water: the dome of the Capitolio, the towers of Vedado, and the long grey line of the sea wall between them.
 
-Behind the shopfronts the city faces the water. Washing hangs over the canals on bamboo poles, a woman rinses vegetables on her doorstep, and every hundred metres a stone bridge frames the next stretch of white walls and dark tiles. Nobody is performing for anyone. It is simply where people live.
+![[cuba-morro-lighthouse.jpg]]
 
-![[china-canal-bridge.jpg]]
+Back on the other side, the Paseo del Prado runs from the Capitolio down to the sea under a double row of laurels. The arcades along it are faded pink, green and cream, and every one of them has a door open onto a courtyard, a staircase or a barber's chair.
 
-The covered bridge above was the best view of the day: a little tiled roof on stilts, close enough to the water to touch. We sat on the steps opposite until the light went orange and the first lamps came on along the bank.
+![[cuba-prado.jpg]]
 
-![[china-canal-square.jpg]]
+The cars are everything you have been told. Fins and chrome from the nineteen-fifties, polished to a mirror and held together with parts from three other makes, queue outside the hotels as taxis or sit in the side streets waiting for the next repair.
 
-## The gardens
+![[cuba-havana-taxi.jpg]] ![[cuba-havana-car.jpg]]
 
-We were at the gate of the Humble Administrator's Garden when it opened at half past seven and had the western paths almost to ourselves. Everything here is arranged to be looked at from somewhere: a window shaped like a fan, a gap in a wall, a pavilion placed exactly where the path turns.
+Inside the Capitolio, the Hall of the Lost Steps runs the full length of the building under a gilded barrel vault. It is cool, quiet and almost empty, a strange contrast with the street outside.
 
-![[china-moon-gate.jpg]]
+![[cuba-capitolio-hall.jpg]]
 
-The round moon gates are the best of these devices. You step through one and the next garden arrives already composed, as if someone had chosen the frame before planting the trees.
+## The Malecón
 
-> A garden in Suzhou is not a place to walk through. It is a sequence of pictures, and you are the one moving between them.
+In the evening the whole city seems to walk along the Malecón, the sea wall that curves for eight kilometres from Old Havana to Vedado. Fishermen cast from the top of it, waves break over it onto the road, and the light goes from gold to red in about twenty minutes.
 
-It was chrysanthemum season, so every bed was full of them, and paper lanterns shaped like lotus flowers hung from bamboo frames above the paths. By ten the tour groups had arrived, and we crossed town to a smaller garden to drink tea in a pavilion and watch the carp.
+![[cuba-malecon-sunset.jpg]]
+![[cuba-malecon-night.jpg]]
 
-![[china-lanterns.jpg]]
-![[china-pagoda.jpg]]
+> Havana does not look its best at noon. Wait for the sun to drop behind the sea wall, and the whole waterfront turns the colour of rum.
 
-## The Forbidden City
+## Trinidad and Cienfuegos
 
-The fast train to Beijing takes five hours, and the countryside flattens into fields and then into towers that go on for an hour before the station. We joined the security queue for the square before eight the next morning and spent the rest of the day inside the palace walls.
+The road east follows the coast for most of a day. Trinidad has barely changed since the sugar fortunes of the nineteenth century: the streets are laid with river stones, the houses are painted in faded blues and yellows, and the only traffic at siesta time is a horse and cart.
 
-Tiananmen Square was still dressed for the October holiday, with fountains playing in front of the Great Hall of the People and beds of red and yellow flowers the size of tennis courts. From there we walked north under the Gate of Heavenly Peace and into the palace.
+![[cuba-trinidad-street.jpg]] ![[cuba-trinidad-car.jpg]]
 
-Nothing prepares you for the scale of the courtyards. The great halls stand on tiers of white marble, each one larger than the last, and the distances between them are measured in minutes rather than steps. A bronze tortoise with a dragon's head, a wish for long life, guards one of the terraces. By late afternoon the crowds had thinned and the roofs glowed against a pale sky.
+Cienfuegos, an hour along the bay, is a French colonial town of wide avenues and white colonnades. At the end of the Punta Gorda peninsula the Palacio de Valle mixes Moorish arches, Gothic windows and a little Venetian tower, and serves cold drinks on its roof.
 
-![[china-forbidden-hall.jpg]] ![[china-turtle.jpg]]
+![[cuba-palacio-de-valle.jpg]]
 
-We stayed until the gates closed and still missed half of it.
+## Viñales and the coast
+
+In the far west the Valle de Viñales is all red earth, tobacco fields and the steep, rounded limestone hills called mogotes. We spent a morning at a viewpoint above the valley and an afternoon at a drying barn, learning how a cigar is rolled.
+
+![[cuba-vinales.jpg]]
+
+The last three days were on Cayo Largo, a long sandbar off the south coast where the water is the colour of a swimming pool and there is nothing to do but walk the beach.
+
+![[cuba-cayo-largo.jpg]]
 
 ## Practical notes
 
 | Stop | Time we needed | Best time |
 | --- | --- | --- |
-| Suzhou back canals | Half a day | Late afternoon, and again after dark |
-| Humble Administrator's Garden | Three hours | At opening time |
-| Forbidden City | A full day | From opening to closing |
+| Old Havana and the Prado | Three days | Early morning, before the heat |
+| The Malecón | An evening, or several | Sunset |
+| Trinidad | Two days | Late afternoon, after the day trippers leave |
+| Viñales | A day and a night | Morning, when the mist lifts |
 
-- Book Forbidden City tickets online a few days ahead; there is no ticket office on the day.
-- Carry your passport everywhere. It is checked at the palace, the square and every station.
-- Late October was ideal: warm days, cool evenings and no rain.
+- Carry cash in small notes. Cards are accepted almost nowhere outside the larger hotels.
+- Agree the fare before you get into a classic-car taxi.
+- Late April was hot and humid, with a short downpour most afternoons.

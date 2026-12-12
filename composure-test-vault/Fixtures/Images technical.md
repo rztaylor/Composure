@@ -11,7 +11,7 @@ How images sit in a note. Compare the three presentations (`Images`, `Images tec
 
 Space above and below an image is compact in Technical, balanced in Editorial and generous in Portfolio.
 
-![[peru-lagoon.jpg]]
+![[south-africa-cape-town.jpg]]
 
 The text resumes at the measure after the image.
 
@@ -19,43 +19,43 @@ The text resumes at the measure after the image.
 
 A portrait is never taller than about four fifths of the window, so it fits on screen; its aspect ratio is kept and nothing is cropped.
 
-![[peru-alley.jpg]]
+![[south-africa-zebra.jpg]]
 
 ## Explicit sizes are kept
 
-![[peru-dunes.jpg|240]]
+![[peru-sillustani-tower.jpg|240]]
 
-![A dune at 200 by 100, as written|200x100](../images/peru-dunes.jpg)
+![A burial tower at 200 by 100, as written|200x100](../images/peru-sillustani-tower.jpg)
 
-A small picture inside a sentence ![[china-canal-square.jpg|48]] stays in the line of text.
+A small picture inside a sentence ![[south-africa-penguin.jpg|48]] stays in the line of text.
 
 ## Consecutive images
 
 Two images on consecutive lines stack, a gutter apart:
 
-![[china-lanterns.jpg]]
-![[china-pagoda.jpg]]
+![[peru-uros.jpg]]
+![[peru-raqchi.jpg]]
 
 Two images on one line sit side by side:
 
-![[peru-lagoon.jpg]] ![[peru-oasis-panorama.jpg]]
+![[south-africa-rhino.jpg]] ![[peru-machu-picchu.jpg]]
 
 ## Alt text is not a caption
 
-![[peru-silencio.jpg|The Silencio arch into the novices' cloister]]
+![[peru-taquile-arch.jpg|The stone arch above the lake on Taquile Island]]
 
 ## A real caption
 
 <figure>
-<img src="../images/peru-oasis-panorama.jpg" alt="The oasis at Huacachina with dunes behind it">
-<figcaption>The oasis at Huacachina, an hour's drive from Ica, with the dunes behind it.</figcaption>
+<img src="../images/south-africa-cape-point.jpg" alt="The Cape of Good Hope from the cliffs at Cape Point">
+<figcaption>The Cape of Good Hope from the cliff path at Cape Point, with Dias Beach below.</figcaption>
 </figure>
 
 ## A hero, by choice
 
 `![[photo.jpg|hero]]` runs the full width of the pane:
 
-![[china-forbidden-panorama.jpg|hero]]
+![[peru-machu-picchu-dawn.jpg|hero]]
 
 ## An illustration without intrinsic size
 
