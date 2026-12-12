@@ -4,12 +4,9 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readSource, readPalette, readPercent, readBase, readAccent, mix, contrast } from '../scripts/contrast.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const source = readFileSync(join(root, 'src', '20-palette.css'), 'utf8');
+const source = readSource('20-palette.css');
 
 const TEXT = ['ink', 'muted', 'link', 'link-hover', 'code-ink'];
 const SURFACES = ['paper', 'section-fill', 'quote-fill'];
@@ -19,30 +16,15 @@ const AA = 4.5;
 // punctuation and operators use the muted ink, covered above.
 const SYNTAX = ['keyword', 'string', 'function', 'value', 'property', 'tag'].map((n) => `syntax-${n}`);
 const CODE_SURFACE = 'quote-fill';
-const codeSource = readFileSync(join(root, 'src', '63-code.css'), 'utf8');
+const codeSource = readSource('63-code.css');
 
-function readPalette(css, mode) {
-  const block = css.match(new RegExp(`\\.theme-${mode}\\s*\\{([^}]*)\\}`));
-  if (!block) throw new Error(`No .theme-${mode} block in the palette partial`);
-  const tokens = {};
-  for (const [, name, hex] of block[1].matchAll(/--composure-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) {
-    tokens[name] = hex;
-  }
-  return tokens;
-}
-
-function luminance(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(a, b) {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
+// Callouts: each hue is the title, icon and rule colour of its callout, and
+// the surface is that hue mixed into the paper at --composure-callout-tint
+// (color-mix in srgb, 66-callouts.css). Title text and body text must reach
+// AA on that surface.
+const CALLOUT_HUES = ['blue', 'teal', 'green', 'ochre', 'orange', 'red', 'purple'];
+const CALLOUT_BODY_TEXT = ['ink', 'muted', 'link', 'code-ink'];
+const calloutSource = readSource('66-callouts.css');
 
 test('the contrast formula matches known WCAG values', () => {
   assert.equal(contrast('#000000', '#FFFFFF').toFixed(1), '21.0');
@@ -81,6 +63,107 @@ for (const mode of ['light', 'dark']) {
   }
 }
 
+for (const mode of ['light', 'dark']) {
+  const palette = readPalette(source, mode);
+  const tint = readPercent(source, mode, 'callout-tint');
+  // The quote callout uses the muted ink as its hue.
+  const hues = [...CALLOUT_HUES.map((h) => [h, palette[`callout-${h}`]]), ['quote (muted)', palette.muted]];
+
+  for (const [name, hue] of hues) {
+    test(`${mode}: callout ${name} is defined and its title reaches ${AA}:1 on its surface`, () => {
+      assert.ok(hue, `--composure-callout-${name} missing from .theme-${mode}`);
+      const surface = mix(hue, palette.paper, tint);
+      const ratio = contrast(hue, surface);
+      assert.ok(ratio >= AA, `callout ${name} ${hue} on ${surface} is ${ratio.toFixed(2)}:1`);
+    });
+
+    for (const text of CALLOUT_BODY_TEXT) {
+      test(`${mode}: ${text} on the ${name} callout surface reaches ${AA}:1`, () => {
+        const surface = mix(hue, palette.paper, tint);
+        const ratio = contrast(palette[text], surface);
+        assert.ok(ratio >= AA, `${text} ${palette[text]} on callout ${name} ${surface} is ${ratio.toFixed(2)}:1`);
+      });
+    }
+  }
+}
+
+test('callout surfaces are the hue mixed into the paper at the tested tint', () => {
+  assert.match(
+    calloutSource,
+    /color-mix\(in srgb, var\(--callout-color\) var\(--composure-callout-tint\), var\(--composure-paper\)\)/,
+  );
+});
+
 test('code blocks sit on the surface the syntax colours are checked against', () => {
   assert.match(codeSource, new RegExp(`--code-background:\\s*var\\(--composure-${CODE_SURFACE}\\)`));
+});
+
+// Interface states (80-chrome.css). Non-text indicators need 3:1 against
+// every surface they sit on (WCAG 1.4.11): keyboard focus rings and the
+// outline of form controls, on the paper, the chrome (sidebars, tab bar,
+// status bar), the quote fill (settings rows, code) and the section fill
+// (hover and pressed states). The selected-text highlight must keep text
+// legible: the ink reaches 4.5:1 on it, muted ink and links at least 3:1
+// (selection is a passing state; a stronger tint would fade the selection
+// itself, a weaker one makes it hard to see in light mode).
+const NON_TEXT = 3;
+const chromeSource = readSource('80-chrome.css');
+const UI_SURFACES = ['paper', 'chrome', 'quote-fill', 'section-fill'];
+
+test('chrome maps focus rings, control outlines and selection onto the tested tokens', () => {
+  assert.match(chromeSource, /--background-modifier-border-focus:\s*var\(--composure-focus\)/);
+  assert.match(chromeSource, /--input-shadow:\s*inset 0 0 0 1px var\(--composure-control-border\)/);
+  assert.match(chromeSource, /--background-modifier-border-hover:\s*var\(--composure-control-border\)/);
+  assert.match(chromeSource, /--text-selection:\s*color-mix\(in srgb, var\(--interactive-accent\) var\(--composure-selection-tint\), transparent\)/);
+  assert.match(chromeSource, /--background-modifier-form-field:\s*var\(--color-base-00\)/);
+});
+
+for (const mode of ['light', 'dark']) {
+  const palette = readPalette(source, mode);
+  const field = readBase(chromeSource, mode, '00');
+
+  for (const token of ['focus', 'control-border']) {
+    for (const surface of [...UI_SURFACES, 'form field']) {
+      test(`${mode}: ${token} on ${surface} reaches ${NON_TEXT}:1`, () => {
+        assert.ok(palette[token], `--composure-${token} missing from .theme-${mode}`);
+        const bg = surface === 'form field' ? field : palette[surface];
+        const ratio = contrast(palette[token], bg);
+        assert.ok(ratio >= NON_TEXT, `${token} ${palette[token]} on ${surface} ${bg} is ${ratio.toFixed(2)}:1`);
+      });
+    }
+  }
+
+  // The default accent; a user's own accent replaces it at run time.
+  const selectionTint = readPercent(source, mode, 'selection-tint');
+  const selection = mix(readAccent(source, mode), palette.paper, selectionTint);
+  for (const [text, min] of [['ink', AA], ['muted', NON_TEXT], ['link', NON_TEXT]]) {
+    test(`${mode}: ${text} on the default text selection reaches ${min}:1`, () => {
+      const ratio = contrast(palette[text], selection);
+      assert.ok(ratio >= min, `${text} ${palette[text]} on selection ${selection} is ${ratio.toFixed(2)}:1`);
+    });
+  }
+
+  test(`${mode}: tooltip text (paper on ink) reaches ${AA}:1`, () => {
+    assert.ok(contrast(palette.paper, palette.ink) >= AA);
+  });
+}
+
+// Monochrome callouts (Style Settings) use the muted ink for every type, the
+// hue already checked above as the quote callout.
+test('monochrome callouts set every hue to the muted ink', () => {
+  const block = calloutSource.match(/body\.composure-callouts-monochrome\s*\{([^}]*)\}/);
+  assert.ok(block, 'monochrome block in 66-callouts.css');
+  for (const hue of CALLOUT_HUES) {
+    assert.match(block[1], new RegExp(`--composure-callout-${hue}:\\s*var\\(--composure-muted\\);`));
+  }
+});
+
+// The report printed for the acceptance evidence uses the same tokens and
+// finds no failure.
+test('the contrast report covers both modes and reports no failure', async () => {
+  const { report } = await import('../scripts/contrast-report.mjs');
+  const text = report();
+  assert.match(text, /#### Light mode/);
+  assert.match(text, /#### Dark mode/);
+  assert.doesNotMatch(text, /\*\*fail\*\*/);
 });

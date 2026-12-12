@@ -1,0 +1,39 @@
+/*
+ * Rich content that must stay functional and legible: Mermaid diagrams,
+ * math, raw HTML and in-document search highlights. Mostly Obsidian's own
+ * rendering; Composure maps its colours onto the palette so diagrams sit on
+ * the paper in both modes, and squares the corners.
+ *
+ * Mermaid in 1.15.1 draws from the --mermaid-* variables (text, lines,
+ * node surfaces, borders). Math (MathJax) inherits the text colour.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  /* Edge labels are filled with the background, so it must be opaque. */
+  --mermaid-background: var(--composure-paper);
+  --mermaid-text-color: var(--composure-ink);
+  --mermaid-muted-color: var(--composure-muted);
+  --mermaid-line-color: var(--composure-muted);
+  --mermaid-surface: var(--composure-quote-fill);
+  --mermaid-surface-alt: var(--composure-section-fill);
+  --mermaid-border-color: var(--composure-rule-strong);
+  --mermaid-accent: var(--composure-link);
+  --mermaid-radius: 0;
+}
+
+/* Raw HTML: a details element reads as a quiet disclosure. */
+.markdown-rendered details > summary {
+  cursor: var(--cursor);
+  font-weight: 600;
+}
+
+.markdown-rendered details[open] > summary {
+  margin-bottom: 0.4em;
+}
+
+/* Raw HTML <mark> in Live Preview is not inside .markdown-rendered and would
+   fall back to the browser's yellow; use the same highlight as ==text==. */
+.markdown-source-view.mod-cm6 mark {
+  background-color: var(--highlight-background);
+  color: var(--text-normal);
+}
