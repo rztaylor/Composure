@@ -205,3 +205,13 @@ for (const mode of ['light', 'dark']) {
     assert.ok(contrast(palette.paper, palette.ink) >= AA);
   });
 }
+
+// Monochrome callouts (Style Settings) use the muted ink for every type, the
+// hue already checked above as the quote callout.
+test('monochrome callouts set every hue to the muted ink', () => {
+  const block = calloutSource.match(/body\.composure-callouts-monochrome\s*\{([^}]*)\}/);
+  assert.ok(block, 'monochrome block in 66-callouts.css');
+  for (const hue of CALLOUT_HUES) {
+    assert.match(block[1], new RegExp(`--composure-callout-${hue}:\\s*var\\(--composure-muted\\);`));
+  }
+});

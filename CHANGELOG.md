@@ -19,6 +19,8 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 - Notes work on narrow panes and phones: large titles (inline title, H1, H2, H3) scale with the width of the pane rather than the window, side padding tightens on narrow panes, Portfolio's room around images eases on phones, property labels leave values more room, and no note scrolls sideways at 320px. Mobile chrome takes the palette with Obsidian's touch targets unchanged.
 - Print and PDF export: always light (white paper, the theme's ink, pale fills kept) even from dark mode, in the note's own presentation. Headings stay with what follows; code wraps and tables fit the page instead of being cut off at its edge; images never run past a page; copy buttons, fold arrows and other controls are left out. Known limits are listed in the README.
 
+- Optional settings with the Style Settings plugin: the default presentation for notes without a Composure class (a class on a note always wins), the font (built-in Public Sans, Inter or the system font; a font chosen in Appearance still takes precedence), line spacing and text width relative to each presentation, a link colour for light and dark, a treatment for each of H1, H2 and H3 (presentation default, plain, rule below, shaded band or left border) and monochrome callouts. The theme looks exactly the same without the plugin or with nothing changed. The ids are listed in the README.
+
 ### Changed
 
 - Long code lines scroll inside the block in Reading View instead of wrapping (Live Preview still wraps them).

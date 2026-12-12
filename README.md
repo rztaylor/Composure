@@ -8,7 +8,7 @@ Composure is a document-first theme. The same theme makes an engineering runbook
 
 ## Three presentations, chosen per note
 
-Add one class to a note's `cssclasses` property. Notes without one use Editorial.
+Add one class to a note's `cssclasses` property. Notes without one use Editorial, or the default chosen in [Settings](#settings-optional).
 
 ```yaml
 ---
@@ -41,6 +41,25 @@ To let one image run the full width of the pane, in any presentation, write `her
 ```
 
 This uses the image's alt text, so a screen reader reads "hero". Captions come from `<figure>` and `<figcaption>`, or from Patchwork; alt text is never shown as a caption.
+
+## Settings (optional)
+
+Composure needs no plugin. With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin installed, a **Composure** section offers a few vault-wide choices. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
+
+| Setting | Id | Choices (default first) | What it does |
+|---|---|---|---|
+| Default presentation | `composure-default` | Editorial, Technical, Portfolio | Presentation of notes without a Composure class. |
+| Font | `composure-font` | Public Sans (built in), Inter, System font | Font of note text and headings. Inter is the copy Obsidian ships, or an installed Inter. |
+| Line spacing | `composure-user-line-spacing` | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's line height (1.5, 1.65, 1.7). |
+| Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales each presentation's text width, while Readable line length is on. |
+| Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
+| Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
+| Monochrome callouts | `composure-callouts-monochrome` | Off, On | Every callout type in the muted ink; icons and titles still tell them apart. |
+
+- **A class on a note always wins.** A note with `composure-technical`, `composure-editorial` or `composure-portfolio` keeps that presentation whatever the default; the default applies only to notes without one (and to notes embedded in them, which follow the host note).
+- **Obsidian's own settings come first.** A text font chosen in Settings → Appearance overrides the Font choice. Text size is Obsidian's Font size setting (Appearance); headings, spacing and widths follow it, so Composure has no separate size setting. Obsidian's accent colour still colours the interface (selection, toggles, buttons); the Link colour setting only changes links in notes.
+- The settings also apply to PDF export.
+- The ids are stable: from version 1.0 renaming one is a breaking change.
 
 ## Printing and PDF
 

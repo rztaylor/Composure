@@ -64,11 +64,14 @@
   }
 
   /* The file name, printed as a title when "Include file name as title" is
-     on, is set like the inline title: H1 type without the rule, so a note
-     that starts with its own H1 does not show two ruled titles. */
+     on, is set like the inline title: H1 type without the rule (or any H1
+     band or border chosen in Style Settings), so a note that starts with
+     its own H1 does not show two ruled titles. */
   .print .markdown-preview-view > h1:first-child {
     border-bottom: none;
-    padding-bottom: 0;
+    border-inline-start: none;
+    padding: 0;
+    background-color: transparent;
     font-size: var(--inline-title-size);
   }
 

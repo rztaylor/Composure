@@ -5,15 +5,23 @@
  * 30-typography.css; only the rules and fills are drawn here.
  */
 
+/* H1-H3 treatments. A preset sets a bottom rule and, for the Technical H2,
+   a band: a fill with modest padding inside the heading box, so it wraps
+   with the heading and never extends past the measure. The fill, padding
+   and start rule of H1 and H3, and the start rule of H2, are only set by a
+   vault-wide heading treatment (95-style-settings.css); the fallbacks are
+   the preset look. */
 .markdown-rendered h1 {
   border-bottom: var(--composure-h1-rule);
-  padding-bottom: var(--composure-h1-rule-gap);
+  border-inline-start: var(--composure-h1-edge-width, 0px) var(--composure-h1-edge-style, none) var(--composure-h1-edge-color, currentcolor);
+  padding: var(--composure-h1-pad-block, 0em) var(--composure-h1-pad-inline, 0em);
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
+  background-color: var(--composure-h1-fill, transparent);
 }
 
-/* The H2 band (Technical) is a fill with modest padding inside the heading
-   box, so it wraps with the heading and never extends past the measure. */
 .markdown-rendered h2 {
   border-bottom: var(--composure-h2-rule);
+  border-inline-start: var(--composure-h2-edge-width, 0px) var(--composure-h2-edge-style, none) var(--composure-h2-edge-color, currentcolor);
   padding: var(--composure-h2-pad-block) var(--composure-h2-pad-inline);
   padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
   background-color: var(--composure-h2-fill);
@@ -21,7 +29,10 @@
 
 .markdown-rendered h3 {
   border-bottom: var(--composure-h3-rule);
-  padding-bottom: var(--composure-h3-rule-gap);
+  border-inline-start: var(--composure-h3-edge-width, 0px) var(--composure-h3-edge-style, none) var(--composure-h3-edge-color, currentcolor);
+  padding: var(--composure-h3-pad-block, 0em) var(--composure-h3-pad-inline, 0em);
+  padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
+  background-color: var(--composure-h3-fill, transparent);
 }
 
 /* A large heading keeps a little more room beneath it than a paragraph gap;
