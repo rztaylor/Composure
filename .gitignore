@@ -14,3 +14,5 @@ composure-test-vault/Scratch/
 
 # Downloaded working files
 .cache/
+composure-test-vault/.obsidian/appearance.json
+composure-test-vault/.obsidian/app.json
