@@ -1,0 +1,40 @@
+/*
+ * Links. Always underlined, with a slightly offset, softened underline that
+ * strengthens on hover. Kinds differ in more than colour: internal links
+ * have a solid underline, unresolved links a dotted one (20-palette.css),
+ * external links Obsidian's arrow icon. Keyboard focus in Reading View gets a
+ * visible outline. In Live Preview links are spans inside the editor and are
+ * reached with the caret, not with Tab.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --link-decoration-thickness: 1px;
+  --link-unresolved-decoration-color: var(--link-unresolved-color);
+  --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline,
+.cm-s-obsidian span.cm-url {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.markdown-rendered a:is(.internal-link, .external-link):not(.is-unresolved),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:not(.is-unresolved .cm-underline),
+.cm-s-obsidian span.cm-url {
+  text-decoration-color: var(--composure-link-underline);
+}
+
+.markdown-rendered a:is(.internal-link, .external-link):hover,
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:hover,
+.cm-s-obsidian span.cm-url:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+.markdown-rendered a:focus-visible {
+  outline: 2px solid var(--composure-link);
+  outline-offset: 2px;
+  border-radius: 0;
+}

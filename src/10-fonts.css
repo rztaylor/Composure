@@ -1,0 +1,49 @@
+/*!
+ * Public Sans (Latin subset, weights 400-800, upright and italic)
+ * Copyright 2015 The Public Sans Project Authors
+ * (https://github.com/uswds/public-sans). Version 2.001.
+ * Licensed under the SIL Open Font License, Version 1.1
+ * (https://openfontlicense.org). Full text: src/fonts/OFL.txt in the
+ * Composure repository. Subset and weight-limited for embedding; the family
+ * is renamed "Composure Public Sans" so it never shadows an installed copy.
+ */
+
+@font-face {
+  font-family: "Composure Public Sans";
+  src: url("embed:fonts/PublicSans-Latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Composure Public Sans";
+  src: url("embed:fonts/PublicSans-Italic-Latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* The *-theme variables sit behind Obsidian's own override variables, so a
+   font chosen in Settings > Appearance still wins. The interface font is
+   left native (app chrome is out of scope here). */
+body {
+  --font-text-theme: "Composure Public Sans";
+  --font-monospace-theme: ui-monospace, "SF Mono", SFMono-Regular, Menlo,
+    "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+
+/* Font choice in Style Settings (95-style-settings.css). Inter is not
+   embedded: Obsidian 1.15.1 ships Inter with the app (its own @font-face),
+   and a locally installed Inter or Inter Variable also matches; where
+   neither exists the stack falls back to the embedded Public Sans. System
+   is Obsidian's default sans-serif stack (the platform UI font). Both only
+   change the theme font, so a text font set in Settings > Appearance
+   still wins. */
+body.composure-font-inter {
+  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
+}
+
+body.composure-font-system {
+  --font-text-theme: var(--font-default);
+}

@@ -1,0 +1,23 @@
+/*
+ * Lists and tasks. Obsidian's own markers and indentation are kept (no
+ * generated markers); only their colour, shape and rhythm change. Bullets are
+ * square in Technical and round elsewhere. Task checkboxes are nearly square;
+ * a completed task is checked, struck through and muted, so its state never
+ * depends on colour alone. Both views read the same variables.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --list-marker-color: var(--composure-muted);
+  --list-marker-color-hover: var(--composure-ink);
+  --list-bullet-radius: var(--composure-bullet-radius);
+  --list-spacing: 0.15em;
+
+  --checkbox-radius: 2px;
+  --checkbox-border-color: var(--composure-muted);
+  --checkbox-border-color-hover: var(--composure-ink);
+  --checkbox-color: var(--composure-ink);
+  --checkbox-color-hover: var(--composure-ink);
+  --checkbox-marker-color: var(--composure-paper);
+  --checklist-done-color: var(--composure-muted);
+  --checklist-done-decoration: line-through;
+}

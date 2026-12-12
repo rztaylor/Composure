@@ -1,0 +1,59 @@
+/*
+ * Reading View adapter. Headings render as h1-h6 inside .el-hN wrappers in
+ * .markdown-preview-sizer (see docs/dev/guides/Obsidian-DOM-notes.md).
+ * Sizes, weights, variants and spacing come from Obsidian's variables set in
+ * 30-typography.css; only the rules and fills are drawn here.
+ */
+
+/* H1-H3 treatments. A preset sets a bottom rule and, for the Technical H2,
+   a band: a fill with modest padding inside the heading box, so it wraps
+   with the heading and never extends past the measure. The fill, padding
+   and start rule of H1 and H3, and the start rule of H2, are only set by a
+   vault-wide heading treatment (95-style-settings.css); the fallbacks are
+   the preset look. */
+.markdown-rendered h1 {
+  border-bottom: var(--composure-h1-rule);
+  border-inline-start: var(--composure-h1-edge-width, 0px) var(--composure-h1-edge-style, none) var(--composure-h1-edge-color, currentcolor);
+  padding: var(--composure-h1-pad-block, 0em) var(--composure-h1-pad-inline, 0em);
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
+  background-color: var(--composure-h1-fill, transparent);
+}
+
+.markdown-rendered h2 {
+  border-bottom: var(--composure-h2-rule);
+  border-inline-start: var(--composure-h2-edge-width, 0px) var(--composure-h2-edge-style, none) var(--composure-h2-edge-color, currentcolor);
+  padding: var(--composure-h2-pad-block) var(--composure-h2-pad-inline);
+  padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
+  background-color: var(--composure-h2-fill);
+}
+
+.markdown-rendered h3 {
+  border-bottom: var(--composure-h3-rule);
+  border-inline-start: var(--composure-h3-edge-width, 0px) var(--composure-h3-edge-style, none) var(--composure-h3-edge-color, currentcolor);
+  padding: var(--composure-h3-pad-block, 0em) var(--composure-h3-pad-inline, 0em);
+  padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
+  background-color: var(--composure-h3-fill, transparent);
+}
+
+/* A large heading keeps a little more room beneath it than a paragraph gap;
+   in Live Preview the conventional blank line after a heading does this. */
+.markdown-rendered :is(h1, h2, h3) {
+  margin-block-end: max(var(--p-spacing), 0.55em);
+}
+
+/* The note is an inline-size container, so 100cqi is the pane's content
+   width. Wide content uses it: the Portfolio canvas for images and tables
+   (70-images.css, 62-tables.css) and opt-in hero images in any preset.
+   Only with readable line length on; with it off nothing is limited.
+   Embedded notes are not containers. */
+:where(.markdown-preview-view.is-readable-line-width):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  container-type: inline-size;
+}
+
+/* Obsidian gives a heading its section gap only after paragraphs, code,
+   tables, lists and quotes. Callouts, math blocks and raw HTML blocks
+   (.el-div, .el-details) get the same gap, so a section never starts tight
+   against a callout. */
+.markdown-rendered div:is(.el-div, .el-details) + div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--heading-spacing);
+}

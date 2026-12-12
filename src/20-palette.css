@@ -1,0 +1,121 @@
+/*
+ * Palette. Composure tokens first, then Obsidian's official variables mapped
+ * onto them. Colours are the same for every presentation, so they live on
+ * the body mode class. test/contrast.test.mjs parses the `--composure-*`
+ * hex values below; keep them as six-digit hex.
+ *
+ * Light link: #0068C0 instead of the specified #006FCC, which falls below
+ * 4.5:1 on the section and quote fills (see docs/dev/decisions.md).
+ */
+
+.theme-light {
+  --composure-paper: #F5F6F7;
+  --composure-ink: #293C4D;
+  --composure-muted: #526372;
+  --composure-section-fill: #E4E9ED;
+  --composure-quote-fill: #EDF0F2;
+  --composure-rule: #CDD5DB;
+  --composure-link: #0068C0;
+  --composure-link-hover: #004F94;
+  --composure-code-ink: #C7254E;
+  --composure-chrome: #EDF0F2;
+  /* Interface states (80-chrome.css): keyboard focus rings and the outline
+     of form controls, at least 3:1 on every chrome and note surface. */
+  --composure-focus: #0068C0;
+  --composure-control-border: #6E7F8C;
+  /* Text selection: the accent at this strength over the paper. */
+  --composure-selection-tint: 20%;
+
+  /* Syntax colours: restrained, AA on the code surface (the quote fill). */
+  --composure-syntax-keyword: #8B3A8F;
+  --composure-syntax-string: #3A6B1F;
+  --composure-syntax-function: #7A5200;
+  --composure-syntax-value: #9C4A0B;
+  --composure-syntax-property: #1E6470;
+  --composure-syntax-tag: #B02A3A;
+
+  /* Callout colours: semantic hues toned to the palette. Each is the
+     callout's title, icon and rule colour and reaches AA on the callout
+     surface, which is this colour mixed into the paper at the tint below. */
+  --composure-callout-blue: #1F62A8;
+  --composure-callout-teal: #1C6670;
+  --composure-callout-green: #3A6B2A;
+  --composure-callout-ochre: #7D5A00;
+  --composure-callout-orange: #A04A10;
+  --composure-callout-red: #B02A3A;
+  --composure-callout-purple: #6E46A0;
+  --composure-callout-tint: 8%;
+
+  /* Default accent near the link blue. Obsidian applies a user-chosen
+     accent inline on body, which overrides these. */
+  --accent-h: 208;
+  --accent-s: 100%;
+  --accent-l: 38%;
+}
+
+.theme-dark {
+  --composure-paper: #20252A;
+  --composure-ink: #DCE3EA;
+  --composure-muted: #AAB8C4;
+  --composure-section-fill: #333D46;
+  --composure-quote-fill: #293138;
+  --composure-rule: #4E606E;
+  --composure-link: #82B6E8;
+  --composure-link-hover: #A9CDF0;
+  --composure-code-ink: #E8A1B2;
+  --composure-chrome: #1B2024;
+  --composure-focus: #82B6E8;
+  --composure-control-border: #7A8D9C;
+  --composure-selection-tint: 25%;
+
+  --composure-syntax-keyword: #D9A7E0;
+  --composure-syntax-string: #A9CF8C;
+  --composure-syntax-function: #E6C27A;
+  --composure-syntax-value: #F0AC7D;
+  --composure-syntax-property: #83CBD6;
+  --composure-syntax-tag: #F2A0AB;
+
+  --composure-callout-blue: #82B6E8;
+  --composure-callout-teal: #7FC8CF;
+  --composure-callout-green: #9FCB86;
+  --composure-callout-ochre: #E2C170;
+  --composure-callout-orange: #F0A878;
+  --composure-callout-red: #F29DA8;
+  --composure-callout-purple: #C4AEEA;
+  --composure-callout-tint: 10%;
+
+  --accent-h: 210;
+  --accent-s: 68%;
+  --accent-l: 66%;
+}
+
+.theme-light,
+.theme-dark {
+  --composure-faint: color-mix(in srgb, var(--composure-muted) 70%, var(--composure-paper));
+
+  --background-primary: var(--composure-paper);
+  --background-primary-alt: var(--composure-quote-fill);
+  --background-secondary: var(--composure-chrome);
+  --background-secondary-alt: var(--composure-quote-fill);
+  --background-modifier-border: var(--composure-rule);
+  --hr-color: var(--composure-rule);
+
+  --text-normal: var(--composure-ink);
+  --text-muted: var(--composure-muted);
+  --text-faint: var(--composure-faint);
+  --heading-formatting: var(--composure-faint);
+
+  /* Links in notes. An optional link colour from Style Settings
+     (--composure-user-link, light and dark) replaces the palette's; it then
+     keeps its colour on hover, where the underline still thickens. The
+     focus colour stays the palette's (80-chrome.css). */
+  --link-color: var(--composure-user-link, var(--composure-link));
+  --link-color-hover: var(--composure-user-link, var(--composure-link-hover));
+  --link-external-color: var(--composure-user-link, var(--composure-link));
+  --link-external-color-hover: var(--composure-user-link, var(--composure-link-hover));
+  --link-unresolved-color: var(--composure-user-link, var(--composure-link));
+  /* Native unresolved links fade to 0.7 opacity, which fails AA; keep full
+     strength and mark them with a dotted underline instead. */
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dotted;
+}

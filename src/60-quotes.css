@@ -1,0 +1,58 @@
+/*
+ * Quotations. A 4px square rule on the left, the quote fill and generous
+ * padding; the rule colour, padding, size and style come from the preset
+ * (structured in Technical, understated in Editorial, editorial in
+ * Portfolio). Obsidian draws both views from the --blockquote-* variables.
+ *
+ * Reading View: a real blockquote, padded. Nested quotes keep their own rule
+ * and drop their vertical padding, as the lines do in Live Preview.
+ *
+ * Live Preview: each quoted line is .cm-line.HyperMD-quote, with an inline
+ * style (padding-inline-start, negative text-indent) that hangs wrapped text
+ * after the hidden `> `. The rule is the line's ::before; deeper levels are
+ * span.cm-blockquote-border::before inside the line. Extra inline space is a
+ * transparent start border (the fill paints under it), so Obsidian's inline
+ * hanging indent stays intact; vertical padding goes on the first and last
+ * line of a quote only. No margins or transforms on lines.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --blockquote-border-thickness: 4px;
+  --blockquote-border-color: var(--composure-quote-rule-color);
+  --blockquote-background-color: var(--composure-quote-fill);
+  --blockquote-color: inherit;
+  --blockquote-font-style: var(--composure-quote-style); /* Reading View */
+  --blockquote-style: var(--composure-quote-style);      /* Live Preview */
+  --composure-quote-size: calc(var(--font-text-size) * var(--composure-quote-scale));
+}
+
+.markdown-rendered blockquote {
+  padding: var(--composure-quote-pad-block) var(--composure-quote-pad-inline);
+  font-size: var(--composure-quote-size);
+}
+
+.markdown-rendered blockquote blockquote {
+  padding-block: 0;
+  padding-inline-end: 0;
+}
+
+/* The hidden `> ` takes about 0.75em; the border adds the rest of the
+   inline padding after the 4px rule. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote {
+  --composure-quote-extra: max(0px, calc(var(--blockquote-border-thickness) + var(--composure-quote-pad-inline) - 0.75em));
+  border-inline-start: var(--composure-quote-extra) solid transparent;
+  padding-inline-end: var(--composure-quote-pad-inline);
+  font-size: var(--composure-quote-size);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote::before {
+  inset-inline-start: calc(-1 * var(--composure-quote-extra));
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote) {
+  padding-top: var(--composure-quote-pad-block);
+}
+
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) {
+  padding-bottom: var(--composure-quote-pad-block);
+}

@@ -1,0 +1,170 @@
+/*
+ * Presentations. A note chooses one with the native `cssclasses` property:
+ * composure-technical, composure-editorial or composure-portfolio. Each block
+ * sets the complete set of tokens that differ between presentations; the
+ * mapping onto Obsidian's variables is in 30-typography.css and the drawing
+ * of rules, fills and the Portfolio canvas in the view adapters.
+ *
+ * Where the tokens live:
+ * - `body` holds the vault default, only as inherited values: Editorial, or
+ *   the presentation chosen in Style Settings, which adds
+ *   composure-default-technical or composure-default-portfolio to body
+ *   (95-style-settings.css). A note without a recognised class inherits it.
+ * - A recognised class sets the tokens on the note wrapper itself
+ *   (.markdown-preview-view or .markdown-source-view), so split panes never
+ *   share them, and an explicit class always beats the vault default: the
+ *   wrapper is closer to the content than body. Explicit
+ *   composure-editorial re-asserts the Editorial values there. A default
+ *   class never selects a wrapper (test/presets.test.mjs).
+ *
+ * Conflicts: every wrapper selector has zero specificity, so source order
+ * decides when a note lists several recognised classes: Portfolio beats
+ * Technical beats Editorial.
+ *
+ * Embeds: a note wrapper nested inside another (a transcluded note) ignores
+ * its own class and inherits the host note's tokens, so an embed reads as
+ * part of the note that shows it. Hover previews and canvas cards are not
+ * nested in a note and keep their own presentation (or the vault default).
+ */
+
+/* Editorial: the default, and explicit composure-editorial. */
+body,
+body.composure-default-editorial,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.65;
+  --composure-line-width: min(78ch, 800px);
+  --composure-canvas-width: initial;       /* no wider canvas: the measure */
+  --composure-p-gap: 0.9;          /* x body size */
+  --composure-section-gap: 1.7;    /* x heading size, above a heading */
+
+  --composure-h1-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-rule-gap: 0.28em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h3-rule: 1px solid var(--composure-rule);
+  --composure-h3-rule-gap: 0.3em;
+
+  /* Elements: understated quotes, standard tables. */
+  --composure-quote-rule-color: var(--composure-rule-strong);
+  --composure-quote-pad-block: 14px;
+  --composure-quote-pad-inline: 16px;
+  --composure-quote-scale: 1;
+  --composure-quote-style: normal;
+  --composure-table-pad-block: 10px;
+  --composure-table-pad-inline: 12px;
+  --composure-table-scale: 1;
+  --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
+
+  /* Callouts: a 3px rule, standard padding. */
+  --composure-callout-rule-width: 3px;
+  --composure-callout-pad-block: 14px;
+  --composure-callout-pad-inline: 18px;
+  --composure-callout-title-scale: 1;
+  --composure-callout-title-weight: 650;
+  --composure-callout-title-gap: 0.45em;
+
+  /* Images: balanced space around them, centred, modest gutters. */
+  --composure-image-space: 2em;
+  --composure-image-gutter: 8px;
+  --composure-image-align: center;
+  --composure-image-shift: 50%;
+}
+
+/* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
+body.composure-default-technical,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.5;
+  --composure-line-width: 850px;
+  --composure-canvas-width: initial;
+  --composure-p-gap: 0.65;
+  --composure-section-gap: 1.4;
+
+  --composure-h1-rule: 3px solid var(--composure-ink);
+  --composure-h1-rule-gap: 0.25em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: var(--composure-section-fill);
+  --composure-h2-pad-block: 0.22em;
+  --composure-h2-pad-inline: 0.4em;
+  --composure-h3-rule: 1px solid var(--composure-rule-strong);
+  --composure-h3-rule-gap: 0.25em;
+
+  /* Elements: structured quotes, compact tables, square bullets. */
+  --composure-quote-rule-color: var(--composure-muted);
+  --composure-quote-pad-block: 12px;
+  --composure-quote-pad-inline: 16px;
+  --composure-quote-scale: 1;
+  --composure-quote-style: normal;
+  --composure-table-pad-block: 6px;
+  --composure-table-pad-inline: 8px;
+  --composure-table-scale: 0.9375;
+  --composure-bullet-radius: 0;
+  --composure-print-bullet: square; /* the export draws native markers */
+
+  /* Callouts: structured and compact, like its quotes. */
+  --composure-callout-rule-width: 4px;
+  --composure-callout-pad-block: 10px;
+  --composure-callout-pad-inline: 14px;
+  --composure-callout-title-scale: 0.9375;
+  --composure-callout-title-weight: 700;
+  --composure-callout-title-gap: 0.3em;
+
+  /* Images: compact space, aligned with the text, tight gutters. */
+  --composure-image-space: 1.25em;
+  --composure-image-gutter: 6px;
+  --composure-image-align: start;
+  --composure-image-shift: 0%;
+}
+
+/* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
+   and a wider canvas that images may use. */
+body.composure-default-portfolio,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-line-height: 1.7;
+  --composure-line-width: min(78ch, 800px); /* the prose measure */
+  --composure-canvas-width: 1100px;         /* images may break out to this */
+  --composure-p-gap: 1;
+  --composure-section-gap: 2;
+
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+
+  /* Elements: editorial quotes (a little larger, italic), standard tables. */
+  --composure-quote-rule-color: var(--composure-rule-strong);
+  --composure-quote-pad-block: 16px;
+  --composure-quote-pad-inline: 20px;
+  --composure-quote-scale: 1.125;
+  --composure-quote-style: italic;
+  --composure-table-pad-block: 10px;
+  --composure-table-pad-inline: 12px;
+  --composure-table-scale: 1;
+  --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
+
+  /* Callouts: airy, a lighter title. */
+  --composure-callout-rule-width: 3px;
+  --composure-callout-pad-block: 18px;
+  --composure-callout-pad-inline: 22px;
+  --composure-callout-title-scale: 1;
+  --composure-callout-title-weight: 600;
+  --composure-callout-title-gap: 0.6em;
+
+  /* Images: generous space, centred on the canvas, gallery gutters. The
+     space eases from 3.5em (a column of about 700px or more) to 2em on a
+     phone (container units; see 85-responsive.css). */
+  --composure-image-space: clamp(2em, 0.8em + 6.2cqi, 3.5em);
+  --composure-image-gutter: 12px;
+  --composure-image-align: center;
+  --composure-image-shift: 50%;
+}

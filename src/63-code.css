@@ -1,0 +1,86 @@
+/*
+ * Code. Blocks sit on the quote fill with square corners, in the monospace
+ * font, with restrained syntax colours (each AA on that surface in both
+ * modes; test/contrast.test.mjs). Inline code is lightly shaded with the
+ * muted red code ink.
+ *
+ * Reading View keeps whitespace exactly and scrolls long lines inside the
+ * block (`pre` already scrolls; the code element stops wrapping). Live
+ * Preview cannot: every code line is its own .cm-line, so an unwrapped line
+ * would scroll the whole editor sideways. There Obsidian's wrapping stays.
+ *
+ * Obsidian hides the Reading View copy button with display:none until the
+ * pointer is over the block, which also takes it out of the keyboard order.
+ * Composure keeps it in the layout, invisible until hover or focus. In Live
+ * Preview the language label (.code-block-flair) is the copy control and is
+ * always shown.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --code-background: var(--composure-quote-fill);
+  --code-normal: var(--composure-ink);
+  --code-radius: 0;
+  --code-comment: var(--composure-muted);
+  --code-punctuation: var(--composure-muted);
+  --code-operator: var(--composure-muted);
+  --code-keyword: var(--composure-syntax-keyword);
+  --code-string: var(--composure-syntax-string);
+  --code-function: var(--composure-syntax-function);
+  --code-value: var(--composure-syntax-value);
+  --code-important: var(--composure-syntax-value);
+  --code-property: var(--composure-syntax-property);
+  --code-tag: var(--composure-syntax-tag);
+  --code-white-space: pre;
+}
+
+/* The block takes the code size itself, so its line spacing is the code
+   line height, as in Live Preview, not that of the larger body strut. */
+.markdown-rendered pre {
+  font-size: var(--code-size);
+}
+
+.markdown-rendered pre code {
+  font-size: 1em;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* An opaque surface, so the icon never sits on top of code. */
+.markdown-rendered button.copy-code-button,
+.markdown-rendered button.copy-code-button:hover {
+  background-color: var(--composure-section-fill);
+  border-radius: 0;
+}
+
+.markdown-rendered pre:not(:hover) > button.copy-code-button {
+  display: block;
+  opacity: 0;
+}
+
+.markdown-rendered pre > button.copy-code-button:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--composure-link);
+  outline-offset: -2px;
+}
+
+/* Inline code: muted red ink on a light shade. */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) span.cm-inline-code {
+  color: var(--composure-code-ink);
+}
+
+/* Live Preview's language label sits 6px from the top of the opening fence
+   line but is taller than it (27px on a phone against a 21px line), so it
+   reaches into the first code line. On a narrow pane, where that line
+   usually runs to the edge, the fence line is made tall enough to hold the
+   label, so the label sits above the code whatever its length. Every
+   opening fence line gets the height, with or without a label: Obsidian
+   removes the label while the caret is in the block, and a line that
+   shrank then would make the code jump under the pointer. Height on a
+   .cm-line is measured by CodeMirror; the label itself is unchanged. Wider
+   panes keep Obsidian's layout. */
+@container composure-leaf (max-width: 600px) {
+  .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-codeblock-begin {
+    min-height: calc(6px + 2 * var(--size-4-1) + 1.5 * var(--font-ui-smaller) + 4px);
+  }
+}
