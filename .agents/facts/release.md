@@ -9,4 +9,4 @@
 - Blockers: owner approval of font, spacing and H2 treatment; name recheck; no private references or unlicensed assets; untested platforms named.
 - Hosted release workflow: none yet. Manual release and rollback steps are in the governance document.
 - Not used: checksums, signing, SBOM, attestation (revisit with the release workflow).
-- The companion plugin, when it exists, is versioned and released separately from the theme.
+- The companion plugin (`plugin/`) is versioned and released separately from the theme: its own `plugin/manifest.json`, `plugin/package.json` and `plugin/versions.json`, starting at `0.1.0`; never released yet. Plugin id `composure-presets` and name "Composure Presets" are provisional (an id cannot change after directory submission). `minAppVersion` `1.4.4` (`FileManager.processFrontMatter`); tested on 1.15.1 only. Release assets would be `main.js` and `manifest.json`. Whether it moves to its own repository is undecided.

@@ -57,6 +57,7 @@ body.composure-default-editorial,
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
   --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
 
   /* Callouts: a 3px rule, standard padding. */
   --composure-callout-rule-width: 3px;
@@ -102,6 +103,7 @@ body.composure-default-technical,
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
   --composure-bullet-radius: 0;
+  --composure-print-bullet: square; /* the export draws native markers */
 
   /* Callouts: structured and compact, like its quotes. */
   --composure-callout-rule-width: 4px;
@@ -148,6 +150,7 @@ body.composure-default-portfolio,
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
   --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
 
   /* Callouts: airy, a lighter title. */
   --composure-callout-rule-width: 3px;
