@@ -1,0 +1,94 @@
+/*
+ * Properties. A quiet colophon rather than a form: the "Properties" heading
+ * is a small spaced caps label in the muted ink, rows are compact, labels
+ * subdued, values in the text font at a small size, and a hairline closes
+ * the block above the note. Everything stays Obsidian's editor: clicking a
+ * value edits it, rows still show their hover and focus outlines (squared),
+ * "Add property" and the collapse arrow remain. Never hidden.
+ *
+ * The block lives inside the note's measure in both views
+ * (.markdown-preview-sizer > .mod-header and .cm-sizer), so it lines up
+ * with the text in every preset. Drawn from the --metadata-* and --pill-*
+ * variables; tag pills take the --tag-* outline from 65-misc.css.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --metadata-padding: 0 0 0.6em;
+  --metadata-gap: 0;
+  --metadata-label-font: var(--font-text);
+  --metadata-label-font-size: 0.8125em;
+  --metadata-label-text-color: var(--composure-muted);
+  --metadata-label-text-color-hover: var(--composure-ink);
+  /* Narrower on narrow panes (container units; 85-responsive.css) so values
+     keep room on a phone. */
+  --metadata-label-width: clamp(7em, 32cqi, 8.5em);
+  --metadata-input-font: var(--font-text);
+  --metadata-input-font-size: 0.875em;
+  --metadata-input-text-color: var(--composure-ink);
+  --metadata-input-height: calc(var(--font-text-size) * 1.6);
+  --metadata-input-padding: 0.15em 0.5em;
+  --metadata-property-radius: 0;
+  --metadata-property-radius-hover: 0;
+  --metadata-property-radius-focus: 0;
+  --metadata-property-box-shadow-hover: 0 0 0 1px var(--composure-rule);
+  --metadata-property-box-shadow-focus: 0 0 0 2px var(--composure-link);
+  --pill-radius: var(--tag-radius);
+}
+
+/* Heading: a small caps label, not a section title. */
+:where(.markdown-preview-view, .markdown-source-view) .metadata-properties-heading {
+  margin-bottom: 0.25em;
+}
+
+:where(.markdown-preview-view, .markdown-source-view) .metadata-properties-title {
+  font-family: var(--font-text);
+  font-size: 0.75em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--composure-muted);
+}
+
+/* Faint icons: present for recognition, quieter than the labels. */
+:where(.markdown-preview-view, .markdown-source-view) .metadata-property-icon {
+  color: var(--composure-faint);
+}
+
+/* The closing hairline spans exactly the measure. Obsidian shifts the block
+   4px towards the start (translate) so the icons line up optically with the
+   text; the negative end margin and an end-aligned rule undo that for the
+   line only. */
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container {
+  margin-inline-end: calc(-1 * var(--size-4-1));
+  background-image: linear-gradient(var(--composure-rule), var(--composure-rule));
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: calc(100% - var(--size-4-1)) 1px;
+}
+
+.mod-rtl :where(.markdown-preview-view, .markdown-source-view) .metadata-container,
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container:dir(rtl) {
+  background-position: left bottom;
+}
+
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container .metadata-add-button {
+  margin-top: 0.25em;
+  color: var(--composure-muted);
+}
+
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container .metadata-add-button:hover,
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container .metadata-add-button:focus-visible {
+  color: var(--composure-ink);
+}
+
+/* Collapsed: only the label remains; no closing rule under it. */
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container.is-collapsed {
+  background-image: none;
+}
+
+/* Phones and tablets: Obsidian sets the properties on a card with a 24px
+   radius (--touch-radius-xxs); keep the card, square it like the rest of
+   the note. */
+.is-mobile :where(.markdown-preview-view, .markdown-source-view) .metadata-content {
+  border-radius: var(--radius-l);
+}

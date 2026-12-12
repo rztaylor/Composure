@@ -10,11 +10,37 @@
  * font-size setting scales the whole hierarchy.
  */
 
+/* The measure is computed once, at the note wrapper, in the body font.
+   Unregistered custom properties are substituted unresolved, so a `ch`
+   measure would otherwise resolve again on every Live Preview line in that
+   line's own font: code lines (14px monospace) came out about 100px narrower
+   than prose lines. A registered <length> computes to pixels where it is
+   declared and inherits as pixels. */
+@property --composure-measure {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 700px;
+}
+
+/* Body line height, also registered so it computes once at the note
+   wrapper: the preset's value plus the optional Line spacing adjustment
+   (Style Settings, --composure-user-line-spacing; 0 when unset). */
+@property --composure-leading {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1.65;
+}
+
 body {
-  /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body */
-  --composure-h1-size: clamp(1.875em, 1.2em + 3vw, 2.5em);
-  --composure-h2-size: clamp(1.625em, 1.05em + 2.4vw, 2em);
-  --composure-h3-size: 1.625em;
+  /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body. H1 (and the
+     inline title), H2 and H3 scale with the width of the note, not the
+     window (container units; see 85-responsive.css): full size from a
+     column of about 720px, down to 30, 26 and 22px at about 300px. H3
+     scales too so H2 stays larger than H3 on a phone. `em` is the body
+     size (the heading's parent), so the font-size setting scales it all. */
+  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
+  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
+  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
   --composure-h4-size: 1.3125em;
   --composure-h5-size: 1.0625em;
   --composure-h6-size: 1em;
@@ -48,8 +74,14 @@ body {
 }
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  --line-height-normal: var(--composure-line-height);
-  --file-line-width: var(--composure-line-width);
+  /* The optional Style Settings adjustments (95-style-settings.css) are
+     relative, so each preset keeps its own character: a line spacing added
+     to the preset's line height and a scale for its measure. Unset, they
+     are 0 and 1 and the preset values pass through unchanged. */
+  --composure-leading: calc(var(--composure-line-height) + var(--composure-user-line-spacing, 0));
+  --line-height-normal: var(--composure-leading);
+  --composure-measure: calc(var(--composure-line-width) * var(--composure-user-width-scale, 1));
+  --file-line-width: var(--composure-measure);
   --p-spacing: calc(var(--font-text-size) * var(--composure-p-gap));
   --heading-spacing: calc(var(--composure-section-gap) * 1em);
 

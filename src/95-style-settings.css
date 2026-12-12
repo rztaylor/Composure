@@ -1,0 +1,306 @@
+/*
+ * Optional settings for the Style Settings plugin. Composure never needs the
+ * plugin: without it, or with it installed and nothing changed, notes look
+ * exactly as they do without it. The block below is read by the plugin from
+ * theme.css; its ids are a public interface (README, "Settings"): renaming
+ * one loses the users' saved choice.
+ *
+ * How the plugin applies a choice: a class-select or class-toggle adds a
+ * class to body; a variable-* setting writes a custom property on body,
+ * only once it has been changed. The CSS that acts on them sits with the
+ * feature it changes:
+ * - Default presentation: body.composure-default-* in 35-presets.css. Only
+ *   inherited values; a note with a recognised class keeps its own.
+ * - Font: body.composure-font-* in 10-fonts.css (Appearance still wins).
+ * - Line spacing and text width: --composure-user-line-spacing and
+ *   --composure-user-width-scale, used in 30-typography.css.
+ * - Link colour: --composure-user-link, used in 20-palette.css.
+ * - Heading treatments: the token sets below (vault-wide, every
+ *   presentation), drawn by 40-reading-view.css and 50-editor.css.
+ * - Monochrome callouts: body.composure-callouts-monochrome in
+ *   66-callouts.css.
+ */
+
+/* @settings
+
+name: Composure
+id: composure
+settings:
+  - id: composure-section-presentation
+    title: Presentation
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-default
+    title: Default presentation
+    description: For notes without a Composure class in cssclasses. A note with composure-technical, composure-editorial or composure-portfolio always keeps its own presentation.
+    type: class-select
+    allowEmpty: false
+    default: composure-default-editorial
+    options:
+      - label: Editorial
+        value: composure-default-editorial
+      - label: Technical
+        value: composure-default-technical
+      - label: Portfolio
+        value: composure-default-portfolio
+
+  - id: composure-section-text
+    title: Text
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-font
+    title: Font
+    description: The font of note text and headings. A text font chosen in Settings, Appearance takes precedence over this.
+    type: class-select
+    allowEmpty: false
+    default: composure-font-public-sans
+    options:
+      - label: Public Sans (built in)
+        value: composure-font-public-sans
+      - label: Inter
+        value: composure-font-inter
+      - label: System font
+        value: composure-font-system
+  - id: composure-body-size-info
+    title: Text size
+    description: Set the size of note text with Font size in Settings, Appearance. Headings, spacing and widths in every presentation follow it.
+    type: info-text
+  - id: composure-user-line-spacing
+    title: Line spacing
+    description: Added to each presentation's own line height (Technical 1.5, Editorial 1.65, Portfolio 1.7).
+    type: variable-select
+    default: '0'
+    options:
+      - label: Tighter (-0.1)
+        value: '-0.1'
+      - label: Presentation default
+        value: '0'
+      - label: Looser (+0.1)
+        value: '0.1'
+      - label: Loosest (+0.2)
+        value: '0.2'
+  - id: composure-user-width-scale
+    title: Text width
+    description: Scales each presentation's own text width (Technical 850px, Editorial and Portfolio about 760px). Applies while Readable line length is on.
+    type: variable-select
+    default: '1'
+    options:
+      - label: Narrower (90%)
+        value: '0.9'
+      - label: Presentation default
+        value: '1'
+      - label: Wider (115%)
+        value: '1.15'
+      - label: Widest (130%)
+        value: '1.3'
+  - id: composure-user-link
+    title: Link colour
+    description: Links in notes. Keep at least 4.5:1 contrast with the page. The accent colour in Settings, Appearance still colours the interface.
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#0068C0'
+    default-dark: '#82B6E8'
+
+  - id: composure-section-headings
+    title: Headings
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-headings-info
+    title: Heading treatments
+    description: Each choice applies to every presentation. Presentation default keeps the look of the note's presentation.
+    type: info-text
+  - id: composure-h1-treatment
+    title: Heading 1
+    type: class-select
+    allowEmpty: false
+    default: composure-h1-preset
+    options:
+      - label: Presentation default
+        value: composure-h1-preset
+      - label: Plain
+        value: composure-h1-plain
+      - label: Rule below
+        value: composure-h1-bottom-rule
+      - label: Shaded band
+        value: composure-h1-band
+      - label: Left border
+        value: composure-h1-left-border
+  - id: composure-h2-treatment
+    title: Heading 2
+    type: class-select
+    allowEmpty: false
+    default: composure-h2-preset
+    options:
+      - label: Presentation default
+        value: composure-h2-preset
+      - label: Plain
+        value: composure-h2-plain
+      - label: Rule below
+        value: composure-h2-bottom-rule
+      - label: Shaded band
+        value: composure-h2-band
+      - label: Left border
+        value: composure-h2-left-border
+  - id: composure-h3-treatment
+    title: Heading 3
+    type: class-select
+    allowEmpty: false
+    default: composure-h3-preset
+    options:
+      - label: Presentation default
+        value: composure-h3-preset
+      - label: Plain
+        value: composure-h3-plain
+      - label: Rule below
+        value: composure-h3-bottom-rule
+      - label: Shaded band
+        value: composure-h3-band
+      - label: Left border
+        value: composure-h3-left-border
+
+  - id: composure-section-callouts
+    title: Callouts
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-callouts-monochrome
+    title: Monochrome callouts
+    description: Every callout type in the muted ink. Types still differ by icon and title.
+    type: class-toggle
+    default: false
+
+*/
+
+/* ---- Heading treatments ------------------------------------------------ */
+
+/* A treatment replaces the heading tokens of every presentation for its
+   level, on every note wrapper (0,1,1 beats the presets' zero-specificity
+   wrapper rules). Each sets the complete set, so nothing of the preset's
+   own treatment is left over. */
+
+body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-fill: transparent;
+  --composure-h1-pad-block: 0em;
+  --composure-h1-pad-inline: 0em;
+  --composure-h1-edge-width: 0px;
+  --composure-h1-edge-style: none;
+}
+
+body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-rule-gap: 0.28em;
+  --composure-h1-fill: transparent;
+  --composure-h1-pad-block: 0em;
+  --composure-h1-pad-inline: 0em;
+  --composure-h1-edge-width: 0px;
+  --composure-h1-edge-style: none;
+}
+
+body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-fill: var(--composure-section-fill);
+  --composure-h1-pad-block: 0.22em;
+  --composure-h1-pad-inline: 0.4em;
+  --composure-h1-edge-width: 0px;
+  --composure-h1-edge-style: none;
+}
+
+body.composure-h1-left-border :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-fill: transparent;
+  --composure-h1-pad-block: 0em;
+  --composure-h1-pad-inline: 0.45em;
+  --composure-h1-edge-width: 5px;
+  --composure-h1-edge-style: solid;
+  --composure-h1-edge-color: var(--composure-ink);
+}
+
+body.composure-h2-plain :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h2-edge-width: 0px;
+  --composure-h2-edge-style: none;
+}
+
+body.composure-h2-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: 1px solid var(--composure-rule-strong);
+  --composure-h2-rule-gap: 0.25em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h2-edge-width: 0px;
+  --composure-h2-edge-style: none;
+}
+
+body.composure-h2-band :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: var(--composure-section-fill);
+  --composure-h2-pad-block: 0.22em;
+  --composure-h2-pad-inline: 0.4em;
+  --composure-h2-edge-width: 0px;
+  --composure-h2-edge-style: none;
+}
+
+body.composure-h2-left-border :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0.45em;
+  --composure-h2-edge-width: 4px;
+  --composure-h2-edge-style: solid;
+  --composure-h2-edge-color: var(--composure-ink);
+}
+
+body.composure-h3-plain :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+  --composure-h3-fill: transparent;
+  --composure-h3-pad-block: 0em;
+  --composure-h3-pad-inline: 0em;
+  --composure-h3-edge-width: 0px;
+  --composure-h3-edge-style: none;
+}
+
+body.composure-h3-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: 1px solid var(--composure-rule);
+  --composure-h3-rule-gap: 0.3em;
+  --composure-h3-fill: transparent;
+  --composure-h3-pad-block: 0em;
+  --composure-h3-pad-inline: 0em;
+  --composure-h3-edge-width: 0px;
+  --composure-h3-edge-style: none;
+}
+
+body.composure-h3-band :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+  --composure-h3-fill: var(--composure-section-fill);
+  --composure-h3-pad-block: 0.22em;
+  --composure-h3-pad-inline: 0.4em;
+  --composure-h3-edge-width: 0px;
+  --composure-h3-edge-style: none;
+}
+
+body.composure-h3-left-border :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+  --composure-h3-fill: transparent;
+  --composure-h3-pad-block: 0em;
+  --composure-h3-pad-inline: 0.45em;
+  --composure-h3-edge-width: 3px;
+  --composure-h3-edge-style: solid;
+  --composure-h3-edge-color: var(--composure-ink);
+}

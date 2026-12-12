@@ -3,44 +3,62 @@ cssclasses:
   - composure-portfolio
 tags:
   - travel
-  - design-test
+  - china
+patchwork: false
 ---
-# Five days in southern Peru
+# Gardens and gates
 
-From the colonial streets of Arequipa to the desert oasis at Huacachina: a slow week of walking, looking and taking photographs.
+*Six days in late October, from the back canals of Suzhou to the courtyards of the Forbidden City. Clear skies, chrysanthemums everywhere, and far more walking than we had planned.*
 
-![[peru-oasis-panorama.jpg]]
+![[china-forbidden-panorama.jpg|hero]]
 
-## Arequipa
+## The back canals
 
-The white city is built from sillar, a pale volcanic stone that glows in the late afternoon. Narrow lanes open onto quiet courtyards, and the volcanoes are never far from view.
+The train from Shanghai takes less than half an hour, and the old town of Suzhou begins almost at the station doors. We left our bags at a guesthouse near Pingjiang Road and spent the first afternoon walking without a map, turning away from the main street whenever a lane looked quieter.
 
-![[peru-alley.jpg]]
+Behind the shopfronts the city faces the water. Washing hangs over the canals on bamboo poles, a woman rinses vegetables on her doorstep, and every hundred metres a stone bridge frames the next stretch of white walls and dark tiles. Nobody is performing for anyone. It is simply where people live.
 
-We spent most of the first day on foot, following side streets away from the main square. Leave time for the cloisters of the old monasteries; the colours are stronger than any photograph suggests.
+![[china-canal-bridge.jpg]]
 
-### Practical notes
+The covered bridge above was the best view of the day: a little tiled roof on stilts, close enough to the water to touch. We sat on the steps opposite until the light went orange and the first lamps came on along the bank.
 
-- Altitude: about 2,300 metres. Take the first day slowly.
-- Light: best in the early morning and the last hour before sunset.
-- Walking: comfortable shoes; the pavements are uneven.
+![[china-canal-square.jpg]]
 
-## Huacachina
+## The gardens
 
-A small lagoon surrounded by dunes, an hour's drive from Ica. In the middle of the day the sand is too bright to photograph; at dusk the ridges turn sharp and graphic.
+We were at the gate of the Humble Administrator's Garden when it opened at half past seven and had the western paths almost to ourselves. Everything here is arranged to be looked at from somewhere: a window shaped like a fan, a gap in a wall, a pavilion placed exactly where the path turns.
 
-![[peru-lagoon.jpg]]
+![[china-moon-gate.jpg]]
 
-> Climb the nearest ridge before sunset and wait. The colour comes after the sun has gone.
+The round moon gates are the best of these devices. You step through one and the next garden arrives already composed, as if someone had chosen the frame before planting the trees.
 
-![[peru-dunes.jpg]]
+> A garden in Suzhou is not a place to walk through. It is a sequence of pictures, and you are the one moving between them.
 
-### What we carried
+It was chrysanthemum season, so every bed was full of them, and paper lanterns shaped like lotus flowers hung from bamboo frames above the paths. By ten the tour groups had arrived, and we crossed town to a smaller garden to drink tea in a pavilion and watch the carp.
 
-| Item | Why |
-|---|---|
-| Wide lens | Dunes and courtyards both need room |
-| Spare batteries | Cold mornings drain them quickly |
-| Scarf | Sand gets everywhere |
+![[china-lanterns.jpg]]
+![[china-pagoda.jpg]]
 
-The photographs are untouched by the theme: no crop, no filter, original aspect ratio.
+## The Forbidden City
+
+The fast train to Beijing takes five hours, and the countryside flattens into fields and then into towers that go on for an hour before the station. We joined the security queue for the square before eight the next morning and spent the rest of the day inside the palace walls.
+
+Tiananmen Square was still dressed for the October holiday, with fountains playing in front of the Great Hall of the People and beds of red and yellow flowers the size of tennis courts. From there we walked north under the Gate of Heavenly Peace and into the palace.
+
+Nothing prepares you for the scale of the courtyards. The great halls stand on tiers of white marble, each one larger than the last, and the distances between them are measured in minutes rather than steps. A bronze tortoise with a dragon's head, a wish for long life, guards one of the terraces. By late afternoon the crowds had thinned and the roofs glowed against a pale sky.
+
+![[china-forbidden-hall.jpg]] ![[china-turtle.jpg]]
+
+We stayed until the gates closed and still missed half of it.
+
+## Practical notes
+
+| Stop | Time we needed | Best time |
+| --- | --- | --- |
+| Suzhou back canals | Half a day | Late afternoon, and again after dark |
+| Humble Administrator's Garden | Three hours | At opening time |
+| Forbidden City | A full day | From opening to closing |
+
+- Book Forbidden City tickets online a few days ahead; there is no ticket office on the day.
+- Carry your passport everywhere. It is checked at the palace, the square and every station.
+- Late October was ideal: warm days, cool evenings and no rain.
