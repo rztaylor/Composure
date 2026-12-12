@@ -292,6 +292,13 @@ Observed with Style Settings 1.0.9 (`obsidian-style-settings`) in Obsidian 1.15.
 - Obsidian 1.15.1 includes `@font-face { font-family: "Inter" }` (variable, 100–900, upright loaded, italic on demand) in its own stylesheet; `"Inter"` in a font stack resolves to it without a local install. `document.fonts.check()` is not a reliable test for local fonts (it returns true for any family it does not have to load); compare rendered widths instead.
 - PDF export copies the body classes and stylesheets, including the Style Settings style element, into the export window: default presentation, heading treatments, monochrome callouts, the light link colour and the Inter font all appeared in exported PDFs.
 
+## Acceptance walk-through (COM-10)
+
+- Live Preview with front matter: the first child of `.cm-content` is a zero-height element without a class, before the first heading's `.cm-line`, so `.cm-content > .cm-line:first-child` does not match the first visible line of such a note (defect D1 in `docs/dev/ops/Acceptance-evidence.md`).
+- Reading View keeps the front matter as a hidden `div.el-pre.mod-frontmatter.mod-ui > pre.frontmatter`; a script looking for the first code block must skip it (`.el-pre:not(.mod-frontmatter)`). Reading View also renders sections lazily: scroll (`view.previewMode.applyScroll(line)`) before querying blocks further down.
+- `app.workspace.trigger('hover-link', …)` shows a page preview from Reading View only when the event carries the modifier (`metaKey` / `ctrlKey`), with the Page preview core plugin on.
+- Hero images: Reading View scales a `|hero` image to the full pane even past its natural width; Live Preview keeps the natural width (measured at a 2240px pane; D2).
+
 ## CSS variables checked
 
 Computed in the app (default theme, dark mode) before Composure overrode them, and checked against https://docs.obsidian.md/Reference/CSS+variables:
