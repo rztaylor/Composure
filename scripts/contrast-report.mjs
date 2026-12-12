@@ -20,15 +20,19 @@ function rows(mode) {
   const field = readBase(readSource('80-chrome.css'), mode, '00');
   const tint = readPercent(source, mode, 'callout-tint');
   const selection = mix(readAccent(source, mode), palette.paper, readPercent(source, mode, 'selection-tint'));
-  const surfaces = { paper: palette.paper, 'section fill': palette['section-fill'], 'quote / code fill': palette['quote-fill'] };
+  const surfaces = { paper: palette.paper, 'section fill': palette['section-fill'], 'quote fill (and inline code)': palette['quote-fill'] };
   const out = [];
   const add = (group, fg, fgHex, bg, bgHex, min) => out.push({ group, fg, fgHex, bg, bgHex, min, ratio: contrast(fgHex, bgHex) });
 
   for (const [name, label] of [['ink', 'Body text (ink)'], ['muted', 'Muted text'], ['link', 'Link'], ['link-hover', 'Link, hover'], ['code-ink', 'Inline code']]) {
     for (const [bg, hex] of Object.entries(surfaces)) add('Text', label, palette[name], bg, hex, AA);
   }
+  // Code blocks have their own surface (COM-26).
+  for (const [name, label] of [['ink', 'Code text (ink)'], ['muted', 'Comments, punctuation (muted)']]) {
+    add('Syntax', label, palette[name], 'code fill', palette['code-fill'], AA);
+  }
   for (const name of ['keyword', 'string', 'function', 'value', 'property', 'tag']) {
-    add('Syntax', `Syntax ${name}`, palette[`syntax-${name}`], 'code fill', palette['quote-fill'], AA);
+    add('Syntax', `Syntax ${name}`, palette[`syntax-${name}`], 'code fill', palette['code-fill'], AA);
   }
   for (const hue of ['blue', 'teal', 'green', 'ochre', 'orange', 'red', 'purple']) {
     const hex = palette[`callout-${hue}`];

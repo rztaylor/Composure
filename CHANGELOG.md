@@ -28,6 +28,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
+- Code blocks stand apart from quotes, heading bands and callouts: a slightly darker, cooler surface with a hairline in light mode, a recessed well in dark mode; syntax colours still meet WCAG AA.
 - List bullets are round in every presentation, Technical included, on screen and in PDF export.
 - Long code lines scroll inside the block in Reading View instead of wrapping (Live Preview still wraps them).
 - H1 and H2 sizes no longer depend on the window width; a narrow split pane on a wide screen now gets smaller titles too.

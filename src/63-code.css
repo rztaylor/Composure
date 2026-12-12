@@ -1,8 +1,12 @@
 /*
- * Code. Blocks sit on the quote fill with square corners, in the monospace
- * font, with restrained syntax colours (each AA on that surface in both
- * modes; test/contrast.test.mjs). Inline code is lightly shaded with the
- * muted red code ink.
+ * Code. Blocks sit on their own surface (--composure-code-fill: a step
+ * darker and cooler than the quote and section fills in light mode, a
+ * recessed well below the paper in dark mode) inside a hairline, with
+ * square corners, in the monospace font, with restrained syntax colours
+ * (each AA on that surface in both modes; test/contrast.test.mjs). So code
+ * never reads as another quote, band or callout (COM-26). Inline code keeps
+ * the lighter quote fill with the muted red code ink, which would fall
+ * below AA on the darker block surface.
  *
  * Reading View keeps whitespace exactly and scrolls long lines inside the
  * block (`pre` already scrolls; the code element stops wrapping). Live
@@ -17,7 +21,8 @@
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  --code-background: var(--composure-quote-fill);
+  --code-background: var(--composure-code-fill);
+  --composure-code-border: var(--composure-rule-strong);
   --code-normal: var(--composure-ink);
   --code-radius: 0;
   --code-comment: var(--composure-muted);
@@ -45,6 +50,31 @@
   overflow-wrap: normal;
 }
 
+/* In dark mode the plain rule is enough to edge the darker well. */
+.theme-dark :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-code-border: var(--composure-rule);
+}
+
+/* The hairline is an inset shadow, so it takes no room and both views keep
+   the same geometry. In Live Preview each code line draws its share: the
+   sides on every line, the top on the opening fence, the bottom on the
+   closing fence. */
+.markdown-rendered pre {
+  box-shadow: inset 0 0 0 1px var(--composure-code-border);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-bg {
+  box-shadow: inset 1px 0 var(--composure-code-border), inset -1px 0 var(--composure-code-border);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-bg.HyperMD-codeblock-begin-bg {
+  box-shadow: inset 1px 0 var(--composure-code-border), inset -1px 0 var(--composure-code-border), inset 0 1px var(--composure-code-border);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-bg.HyperMD-codeblock-end-bg {
+  box-shadow: inset 1px 0 var(--composure-code-border), inset -1px 0 var(--composure-code-border), inset 0 -1px var(--composure-code-border);
+}
+
 /* An opaque surface, so the icon never sits on top of code. */
 .markdown-rendered button.copy-code-button,
 .markdown-rendered button.copy-code-button:hover {
@@ -63,10 +93,11 @@
   outline-offset: -2px;
 }
 
-/* Inline code: muted red ink on a light shade. */
+/* Inline code: muted red ink on the light quote fill. */
 .markdown-rendered :not(pre) > code,
 .cm-s-obsidian .cm-line:not(.HyperMD-codeblock) span.cm-inline-code {
   color: var(--composure-code-ink);
+  background-color: var(--composure-quote-fill);
 }
 
 /* Live Preview's language label sits 6px from the top of the opening fence
