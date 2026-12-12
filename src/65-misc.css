@@ -1,0 +1,30 @@
+/*
+ * Small elements: horizontal rules, tags, keyboard keys. Footnotes keep
+ * Obsidian's smaller size and structure; their divider is the rule colour.
+ *
+ * Tags are a restrained outline in the muted ink and turn to the link colour
+ * on hover; they stay links (Reading View) and Obsidian's clickable tag spans
+ * (Live Preview), drawn from the same --tag-* variables.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --hr-thickness: 1px;
+  --hr-color: var(--composure-rule);
+
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 1px;
+  --tag-border-color: var(--composure-rule-strong);
+  --tag-border-color-hover: var(--link-color);
+  --tag-color: var(--composure-muted);
+  --tag-color-hover: var(--link-color);
+  --tag-radius: 2px;
+  --tag-padding-x: 0.4em;
+  --tag-padding-y: 0.05em;
+}
+
+:where(.markdown-preview-view, .markdown-source-view) kbd {
+  border: 1px solid var(--composure-rule-strong);
+  border-radius: 2px;
+  color: var(--composure-ink);
+}

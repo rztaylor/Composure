@@ -6,9 +6,23 @@ Composure is a document-first theme. The same theme makes an engineering runbook
 
 > **Status: in development.** Not yet released or submitted to the community theme directory.
 
+## Screenshots
+
+Obsidian 1.15.1 on macOS, Reading View, sidebars collapsed. The notes are fixtures from `composure-test-vault/`; the photographs are the author's.
+
+![Technical presentation, light: a runbook with a ruled title, a shaded second-level heading, a numbered list, a code block and a quotation](docs/media/technical-light.png)
+
+![Editorial presentation, light: an essay with a calm measure, a thin rule under the title and a quotation](docs/media/editorial-light.png)
+
+![Portfolio presentation, light: a travel journal with an italic standfirst and a photograph wider than the text](docs/media/portfolio-light.jpg)
+
+![Technical presentation, dark: the same runbook in dark mode](docs/media/technical-dark.png)
+
+Acceptance testing, with what was and was not tested: [Acceptance evidence](docs/dev/ops/Acceptance-evidence.md).
+
 ## Three presentations, chosen per note
 
-Add one class to a note's `cssclasses` property. Notes without one use Editorial.
+Add one class to a note's `cssclasses` property. Notes without one use Editorial, or the default chosen in [Settings](#settings-optional).
 
 ```yaml
 ---
@@ -17,13 +31,65 @@ cssclasses:
 ---
 ```
 
-| Class | For |
-|---|---|
-| `composure-technical` | Runbooks, specifications, meeting and reference notes |
-| `composure-editorial` | Essays, journals, general knowledge (the default) |
-| `composure-portfolio` | Travel and photo journals, galleries, visual notes |
+| Class | For | Looks |
+|---|---|---|
+| `composure-technical` | Runbooks, specifications, meeting and reference notes | Denser rhythm, wider measure, strong rule under H1, shaded band behind H2 |
+| `composure-editorial` | Essays, journals, general knowledge (the default) | Calm rhythm, thin rule under H1, plain H2, subtle rule under H3 |
+| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, prose at a comfortable measure, images may use a wider canvas |
 
 The presentation only changes how a note looks. It never changes the note's content.
+
+- Other classes in `cssclasses` are left alone. Class names are case-sensitive.
+- If a note lists more than one Composure class, Portfolio wins over Technical, and Technical over Editorial.
+- An embedded note (`![[Note]]`) takes the presentation of the note that embeds it. Hover previews show the linked note's own presentation.
+- With Obsidian's **Readable line length** turned off, notes fill the pane in every presentation, as they do natively.
+
+### Images
+
+Images are shown whole, with square corners, never wider than the note. Put images on consecutive lines to stack them, or on one line to set them side by side. In Portfolio, images may be wider than the text, up to 1100px.
+
+To let one image run the full width of the pane, in any presentation, write `hero` after the pipe. A hero image is never enlarged past its own size: on a pane wider than the photograph it keeps its natural width, centred (so export heroes at least as wide as the widest screen you care about, for example 2400px):
+
+```markdown
+![[harbour.jpg|hero]]
+```
+
+This uses the image's alt text, so a screen reader reads "hero". Captions come from `<figure>` and `<figcaption>`, or from Patchwork; alt text is never shown as a caption.
+
+## Settings (optional)
+
+Composure needs no plugin. With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin installed, a **Composure** section offers a few vault-wide choices. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
+
+| Setting | Id | Choices (default first) | What it does |
+|---|---|---|---|
+| Default presentation | `composure-default` | Editorial, Technical, Portfolio | Presentation of notes without a Composure class. |
+| Font | `composure-font` | Public Sans (built in), Inter, System font | Font of note text and headings. Inter is the copy Obsidian ships, or an installed Inter. |
+| Line spacing | `composure-user-line-spacing` | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's line height (1.5, 1.65, 1.7). |
+| Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales each presentation's text width, while Readable line length is on. |
+| Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
+| Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
+| Monochrome callouts | `composure-callouts-monochrome` | Off, On | Every callout type in the muted ink; icons and titles still tell them apart. |
+
+- **A class on a note always wins.** A note with `composure-technical`, `composure-editorial` or `composure-portfolio` keeps that presentation whatever the default; the default applies only to notes without one (and to notes embedded in them, which follow the host note).
+- **Obsidian's own settings come first.** A text font chosen in Settings → Appearance overrides the Font choice. Text size is Obsidian's Font size setting (Appearance); headings, spacing and widths follow it, so Composure has no separate size setting. Obsidian's accent colour still colours the interface (selection, toggles, buttons); the Link colour setting only changes links in notes.
+- The settings also apply to PDF export.
+- The ids are stable: from version 1.0 renaming one is a breaking change.
+
+## Printing and PDF
+
+Use Obsidian's **Export to PDF** (command palette, or the note's More options menu). The PDF keeps the note's presentation (Technical, Editorial or Portfolio) and is always light, on white paper with the theme's ink, even when Obsidian is in dark mode. Headings stay with the text that follows them where the page allows; code wraps instead of being cut off; tables wrap to fit the page and repeat their header row; images are never taller than a page; copy buttons, fold arrows and other controls are left out. Page size, margins, landscape and scale are Obsidian's export options.
+
+Known limits, most of them Obsidian's:
+
+- Properties are not part of the export. "Include file name as title" prints the file name as a title above the note, even when the note starts with its own H1.
+- The page is the measure: Portfolio's wide image canvas and hero images print at the page width.
+- Wide tables (six or more columns) are fitted to the page in equal columns, so a long word in a narrow column can break mid-word. A block that must stay whole (an image, a table row) moves to the next page and can leave space at the foot of the previous one.
+- Folded callouts print open; a raw HTML `<details>` element prints as it is shown. Links keep their underline, but URLs are not printed.
+- A font chosen in Obsidian's Appearance settings is used in print instead of Public Sans. Tested on macOS desktop only; the mobile export is not tested.
+
+## Companion plugin (prototype)
+
+Composure needs no plugin: a presentation is a class in the note's `cssclasses` property. An optional companion plugin, **Composure Presets**, is being prototyped in [`plugin/`](plugin/README.md): a layout icon in each note's header, the file menu and five commands let you pick Use default, Technical, Editorial or Portfolio without typing class names. It only changes the Composure class in `cssclasses` of the note you chose it for, never writes on its own, and is versioned separately; it is not released yet. Its README lists what Obsidian may reformat in a note's properties when it writes.
 
 ## Install (development)
 

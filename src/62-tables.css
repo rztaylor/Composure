@@ -1,0 +1,73 @@
+/*
+ * Tables. A shaded header, horizontal dividers and no vertical borders; text
+ * starts at the left unless the Markdown sets alignment (Obsidian maps the
+ * `align` attribute in both views). Cell padding and text size come from the
+ * preset: compact in Technical, standard elsewhere.
+ *
+ * Reading View: table inside div.el-table, which scrolls sideways when the
+ * table is wider than the measure. Live Preview: div.cm-table-widget (it also
+ * carries .markdown-rendered, so the cell rules below reach it), which
+ * scrolls the same way; there the cell is padded through .table-cell-wrapper
+ * and the th/td themselves have no padding.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --table-border-width: 1px;
+  --table-border-color: var(--composure-rule);
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-header-background: var(--composure-section-fill);
+  --table-header-background-hover: var(--composure-section-fill);
+  --table-header-border-color: var(--composure-rule-strong);
+  --table-header-color: var(--composure-ink);
+  --table-header-weight: 650;
+  --table-text-size: calc(var(--font-text-size) * var(--composure-table-scale));
+  --table-header-size: var(--table-text-size);
+}
+
+.markdown-rendered :is(th, td) {
+  border-inline-width: 0;
+  padding: var(--composure-table-pad-block) var(--composure-table-pad-inline);
+}
+
+/* No border above the header: the shading is its top edge. */
+.markdown-rendered thead th {
+  border-top-width: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: var(--composure-table-pad-block) var(--composure-table-pad-inline);
+}
+
+/* Wide tables may use the canvas (Portfolio): a table keeps the measure
+   unless its narrowest possible layout (its min-content width: long words,
+   addresses, many columns) is wider, and then grows only as far as it needs,
+   up to the canvas, centred on the prose column; beyond that it scrolls. A
+   small table keeps its own width at the start of the prose column.
+   `fit-content` gives exactly that: min(max-content, max(min-content, the
+   measure)). In Editorial and Technical the canvas is the measure, so
+   nothing changes. Only with readable line length on and only for the
+   note's own tables; the view is the size container (40-reading-view.css,
+   50-editor.css). */
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-table {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  position: relative;
+  width: fit-content;
+  min-width: 100%;
+  max-width: var(--composure-breakout);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+/* The Live Preview widget is 16px wider on each side than its table (room
+   for the row and column handles: padding 16px, margin-inline -16px in
+   Obsidian 1.15.1), so the same box is 32px wider and centred 16px further
+   along to cancel the negative start margin. */
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-table-widget {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  width: fit-content;
+  min-width: calc(100% + 32px);
+  max-width: calc(var(--composure-breakout) + 32px);
+  inset-inline-start: calc(50% + 16px);
+  translate: -50% 0;
+}

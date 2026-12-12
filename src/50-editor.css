@@ -10,28 +10,86 @@
 /* Space above a heading matches Reading View when, as usual, one blank line
    precedes it: the blank line supplies one body line, padding the rest. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header {
-  padding-top: max(
+  --composure-gap-above: max(
     0px,
     calc(var(--heading-spacing) - var(--line-height-normal) * var(--font-text-size))
   );
+  padding-top: var(--composure-gap-above);
 }
 
-.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child {
-  padding-top: var(--p-spacing);
+/* A heading on the first line of the note has no space above it, as in
+   Reading View (where the first heading's margin collapses away). With front
+   matter the first child of .cm-content is CodeMirror's empty, zero-height
+   widget for the hidden properties source (a bare div with
+   contenteditable="false"; viewport gaps are div.cm-gap), so the first
+   heading is its next sibling. */
+.cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child,
+.cm-s-obsidian:where(.is-live-preview) .cm-content > div:first-child:not([class])[contenteditable="false"] + .cm-line.HyperMD-header {
+  --composure-gap-above: 0px;
 }
 
+/* H1-H3 treatments: a bottom rule is a border on the line; padding sits
+   inside the line box, so a band wraps with the heading and never extends
+   past the measure, and the fold arrow and `#` markers stay in the line's
+   normal flow. As in Reading View, only a vault-wide heading treatment
+   (95-style-settings.css) sets the H1 and H3 fill and padding and any start
+   rule; the fallbacks are the preset look. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1 {
+  --composure-band-fill: var(--composure-h1-fill, transparent);
+  --composure-edge-width: var(--composure-h1-edge-width, 0px);
+  --composure-edge-color: var(--composure-h1-edge-color, currentcolor);
   border-bottom: var(--composure-h1-rule);
-  padding-bottom: var(--composure-h1-rule-gap);
+  padding-top: calc(var(--composure-gap-above) + var(--composure-h1-pad-block, 0em));
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
+  padding-inline: calc(var(--composure-h1-pad-inline, 0em) + var(--composure-edge-width)) var(--composure-h1-pad-inline, 0em);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
+  --composure-band-fill: var(--composure-h2-fill);
+  --composure-edge-width: var(--composure-h2-edge-width, 0px);
+  --composure-edge-color: var(--composure-h2-edge-color, currentcolor);
   border-bottom: var(--composure-h2-rule);
-  padding-bottom: var(--composure-h2-rule-gap);
-  background-color: var(--composure-h2-fill);
+  padding-top: calc(var(--composure-gap-above) + var(--composure-h2-pad-block));
+  padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
+  padding-inline: calc(var(--composure-h2-pad-inline) + var(--composure-edge-width)) var(--composure-h2-pad-inline);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+  --composure-band-fill: var(--composure-h3-fill, transparent);
+  --composure-edge-width: var(--composure-h3-edge-width, 0px);
+  --composure-edge-color: var(--composure-h3-edge-color, currentcolor);
   border-bottom: var(--composure-h3-rule);
-  padding-bottom: var(--composure-h3-rule-gap);
+  padding-top: calc(var(--composure-gap-above) + var(--composure-h3-pad-block, 0em));
+  padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
+  padding-inline: calc(var(--composure-h3-pad-inline, 0em) + var(--composure-edge-width)) var(--composure-h3-pad-inline, 0em);
+}
+
+/* Bands (the Technical H2, or a band chosen for any level) and start rules
+   are painted as background images that start below the space above the
+   heading, so that space stays unshaded without vertical margins on the
+   line (CodeMirror measures line heights). The start rule is a strip as
+   wide as the edge width, inside the start padding. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
+body.composure-h1-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
+body.composure-h3-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+  background-image: linear-gradient(var(--composure-band-fill), var(--composure-band-fill));
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% calc(100% - var(--composure-gap-above));
+}
+
+body.composure-h1-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
+body.composure-h2-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
+body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+  background-image: linear-gradient(var(--composure-edge-color), var(--composure-edge-color));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: var(--composure-edge-width) calc(100% - var(--composure-gap-above));
+}
+
+/* The scroller is the inline-size container in the editor (see
+   40-reading-view.css). Lines, caret and selection keep the measure;
+   wide content breaks out of it in 70-images.css and 62-tables.css. */
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-scroller {
+  container-type: inline-size;
 }
