@@ -38,3 +38,36 @@
 .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
   padding: var(--composure-table-pad-block) var(--composure-table-pad-inline);
 }
+
+/* Wide tables may use the canvas (Portfolio): a table keeps the measure
+   unless its narrowest possible layout (its min-content width: long words,
+   addresses, many columns) is wider, and then grows only as far as it needs,
+   up to the canvas, centred on the prose column; beyond that it scrolls. A
+   small table keeps its own width at the start of the prose column.
+   `fit-content` gives exactly that: min(max-content, max(min-content, the
+   measure)). In Editorial and Technical the canvas is the measure, so
+   nothing changes. Only with readable line length on and only for the
+   note's own tables; the view is the size container (40-reading-view.css,
+   50-editor.css). */
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-table {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  position: relative;
+  width: fit-content;
+  min-width: 100%;
+  max-width: var(--composure-breakout);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+/* The Live Preview widget is 16px wider on each side than its table (room
+   for the row and column handles: padding 16px, margin-inline -16px in
+   Obsidian 1.15.1), so the same box is 32px wider and centred 16px further
+   along to cancel the negative start margin. */
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-table-widget {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  width: fit-content;
+  min-width: calc(100% + 32px);
+  max-width: calc(var(--composure-breakout) + 32px);
+  inset-inline-start: calc(50% + 16px);
+  translate: -50% 0;
+}

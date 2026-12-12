@@ -72,7 +72,9 @@
   margin-block: 0.75em;
 }
 
-.markdown-rendered .callout-content > :first-child {
+/* Not before a Patchwork collage: the plugin hides the title and sets the
+   collage's own spacing. */
+.markdown-rendered .callout-content > :first-child:not(.patchwork-collage) {
   margin-top: var(--composure-callout-title-gap);
 }
 

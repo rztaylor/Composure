@@ -48,19 +48,9 @@
   padding-bottom: var(--composure-h3-rule-gap);
 }
 
-/* Portfolio canvas (see 40-reading-view.css). Obsidian forbids margins on
-   the children of .cm-content, so the image embed inside its line breaks
-   out instead; the scroller is the size container. Lines, caret and
-   selection keep the prose measure. */
-:where(.markdown-source-view.composure-portfolio.is-live-preview.is-readable-line-width) .cm-scroller {
+/* The scroller is the inline-size container in the editor (see
+   40-reading-view.css). Lines, caret and selection keep the measure;
+   wide content breaks out of it in 70-images.css and 62-tables.css. */
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-scroller {
   container-type: inline-size;
-}
-
-:where(.markdown-source-view.composure-portfolio.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed {
-  --composure-breakout: min(var(--composure-canvas-width), 100cqi);
-  display: flex;
-  justify-content: center;
-  width: var(--composure-breakout);
-  max-width: none;
-  margin-inline: calc((100% - var(--composure-breakout)) / 2);
 }

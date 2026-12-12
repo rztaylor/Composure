@@ -62,6 +62,12 @@ body,
   --composure-callout-title-scale: 1;
   --composure-callout-title-weight: 650;
   --composure-callout-title-gap: 0.45em;
+
+  /* Images: balanced space around them, centred, modest gutters. */
+  --composure-image-space: 2em;
+  --composure-image-gutter: 8px;
+  --composure-image-align: center;
+  --composure-image-shift: 50%;
 }
 
 /* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
@@ -99,6 +105,12 @@ body,
   --composure-callout-title-scale: 0.9375;
   --composure-callout-title-weight: 700;
   --composure-callout-title-gap: 0.3em;
+
+  /* Images: compact space, aligned with the text, tight gutters. */
+  --composure-image-space: 1.25em;
+  --composure-image-gutter: 6px;
+  --composure-image-align: start;
+  --composure-image-shift: 0%;
 }
 
 /* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
@@ -138,4 +150,10 @@ body,
   --composure-callout-title-scale: 1;
   --composure-callout-title-weight: 600;
   --composure-callout-title-gap: 0.6em;
+
+  /* Images: generous space, centred on the canvas, gallery gutters. */
+  --composure-image-space: 3.5em;
+  --composure-image-gutter: 12px;
+  --composure-image-align: center;
+  --composure-image-shift: 50%;
 }

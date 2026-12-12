@@ -340,6 +340,12 @@ body,
   --composure-callout-title-scale: 1;
   --composure-callout-title-weight: 650;
   --composure-callout-title-gap: 0.45em;
+
+  /* Images: balanced space around them, centred, modest gutters. */
+  --composure-image-space: 2em;
+  --composure-image-gutter: 8px;
+  --composure-image-align: center;
+  --composure-image-shift: 50%;
 }
 
 /* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
@@ -377,6 +383,12 @@ body,
   --composure-callout-title-scale: 0.9375;
   --composure-callout-title-weight: 700;
   --composure-callout-title-gap: 0.3em;
+
+  /* Images: compact space, aligned with the text, tight gutters. */
+  --composure-image-space: 1.25em;
+  --composure-image-gutter: 6px;
+  --composure-image-align: start;
+  --composure-image-shift: 0%;
 }
 
 /* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
@@ -416,6 +428,12 @@ body,
   --composure-callout-title-scale: 1;
   --composure-callout-title-weight: 600;
   --composure-callout-title-gap: 0.6em;
+
+  /* Images: generous space, centred on the canvas, gallery gutters. */
+  --composure-image-space: 3.5em;
+  --composure-image-gutter: 12px;
+  --composure-image-align: center;
+  --composure-image-shift: 50%;
 }
 
 /* ---- 40-reading-view.css ---- */
@@ -451,24 +469,13 @@ body,
   margin-block-end: max(var(--p-spacing), 0.55em);
 }
 
-/* Portfolio canvas. The measure (--file-line-width) is the prose width, so
-   text, the inline title and properties stay as Obsidian lays them out. A
-   paragraph that holds only an image breaks out to the canvas, centred on the
-   prose column and never wider than the pane: the view is a size container,
-   so 100cqi is the pane's content width. Only with readable line length on,
-   and only for the note's own blocks (not inside embedded notes). Gated on
-   the class rather than a token; a vault-wide Portfolio default (COM-9)
-   needs matching body-scoped selectors. */
-:where(.markdown-preview-view.composure-portfolio.is-readable-line-width) {
+/* The note is an inline-size container, so 100cqi is the pane's content
+   width. Wide content uses it: the Portfolio canvas for images and tables
+   (70-images.css, 62-tables.css) and opt-in hero images in any preset.
+   Only with readable line length on; with it off nothing is limited.
+   Embedded notes are not containers. */
+:where(.markdown-preview-view.is-readable-line-width):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   container-type: inline-size;
-}
-
-:where(.markdown-preview-view.composure-portfolio.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > :is(.image-embed, img):only-child) {
-  --composure-breakout: min(var(--composure-canvas-width), 100cqi);
-  width: var(--composure-breakout);
-  max-width: none;
-  margin-inline: calc((100% - var(--composure-breakout)) / 2);
-  text-align: center;
 }
 
 /* Obsidian gives a heading its section gap only after paragraphs, code,
@@ -530,21 +537,11 @@ body,
   padding-bottom: var(--composure-h3-rule-gap);
 }
 
-/* Portfolio canvas (see 40-reading-view.css). Obsidian forbids margins on
-   the children of .cm-content, so the image embed inside its line breaks
-   out instead; the scroller is the size container. Lines, caret and
-   selection keep the prose measure. */
-:where(.markdown-source-view.composure-portfolio.is-live-preview.is-readable-line-width) .cm-scroller {
+/* The scroller is the inline-size container in the editor (see
+   40-reading-view.css). Lines, caret and selection keep the measure;
+   wide content breaks out of it in 70-images.css and 62-tables.css. */
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-scroller {
   container-type: inline-size;
-}
-
-:where(.markdown-source-view.composure-portfolio.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed {
-  --composure-breakout: min(var(--composure-canvas-width), 100cqi);
-  display: flex;
-  justify-content: center;
-  width: var(--composure-breakout);
-  max-width: none;
-  margin-inline: calc((100% - var(--composure-breakout)) / 2);
 }
 
 /* ---- 60-quotes.css ---- */
@@ -672,6 +669,39 @@ body,
 
 .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
   padding: var(--composure-table-pad-block) var(--composure-table-pad-inline);
+}
+
+/* Wide tables may use the canvas (Portfolio): a table keeps the measure
+   unless its narrowest possible layout (its min-content width: long words,
+   addresses, many columns) is wider, and then grows only as far as it needs,
+   up to the canvas, centred on the prose column; beyond that it scrolls. A
+   small table keeps its own width at the start of the prose column.
+   `fit-content` gives exactly that: min(max-content, max(min-content, the
+   measure)). In Editorial and Technical the canvas is the measure, so
+   nothing changes. Only with readable line length on and only for the
+   note's own tables; the view is the size container (40-reading-view.css,
+   50-editor.css). */
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-table {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  position: relative;
+  width: fit-content;
+  min-width: 100%;
+  max-width: var(--composure-breakout);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+/* The Live Preview widget is 16px wider on each side than its table (room
+   for the row and column handles: padding 16px, margin-inline -16px in
+   Obsidian 1.15.1), so the same box is 32px wider and centred 16px further
+   along to cancel the negative start margin. */
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-table-widget {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  width: fit-content;
+  min-width: calc(100% + 32px);
+  max-width: calc(var(--composure-breakout) + 32px);
+  inset-inline-start: calc(50% + 16px);
+  translate: -50% 0;
 }
 
 /* ---- 63-code.css ---- */
@@ -895,7 +925,9 @@ body,
   margin-block: 0.75em;
 }
 
-.markdown-rendered .callout-content > :first-child {
+/* Not before a Patchwork collage: the plugin hides the title and sets the
+   collage's own spacing. */
+.markdown-rendered .callout-content > :first-child:not(.patchwork-collage) {
   margin-top: var(--composure-callout-title-gap);
 }
 
@@ -1088,4 +1120,340 @@ body,
 .markdown-source-view.mod-cm6 mark {
   background-color: var(--highlight-background);
   color: var(--text-normal);
+}
+
+/* ---- 70-images.css ---- */
+/*
+ * Images. Photographs are shown whole: original aspect ratio, square
+ * corners, never wider than the space they have, never cropped, filtered or
+ * reordered. Alt text is not shown as a caption.
+ *
+ * Tokens (35-presets.css): --composure-image-space (room above and below an
+ * image), --composure-image-gutter (between consecutive images),
+ * --composure-image-align and --composure-image-shift (centred in Editorial
+ * and Portfolio, at the start of the line in Technical); the canvas,
+ * --composure-canvas, is the measure, or 1100px in Portfolio.
+ *
+ * Which images are laid out. An "image paragraph" is a paragraph (Reading
+ * View) or editor line (Live Preview) whose only elements are image embeds
+ * without an explicit size, and line breaks. Text nodes are invisible to CSS,
+ * so a line of text holding one unsized image counts too; that is rare and
+ * harmless. Left exactly as Obsidian draws them: sized images
+ * (`![[a.jpg|300]]`, `![a|200x100](a.jpg)`), images among other elements,
+ * audio, video, PDF and note embeds, and pictures Patchwork lays out (its
+ * galleries replace the paragraph, its collages live in a callout, its
+ * floated and centred pictures carry .patchwork-float / .patchwork-center).
+ *
+ * DOM (docs/dev/guides/Obsidian-DOM-notes.md, "Images"):
+ * - Reading View: div.el-p > p > span.internal-embed.image-embed[alt] > img.
+ *   Images on consecutive lines share one p with a <br> between them;
+ *   images on one line share one p with a space between them.
+ * - Live Preview: div.cm-line > img.cm-widgetBuffer + div.image-embed[alt]
+ *   > div.image-wrapper > img, one line per source line. Obsidian forbids
+ *   margins on .cm-content's children, so space is padding on the line and
+ *   breakouts happen on the embed inside it; CodeMirror measures both.
+ */
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --image-radius: 0;
+  /* A portrait without an explicit size fits on the screen. */
+  --composure-image-max-height: 80vh;
+  /* The canvas wide content may use: the measure, or wider in Portfolio. */
+  --composure-canvas: var(--composure-canvas-width, var(--composure-measure));
+}
+
+/* ---- Every image: square, whole, never taller than the screen ---------- */
+
+/* Obsidian rounds a selected embed in Live Preview to 8px; keep it square. */
+.markdown-source-view .cm-editor .image-embed:is(.is-selected, .has-active-menu) {
+  --image-radius: 0;
+}
+
+/* Width and height stay automatic, so the browser keeps the aspect ratio
+   when either limit applies (Obsidian's Live Preview sets width: 100%). */
+.markdown-rendered img:not([width]),
+.markdown-source-view.mod-cm6 .cm-content .image-embed .image-wrapper img:not([width]) {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--composure-image-max-height);
+}
+
+/* Patchwork's galleries and collages size their own pictures. */
+:is(.patchwork-gallery, .patchwork-collage) img {
+  max-height: none;
+}
+
+/* An SVG without a width and height of its own has no natural size, only a
+   shape; sized to its content it would collapse to nothing. Vector images
+   lose nothing by scaling, so an unsized SVG fills the width it may use
+   (the canvas in Portfolio). Not inside a row of images on one line. */
+.markdown-rendered .image-embed:is([src$=".svg" i], [src*=".svg?" i]):not([width]),
+.markdown-source-view.mod-cm6 .cm-content .image-embed:is([src$=".svg" i], [src*=".svg?" i]):not([width]) {
+  min-width: var(--composure-breakout, 100%);
+}
+
+.markdown-rendered .image-embed:is([src$=".svg" i], [src*=".svg?" i]):not([width]) img:not([width]),
+.markdown-source-view.mod-cm6 .cm-content .image-embed:is([src$=".svg" i], [src*=".svg?" i]):not([width]) .image-wrapper,
+.markdown-source-view.mod-cm6 .cm-content .image-embed:is([src$=".svg" i], [src*=".svg?" i]):not([width]) img:not([width]) {
+  width: 100%;
+}
+
+/* ---- Reading View: image paragraphs -------------------------------------- */
+
+/* Room above and below, for the note's own paragraphs (images in callouts,
+   lists and quotes keep those blocks' spacing). */
+.markdown-preview-sizer > .el-p > p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
+  margin-block: var(--composure-image-space);
+}
+
+/* Each image is a block of its own size, centred or at the start. */
+.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) > .image-embed {
+  display: block;
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  inset-inline-start: var(--composure-image-shift);
+  translate: calc(-1 * var(--composure-image-shift)) 0;
+}
+
+.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) > .image-embed > img {
+  display: block;
+}
+
+/* Images on consecutive lines stack, a gutter apart. */
+.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) > br {
+  display: none;
+}
+
+.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) > .image-embed ~ .image-embed {
+  margin-top: var(--composure-image-gutter);
+}
+
+/* Images on one line sit side by side, a gutter apart, each shrunk by the
+   same factor until the row fits, tops aligned. */
+.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))):has(> .image-embed ~ .image-embed):not(:has(> br)) {
+  display: flex;
+  justify-content: var(--composure-image-align);
+  align-items: flex-start;
+  gap: var(--composure-image-gutter);
+}
+
+.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))):has(> .image-embed ~ .image-embed):not(:has(> br)) > .image-embed {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  inset-inline-start: 0;
+  translate: none;
+}
+
+/* ---- Live Preview: image lines ------------------------------------------ */
+
+/* Room around an image line matches Reading View when, as usual, a blank
+   line separates it from the text: the blank line gives one body line, the
+   padding the rest. Consecutive image lines are a gutter apart. */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) {
+  padding-block: max(
+    0px,
+    calc(var(--composure-image-space) - var(--line-height-normal) * var(--font-text-size))
+  );
+  /* An image wider than the line must not push the widget buffer after it
+     onto a line of its own. */
+  white-space: nowrap;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(+ .cm-line > .image-embed:not([width], .patchwork-float, .patchwork-center)) {
+  padding-bottom: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed:not([width], .patchwork-float, .patchwork-center)) + .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) {
+  padding-top: var(--composure-image-gutter);
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) > .image-embed {
+  /* Obsidian's inline-flex is kept, so the widget buffers either side share
+     the image's line box instead of adding a line each. */
+  width: max-content;
+  max-width: var(--composure-breakout, 100%);
+  inset-inline-start: var(--composure-image-shift);
+  translate: calc(-1 * var(--composure-image-shift)) 0;
+  /* Relative positioning moves the image, not its place in the line: the
+     widget buffer after it would sit past the pane's edge and make the
+     editor scroll sideways. A negative end margin of the overhang keeps the
+     line's content within the line. */
+  margin-inline-end: calc(100% - var(--composure-breakout, 100%));
+}
+
+/* Images on one line sit side by side, as in Reading View. */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) {
+  display: flex;
+  justify-content: var(--composure-image-align);
+  align-items: flex-start;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) > .image-embed {
+  flex: 0 1 auto;
+  min-width: 0;
+  inset-inline-start: 0;
+  translate: none;
+  margin-inline-end: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) > .image-embed ~ .image-embed {
+  margin-inline-start: var(--composure-image-gutter);
+}
+
+/* ---- The canvas ---------------------------------------------------------- */
+
+/* An image paragraph may use the canvas: wider than the measure in
+   Portfolio, centred on the prose column, never wider than the pane. Images
+   narrower than the canvas keep their size. Only with readable line length
+   on, and only for the note's own top-level paragraphs. In the editor the
+   line keeps the measure (caret and selection stay in the prose column) and
+   the embed inside it breaks out; a row of images breaks out as a whole. */
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > .image-embed):not(:has(> p > :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  width: var(--composure-breakout);
+  max-width: none;
+  margin-inline: calc((100% - var(--composure-breakout)) / 2);
+}
+
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+}
+
+.markdown-source-view.mod-cm6:where(.is-live-preview.is-readable-line-width) .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) > .image-embed:first-of-type {
+  margin-inline-start: calc((100% - var(--composure-breakout)) / 2);
+}
+
+.markdown-source-view.mod-cm6:where(.is-live-preview.is-readable-line-width) .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) > .image-embed:last-of-type {
+  margin-inline-end: calc((100% - var(--composure-breakout)) / 2);
+}
+
+/* While its source is being edited (the caret in the link), Obsidian shows
+   the image in a tooltip under the line and keeps the space the image had.
+   The preview gets the same size and place as the image itself, so nothing
+   jumps: the tooltip spans the measure from the start of the line, the image
+   in it breaks out like the embed. The editor is a size container for this
+   (the tooltip lives outside the scroller); Obsidian's inline max-width on
+   the preview needs !important. */
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-editor {
+  container-type: inline-size;
+}
+
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-image-reveal-tooltip {
+  --composure-breakout: min(var(--composure-canvas), 100cqi - 2 * var(--file-margins-x, 32px));
+  width: var(--composure-measure);
+}
+
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-image-reveal-tooltip .image-embed:not([width]) {
+  width: max-content;
+  max-width: var(--composure-breakout);
+  inset-inline-start: var(--composure-image-shift);
+  translate: calc(-1 * var(--composure-image-shift)) 0;
+}
+
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-image-reveal-tooltip .image-embed:not([width]) img:not([width]) {
+  width: auto;
+  height: auto;
+  max-width: 100% !important;
+  max-height: var(--composure-image-max-height);
+}
+
+/* Patchwork galleries and collages use the canvas too. The plugin measures
+   the width it is given and lays its rows and cells out again, keeping its
+   own gaps, corners and captions; nothing inside the blocks is styled.
+   Floated and centred Patchwork pictures stay in the prose column. */
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > :is(.el-p:has(> .patchwork-gallery), .el-div:has(> .callout.patchwork-collage-callout)) {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  width: var(--composure-breakout);
+  max-width: none;
+  margin-inline: calc((100% - var(--composure-breakout)) / 2);
+}
+
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > :is(.patchwork-gallery, .cm-embed-block:has(> .markdown-rendered > .callout.patchwork-collage-callout)) {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  width: var(--composure-breakout);
+  max-width: none;
+  position: relative;
+  inset-inline-start: calc((100% - var(--composure-breakout)) / 2);
+}
+
+/* ---- Hero: an explicit opt-in --------------------------------------------- */
+
+/* `![[photo.jpg|hero]]` or `![hero](photo.jpg)`: Obsidian puts the text
+   after the pipe in the alt attribute, in both views. A hero image fills the
+   pane from edge to edge, into the file margins, in any presentation, and is
+   not limited in height. Never applied automatically. Only alone in its
+   paragraph and with readable line length on. */
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > .image-embed[alt="hero"]:only-child):not(:has(> p > :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
+  --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
+}
+
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed[alt="hero"]):not(:has(> .image-embed ~ .image-embed)) {
+  --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
+}
+
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child,
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type {
+  --composure-image-shift: 50%;
+  width: var(--composure-breakout);
+  max-width: none;
+}
+
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child > img,
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type .image-wrapper,
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type img {
+  width: 100%;
+  max-height: none;
+}
+
+/* ---- Captions -------------------------------------------------------------- */
+
+/* Real caption markup only: raw HTML <figure> with an <img> and a
+   <figcaption>. The figure is placed like an image paragraph (and uses the
+   canvas in Portfolio); the caption is small and muted, aligned with the
+   image and never wider than the measure. Patchwork's captions keep the
+   plugin's own font and size settings; they already use the muted text
+   colour. Raw HTML in Live Preview is a widget outside .markdown-rendered. */
+.markdown-rendered figure,
+.markdown-source-view.mod-cm6 .cm-html-embed > figure {
+  margin: var(--composure-image-space) 0;
+  text-align: var(--composure-image-align);
+}
+
+.markdown-source-view.mod-cm6 .cm-html-embed > figure {
+  margin-block: max(
+    0px,
+    calc(var(--composure-image-space) - var(--line-height-normal) * var(--font-text-size))
+  );
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-html-embed) figure > img {
+  display: inline-block;
+  vertical-align: top;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-html-embed) figcaption {
+  max-width: var(--composure-measure);
+  margin-top: 0.6em;
+  margin-inline: auto;
+  font-size: 0.875em;
+  line-height: 1.45;
+  color: var(--composure-muted);
+}
+
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-figure:has(> figure > img:not([width])) {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  width: var(--composure-breakout);
+  max-width: none;
+  margin-inline: calc((100% - var(--composure-breakout)) / 2);
+}
+
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-html-embed:has(> figure > img:not([width])) {
+  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  width: var(--composure-breakout);
+  max-width: none;
+  position: relative;
+  inset-inline-start: calc((100% - var(--composure-breakout)) / 2);
 }
