@@ -16,3 +16,7 @@ composure-test-vault/Scratch/
 .cache/
 composure-test-vault/.obsidian/appearance.json
 composure-test-vault/.obsidian/app.json
+
+# Local agent and app state
+.claude/
+composure-test-vault/.obsidian/graph.json
