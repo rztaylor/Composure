@@ -33,6 +33,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Fixed
 
+- Shaded and left-border headings line up with the body text: the band or rule sits out in the margin instead of pushing the heading text inwards, in Reading View, Live Preview and PDF export.
 - A Patchwork collage is no longer pushed down by the callout title gap.
 - In Reading View, a heading after a callout, a math block or a raw HTML block now gets the same space above it as after a paragraph.
 - Mermaid edge labels no longer have lines drawn through them, and raw HTML `<mark>` in Live Preview uses the theme's highlight colour.
