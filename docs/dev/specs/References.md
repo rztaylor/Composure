@@ -14,6 +14,8 @@ User-supplied screenshots of https://marxi.co/; private reference only. Exact or
 - https://docs.obsidian.md/css/about
 - https://docs.obsidian.md/css/colors
 - https://docs.obsidian.md/Themes/App%20themes/Submit%20your%20theme
+- https://docs.obsidian.md/Plugins/Releasing/Submit%20your%20plugin
+- https://github.com/obsidianmd/obsidian-developer-docs (en/Community directory/Submission requirements for plugins.md, Developer policies.md; read 12 December 2026)
 - https://docs.obsidian.md/plugins/releasing/guidelines (processFrontMatter)
 - https://docs.obsidian.md/plugins/editor (CM6)
 - https://help.obsidian.md/properties (native cssclasses)
@@ -22,7 +24,7 @@ User-supplied screenshots of https://marxi.co/; private reference only. Exact or
 - https://community.obsidian.md/plugins/patchwork
 
 ## Naming decision (12 December 2026)
-Composure: calm, considered, composition of documents; no exact match in official theme registry or significant Obsidian-specific conflict found. Continuum: cohesion across styles; no exact registry match but adjacent commercial Astro theme and Claude memory project exist. Baseline is already registered. Other liked names: Aldine, Paper & Slate, Temper. No legal trademark clearance. Recheck before publishing.
+Composure: calm, considered, composition of documents; no exact match in official theme registry or significant Obsidian-specific conflict found. Continuum: cohesion across styles; no exact registry match but adjacent commercial Astro theme and Claude memory project exist. Baseline is already registered. Other liked names: Aldine, Paper & Slate, Temper. No legal trademark clearance. Rechecked 12 December 2026 (COM-32): still no community theme named Composure among 1,080 (near: Composer, Composed); plugin id `composure-companion` free among 11,583 plugins.
 - https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/community-css-themes.json
 - https://davidvkimball.com/store
 - https://github.com/SirCharan/continuum
