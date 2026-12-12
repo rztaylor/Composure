@@ -1,0 +1,27 @@
+.DS_Store
+node_modules/
+
+# Private design references (third-party screenshots): never publish
+docs/dev/design/references/
+
+# Test vault: local state and installed copies
+composure-test-vault/.obsidian/workspace*.json
+composure-test-vault/.obsidian/themes/
+composure-test-vault/.obsidian/plugins/
+composure-test-vault/.obsidian/community-plugins.json
+composure-test-vault/.trash/
+composure-test-vault/Scratch/
+
+# Downloaded working files
+.cache/
+composure-test-vault/.obsidian/appearance.json
+composure-test-vault/.obsidian/app.json
+
+# Local agent and app state
+.claude/
+composure-test-vault/.obsidian/graph.json
+
+# Companion plugin: dependencies and build output
+plugin/node_modules/
+plugin/main.js
+plugin/*.map

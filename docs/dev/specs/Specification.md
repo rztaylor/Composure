@@ -1,0 +1,61 @@
+# Product and visual specification
+
+## Purpose
+Create a document-first Obsidian theme inspired by Marxico's rendered Markdown (https://marxi.co/), polished technical documents, Swiss editorial typography and contemporary travel publications. The same theme must make an engineering runbook, a personal essay and a photography-rich travel journal feel professionally published. Classic hierarchy through type, weight, whitespace, rules and tonal shading rather than differently coloured heading levels. A greyscale screenshot should retain its structure. Calm, not sterile; editorial, not decorative.
+
+## Design observations and boundaries
+The supplied screenshots suggest a neutral Helvetica-like sans serif, blue-grey ink, soft white paper, strong heading proportions, square geometry, shaded quotations, readable inline code and purposeful colour. Exact original CSS and fonts have not been verified; do not claim pixel fidelity. Do not copy site CSS or third-party assets without permission. Avoid ornamental cards, excessive rounded corners, rainbow headings, heavy chrome, gratuitous shadows and intrusive animations. Photographs should supply the personality on portfolio pages.
+
+## Shared visual system
+Public Sans is the proposed default, Inter the equally valid alternative. Offer a font choice (and respect user font overrides), using local or properly licensed bundled fonts only. Use the same sans-serif family across heading levels and body; monospace for code. Public Sans feels neutral and editorial, Inter slightly more software-oriented; validate with real rendered samples. Use a 16px body baseline, relative units where possible, normal weight 400, headings 650–750, no forced letter spacing in body. Prefer 75–85 characters for prose; actual measure depends on typeface. Keep app chrome understated, compact and usable, not a complete UI redesign. Preserve native navigation, focus, selection and accessibility.
+
+### Proposed palette (starting values, not extracted)
+| Token | Light | Dark |
+|---|---|---|
+| Paper | #F5F6F7 | #20252A |
+| Ink | #293C4D | #DCE3EA |
+| Section fill | #E4E9ED | #333D46 |
+| Quote fill | #EDF0F2 | #293138 |
+| Decorative rule | #CDD5DB | #4E606E |
+| Links | #0068C0 (specified #006FCC failed AA on fills; see decisions) | #82B6E8 |
+| Inline code ink | #C7254E | #E8A1B2 |
+| Muted text (proposed) | #526372 | #AAB8C4 |
+
+Use strong ink for technical title rules, quiet borders for decorative separators. Audit WCAG AA text contrast (4.5:1 normal, 3:1 large), focus and meaningful non-text indicators (3:1); dark decorative rules may need strengthening if they convey meaning. Links underlined; preserve native accent configuration where reasonable. Colour remains functional for warnings, syntax, links, and images. No filters on user photography. Light and dark modes share the same metrics and treatments. No pure black/white requirement.
+
+## Three per-note presentations
+They share identity, not three independent themes. Editorial default. Technical: runbooks, specifications, meeting/reference notes; Editorial: essays, journals, general knowledge; Portfolio: travel/photo journals, galleries, visual notes. No preset may change note content, image order, semantics or automatically insert a hero. Existing images are styled in place; Patchwork can supply collages and richer layouts.
+
+| Metric | Technical | Editorial | Portfolio |
+|---|---|---|---|
+| Body size | 16px | 16px | 16px |
+| Line height | 1.5 | 1.65 | 1.7 |
+| Max document width | 850px | 800px | 1100px |
+| Prose measure | ~80ch | ~78ch | ~78ch within wider canvas |
+| Paragraph gap | .65em | .9em | 1em |
+| Major section gap | 1.4em | 1.7em | 2em |
+| H1 | 40px, strong rule | 40px, thin rule | 40px, no rule |
+| H2 | 32px, square shaded band | 32px, plain | 32px, plain |
+| H3 | 26px, thin rule | 26px, subtle rule | 26px, plain |
+| H4 | 21px, bold | same | same |
+| H5 | 17px, small caps, tracked | same | same |
+| H6 | 16px, bold italic | same | same |
+| Tables | compact | standard | standard |
+| Image margins | compact | balanced | generous |
+| Quotes | structured | understated | editorial |
+
+H1 and inline filename title should feel like page titles. Do not automatically suppress a Markdown H1 or duplicate content; user can toggle inline title using Obsidian. H2 shaded treatment includes modest horizontal/vertical padding, never stretches beyond pane. H3 rule thin; H4–H6 distinguish by weight, caps and italic, not just font size. H5 use font-variant-caps or fallback tracking; preserve text casing in source. H6 must remain legible. Keep headings attached to following content in print if possible. On mobile scale large titles fluidly and avoid overflow. In portfolio, wide imagery and tables can use canvas width while prose stays comfortable, but respect native readable-line-length toggle and embedded/plugin layouts; wide prose behaviour is a prototype decision to validate.
+
+## Elements
+- Paragraphs and lists: consistent vertical rhythm, nested lists clearly indented, task checkboxes and completed states legible; do not add fake Markdown markers.
+- Quotations: 4px left rule, subtle fill, generous padding (e.g. 12–16px); keep nested quote boundaries clear.
+- Tables: left-aligned text, shaded header, horizontal dividers, minimal vertical borders, 6–8px technical vs 10–12px standard cell padding; horizontal scrolling rather than page overflow, respect explicit alignment.
+- Code: subtle neutral surface, monospace, preserve whitespace and horizontal scrolling, restrained but legible syntax, accessible copy affordance; inline code lightly shaded with muted red ink as optional accent.
+- Callouts: restrained square geometry; icon and title distinguish types, functional warning colour allowed, preserve collapse controls and nested content. Optional monochrome setting, not required to remove semantic colour.
+- Links: underlined, internal unresolved and external distinguishable, visible focus/hover; avoid colour-only affordances.
+- Images: original aspect ratio, max width 100%, square edges, no obligatory cropping; consistent gaps, caption at smaller muted size where actual caption markup exists. Do not interpret alt text as caption indiscriminately. Hero/full bleed only opt-in and scoped to note content; gallery gutters ~6–12px. Native embeds retain behaviour. Patchwork integration: test its actual classes and output before adding narrow compatibility rules, never blanket-style plugin grids.
+- Properties: compact publication metadata, subdued labels; no hiding by default. Tags: restrained outline, accessible controls. HRs: clean thin rule with spacing. Footnotes, math, Mermaid, HTML, transclusions, search highlights, backlinks, editor selection, embeds and canvas should remain functional.
+- Print/PDF: light paper/ink, no app chrome, preserve legible headings and images, avoid clipping and unnecessary page breaks, test native export; optional print rules after core parity.
+
+## Settings and scope
+MVP: both modes, all six levels, three native per-note classes, Reading View and Live Preview parity, responsive layout. Optional Style Settings-compatible controls for default preset, font family, body size/line-height, width, restrained accent, independently configurable heading treatments (plain/top or bottom rule/shading/left border/caps); defer advanced controls until defaults polished. Section numbering is a later opt-in visual experiment, not Markdown renumbering. Do not require Style Settings to render. Keep defaults coherent and minimise settings overload. Theme contains no JavaScript, network requests, telemetry or data writes. Optional companion plugin only for convenient selection. Do not bundle the plugin with the theme as a requirement.
