@@ -269,6 +269,7 @@ body.theme-light (plus the app's other body classes)
 - **The note's `cssclasses` are on the wrapper**, so presets apply in print exactly as in Reading View (measured: Technical prints its H2 band and 3px H1 rule, Portfolio its italic quotes and plain headings).
 - No `.markdown-preview-sizer`, no `.el-*` wrappers, no `.is-readable-line-width`, no `.mod-header` / inline title, no `.workspace-leaf-content`. Consequences: Obsidian's heading spacing (keyed on `.el-*`) is missing; the page is the measure; every rule gated on readable line length (Portfolio canvas, wide tables, hero images) does not apply; container units (`cqi`) fall back to the small viewport, which is the page.
 - **Properties are never printed:** the export renders the Markdown body only (no `.metadata-container`), and `app.css` hides `.metadata-container` in print as well. The front matter `pre` is present but hidden.
+- Lists have no `span.list-bullet`: bullets are native markers (`ul` and `li` compute `list-style-type: disc` at every level, the marker in `--list-marker-color`), task items `list-style-type: none`. Variables such as `--list-bullet-radius` do not reach them (COM-16).
 - Folded callouts print open (`.callout-content { display: inherit !important }`); a raw HTML `<details>` prints as it is (closed shows only its summary).
 - Embeds render as in Reading View (`.internal-embed.markdown-embed.inline-embed`); `app.css` removes their height limit and hides `.markdown-embed-link`.
 
