@@ -1,6 +1,6 @@
 # Testing
 
-- Default validation: `npm run validate` (`node scripts/build.mjs --check`, then `node --test test/`). No dependencies to install.
+- Default validation: `npm run validate` (`node scripts/build.mjs --check`, then `node --test "test/*.test.mjs"`). No dependencies to install.
 - Automated checks cover the build only: deterministic output, committed `theme.css` up to date, no `@import` or remote `url()`, manifest shape, plus any palette contrast checks added later. Rendering is not automated.
 - Manual checks use `composure-test-vault/` (registered in Obsidian on the owner's machine). `npm run vault` builds and installs the theme into it.
 - The Obsidian CLI (`obsidian`, app 1.15.1 on this machine) drives the running app without touching the screen. Always pass `vault=composure-test-vault`. Useful commands: `theme:set name=Composure`, `open path="Fixtures/Technical sample.md"`, `reload`, `eval code="..."` (for example to switch light and dark, toggle Reading View, or set the window size), `dev:dom`, `dev:css`, `dev:screenshot path=<absolute png>`, `dev:mobile on|off`, `dev:errors`.
