@@ -83,7 +83,27 @@ div.markdown-source-view.mod-cm6
 - That inner `.markdown-preview-view` carries **the embedded note's own** `cssclasses`. A heading-section embed (`![[Note#Heading]]`) carries none.
 - Images embed as `span.internal-embed.media-embed.image-embed > img`.
 
-So preset tokens set on `.markdown-preview-view` apply to embedded notes according to the embedded note's own class (or the default). Its readable-width class is absent, so embeds fill their container.
+Without intervention, an embed with its own recognised class would use its own preset while an embed without one would inherit the host's tokens (custom properties inherit through the embed). Composure therefore ignores a recognised class on a wrapper nested inside another wrapper, so every embed inherits the host's presentation (decision log, COM-3). Its readable-width class is absent, so embeds fill their container. The same nesting holds in Live Preview: the embed is a block widget (`div.internal-embed.markdown-embed`, a direct child of `.cm-content`) containing a Reading-View-style `.markdown-preview-view`.
+
+Hover previews (page preview popovers) are `body > .popover.hover-popover > .markdown-embed > .markdown-embed-content > .markdown-preview-view`, carrying the linked note's own `cssclasses`. They are not inside a note wrapper, so they keep the linked note's own presentation (measured: a Portfolio note previewed from a Technical note shows line height 1.7). The popover element is reused per hover parent; tests must hide it (`view.hoverPopover.hide()`) before hovering another link.
+
+## Split panes and switching notes
+
+Each leaf has its own pair of wrappers. Opening another file in a leaf replaces the `cssclasses` on that leaf's wrappers (old classes removed), and the other leaf is untouched. Measured in a vertical split (Portfolio | Technical, then each pane switched to the other preset): line height, measure, rules and band follow each pane's own note.
+
+## Readable line length
+
+The setting (`app.vault.getConfig('readableLineLength')`) adds `is-readable-line-width` to both wrappers. With it on, Obsidian limits `.markdown-preview-sizer`, `.cm-sizer`, `.cm-content` and every `.cm-line` with `max-width: var(--file-line-width)` (selector `.markdown-source-view.mod-cm6.is-readable-line-width .cm-content, … .cm-line`, specificity 0,4,0). With it off the class is absent and nothing is limited. Embedded `.markdown-preview-view` never carries it.
+
+## Live Preview layout constraints
+
+- `.markdown-source-view.mod-cm6 .cm-content > * { margin: 0 !important }`: no margins on lines or block widgets, so an element cannot be centred or pulled outwards by margins at that level. Margins on an element inside a line (for example the image embed) work.
+- Heading lines carry the heading font size on the `.cm-line` itself (an H2 line computes `font-size: 32px`), so `ch` and `em` on a heading line resolve against the heading size.
+- The fold arrow is `.cm-fold-indicator` (relative, zero width) at the start of the line's content with `.collapse-indicator` absolutely positioned 15px to its left, so line padding moves it with the text. In Reading View the arrow is `span.heading-collapse-indicator` inside the heading with `margin-inline-start: -22px`.
+- List lines indent with `padding-inline-start` and a negative `text-indent` (for example 21px), so a theme must not set `padding-inline` on ordinary lines.
+- An image embed is `div.cm-line > img.cm-widgetBuffer + div.internal-embed.media-embed.image-embed + img.cm-widgetBuffer` (`display: inline-flex`). A table is `div.cm-embed-block.cm-table-widget`, a direct child of `.cm-content`, about 32px wider than the content because of its edit handles.
+- `.cm-scroller` is `display: flex`, `position: relative`, padded by the file margins (32px observed); its children are `.cm-sizer` and the cursor and selection layers (absolutely positioned). Making it an inline-size container (`container-type: inline-size`) left caret, selection and click mapping working in testing.
+- CodeMirror's height map matched the DOM height of a padded, wrapped H2 line exactly (150px), and `posAtCoords` inside the band returned the heading line.
 
 ## CSS variables checked
 
@@ -113,3 +133,7 @@ Public Sans 2.001 has no `smcp` (small capitals) feature. `font-variant-caps: sm
 - Mode: `app.changeTheme('moonstone')` (light) or `app.changeTheme('obsidian')` (dark).
 - View: `view.setState({...view.getState(), mode: 'preview'}, {history: false})` for Reading View, `mode: 'source', source: false` for Live Preview, `source: true` for Source Mode.
 - Caret and selection: `view.editor.setSelections([...])` after `view.editor.focus()`.
+- Window size: `electronWindow.getBounds()` / `electronWindow.setBounds({x, y, width, height})` work in `eval`; restore the original bounds afterwards. `app.workspace.leftSplit.collapse()` / `.expand()` toggles the left sidebar.
+- Split pane: `app.workspace.getLeaf('split', 'vertical')`, then `leaf.openFile(app.vault.getAbstractFileByPath(path))`; `leaf.detach()` closes it.
+- Readable line length: `app.vault.setConfig('readableLineLength', false|true)` applies at once.
+- Hover preview: `app.workspace.trigger('hover-link', {event, source: 'preview', hoverParent: view, targetEl, linktext, sourcePath})`.
