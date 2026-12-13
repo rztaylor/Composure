@@ -72,6 +72,7 @@
     border-inline-start: none;
     padding: 0;
     background-color: transparent;
+    font-family: var(--inline-title-font);
     font-size: var(--inline-title-size);
     font-weight: var(--inline-title-weight);
     line-height: var(--inline-title-line-height);

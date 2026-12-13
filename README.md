@@ -86,7 +86,8 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 |---|---|---|---|
 | Default presentation | `composure-default` | Editorial, Technical, Portfolio | Presentation of notes without a Composure class. |
 | Default width | `composure-default-width` | Standard, Wider, Full width | Width of notes without a width class. |
-| Font | `composure-font` | Inter, Public Sans (built in), System font | Font of note text and headings. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
+| Font | `composure-font` | Inter, Public Sans (built in), System font | Font of note text. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
+| Heading font | `composure-heading-font` | Public Sans (built in), Same as text | Font of headings and the page title. |
 | Line spacing | `composure-user-line-spacing` | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's line height (1.5, 1.65, 1.7). |
 | Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths (not Full), while Readable line length is on. |
 | Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |

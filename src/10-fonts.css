@@ -48,6 +48,21 @@ body.composure-font-public-sans {
   --font-text-theme: "Composure Public Sans";
 }
 
+/* Headings and the page title use Public Sans (COM-57): its wider letters
+   suit display sizes, while Inter suits running text. A text font chosen
+   in Settings > Appearance (--font-text-override, the "??" placeholder
+   when unset, so the stack falls through) still wins for headings too.
+   Heading font "Same as text" in Style Settings follows the body font.
+   30-typography.css hands the token to Obsidian's --h1-font ... --h6-font
+   and --inline-title-font. */
+body {
+  --composure-heading-font: var(--font-text-override), "Composure Public Sans", var(--font-default);
+}
+
+body.composure-heading-font-text {
+  --composure-heading-font: var(--font-text);
+}
+
 body.composure-font-system {
   --font-text-theme: var(--font-default);
 }
