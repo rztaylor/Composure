@@ -115,6 +115,31 @@ Callouts take the note's presentation, with a coloured rule and a faint tint. Fo
 
 `bare` can share the option text with other words, separated by spaces. A callout that folds (`> [!tip|bare]-`) keeps its title, which holds the fold arrow. To give every callout the manual layout, with titles kept, turn on Printed-manual callouts in [Settings](#settings-optional). Patchwork collages keep their own layout.
 
+### Tables
+
+Tables have a shaded header and a line between rows. A note can change how all of its tables look by adding any of these classes to `cssclasses`; they combine freely.
+
+| Class | What it does |
+|---|---|
+| `composure-table-numbers` | A row number at the start of each row |
+| `composure-table-striped` | Every other row lightly shaded |
+| `composure-table-grid` | A border around every cell |
+| `composure-table-tabular` | Figures of equal width, so columns of numbers line up |
+| `composure-table-small` | Smaller text and tighter cells, to fit more columns |
+| `composure-table-nowrap` | Cells never wrap; a table too wide for the note scrolls sideways |
+| `composure-table-center` | A table narrower than the text is centred |
+
+```yaml
+---
+cssclasses:
+  - composure-technical
+  - composure-table-striped
+  - composure-table-tabular
+---
+```
+
+The classes also reach tables that plugins draw as ordinary tables. Bases table views take the stripes, gridlines, aligned figures and small text; row numbers, no-wrap and centring do not apply to them. These classes never change a table's width.
+
 ### Embedded notes
 
 An embedded note, section or block (`![[Note]]`, `![[Note#Heading]]`, `![[Note#^block]]`) is set apart by a thin rule on its left, with the note's name as a small label. It takes the presentation of the note that embeds it.

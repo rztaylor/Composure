@@ -127,6 +127,9 @@ Observed with the `Fixtures/Elements*.md` notes.
 - Live Preview: `div.cm-embed-block.cm-table-widget.markdown-rendered > div.table-wrapper > table.table-editor`. The widget scrolls (`overflow: auto`); a 10-column table measured 1226px inside a 796px widget. Cells have `padding: 0`; the padding is on `div.table-cell-wrapper` inside each cell (selector `.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper`, 0,3,0). Because the widget carries `.markdown-rendered`, Reading View's cell rules reach it too. Clicking a cell (or putting the selection inside the table's source) opens a nested CodeMirror editor in the cell; `document.activeElement` is then that `.cm-content`, not the note's.
 - Alignment from `:---:` / `---:` is an `align` attribute in both views, mapped to `text-align` by Obsidian.
 - No `--table-cell-padding` variable exists in 1.15.1.
+- Live Preview row and column controls: each first cell holds `div.table-row-drag-handle` beside `div.table-cell-wrapper`; `div.table-row-btn` and `div.table-col-btn` are siblings of the table inside `div.table-wrapper`, which is `display: block` and exactly as wide as the table (so centring a table means centring the wrapper).
+- Obsidian's own table variables used by the theme's table classes (COM-67): `--table-row-alt-background` (and `-hover`), `--table-white-space`, `--table-text-size`.
+- A Bases table view (a `base` code block; 1.15.1) is not a `<table>`: `div.bases-embed > div.bases-view > div.bases-thead > div.bases-tr > div.bases-td`, then `div.bases-table-container > div.bases-table > div.bases-tbody > div.bases-tr > div.bases-td > div.bases-table-cell`. Rows are virtualised: `position: absolute`, 30px high, `display: flex`; cells are `white-space: nowrap`. Variables include `--bases-table-font-size`, `--bases-table-column-border-width`, `--bases-table-row-border-width`, `--bases-table-border-color` and `--bases-table-row-height`.
 
 ### Code
 

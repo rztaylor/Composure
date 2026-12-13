@@ -23,11 +23,15 @@
   --table-header-weight: 650;
   --table-text-size: calc(var(--font-text-size) * var(--composure-table-scale));
   --table-header-size: var(--table-text-size);
+  /* Cell padding as drawn: the preset's, unless a table style class below
+     changes it. */
+  --composure-cell-pad-block: var(--composure-table-pad-block);
+  --composure-cell-pad-inline: var(--composure-table-pad-inline);
 }
 
 .markdown-rendered :is(th, td) {
   border-inline-width: 0;
-  padding: var(--composure-table-pad-block) var(--composure-table-pad-inline);
+  padding: var(--composure-cell-pad-block) var(--composure-cell-pad-inline);
 }
 
 /* No border above the header: the shading is its top edge. */
@@ -36,7 +40,7 @@
 }
 
 .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
-  padding: var(--composure-table-pad-block) var(--composure-table-pad-inline);
+  padding: var(--composure-cell-pad-block) var(--composure-cell-pad-inline);
 }
 
 /* Wide tables may use the canvas (Portfolio): a table keeps the measure
@@ -70,4 +74,109 @@
   max-width: calc(var(--composure-breakout) + 32px);
   inset-inline-start: calc(50% + 16px);
   translate: -50% 0;
+}
+
+/* ---- Table style classes (COM-67) --------------------------------------
+   Opt-in note classes for `cssclasses`; each works alone and they combine.
+   They style every table of the note and never its width (COM-46). On the
+   note wrapper in both views (in Reading View the wrapper is itself the
+   .markdown-rendered element, so the selectors go from the wrapper straight
+   to the table), so Markdown tables, tables a plugin renders
+   as a <table> (Dataview) and, where it makes sense, Bases table views
+   (.bases-view, a grid of divs with virtualised rows) follow.
+
+   composure-table-numbers   a muted row number in a gutter of the first cell
+   composure-table-striped   every other row on the quote fill
+   composure-table-grid      a border on every side of every cell
+   composure-table-tabular   figures of equal width, so columns of numbers align
+   composure-table-small     smaller text and tighter cells
+   composure-table-nowrap    cells never wrap; the table scrolls sideways
+   composure-table-center    a table narrower than the text sits centred
+
+   Row lines only (no vertical borders) is Composure's default table, so it
+   has no class. */
+
+/* Row numbers. A CSS counter drawn in a gutter at the start of each body
+   row's first cell: absolutely placed, so the cell's own content, the Live
+   Preview cell editor and the row handle are untouched. The header cell is
+   indented to match. Live Preview pads .table-cell-wrapper, not the cell.
+   Not for Bases: its rows are virtualised, so a counter would restart. */
+.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) table {
+  counter-reset: composure-row;
+}
+
+.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) tbody > tr {
+  counter-increment: composure-row;
+}
+
+.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) tr > :is(th, td):first-child {
+  position: relative;
+}
+
+.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) table:not(.table-editor) tr > :is(th, td):first-child,
+.composure-table-numbers.markdown-source-view.mod-cm6 .cm-table-widget tr > :is(th, td):first-child > .table-cell-wrapper {
+  padding-inline-start: calc(var(--composure-cell-pad-inline) + 2.5em);
+}
+
+.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) tbody > tr > td:first-child::before {
+  content: counter(composure-row);
+  position: absolute;
+  inset-block-start: var(--composure-cell-pad-block);
+  inset-inline-start: var(--composure-cell-pad-inline);
+  inline-size: 1.75em;
+  text-align: end;
+  color: var(--composure-muted);
+  font-variant-numeric: tabular-nums lining-nums;
+  pointer-events: none;
+}
+
+/* Stripes: Obsidian's own alternate-row variable. */
+.composure-table-striped:is(.markdown-preview-view, .markdown-source-view) {
+  --table-row-alt-background: var(--composure-quote-fill);
+  --table-row-alt-background-hover: var(--composure-quote-fill);
+}
+
+.composure-table-striped:is(.markdown-preview-view, .markdown-source-view) .bases-tbody > .bases-tr:nth-child(even) {
+  background-color: var(--composure-quote-fill);
+}
+
+/* Gridlines on every cell, the header's top edge included. */
+.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) {
+  --table-column-first-border-width: var(--table-border-width);
+  --table-column-last-border-width: var(--table-border-width);
+  --bases-table-column-border-width: var(--table-border-width);
+}
+
+.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) :is(th, td) {
+  border-inline-width: var(--table-border-width);
+}
+
+.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) thead th {
+  border-top-width: var(--table-border-width);
+}
+
+/* Aligned figures. */
+.composure-table-tabular:is(.markdown-preview-view, .markdown-source-view) :is(th, td, .bases-td) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Small: text at 87.5% of the preset's table size, cells tighter. */
+.composure-table-small:is(.markdown-preview-view, .markdown-source-view) {
+  --table-text-size: calc(var(--font-text-size) * var(--composure-table-scale) * 0.875);
+  --bases-table-font-size: var(--table-text-size);
+  --composure-cell-pad-block: calc(var(--composure-table-pad-block) * 0.6);
+  --composure-cell-pad-inline: calc(var(--composure-table-pad-inline) * 0.75);
+}
+
+/* No wrapping: Obsidian's own variable; the table's wrapper scrolls. */
+.composure-table-nowrap:is(.markdown-preview-view, .markdown-source-view) {
+  --table-white-space: nowrap;
+}
+
+/* Centred: only a table narrower than its wrapper has room to move. In
+   Live Preview the table sits in .table-wrapper, which is as wide as the
+   table and carries the row and column buttons, so that is what moves. */
+.composure-table-center:is(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
+.composure-table-center.markdown-source-view.mod-cm6 .cm-table-widget > .table-wrapper {
+  margin-inline: auto;
 }
