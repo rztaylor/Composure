@@ -1,6 +1,6 @@
 # Community listing text
 
-Text for Composure's entry in Obsidian's community directory (COM-59). Status: **draft, awaiting owner approval**. Limits (owner, 2026-12-13): short description 200 characters, long description 1,000 characters. Plain text, ready to paste; the counts include spaces. The long description field shows no paragraph breaks, so it is written as one continuous block.
+Text for Composure's entry in Obsidian's community directory (COM-59). Status: **approved by the owner on 2026-12-13**. Limits (owner, 2026-12-13): short description 200 characters, long description 1,000 characters. Plain text, ready to paste; the counts include spaces. The long description field shows no paragraph breaks, so it is written as one continuous block.
 
 ## Short description (173 characters)
 
