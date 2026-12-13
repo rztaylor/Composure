@@ -51,13 +51,14 @@ test('the Patchwork override outranks the general image rule', () => {
   assert.ok(override.index > general.index, 'override must come after the general rule');
 });
 
-// COM-49: Patchwork stretches a height-capped gallery row across the full
-// width, so a wider canvas crops short rows heavily (Patchwork PAT-193).
-// Galleries stay at the text width; collages keep the Portfolio canvas.
-test('Patchwork galleries are not widened onto the Portfolio canvas; collages are', () => {
-  const all = rules(build());
-  const widening = all.filter((r) => /--composure-breakout\s*:/.test(r.body) && /width\s*:\s*var\(--composure-breakout\)/.test(r.body));
-  for (const r of widening) assert.doesNotMatch(r.selector, /patchwork-gallery/, `gallery widened: ${r.selector}`);
-  assert.ok(widening.some((r) => /patchwork-collage-callout/.test(r.selector) && /markdown-preview-sizer/.test(r.selector)), 'Reading View collage keeps the canvas');
-  assert.ok(widening.some((r) => /patchwork-collage-callout/.test(r.selector) && /cm-content/.test(r.selector)), 'Live Preview collage keeps the canvas');
+// COM-49: galleries and collages both use the Portfolio canvas. Patchwork
+// 1.1.1 or later keeps a short gallery row barely cropped at that width
+// (Patchwork PAT-193); the owner chose the canvas once that shipped.
+test('Patchwork galleries and collages use the Portfolio canvas in both views', () => {
+  const widening = rules(build()).filter((r) => /--composure-breakout\s*:/.test(r.body) && /width\s*:\s*var\(--composure-breakout\)/.test(r.body));
+  const has = (block, view) => widening.some((r) => block.test(r.selector) && view.test(r.selector));
+  assert.ok(has(/patchwork-gallery/, /markdown-preview-sizer/), 'Reading View gallery uses the canvas');
+  assert.ok(has(/patchwork-gallery/, /cm-content/), 'Live Preview gallery uses the canvas');
+  assert.ok(has(/patchwork-collage-callout/, /markdown-preview-sizer/), 'Reading View collage uses the canvas');
+  assert.ok(has(/patchwork-collage-callout/, /cm-content/), 'Live Preview collage uses the canvas');
 });
