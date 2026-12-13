@@ -121,6 +121,8 @@ npm run vault
 
 This builds `theme.css` and copies it into `composure-test-vault/.obsidian/themes/Composure/`. To try it in another vault, copy `theme.css` and `manifest.json` into `<vault>/.obsidian/themes/Composure/` and pick Composure under Settings → Appearance.
 
+The demos and the Patchwork fixtures use the [Patchwork](https://github.com/rztaylor/Patchwork) plugin. `npm run vault:patchwork` installs its latest release into the test vault, checking each file against the release's published SHA-256 digest and keeping Patchwork's settings; run it again when Patchwork releases a new version, then reload Obsidian.
+
 ## Documentation
 
 - [Specification](docs/dev/specs/Specification.md): product and visual intent.

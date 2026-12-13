@@ -10,6 +10,7 @@
     "check": "node scripts/build.mjs --check",
     "test": "node --test \"test/*.test.mjs\"",
     "validate": "node scripts/build.mjs --check && node --test \"test/*.test.mjs\"",
-    "vault": "node scripts/build.mjs && node scripts/install-to-vault.mjs"
+    "vault": "node scripts/build.mjs && node scripts/install-to-vault.mjs",
+    "vault:patchwork": "node scripts/install-patchwork.mjs"
   }
 }
