@@ -4,9 +4,12 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readSource, readPalette, readPercent, readBase, readAccent, mix, contrast } from '../scripts/contrast.mjs';
+import { readSource, readPalette, readPercent, readBase, readAccent, readMarkFills, paletteSources, PALETTES, MODES, mix, contrast } from '../scripts/contrast.mjs';
 
-const source = readSource('20-palette.css');
+// Every palette (COM-61) in both modes goes through every check below. Slate
+// is the default and reads from the theme's own partials; the others from
+// 21-palettes.css.
+const VARIANTS = PALETTES.flatMap((pal) => MODES.map((mode) => ({ pal, mode, ...paletteSources(pal) })));
 
 const TEXT = ['ink', 'muted', 'link', 'link-hover', 'code-ink'];
 const SURFACES = ['paper', 'section-fill', 'quote-fill'];
@@ -34,18 +37,19 @@ test('the contrast formula matches known WCAG values', () => {
   assert.equal(contrast('#767676', '#FFFFFF').toFixed(2), '4.54');
 });
 
-for (const mode of ['light', 'dark']) {
-  const palette = readPalette(source, mode);
+for (const { pal, mode, tokens: source, ramp, marks } of VARIANTS) {
+  const palette = readPalette(source, mode, pal);
+  const label = `${pal} ${mode}`;
 
-  test(`${mode} palette defines every text and surface token`, () => {
+  test(`${label} palette defines every text and surface token`, () => {
     for (const name of [...TEXT, ...SURFACES, ...SYNTAX, CODE_SURFACE]) {
-      assert.ok(palette[name], `--composure-${name} missing from .theme-${mode}`);
+      assert.ok(palette[name], `--composure-${name} missing from the ${label} palette`);
     }
   });
 
   for (const text of TEXT) {
     for (const surface of SURFACES) {
-      test(`${mode}: ${text} on ${surface} reaches ${AA}:1`, () => {
+      test(`${label}: ${text} on ${surface} reaches ${AA}:1`, () => {
         const ratio = contrast(palette[text], palette[surface]);
         assert.ok(
           ratio >= AA,
@@ -56,7 +60,7 @@ for (const mode of ['light', 'dark']) {
   }
 
   for (const token of CODE_TEXT) {
-    test(`${mode}: ${token} on the code surface reaches ${AA}:1`, () => {
+    test(`${label}: ${token} on the code surface reaches ${AA}:1`, () => {
       const ratio = contrast(palette[token], palette[CODE_SURFACE]);
       assert.ok(
         ratio >= AA,
@@ -66,15 +70,16 @@ for (const mode of ['light', 'dark']) {
   }
 }
 
-for (const mode of ['light', 'dark']) {
-  const palette = readPalette(source, mode);
-  const tint = readPercent(source, mode, 'callout-tint');
+for (const { pal, mode, tokens: source, ramp, marks } of VARIANTS) {
+  const palette = readPalette(source, mode, pal);
+  const label = `${pal} ${mode}`;
+  const tint = readPercent(source, mode, 'callout-tint', pal);
   // The quote callout uses the muted ink as its hue.
   const hues = [...CALLOUT_HUES.map((h) => [h, palette[`callout-${h}`]]), ['quote (muted)', palette.muted]];
 
   for (const [name, hue] of hues) {
-    test(`${mode}: callout ${name} is defined and its title reaches ${AA}:1 on its surface`, () => {
-      assert.ok(hue, `--composure-callout-${name} missing from .theme-${mode}`);
+    test(`${label}: callout ${name} is defined and its title reaches ${AA}:1 on its surface`, () => {
+      assert.ok(hue, `--composure-callout-${name} missing from the ${label} palette`);
       const surface = mix(hue, palette.paper, tint);
       const ratio = contrast(hue, surface);
       assert.ok(ratio >= AA, `callout ${name} ${hue} on ${surface} is ${ratio.toFixed(2)}:1`);
@@ -82,13 +87,13 @@ for (const mode of ['light', 'dark']) {
 
     // Printed-manual layout (66-callouts.css): no tint, so the title, icon and
     // rule sit on the paper. The title is text (AA); icon and rule need 3:1.
-    test(`${mode}: printed-manual callout ${name} title reaches ${AA}:1 on the paper`, () => {
+    test(`${label}: printed-manual callout ${name} title reaches ${AA}:1 on the paper`, () => {
       const ratio = contrast(hue, palette.paper);
       assert.ok(ratio >= AA, `callout ${name} ${hue} on paper ${palette.paper} is ${ratio.toFixed(2)}:1`);
     });
 
     for (const text of CALLOUT_BODY_TEXT) {
-      test(`${mode}: ${text} on the ${name} callout surface reaches ${AA}:1`, () => {
+      test(`${label}: ${text} on the ${name} callout surface reaches ${AA}:1`, () => {
         const surface = mix(hue, palette.paper, tint);
         const ratio = contrast(palette[text], surface);
         assert.ok(ratio >= AA, `${text} ${palette[text]} on callout ${name} ${surface} is ${ratio.toFixed(2)}:1`);
@@ -132,14 +137,15 @@ test('chrome maps focus rings, control outlines and selection onto the tested to
   assert.match(chromeSource, /--background-modifier-form-field:\s*var\(--color-base-00\)/);
 });
 
-for (const mode of ['light', 'dark']) {
-  const palette = readPalette(source, mode);
-  const field = readBase(chromeSource, mode, '00');
+for (const { pal, mode, tokens: source, ramp, marks } of VARIANTS) {
+  const palette = readPalette(source, mode, pal);
+  const label = `${pal} ${mode}`;
+  const field = readBase(ramp, mode, '00', pal);
 
   for (const token of ['focus', 'control-border']) {
     for (const surface of [...UI_SURFACES, 'form field']) {
-      test(`${mode}: ${token} on ${surface} reaches ${NON_TEXT}:1`, () => {
-        assert.ok(palette[token], `--composure-${token} missing from .theme-${mode}`);
+      test(`${label}: ${token} on ${surface} reaches ${NON_TEXT}:1`, () => {
+        assert.ok(palette[token], `--composure-${token} missing from the ${label} palette`);
         const bg = surface === 'form field' ? field : palette[surface];
         const ratio = contrast(palette[token], bg);
         assert.ok(ratio >= NON_TEXT, `${token} ${palette[token]} on ${surface} ${bg} is ${ratio.toFixed(2)}:1`);
@@ -148,16 +154,16 @@ for (const mode of ['light', 'dark']) {
   }
 
   // The default accent; a user's own accent replaces it at run time.
-  const selectionTint = readPercent(source, mode, 'selection-tint');
-  const selection = mix(readAccent(source, mode), palette.paper, selectionTint);
+  const selectionTint = readPercent(source, mode, 'selection-tint', pal);
+  const selection = mix(readAccent(source, mode, pal), palette.paper, selectionTint);
   for (const [text, min] of [['ink', AA], ['muted', NON_TEXT], ['link', NON_TEXT]]) {
-    test(`${mode}: ${text} on the default text selection reaches ${min}:1`, () => {
+    test(`${label}: ${text} on the default text selection reaches ${min}:1`, () => {
       const ratio = contrast(palette[text], selection);
       assert.ok(ratio >= min, `${text} ${palette[text]} on selection ${selection} is ${ratio.toFixed(2)}:1`);
     });
   }
 
-  test(`${mode}: tooltip text (paper on ink) reaches ${AA}:1`, () => {
+  test(`${label}: tooltip text (paper on ink) reaches ${AA}:1`, () => {
     assert.ok(contrast(palette.paper, palette.ink) >= AA);
   });
 }
@@ -185,13 +191,11 @@ test('the contrast report covers both modes and reports no failure', async () =>
 // Featured-quote marks (60-quotes.css) are SVG images, which cannot read custom
 // properties, so their two tones are written in as hex: the muted ink mixed
 // 65% into the paper, over a shadow in the rule colour. Keep them in step.
-const quoteSource = readSource('60-quotes.css');
-for (const mode of ['light', 'dark']) {
-  test(`${mode}: featured-quote marks use the palette's muted ink and rule`, () => {
-    const palette = readPalette(source, mode);
-    const block = quoteSource.match(new RegExp(`\\.theme-${mode} \\{([^}]*)\\}`));
-    assert.ok(block, `.theme-${mode} featured-quote marks in 60-quotes.css`);
-    const fills = [...block[1].matchAll(/fill='%23([0-9A-Fa-f]{6})'/g)].map((m) => `#${m[1].toUpperCase()}`);
+for (const { pal, mode, tokens: source, marks } of VARIANTS) {
+  const label = `${pal} ${mode}`;
+  test(`${label}: featured-quote marks use the palette's muted ink and rule`, () => {
+    const palette = readPalette(source, mode, pal);
+    const fills = readMarkFills(marks, mode, pal);
     assert.ok(fills.length >= 4, 'two fills in each of the two marks');
     const expectedMark = mix(palette.muted, palette.paper, 0.65).toUpperCase();
     const near = (a, b) => [1, 3, 5].every((i) => Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) <= 2);
@@ -199,6 +203,25 @@ for (const mode of ['light', 'dark']) {
       assert.ok(f === palette.rule.toUpperCase() || near(f, expectedMark), `${f} is neither the rule ${palette.rule} nor the softened muted ink ${expectedMark}`);
     }
   });
+}
+
+// A palette changes colours only (COM-61): every block in 21-palettes.css
+// declares exactly the names Slate declares across its three partials, and
+// nothing else, so no palette can drift in what it covers or touch layout.
+const names = (block) => [...block.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]).sort();
+const blockOf = (css, selector) => css.match(new RegExp(`(?:^|\\n)${selector}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
+for (const mode of MODES) {
+  const slate = paletteSources('slate');
+  const slateNames = [slate.tokens, slate.ramp, slate.marks].flatMap((css) => names(blockOf(css, `\\.theme-${mode}`))).sort();
+  for (const pal of PALETTES.filter((n) => n !== 'slate')) {
+    test(`${pal} ${mode} declares exactly Slate's colour names and only colours`, () => {
+      const block = blockOf(readSource('21-palettes.css'), `body\\.composure-palette-${mode}-${pal}\\.theme-${mode}`);
+      assert.deepEqual(names(block), slateNames);
+      for (const [, prop] of block.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|;)\s*([\w-]+)\s*:/g)) {
+        assert.ok(prop.startsWith('--'), `${prop} is not a custom property`);
+      }
+    });
+  }
 }
 
 // Unresolved links (COM-45): the dotted underline is the palette's red, a
@@ -209,10 +232,11 @@ test('unresolved links underline in the palette red', () => {
   assert.match(linksSource, /--link-unresolved-decoration-color:\s*var\(--composure-callout-red\);/);
 });
 
-for (const mode of ['light', 'dark']) {
-  const palette = readPalette(source, mode);
+for (const { pal, mode, tokens: source, ramp, marks } of VARIANTS) {
+  const palette = readPalette(source, mode, pal);
+  const label = `${pal} ${mode}`;
   for (const surface of SURFACES) {
-    test(`${mode}: the unresolved-link underline on ${surface} reaches 3:1`, () => {
+    test(`${label}: the unresolved-link underline on ${surface} reaches 3:1`, () => {
       const ratio = contrast(palette['callout-red'], palette[surface]);
       assert.ok(ratio >= 3, `callout-red ${palette['callout-red']} on ${surface} ${palette[surface]} is ${ratio.toFixed(2)}:1`);
     });

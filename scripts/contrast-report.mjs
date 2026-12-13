@@ -7,19 +7,18 @@
 //   node scripts/contrast-report.mjs
 
 import { pathToFileURL } from 'node:url';
-import { readSource, readPalette, readPercent, readBase, readAccent, mix, contrast } from './contrast.mjs';
+import { readPalette, readPercent, readBase, readAccent, paletteSources, PALETTES, MODES, mix, contrast } from './contrast.mjs';
 
 const AA = 4.5;
 const NON_TEXT = 3;
-const MODES = ['light', 'dark'];
 
 // One row per foreground and background pair, with the minimum it must reach.
-function rows(mode) {
-  const source = readSource('20-palette.css');
-  const palette = readPalette(source, mode);
-  const field = readBase(readSource('80-chrome.css'), mode, '00');
-  const tint = readPercent(source, mode, 'callout-tint');
-  const selection = mix(readAccent(source, mode), palette.paper, readPercent(source, mode, 'selection-tint'));
+function rows(mode, pal) {
+  const { tokens: source, ramp } = paletteSources(pal);
+  const palette = readPalette(source, mode, pal);
+  const field = readBase(ramp, mode, '00', pal);
+  const tint = readPercent(source, mode, 'callout-tint', pal);
+  const selection = mix(readAccent(source, mode, pal), palette.paper, readPercent(source, mode, 'selection-tint', pal));
   const surfaces = { paper: palette.paper, 'section fill': palette['section-fill'], 'quote fill (and inline code)': palette['quote-fill'] };
   const out = [];
   const add = (group, fg, fgHex, bg, bgHex, min) => out.push({ group, fg, fgHex, bg, bgHex, min, ratio: contrast(fgHex, bgHex) });
@@ -52,10 +51,11 @@ function rows(mode) {
 
 export function report() {
   const lines = [];
-  for (const mode of MODES) {
+  for (const pal of PALETTES) for (const mode of MODES) {
+    if (mode === MODES[0]) lines.push(`### ${pal[0].toUpperCase()}${pal.slice(1)} palette`, '');
     lines.push(`#### ${mode === 'light' ? 'Light' : 'Dark'} mode`, '');
     lines.push('| Group | Foreground | Background | Ratio | Minimum | Result |', '|---|---|---|---|---|---|');
-    for (const r of rows(mode)) {
+    for (const r of rows(mode, pal)) {
       lines.push(`| ${r.group} | ${r.fg} \`${r.fgHex}\` | ${r.bg} \`${r.bgHex}\` | ${r.ratio.toFixed(2)}:1 | ${r.min}:1 | ${r.ratio >= r.min ? 'pass' : '**fail**'} |`);
     }
     lines.push('');
