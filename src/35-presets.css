@@ -1,7 +1,8 @@
 /*
  * Presentations. A note chooses one with the native `cssclasses` property:
  * composure-technical, composure-editorial or composure-portfolio. Each block
- * sets the complete set of tokens that differ between presentations; the
+ * sets the complete set of tokens that differ between presentations (all
+ * but the width, which is its own choice: see Widths, at the end); the
  * mapping onto Obsidian's variables is in 30-typography.css and the drawing
  * of rules, fills and the Portfolio canvas in the view adapters.
  *
@@ -32,7 +33,6 @@ body,
 body.composure-default-editorial,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.65;
-  --composure-line-width: min(78ch, 800px);
   --composure-canvas-width: initial;       /* no wider canvas: the measure */
   --composure-p-gap: 0.9;          /* x body size */
   --composure-section-gap: 1.7;    /* x heading size, above a heading */
@@ -74,11 +74,10 @@ body.composure-default-editorial,
   --composure-image-shift: 50%;
 }
 
-/* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
+/* Technical: denser rhythm, strong H1 rule, shaded H2 band. */
 body.composure-default-technical,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.5;
-  --composure-line-width: 850px;
   --composure-canvas-width: initial;
   --composure-p-gap: 0.65;
   --composure-section-gap: 1.4;
@@ -120,12 +119,11 @@ body.composure-default-technical,
   --composure-image-shift: 0%;
 }
 
-/* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
-   and a wider canvas that images may use. */
+/* Portfolio: airy rhythm, plain headings and a wider canvas that images
+   may use. */
 body.composure-default-portfolio,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.7;
-  --composure-line-width: min(78ch, 800px); /* the prose measure */
   --composure-canvas-width: 1100px;         /* images may break out to this */
   --composure-p-gap: 1;
   --composure-section-gap: 2;
@@ -167,4 +165,45 @@ body.composure-default-portfolio,
   --composure-image-gutter: 12px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
+}
+
+/*
+ * Widths (COM-21). The width of a note is its own choice, independent of
+ * its presentation, with a class in `cssclasses` and the same rules as the
+ * presentations: no class is the vault default (Standard, or the width
+ * chosen in Style Settings, which adds composure-default-width-wide or
+ * composure-default-width-full to body); a class sets the width on the note
+ * wrapper itself and wins over the default; nested (embedded) note wrappers
+ * follow the host note; zero specificity, so Full beats Wider beats
+ * Standard when a note lists several.
+ * - Standard: about 72 characters, at most 760px, in every presentation
+ *   (COM-56).
+ * - Wider: a centred column of at most 1050px.
+ * - Full: the note fills the pane less its side margin (--composure-margin-x
+ *   in 85-responsive.css: 32px, less on narrow panes), from the start edge,
+ *   with no maximum. Computed at the wrapper from the Markdown leaf's width
+ *   (container units resolve against the leaf, an ancestor container, in
+ *   both views); the reader sets the line length with the pane.
+ * The width only applies while Readable line length is on; with it off
+ * Obsidian lets every note fill the pane, whatever its class. Text width in
+ * Style Settings scales Standard and Wider (--composure-width-scaled), not
+ * Full. 30-typography.css turns the token into the measure.
+ */
+body,
+body.composure-default-width-standard,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-standard):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-note-width: min(72ch, 760px);
+  --composure-width-scaled: 1;
+}
+
+body.composure-default-width-wide,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-wide):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-note-width: 1050px;
+  --composure-width-scaled: 1;
+}
+
+body.composure-default-width-full,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-full):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-note-width: calc(100cqi - 2 * clamp(16px, 6cqi, 32px));
+  --composure-width-scaled: 0;
 }

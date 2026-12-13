@@ -8,6 +8,10 @@
 // Fonts: a partial may write url("embed:fonts/name.woff2"); the file under
 // src/ is inlined as a base64 data URI, because an Obsidian theme ships as a
 // single CSS file and may not load remote assets.
+//
+// Licence text: a comment line ` * @licence-text fonts/OFL.txt` is replaced by
+// that file, one ` * ` line per line, so a font's licence travels inside the
+// one file that is released.
 
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, extname } from 'node:path';
@@ -37,7 +41,15 @@ export function build() {
     })
     .join('\n');
 
-  const embedded = body.replace(/url\((["']?)embed:([^"')]+)\1\)/g, (_, _q, rel) => {
+  const withLicences = body.replace(/^ \* @licence-text (\S+)$/gm, (_, rel) => {
+    const file = join(srcDir, rel);
+    if (!existsSync(file)) throw new Error(`Licence text not found: src/${rel}`);
+    const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n').trimEnd();
+    if (text.includes('*/')) throw new Error(`Licence text would end its comment: src/${rel}`);
+    return text.split('\n').map((line) => (line ? ` * ${line}` : ' *')).join('\n');
+  });
+
+  const embedded = withLicences.replace(/url\((["']?)embed:([^"')]+)\1\)/g, (_, _q, rel) => {
     const file = join(srcDir, rel);
     if (!existsSync(file)) throw new Error(`Embedded asset not found: src/${rel}`);
     const mime = MIME[extname(file)];
