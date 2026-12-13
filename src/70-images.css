@@ -33,8 +33,10 @@
   --image-radius: 0;
   /* A portrait without an explicit size fits on the screen. */
   --composure-image-max-height: 80vh;
-  /* The canvas wide content may use: the measure, or wider in Portfolio. */
-  --composure-canvas: var(--composure-canvas-width, var(--composure-measure));
+  /* The canvas wide content may use: the measure, or wider in Portfolio
+     while the note is narrower than its canvas (never narrower than the
+     measure, so a Full-width note's images may fill its text width). */
+  --composure-canvas: max(var(--composure-canvas-width, var(--composure-measure)), var(--composure-measure));
 }
 
 /* ---- Every image: square, whole, never taller than the screen ---------- */
@@ -54,9 +56,21 @@
   max-height: var(--composure-image-max-height);
 }
 
-/* Patchwork's galleries and collages size their own pictures. */
+/* Patchwork's galleries and collages size their own pictures: each fills
+   its cell and is cropped to it (object-fit: cover). The rule above is more
+   specific than Patchwork's, so hand the size back, or a picture whose
+   shape differs from its cell leaves a band of the cell empty. In Live
+   Preview a gallery's pictures sit in .patchwork-cell, outside both rules
+   above; its collages are rendered in .markdown-rendered, as in Reading
+   View, so this one selector covers both views. */
 :is(.patchwork-gallery, .patchwork-collage) img {
   max-height: none;
+}
+
+.markdown-rendered :is(.patchwork-gallery, .patchwork-collage) img:not([width]) {
+  width: 100%;
+  height: 100%;
+  max-width: none;
 }
 
 /* An SVG without a width and height of its own has no natural size, only a
@@ -238,7 +252,9 @@
 /* Patchwork galleries and collages use the canvas too. The plugin measures
    the width it is given and lays its rows and cells out again, keeping its
    own gaps, corners and captions; nothing inside the blocks is styled.
-   Floated and centred Patchwork pictures stay in the prose column. */
+   Floated and centred Patchwork pictures stay in the prose column.
+   Patchwork 1.1.1 or later keeps a short gallery row barely cropped on a
+   wide canvas; 1.1.0 stretched it and cropped heavily (COM-49). */
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > :is(.el-p:has(> .patchwork-gallery), .el-div:has(> .callout.patchwork-collage-callout)) {
   --composure-breakout: min(var(--composure-canvas), 100cqi);
   width: var(--composure-breakout);

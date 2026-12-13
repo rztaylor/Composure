@@ -1,6 +1,6 @@
 # Planning
 
-- Flashheart project: Composure, ticket key `COM`. Features, bugs, tech debt and follow-ups live on the board. Workstreams: `theme-mvp` and `companion-plugin`.
+- Flashheart project: Composure, ticket key `COM`. Features, bugs, tech debt and follow-ups live on the board. Workstreams: `theme-mvp` and `companion-plugin`. Plugin work after the split (COM-39) is on its own board, Composure Companion, key `CCP`.
 - Implementation plans: `docs/dev/plans/<ticket-id>-short-kebab-title.md`, only for complex changes (several partials with a new user-visible behaviour, or a release change). Delete the plan when its ticket closes.
 - Decision log: `docs/dev/decisions.md`.
 - Direction: the Direction section of `.agents/facts/product.md`.

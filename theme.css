@@ -17,9 +17,103 @@
  * Copyright 2015 The Public Sans Project Authors
  * (https://github.com/uswds/public-sans). Version 2.001.
  * Licensed under the SIL Open Font License, Version 1.1
- * (https://openfontlicense.org). Full text: src/fonts/OFL.txt in the
- * Composure repository. Subset and weight-limited for embedding; the family
- * is renamed "Composure Public Sans" so it never shadows an installed copy.
+ * (https://openfontlicense.org), whose full text follows. Subset and
+ * weight-limited for embedding; the family is renamed "Composure Public Sans"
+ * so it never shadows an installed copy.
+ *
+ * Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
+ *
+ * This Font Software is licensed under the SIL Open Font License, Version 1.1.
+ * This license is copied below, and is also available with a FAQ at:
+ * https://scripts.sil.org/OFL
+ *
+ *
+ * -----------------------------------------------------------
+ * SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ * -----------------------------------------------------------
+ *
+ * PREAMBLE
+ * The goals of the Open Font License (OFL) are to stimulate worldwide
+ * development of collaborative font projects, to support the font creation
+ * efforts of academic and linguistic communities, and to provide a free and
+ * open framework in which fonts may be shared and improved in partnership
+ * with others.
+ *
+ * The OFL allows the licensed fonts to be used, studied, modified and
+ * redistributed freely as long as they are not sold by themselves. The
+ * fonts, including any derivative works, can be bundled, embedded, 
+ * redistributed and/or sold with any software provided that any reserved
+ * names are not used by derivative works. The fonts and derivatives,
+ * however, cannot be released under any other type of license. The
+ * requirement for fonts to remain under this license does not apply
+ * to any document created using the fonts or their derivatives.
+ *
+ * DEFINITIONS
+ * "Font Software" refers to the set of files released by the Copyright
+ * Holder(s) under this license and clearly marked as such. This may
+ * include source files, build scripts and documentation.
+ *
+ * "Reserved Font Name" refers to any names specified as such after the
+ * copyright statement(s).
+ *
+ * "Original Version" refers to the collection of Font Software components as
+ * distributed by the Copyright Holder(s).
+ *
+ * "Modified Version" refers to any derivative made by adding to, deleting,
+ * or substituting -- in part or in whole -- any of the components of the
+ * Original Version, by changing formats or by porting the Font Software to a
+ * new environment.
+ *
+ * "Author" refers to any designer, engineer, programmer, technical
+ * writer or other person who contributed to the Font Software.
+ *
+ * PERMISSION & CONDITIONS
+ * Permission is hereby granted, free of charge, to any person obtaining
+ * a copy of the Font Software, to use, study, copy, merge, embed, modify,
+ * redistribute, and sell modified and unmodified copies of the Font
+ * Software, subject to the following conditions:
+ *
+ * 1) Neither the Font Software nor any of its individual components,
+ * in Original or Modified Versions, may be sold by itself.
+ *
+ * 2) Original or Modified Versions of the Font Software may be bundled,
+ * redistributed and/or sold with any software, provided that each copy
+ * contains the above copyright notice and this license. These can be
+ * included either as stand-alone text files, human-readable headers or
+ * in the appropriate machine-readable metadata fields within text or
+ * binary files as long as those fields can be easily viewed by the user.
+ *
+ * 3) No Modified Version of the Font Software may use the Reserved Font
+ * Name(s) unless explicit written permission is granted by the corresponding
+ * Copyright Holder. This restriction only applies to the primary font name as
+ * presented to the users.
+ *
+ * 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ * Software shall not be used to promote, endorse or advertise any
+ * Modified Version, except to acknowledge the contribution(s) of the
+ * Copyright Holder(s) and the Author(s) or with their explicit written
+ * permission.
+ *
+ * 5) The Font Software, modified or unmodified, in part or in whole,
+ * must be distributed entirely under this license, and must not be
+ * distributed under any other license. The requirement for fonts to
+ * remain under this license does not apply to any document created
+ * using the Font Software.
+ *
+ * TERMINATION
+ * This license becomes null and void if any of the above conditions are
+ * not met.
+ *
+ * DISCLAIMER
+ * THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ * OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ * COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ * DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ * OTHER DEALINGS IN THE FONT SOFTWARE.
  */
 
 @font-face {
@@ -40,22 +134,39 @@
 
 /* The *-theme variables sit behind Obsidian's own override variables, so a
    font chosen in Settings > Appearance still wins. The interface font is
-   left native (app chrome is out of scope here). */
-body {
-  --font-text-theme: "Composure Public Sans";
+   left native (app chrome is out of scope here).
+   Default text font: Inter (COM-54). It is not embedded: Obsidian 1.15.1
+   ships Inter with the app (its own @font-face), and a locally installed
+   Inter or Inter Variable also matches; where neither exists the stack
+   falls back to the embedded Public Sans. */
+body,
+body.composure-font-inter {
+  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
   --font-monospace-theme: ui-monospace, "SF Mono", SFMono-Regular, Menlo,
     "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 }
 
-/* Font choice in Style Settings (95-style-settings.css). Inter is not
-   embedded: Obsidian 1.15.1 ships Inter with the app (its own @font-face),
-   and a locally installed Inter or Inter Variable also matches; where
-   neither exists the stack falls back to the embedded Public Sans. System
-   is Obsidian's default sans-serif stack (the platform UI font). Both only
-   change the theme font, so a text font set in Settings > Appearance
-   still wins. */
-body.composure-font-inter {
-  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
+/* Font choice in Style Settings (95-style-settings.css). Public Sans is the
+   embedded font; System is Obsidian's default sans-serif stack (the
+   platform UI font). Both only change the theme font, so a text font set
+   in Settings > Appearance still wins. */
+body.composure-font-public-sans {
+  --font-text-theme: "Composure Public Sans";
+}
+
+/* Headings and the page title use Public Sans (COM-57): its wider letters
+   suit display sizes, while Inter suits running text. A text font chosen
+   in Settings > Appearance (--font-text-override, the "??" placeholder
+   when unset, so the stack falls through) still wins for headings too.
+   Heading font "Same as text" in Style Settings follows the body font.
+   30-typography.css hands the token to Obsidian's --h1-font ... --h6-font
+   and --inline-title-font. */
+body {
+  --composure-heading-font: var(--font-text-override), "Composure Public Sans", var(--font-default);
+}
+
+body.composure-heading-font-text {
+  --composure-heading-font: var(--font-text);
 }
 
 body.composure-font-system {
@@ -273,7 +384,9 @@ body {
      are 0 and 1 and the preset values pass through unchanged. */
   --composure-leading: calc(var(--composure-line-height) + var(--composure-user-line-spacing, 0));
   --line-height-normal: var(--composure-leading);
-  --composure-measure: calc(var(--composure-line-width) * var(--composure-user-width-scale, 1));
+  /* The note's width (35-presets.css, Widths), scaled by the optional Text
+     width adjustment unless the width is Full. */
+  --composure-measure: calc(var(--composure-note-width) * (1 + var(--composure-width-scaled) * (var(--composure-user-width-scale, 1) - 1)));
   --file-line-width: var(--composure-measure);
   --p-spacing: calc(var(--font-text-size) * var(--composure-p-gap));
   --heading-spacing: calc(var(--composure-section-gap) * 1em);
@@ -291,6 +404,13 @@ body {
   --h4-weight: var(--composure-h4-weight);
   --h5-weight: var(--composure-h5-weight);
   --h6-weight: var(--composure-h6-weight);
+
+  --h1-font: var(--composure-heading-font);
+  --h2-font: var(--composure-heading-font);
+  --h3-font: var(--composure-heading-font);
+  --h4-font: var(--composure-heading-font);
+  --h5-font: var(--composure-heading-font);
+  --h6-font: var(--composure-heading-font);
 
   --h1-line-height: var(--composure-h1-line-height);
   --h2-line-height: var(--composure-h2-line-height);
@@ -319,6 +439,7 @@ body {
 
   /* The inline filename title is set as a page title, like H1 without its
      rule, so a note with both does not show two ruled titles. */
+  --inline-title-font: var(--composure-heading-font);
   --inline-title-size: var(--composure-h1-size);
   --inline-title-weight: var(--composure-h1-weight);
   --inline-title-line-height: var(--composure-h1-line-height);
@@ -340,6 +461,8 @@ body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view)
 }
 
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
+  /* A label, so in the body font rather than the heading font. */
+  --inline-title-font: var(--font-text);
   --inline-title-size: 1.0625em;
   --inline-title-weight: 500;
   --inline-title-line-height: 1.4;
@@ -352,7 +475,8 @@ body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view)
 /*
  * Presentations. A note chooses one with the native `cssclasses` property:
  * composure-technical, composure-editorial or composure-portfolio. Each block
- * sets the complete set of tokens that differ between presentations; the
+ * sets the complete set of tokens that differ between presentations (all
+ * but the width, which is its own choice: see Widths, at the end); the
  * mapping onto Obsidian's variables is in 30-typography.css and the drawing
  * of rules, fills and the Portfolio canvas in the view adapters.
  *
@@ -383,7 +507,6 @@ body,
 body.composure-default-editorial,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.65;
-  --composure-line-width: min(78ch, 800px);
   --composure-canvas-width: initial;       /* no wider canvas: the measure */
   --composure-p-gap: 0.9;          /* x body size */
   --composure-section-gap: 1.7;    /* x heading size, above a heading */
@@ -425,11 +548,10 @@ body.composure-default-editorial,
   --composure-image-shift: 50%;
 }
 
-/* Technical: denser rhythm, wider measure, strong H1 rule, shaded H2 band. */
+/* Technical: denser rhythm, strong H1 rule, shaded H2 band. */
 body.composure-default-technical,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.5;
-  --composure-line-width: 850px;
   --composure-canvas-width: initial;
   --composure-p-gap: 0.65;
   --composure-section-gap: 1.4;
@@ -471,12 +593,11 @@ body.composure-default-technical,
   --composure-image-shift: 0%;
 }
 
-/* Portfolio: airy rhythm, plain headings, prose at a comfortable measure
-   and a wider canvas that images may use. */
+/* Portfolio: airy rhythm, plain headings and a wider canvas that images
+   may use. */
 body.composure-default-portfolio,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.7;
-  --composure-line-width: min(78ch, 800px); /* the prose measure */
   --composure-canvas-width: 1100px;         /* images may break out to this */
   --composure-p-gap: 1;
   --composure-section-gap: 2;
@@ -518,6 +639,47 @@ body.composure-default-portfolio,
   --composure-image-gutter: 12px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
+}
+
+/*
+ * Widths (COM-21). The width of a note is its own choice, independent of
+ * its presentation, with a class in `cssclasses` and the same rules as the
+ * presentations: no class is the vault default (Standard, or the width
+ * chosen in Style Settings, which adds composure-default-width-wide or
+ * composure-default-width-full to body); a class sets the width on the note
+ * wrapper itself and wins over the default; nested (embedded) note wrappers
+ * follow the host note; zero specificity, so Full beats Wider beats
+ * Standard when a note lists several.
+ * - Standard: about 72 characters, at most 760px, in every presentation
+ *   (COM-56).
+ * - Wider: a centred column of at most 1050px.
+ * - Full: the note fills the pane less its side margin (--composure-margin-x
+ *   in 85-responsive.css: 32px, less on narrow panes), from the start edge,
+ *   with no maximum. Computed at the wrapper from the Markdown leaf's width
+ *   (container units resolve against the leaf, an ancestor container, in
+ *   both views); the reader sets the line length with the pane.
+ * The width only applies while Readable line length is on; with it off
+ * Obsidian lets every note fill the pane, whatever its class. Text width in
+ * Style Settings scales Standard and Wider (--composure-width-scaled), not
+ * Full. 30-typography.css turns the token into the measure.
+ */
+body,
+body.composure-default-width-standard,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-standard):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-note-width: min(72ch, 760px);
+  --composure-width-scaled: 1;
+}
+
+body.composure-default-width-wide,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-wide):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-note-width: 1050px;
+  --composure-width-scaled: 1;
+}
+
+body.composure-default-width-full,
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-full):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --composure-note-width: calc(100cqi - 2 * clamp(16px, 6cqi, 32px));
+  --composure-width-scaled: 0;
 }
 
 /* ---- 40-reading-view.css ---- */
@@ -748,6 +910,23 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
  * transparent start border (the fill paints under it), so Obsidian's inline
  * hanging indent stays intact; vertical padding goes on the first and last
  * line of a quote only. No margins or transforms on lines.
+ *
+ * Attribution, in every presentation: a quote ending in a one-item list
+ * (`> - Name`) shows that line as a byline, and <cite> inside a quote is
+ * set small and muted. Live Preview draws a list inside a quote as plain
+ * text, so the list form is styled in Reading View (and PDF) only; <cite>
+ * works in both views. In a featured quote (below) both forms work in both views.
+ *
+ * Featured quotes, in every presentation, used sparingly like hero images: the
+ * callout option `feature` (`> [!quote|feature]`) sets the callout as a larger
+ * italic quotation with no rule, fill, icon or title, between a pair of
+ * dimmed quotation marks: "66" hanging before the text and "99" after it,
+ * both level with the first line, each in a space --composure-feature-hang
+ * wide. The text starts and ends at the measure, or further in on a pane
+ * whose side margin cannot hold a mark, so the marks never leave the pane.
+ * A callout renders as the same div.callout in both views. A featured quote that
+ * folds keeps its title, which holds the arrow. Plain `>` quotes are
+ * unchanged.
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
@@ -789,6 +968,110 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) {
   padding-bottom: var(--composure-quote-pad-block);
+}
+
+/* Attribution: a closing one-item list, as a byline. */
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) {
+  margin-block-start: 0.5em;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  font-size: 0.8em;
+  font-style: normal;
+  color: var(--composure-muted);
+}
+
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li > .list-bullet {
+  display: none;
+}
+
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li::before {
+  content: "\2014\2002";
+}
+
+/* Attribution: <cite> in a quote or featured quote. */
+:is(.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote .cm-html-embed, .markdown-rendered .callout[data-callout-metadata~="feature" i]) cite {
+  font-size: 0.8em;
+  font-style: normal;
+  color: var(--composure-muted);
+}
+
+/* Featured quotes. The marks are two background images: round "66" and "99"
+   shapes (inline SVG) in two tones, the muted ink softened into the paper
+   over an offset shadow in the rule colour. SVG images cannot read custom
+   properties, so each theme has its own pair, with colours taken from
+   20-palette.css. */
+.theme-light {
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23CDD5DB' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%238B979F'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23CDD5DB' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%238B979F'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.theme-dark {
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%234E606E' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%237A858E'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%234E606E' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%237A858E'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.markdown-rendered .callout[data-callout-metadata~="feature" i] {
+  --composure-feature-hang: 1.95em;
+  --composure-feature-pad: max(0px, calc(var(--composure-feature-hang) + 0.3em - var(--composure-margin-x, 16px)));
+  position: relative;
+  overflow: visible;
+  margin-block: 1.25em;
+  padding: 6px var(--composure-feature-pad);
+  border: 0;
+  background: transparent;
+  font-size: calc(var(--font-text-size) * 1.125);
+  font-style: italic;
+  color: var(--composure-ink);
+}
+
+.markdown-rendered .callout[data-callout-metadata~="feature" i][data-callout-fold=""] > .callout-title {
+  display: none;
+}
+
+.markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-title {
+  font-style: normal;
+  color: var(--composure-muted);
+}
+
+.markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-title > .callout-icon {
+  display: none;
+}
+
+.markdown-rendered .callout[data-callout-metadata~="feature" i][data-callout-fold=""] > .callout-content > :first-child {
+  margin-top: 0;
+}
+
+/* The marks, decorative and level with the first line. */
+.markdown-rendered .callout[data-callout-metadata~="feature" i]::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--composure-feature-pad) - var(--composure-feature-hang));
+  top: calc(6px + 0.32em);
+  height: 1.15em;
+  background: var(--composure-quote-marks-open) left top / auto 100% no-repeat, var(--composure-quote-marks-close) right top / auto 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Live Preview: Obsidian gives every widget `contain: paint !important`
+   (.cm-content > [contenteditable="false"]), which clips the hanging marks.
+   Lift it for featured quotes only; only !important can. */
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout[data-callout-metadata~="feature" i]) {
+  contain: none !important;
+}
+
+/* The widget already spaces blocks; Reading View's margins would double it. */
+.markdown-source-view.mod-cm6 .cm-embed-block > .markdown-rendered > .callout[data-callout-metadata~="feature" i] {
+  margin-block: 0;
+}
+
+/* Right to left: the opening mark comes first, on the right. */
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:dir(rtl)::after {
+  background: var(--composure-quote-marks-open) right top / auto 100% no-repeat, var(--composure-quote-marks-close) left top / auto 100% no-repeat;
 }
 
 /* ---- 61-lists.css ---- */
@@ -1536,8 +1819,10 @@ body.composure-callouts-monochrome {
   --image-radius: 0;
   /* A portrait without an explicit size fits on the screen. */
   --composure-image-max-height: 80vh;
-  /* The canvas wide content may use: the measure, or wider in Portfolio. */
-  --composure-canvas: var(--composure-canvas-width, var(--composure-measure));
+  /* The canvas wide content may use: the measure, or wider in Portfolio
+     while the note is narrower than its canvas (never narrower than the
+     measure, so a Full-width note's images may fill its text width). */
+  --composure-canvas: max(var(--composure-canvas-width, var(--composure-measure)), var(--composure-measure));
 }
 
 /* ---- Every image: square, whole, never taller than the screen ---------- */
@@ -1557,9 +1842,21 @@ body.composure-callouts-monochrome {
   max-height: var(--composure-image-max-height);
 }
 
-/* Patchwork's galleries and collages size their own pictures. */
+/* Patchwork's galleries and collages size their own pictures: each fills
+   its cell and is cropped to it (object-fit: cover). The rule above is more
+   specific than Patchwork's, so hand the size back, or a picture whose
+   shape differs from its cell leaves a band of the cell empty. In Live
+   Preview a gallery's pictures sit in .patchwork-cell, outside both rules
+   above; its collages are rendered in .markdown-rendered, as in Reading
+   View, so this one selector covers both views. */
 :is(.patchwork-gallery, .patchwork-collage) img {
   max-height: none;
+}
+
+.markdown-rendered :is(.patchwork-gallery, .patchwork-collage) img:not([width]) {
+  width: 100%;
+  height: 100%;
+  max-width: none;
 }
 
 /* An SVG without a width and height of its own has no natural size, only a
@@ -1741,7 +2038,9 @@ body.composure-callouts-monochrome {
 /* Patchwork galleries and collages use the canvas too. The plugin measures
    the width it is given and lays its rows and cells out again, keeping its
    own gaps, corners and captions; nothing inside the blocks is styled.
-   Floated and centred Patchwork pictures stay in the prose column. */
+   Floated and centred Patchwork pictures stay in the prose column.
+   Patchwork 1.1.1 or later keeps a short gallery row barely cropped on a
+   wide canvas; 1.1.0 stretched it and cropped heavily (COM-49). */
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > :is(.el-p:has(> .patchwork-gallery), .el-div:has(> .callout.patchwork-collage-callout)) {
   --composure-breakout: min(var(--composure-canvas), 100cqi);
   width: var(--composure-breakout);
@@ -2176,6 +2475,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
     border-inline-start: none;
     padding: 0;
     background-color: transparent;
+    font-family: var(--inline-title-font);
     font-size: var(--inline-title-size);
     font-weight: var(--inline-title-weight);
     line-height: var(--inline-title-line-height);
@@ -2311,9 +2611,11 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  * class to body; a variable-* setting writes a custom property on body,
  * only once it has been changed. The CSS that acts on them sits with the
  * feature it changes:
- * - Default presentation: body.composure-default-* in 35-presets.css. Only
- *   inherited values; a note with a recognised class keeps its own.
- * - Font: body.composure-font-* in 10-fonts.css (Appearance still wins).
+ * - Default presentation and default width: body.composure-default-* in
+ *   35-presets.css. Only inherited values; a note with a recognised class
+ *   keeps its own.
+ * - Font and heading font: body.composure-font-* and
+ *   body.composure-heading-font-* in 10-fonts.css (Appearance still wins).
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
  * - Link colour: --composure-user-link, used in 20-palette.css.
@@ -2351,6 +2653,20 @@ settings:
       - label: Portfolio
         value: composure-default-portfolio
 
+  - id: composure-default-width
+    title: Default width
+    description: For notes without a width class in cssclasses (composure-standard, composure-wide, composure-full). Applies while Readable line length is on.
+    type: class-select
+    allowEmpty: false
+    default: composure-default-width-standard
+    options:
+      - label: Standard
+        value: composure-default-width-standard
+      - label: Wider
+        value: composure-default-width-wide
+      - label: Full width
+        value: composure-default-width-full
+
   - id: composure-section-text
     title: Text
     type: heading
@@ -2358,17 +2674,28 @@ settings:
     collapsed: true
   - id: composure-font
     title: Font
-    description: The font of note text and headings. A text font chosen in Settings, Appearance takes precedence over this.
+    description: The font of note text. A text font chosen in Settings, Appearance takes precedence over this.
     type: class-select
     allowEmpty: false
-    default: composure-font-public-sans
+    default: composure-font-inter
     options:
-      - label: Public Sans (built in)
-        value: composure-font-public-sans
       - label: Inter
         value: composure-font-inter
+      - label: Public Sans (built in)
+        value: composure-font-public-sans
       - label: System font
         value: composure-font-system
+  - id: composure-heading-font
+    title: Heading font
+    description: The font of headings and the page title. A text font chosen in Settings, Appearance takes precedence over this.
+    type: class-select
+    allowEmpty: false
+    default: composure-heading-font-public-sans
+    options:
+      - label: Public Sans (built in)
+        value: composure-heading-font-public-sans
+      - label: Same as text
+        value: composure-heading-font-text
   - id: composure-body-size-info
     title: Text size
     description: Set the size of note text with Font size in Settings, Appearance. Headings, spacing and widths in every presentation follow it.
@@ -2389,7 +2716,7 @@ settings:
         value: '0.2'
   - id: composure-user-width-scale
     title: Text width
-    description: Scales each presentation's own text width (Technical 850px, Editorial and Portfolio about 760px). Applies while Readable line length is on.
+    description: Scales the Standard (at most 760px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
     type: variable-select
     default: '1'
     options:

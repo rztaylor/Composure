@@ -80,7 +80,9 @@ body {
      are 0 and 1 and the preset values pass through unchanged. */
   --composure-leading: calc(var(--composure-line-height) + var(--composure-user-line-spacing, 0));
   --line-height-normal: var(--composure-leading);
-  --composure-measure: calc(var(--composure-line-width) * var(--composure-user-width-scale, 1));
+  /* The note's width (35-presets.css, Widths), scaled by the optional Text
+     width adjustment unless the width is Full. */
+  --composure-measure: calc(var(--composure-note-width) * (1 + var(--composure-width-scaled) * (var(--composure-user-width-scale, 1) - 1)));
   --file-line-width: var(--composure-measure);
   --p-spacing: calc(var(--font-text-size) * var(--composure-p-gap));
   --heading-spacing: calc(var(--composure-section-gap) * 1em);
@@ -98,6 +100,13 @@ body {
   --h4-weight: var(--composure-h4-weight);
   --h5-weight: var(--composure-h5-weight);
   --h6-weight: var(--composure-h6-weight);
+
+  --h1-font: var(--composure-heading-font);
+  --h2-font: var(--composure-heading-font);
+  --h3-font: var(--composure-heading-font);
+  --h4-font: var(--composure-heading-font);
+  --h5-font: var(--composure-heading-font);
+  --h6-font: var(--composure-heading-font);
 
   --h1-line-height: var(--composure-h1-line-height);
   --h2-line-height: var(--composure-h2-line-height);
@@ -126,6 +135,7 @@ body {
 
   /* The inline filename title is set as a page title, like H1 without its
      rule, so a note with both does not show two ruled titles. */
+  --inline-title-font: var(--composure-heading-font);
   --inline-title-size: var(--composure-h1-size);
   --inline-title-weight: var(--composure-h1-weight);
   --inline-title-line-height: var(--composure-h1-line-height);
@@ -147,6 +157,8 @@ body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view)
 }
 
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
+  /* A label, so in the body font rather than the heading font. */
+  --inline-title-font: var(--font-text);
   --inline-title-size: 1.0625em;
   --inline-title-weight: 500;
   --inline-title-line-height: 1.4;

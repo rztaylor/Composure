@@ -181,3 +181,22 @@ test('the contrast report covers both modes and reports no failure', async () =>
   assert.match(text, /#### Dark mode/);
   assert.doesNotMatch(text, /\*\*fail\*\*/);
 });
+
+// Featured-quote marks (60-quotes.css) are SVG images, which cannot read custom
+// properties, so their two tones are written in as hex: the muted ink mixed
+// 65% into the paper, over a shadow in the rule colour. Keep them in step.
+const quoteSource = readSource('60-quotes.css');
+for (const mode of ['light', 'dark']) {
+  test(`${mode}: featured-quote marks use the palette's muted ink and rule`, () => {
+    const palette = readPalette(source, mode);
+    const block = quoteSource.match(new RegExp(`\\.theme-${mode} \\{([^}]*)\\}`));
+    assert.ok(block, `.theme-${mode} featured-quote marks in 60-quotes.css`);
+    const fills = [...block[1].matchAll(/fill='%23([0-9A-Fa-f]{6})'/g)].map((m) => `#${m[1].toUpperCase()}`);
+    assert.ok(fills.length >= 4, 'two fills in each of the two marks');
+    const expectedMark = mix(palette.muted, palette.paper, 0.65).toUpperCase();
+    const near = (a, b) => [1, 3, 5].every((i) => Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) <= 2);
+    for (const f of new Set(fills)) {
+      assert.ok(f === palette.rule.toUpperCase() || near(f, expectedMark), `${f} is neither the rule ${palette.rule} nor the softened muted ink ${expectedMark}`);
+    }
+  });
+}

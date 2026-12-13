@@ -6,9 +6,11 @@ Composure is a document-first theme. The same theme makes an engineering runbook
 
 > **Status: in development.** Not yet released or submitted to the community theme directory.
 
+![Composure: mix three note styles across your vault, in light and dark. Three Obsidian windows, Technical, Editorial and Portfolio, each half light and half dark](docs/media/composure-listing@2x.png)
+
 ## Screenshots
 
-Obsidian 1.15.1 on macOS, Reading View, sidebars collapsed. The notes are fixtures from `composure-test-vault/`; the photographs are the author's.
+Obsidian 1.15.1 on macOS, Reading View, sidebars collapsed. The notes are fixtures from `composure-test-vault/`; the photographs are the author's (CC BY-NC 4.0, see [Licence](#licence)).
 
 ![Technical presentation, light: a runbook with a ruled title, a shaded second-level heading, a numbered list, a code block and a quotation](docs/media/technical-light.png)
 
@@ -33,9 +35,9 @@ cssclasses:
 
 | Class | For | Looks |
 |---|---|---|
-| `composure-technical` | Runbooks, specifications, meeting and reference notes | Denser rhythm, wider measure, strong rule under H1, shaded band behind H2 |
+| `composure-technical` | Runbooks, specifications, meeting and reference notes | Denser rhythm, strong rule under H1, shaded band behind H2 |
 | `composure-editorial` | Essays, journals, general knowledge (the default) | Calm rhythm, thin rule under H1, plain H2, subtle rule under H3 |
-| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, prose at a comfortable measure, images may use a wider canvas |
+| `composure-portfolio` | Travel and photo journals, galleries, visual notes | Airy rhythm, plain headings, images may use a wider canvas, larger italic quotations |
 
 The presentation only changes how a note looks. It never changes the note's content.
 
@@ -44,9 +46,55 @@ The presentation only changes how a note looks. It never changes the note's cont
 - An embedded note (`![[Note]]`) takes the presentation of the note that embeds it. Hover previews show the linked note's own presentation.
 - With Obsidian's **Readable line length** turned off, notes fill the pane in every presentation, as they do natively.
 
+### Width
+
+Width is a separate choice from the presentation, made the same way: add one width class to `cssclasses`. Notes without one use Standard, or the default width chosen in [Settings](#settings-optional).
+
+| Class | Width |
+|---|---|
+| `composure-standard` | About 72 characters, at most 760px, centred (the default) |
+| `composure-wide` | A wider centred column, at most 1050px |
+| `composure-full` | Fills the pane from its left margin, with no maximum; you set the line length by sizing the window or pane |
+
+```yaml
+---
+cssclasses:
+  - composure-technical
+  - composure-full
+---
+```
+
+If a note lists several width classes, Full wins over Wider, and Wider over Standard. Embedded notes follow the note that embeds them. Width classes apply while **Readable line length** is on; with it off, every note fills the pane.
+
+### Quotations
+
+A quotation sits on a light fill with a rule on its left; Portfolio sets it a little larger, in italic. A quote inside a quote keeps a plain rule.
+
+For the odd quotation that should stand out, use a featured quote, in any presentation. Like a hero image, it is meant to be used sparingly. Write a quote callout with `feature` after the pipe:
+
+```markdown
+> [!quote|feature]
+> The world is a book, and those who do not travel read only one page.
+> - Augustine
+```
+
+It is set larger, in italic, with no rule, fill, icon or title, between a pair of rounded quotation marks hanging in the margins, level with its first line. A featured quote that folds (`> [!quote|feature]-`) keeps its title, which holds the fold arrow. Plain `>` quotations are unchanged.
+
+To credit a quotation, in any presentation, end it with a one-item list, or put the name in `<cite>`:
+
+```markdown
+> Travel is fatal to prejudice, bigotry, and narrow-mindedness.
+> - Mark Twain
+
+> The world is a book, and those who do not travel read only one page.
+> <cite>Attributed to Augustine</cite>
+```
+
+Both are set small and muted under the quotation, and the list form gets a dash in place of its bullet. Live Preview does not draw lists inside plain quotations, so there the list form shows as typed (`- Mark Twain`); Reading View, PDF export and featured quotes in either view show the attribution. `<cite>` looks the same in both views. A quote ending in a longer list is left as a list.
+
 ### Images
 
-Images are shown whole, with square corners, never wider than the note. Put images on consecutive lines to stack them, or on one line to set them side by side. In Portfolio, images may be wider than the text, up to 1100px.
+Images are shown whole, with square corners, never wider than the note. Put images on consecutive lines to stack them, or on one line to set them side by side. In Portfolio, images may be wider than the text, up to 1100px (or the text width, if that is wider).
 
 To let one image run the full width of the pane, in any presentation, write `hero` after the pipe. A hero image is never enlarged past its own size: on a pane wider than the photograph it keeps its natural width, centred (so export heroes at least as wide as the widest screen you care about, for example 2400px):
 
@@ -74,9 +122,11 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Setting | Id | Choices (default first) | What it does |
 |---|---|---|---|
 | Default presentation | `composure-default` | Editorial, Technical, Portfolio | Presentation of notes without a Composure class. |
-| Font | `composure-font` | Public Sans (built in), Inter, System font | Font of note text and headings. Inter is the copy Obsidian ships, or an installed Inter. |
+| Default width | `composure-default-width` | Standard, Wider, Full width | Width of notes without a width class. |
+| Font | `composure-font` | Inter, Public Sans (built in), System font | Font of note text. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
+| Heading font | `composure-heading-font` | Public Sans (built in), Same as text | Font of headings and the page title. |
 | Line spacing | `composure-user-line-spacing` | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's line height (1.5, 1.65, 1.7). |
-| Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales each presentation's text width, while Readable line length is on. |
+| Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths (not Full), while Readable line length is on. |
 | Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
 | Page title | `composure-title` | Title, Ruled title, Quiet | The file name above the note. Ruled title adds the presentation's H1 rule; Quiet sets it as a small muted label so the note's own first heading reads as its title. Hide it with Obsidian's Show inline title. |
 | Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
@@ -98,11 +148,11 @@ Known limits, most of them Obsidian's:
 - The page is the measure: Portfolio's wide image canvas and hero images print at the page width.
 - Wide tables (six or more columns) are fitted to the page in equal columns, so a long word in a narrow column can break mid-word. A block that must stay whole (an image, a table row) moves to the next page and can leave space at the foot of the previous one.
 - Folded callouts print open; a raw HTML `<details>` element prints as it is shown. Links keep their underline, but URLs are not printed.
-- A font chosen in Obsidian's Appearance settings is used in print instead of Public Sans. Tested on macOS desktop only; the mobile export is not tested.
+- A font chosen in Obsidian's Appearance settings is used in print instead of Composure's font. Tested on macOS desktop only; the mobile export is not tested.
 
-## Companion plugin (prototype)
+## Companion plugin
 
-Composure needs no plugin: a presentation is a class in the note's `cssclasses` property. An optional companion plugin, **Composure Presets**, is being prototyped in [`plugin/`](plugin/README.md): a layout icon in each note's header, the file menu and five commands let you pick Use default, Technical, Editorial or Portfolio without typing class names. It only changes the Composure class in `cssclasses` of the note you chose it for, never writes on its own, and is versioned separately; it is not released yet. Its README lists what Obsidian may reformat in a note's properties when it writes.
+Composure needs no plugin: a presentation is a class in the note's `cssclasses` property. An optional companion plugin, **[Composure Companion](https://github.com/rztaylor/composure-companion)**, has its own repository: a layout icon in each note's header, the file menu and commands let you pick a presentation and width without typing class names, and it keeps Properties folded and tidy. It only changes the Composure classes in `cssclasses` of the note you chose it for, never writes on its own, and is versioned separately; it is not released yet. Its README lists what Obsidian may reformat in a note's properties when it writes.
 
 ## Install (development)
 
@@ -111,6 +161,8 @@ npm run vault
 ```
 
 This builds `theme.css` and copies it into `composure-test-vault/.obsidian/themes/Composure/`. To try it in another vault, copy `theme.css` and `manifest.json` into `<vault>/.obsidian/themes/Composure/` and pick Composure under Settings → Appearance.
+
+The demos and the Patchwork fixtures use the [Patchwork](https://github.com/rztaylor/Patchwork) plugin. `npm run vault:patchwork` installs its latest release into the test vault, checking each file against the release's published SHA-256 digest and keeping Patchwork's settings; run it again when Patchwork releases a new version, then reload Obsidian.
 
 ## Documentation
 
@@ -122,4 +174,7 @@ This builds `theme.css` and copies it into `composure-test-vault/.obsidian/theme
 
 ## Licence
 
-[MIT](LICENSE). Embedded fonts, where present, keep their own licences, noted in `theme.css` and the decision log.
+The theme and the companion plugin: [MIT](LICENSE), © 2026 Robert Taylor.
+
+- **Public Sans**, embedded in `theme.css`: © 2015 The Public Sans Project Authors, [SIL Open Font License 1.1](src/fonts/OFL.txt). The full licence travels inside `theme.css`.
+- **Photographs** in `composure-test-vault/images` and in the screenshots: © 2026 Robert Taylor, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit, non-commercial), not MIT. See [the notice](composure-test-vault/images/LICENSE.md).

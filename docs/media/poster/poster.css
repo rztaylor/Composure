@@ -1,0 +1,19 @@
+/* Shared styles for the listing posters (COM-52). Each poster is a 512 x 288 canvas,
+   rendered at 1x for the listing and 2x for the README. Crops are real Obsidian 1.15.1
+   captures at 2x (captures/, 2560 x 1720 for a 1280 x 860 window; phone 860 x 1800). */
+@font-face { font-family: "Public Sans"; src: url("../../../src/fonts/PublicSans-Latin.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "Public Sans"; src: url("../../../src/fonts/PublicSans-Italic-Latin.woff2") format("woff2"); font-style: italic; font-weight: 400 800; }
+:root {
+  --paper: #F5F6F7; --ink: #293C4D; --muted: #526372; --fill: #E4E9ED; --rule: #CDD5DB; --link: #0068C0;
+  --d-paper: #20252A; --d-ink: #DCE3EA; --d-muted: #AAB8C4; --d-fill: #333D46; --d-chrome: #1B2024; --d-link: #82B6E8;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 512px; height: 288px; overflow: hidden; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); background: var(--paper); position: relative; -webkit-font-smoothing: antialiased; }
+.name { font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.tag { font-weight: 500; line-height: 1.25; }
+.caps { font-size: 7.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+/* A crop of a capture: the frame shows the rectangle (x, y, w, h) of the 1280 x 860 window, scaled to the frame's width. */
+.crop { position: absolute; overflow: hidden; }
+.crop > img { position: absolute; transform-origin: 0 0; }
+.window { border-radius: 6px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 8px 24px rgb(20 30 40 / 0.22); }

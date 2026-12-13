@@ -8,6 +8,7 @@ Read `.agents/facts/*.md` for project facts before changing structure, docs, rel
 
 - `npm run build`: build `theme.css` from `src/`.
 - `npm run vault`: build, then install the theme into `composure-test-vault/`.
+- `npm run vault:patchwork`: install the latest Patchwork release into `composure-test-vault/` (needs the network; keeps its settings).
 - `npm test`: build checks (deterministic, up to date, no network references) and any unit tests.
 - `npm run validate`: what CI runs (`build --check`, then tests).
 
