@@ -12,10 +12,9 @@
 1. Theme MVP: palette and six heading levels in light and dark, three presets, Reading View and Live Preview parity, elements, images, mobile, print.
 2. Optional Style Settings controls (default preset, font, size, width, accent, heading treatments); keep the surface small.
 3. Acceptance evidence and release preparation; owner approval of visual defaults.
-4. Companion selector plugin prototype (`plugin/`), released independently.
+4. Companion plugin, Composure Companion, in its own repository (`rztaylor/composure-companion`), released independently.
 
 ## Unknowns
 
 - Decision needed: owner approval of font, spacing and H2 treatment from real screenshots (release blocker).
 - Windows, Linux, iOS and Android are untested.
-- Decision needed before 1.0.0: whether the plugin moves to its own repository for directory submission.
