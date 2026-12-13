@@ -11,9 +11,6 @@ dates: 2027-03-06 to 2027-03-16
 status: booked
 travellers: 2
 budget-zar: 68000
-patchwork-captions: overlay
-patchwork-radius: 0
-patchwork-gap: 4
 ---
 > [!info] This page uses Patchwork
 > The collage and the gallery in the shot list are laid out by [Patchwork](https://github.com/rztaylor/Patchwork), a separate plugin for picture layouts, enabled in this vault. Composure does not need it. Without Patchwork the pictures are shown one under another, in order, and nothing is lost.

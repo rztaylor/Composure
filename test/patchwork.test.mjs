@@ -50,3 +50,15 @@ test('the Patchwork override outranks the general image rule', () => {
   assert.ok(greater(specificity(OVERRIDE), specificity(GENERAL)), 'override must be more specific');
   assert.ok(override.index > general.index, 'override must come after the general rule');
 });
+
+// COM-49: galleries and collages both use the Portfolio canvas. Patchwork
+// 1.1.1 or later keeps a short gallery row barely cropped at that width
+// (Patchwork PAT-193); the owner chose the canvas once that shipped.
+test('Patchwork galleries and collages use the Portfolio canvas in both views', () => {
+  const widening = rules(build()).filter((r) => /--composure-breakout\s*:/.test(r.body) && /width\s*:\s*var\(--composure-breakout\)/.test(r.body));
+  const has = (block, view) => widening.some((r) => block.test(r.selector) && view.test(r.selector));
+  assert.ok(has(/patchwork-gallery/, /markdown-preview-sizer/), 'Reading View gallery uses the canvas');
+  assert.ok(has(/patchwork-gallery/, /cm-content/), 'Live Preview gallery uses the canvas');
+  assert.ok(has(/patchwork-collage-callout/, /markdown-preview-sizer/), 'Reading View collage uses the canvas');
+  assert.ok(has(/patchwork-collage-callout/, /cm-content/), 'Live Preview collage uses the canvas');
+});

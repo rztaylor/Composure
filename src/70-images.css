@@ -252,7 +252,9 @@
 /* Patchwork galleries and collages use the canvas too. The plugin measures
    the width it is given and lays its rows and cells out again, keeping its
    own gaps, corners and captions; nothing inside the blocks is styled.
-   Floated and centred Patchwork pictures stay in the prose column. */
+   Floated and centred Patchwork pictures stay in the prose column.
+   Patchwork 1.1.1 or later keeps a short gallery row barely cropped on a
+   wide canvas; 1.1.0 stretched it and cropped heavily (COM-49). */
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > :is(.el-p:has(> .patchwork-gallery), .el-div:has(> .callout.patchwork-collage-callout)) {
   --composure-breakout: min(var(--composure-canvas), 100cqi);
   width: var(--composure-breakout);
