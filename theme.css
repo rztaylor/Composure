@@ -625,8 +625,8 @@ body.composure-default-portfolio,
  * wrapper itself and wins over the default; nested (embedded) note wrappers
  * follow the host note; zero specificity, so Full beats Wider beats
  * Standard when a note lists several.
- * - Standard: about 66 characters, at most 700px, in every presentation
- *   (COM-54).
+ * - Standard: about 72 characters, at most 760px, in every presentation
+ *   (COM-56).
  * - Wider: a centred column of at most 1050px.
  * - Full: the note fills the pane less its side margin (--composure-margin-x
  *   in 85-responsive.css: 32px, less on narrow panes), from the start edge,
@@ -641,7 +641,7 @@ body.composure-default-portfolio,
 body,
 body.composure-default-width-standard,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-standard):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
-  --composure-note-width: min(66ch, 700px);
+  --composure-note-width: min(72ch, 760px);
   --composure-width-scaled: 1;
 }
 
@@ -2466,7 +2466,7 @@ settings:
         value: '0.2'
   - id: composure-user-width-scale
     title: Text width
-    description: Scales the Standard (at most 700px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
+    description: Scales the Standard (at most 760px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
     type: variable-select
     default: '1'
     options:

@@ -100,7 +100,7 @@ settings:
         value: '0.2'
   - id: composure-user-width-scale
     title: Text width
-    description: Scales the Standard (at most 700px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
+    description: Scales the Standard (at most 760px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
     type: variable-select
     default: '1'
     options:
