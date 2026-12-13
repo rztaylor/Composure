@@ -101,6 +101,13 @@ body {
   --h5-weight: var(--composure-h5-weight);
   --h6-weight: var(--composure-h6-weight);
 
+  --h1-font: var(--composure-heading-font);
+  --h2-font: var(--composure-heading-font);
+  --h3-font: var(--composure-heading-font);
+  --h4-font: var(--composure-heading-font);
+  --h5-font: var(--composure-heading-font);
+  --h6-font: var(--composure-heading-font);
+
   --h1-line-height: var(--composure-h1-line-height);
   --h2-line-height: var(--composure-h2-line-height);
   --h3-line-height: var(--composure-h3-line-height);
@@ -115,7 +122,7 @@ body {
   --h5-letter-spacing: var(--composure-h5-tracking);
   --h6-letter-spacing: var(--composure-h6-tracking);
 
-  /* Without small-caps glyphs in the font, Chromium synthesises them. */
+  /* Public Sans has no small-caps glyphs; Chromium synthesises them. */
   --h5-variant: small-caps;
   --h6-style: italic;
 
@@ -128,6 +135,7 @@ body {
 
   /* The inline filename title is set as a page title, like H1 without its
      rule, so a note with both does not show two ruled titles. */
+  --inline-title-font: var(--composure-heading-font);
   --inline-title-size: var(--composure-h1-size);
   --inline-title-weight: var(--composure-h1-weight);
   --inline-title-line-height: var(--composure-h1-line-height);
@@ -149,6 +157,8 @@ body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view)
 }
 
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
+  /* A label, so in the body font rather than the heading font. */
+  --inline-title-font: var(--font-text);
   --inline-title-size: 1.0625em;
   --inline-title-weight: 500;
   --inline-title-line-height: 1.4;

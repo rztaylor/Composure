@@ -12,7 +12,8 @@
  * - Default presentation and default width: body.composure-default-* in
  *   35-presets.css. Only inherited values; a note with a recognised class
  *   keeps its own.
- * - Font: body.composure-font-* in 10-fonts.css (Appearance still wins).
+ * - Font and heading font: body.composure-font-* and
+ *   body.composure-heading-font-* in 10-fonts.css (Appearance still wins).
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
  * - Link colour: --composure-user-link, used in 20-palette.css.
@@ -69,7 +70,7 @@ settings:
     collapsed: true
   - id: composure-font
     title: Font
-    description: The font of note text and headings. A text font chosen in Settings, Appearance takes precedence over this.
+    description: The font of note text. A text font chosen in Settings, Appearance takes precedence over this.
     type: class-select
     allowEmpty: false
     default: composure-font-inter
@@ -80,6 +81,17 @@ settings:
         value: composure-font-public-sans
       - label: System font
         value: composure-font-system
+  - id: composure-heading-font
+    title: Heading font
+    description: The font of headings and the page title. A text font chosen in Settings, Appearance takes precedence over this.
+    type: class-select
+    allowEmpty: false
+    default: composure-heading-font-public-sans
+    options:
+      - label: Public Sans (built in)
+        value: composure-heading-font-public-sans
+      - label: Same as text
+        value: composure-heading-font-text
   - id: composure-body-size-info
     title: Text size
     description: Set the size of note text with Font size in Settings, Appearance. Headings, spacing and widths in every presentation follow it.
