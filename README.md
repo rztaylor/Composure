@@ -168,8 +168,8 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Heading font | `composure-heading-font` | Public Sans (built in), Same as text | Font of headings and the page title. |
 | Line spacing | `composure-user-line-spacing` | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's line height (1.5, 1.65, 1.7). |
 | Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths (not Full), while Readable line length is on. |
-| Light palette | `composure-palette-light` | Slate, Graphite | The colours used in light mode. See [Colour palettes](#colour-palettes). |
-| Dark palette | `composure-palette-dark` | Slate, Graphite | The colours used in dark mode, chosen separately. |
+| Light palette | `composure-palette-light` | Slate, Graphite, Flexoki | The colours used in light mode. See [Colour palettes](#colour-palettes). |
+| Dark palette | `composure-palette-dark` | Slate, Graphite, Flexoki | The colours used in dark mode, chosen separately. |
 | Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
 | Page title | `composure-title` | Title, Ruled title, Quiet | The file name above the note. Ruled title adds the presentation's H1 rule; Quiet sets it as a small muted label so the note's own first heading reads as its title. Hide it with Obsidian's Show inline title. |
 | Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
@@ -190,8 +190,9 @@ Composure's own palette is **Slate**: blue-grey ink on soft paper. With Style Se
 |---|---|---|---|
 | Slate (default) | `composure-palette-light-slate` | `composure-palette-dark-slate` | Blue-grey ink on soft paper |
 | Graphite | `composure-palette-light-graphite` | `composure-palette-dark-graphite` | Neutral grey paper and near-black ink, with no blue cast |
+| Flexoki | `composure-palette-light-flexoki` | `composure-palette-dark-flexoki` | Warm paper and ink-like text, with muted accents: [Flexoki](https://stephango.com/flexoki) by Steph Ango |
 
-A palette changes colours only: the page, the text, fills, rules, links, code, callouts and the app's own panels. It never changes sizes, spacing or structure, and headings are never coloured by level, so a note keeps its hierarchy in any palette, and in greyscale. Every palette passes the same contrast checks as Slate. The class names are what Style Settings puts on the app; a snippet may use them too.
+A palette changes colours only: the page, the text, fills, rules, links, code, callouts and the app's own panels. It never changes sizes, spacing or structure, and headings are never coloured by level, so a note keeps its hierarchy in any palette, and in greyscale. Every palette passes the same contrast checks as Slate; a few of Flexoki's published colours are nudged slightly darker or lighter to do so. The class names are what Style Settings puts on the app; a snippet may use them too.
 
 ## Printing and PDF
 
@@ -232,4 +233,5 @@ The demos and the Patchwork fixtures use the [Patchwork](https://github.com/rzta
 The theme and the companion plugin: [MIT](LICENSE), © 2026 Robert Taylor.
 
 - **Public Sans**, embedded in `theme.css`: © 2015 The Public Sans Project Authors, [SIL Open Font License 1.1](src/fonts/OFL.txt). The full licence travels inside `theme.css`.
+- **Flexoki** colour values, used by the Flexoki palette: © 2023 Steph Ango, [MIT](https://github.com/kepano/flexoki/blob/main/LICENSE). The notice travels inside `theme.css`.
 - **Photographs** in `composure-test-vault/images` and in the screenshots: © 2026 Robert Taylor, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit, non-commercial), not MIT. See [the notice](composure-test-vault/images/LICENSE.md).

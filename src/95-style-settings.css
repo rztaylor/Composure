@@ -218,7 +218,7 @@ settings:
     collapsed: true
   - id: composure-palette-light
     title: Light palette
-    description: The colours used in light mode. Slate is blue-grey ink on soft paper; Graphite is neutral grey with near-black ink.
+    description: The colours used in light mode. Slate is blue-grey ink on soft paper; Graphite is neutral grey with near-black ink; Flexoki is warm paper with ink-like text.
     type: class-select
     allowEmpty: false
     default: composure-palette-light-slate
@@ -227,6 +227,8 @@ settings:
         value: composure-palette-light-slate
       - label: Graphite
         value: composure-palette-light-graphite
+      - label: Flexoki
+        value: composure-palette-light-flexoki
   - id: composure-palette-dark
     title: Dark palette
     description: The colours used in dark mode, chosen separately from the light palette.
@@ -238,6 +240,8 @@ settings:
         value: composure-palette-dark-slate
       - label: Graphite
         value: composure-palette-dark-graphite
+      - label: Flexoki
+        value: composure-palette-dark-flexoki
 
   - id: composure-section-callouts
     title: Callouts

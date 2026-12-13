@@ -134,3 +134,126 @@ body.composure-palette-dark-graphite.theme-dark {
   --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23555555' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%237B7B7B'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23555555' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%237B7B7B'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
+
+/* ---- Flexoki: warm paper and ink-like text (COM-62) -----------------------
+   Flexoki colour values: Copyright (c) 2023 Steph Ango, MIT License
+   (stephango.com/flexoki, github.com/kepano/flexoki). These are its
+   published values mapped onto Composure's names, not anyone's theme
+   CSS. Base tones: paper, bg-2 (base-50 / base-950) for the quote fill,
+   chrome and code surface, ui (base-100 / base-900) for the section fill,
+   ui-3 (base-200 / base-800) for rules, tx for the ink and tx-2 for muted
+   text. Accents at 600 in light mode and 400 in dark, as Flexoki asks:
+   blue for links, focus and properties, red for inline code, green for
+   keywords, cyan for strings, orange for functions, purple for values,
+   magenta for tags; callouts take the accent of their name (ochre is
+   yellow, teal is cyan). Where a published value misses Composure's
+   contrast checks it is moved the smallest step that passes (darker in
+   light mode, lighter in dark); each such line says what it was. The dark
+   chrome is lighter than the page, because Flexoki's page is its darkest
+   tone. */
+
+body.composure-palette-light-flexoki.theme-light {
+  --composure-paper: #FFFCF0;
+  --composure-ink: #100F0F;
+  --composure-muted: #65645F;           /* was base-600 #6F6E69 */
+  --composure-section-fill: #E6E4D9;
+  --composure-quote-fill: #F2F0E5;
+  --composure-rule: #CECDC3;
+  --composure-link: #205EA6;
+  --composure-link-hover: #1C4A80;      /* blue-600 mixed 25% towards black */
+  --composure-code-ink: #AF3029;
+  --composure-chrome: #F2F0E5;
+  --composure-focus: #205EA6;
+  --composure-control-border: #6F6E69;
+  --composure-selection-tint: 20%;
+
+  --composure-code-fill: #F2F0E5;
+  --composure-syntax-keyword: #5C750B;  /* was green-600 #66800B */
+  --composure-syntax-string: #1F7771;   /* was cyan-600 #24837B */
+  --composure-syntax-function: #B04C15; /* was orange-600 #BC5215 */
+  --composure-syntax-value: #5E409D;
+  --composure-syntax-property: #205EA6;
+  --composure-syntax-tag: #A02F6F;
+
+  --composure-callout-blue: #205EA6;
+  --composure-callout-teal: #207973;    /* was cyan-600 #24837B */
+  --composure-callout-green: #5C750B;   /* was green-600 #66800B */
+  --composure-callout-ochre: #866701;   /* was yellow-600 #AD8301 */
+  --composure-callout-orange: #B04C15;  /* was orange-600 #BC5215 */
+  --composure-callout-red: #AF3029;
+  --composure-callout-purple: #5E409D;
+  --composure-callout-tint: 8%;
+
+  --accent-h: 212;
+  --accent-s: 68%;
+  --accent-l: 39%;
+
+  --color-base-00: #FFFFFF;
+  --color-base-05: #FFFEF8;
+  --color-base-10: #FFFCF0;  /* paper */
+  --color-base-20: #F2F0E5;  /* chrome, quote fill */
+  --color-base-25: #E6E4D9;  /* section fill */
+  --color-base-30: #DAD8CE;
+  --color-base-35: #CECDC3;  /* rule */
+  --color-base-40: #B7B5AC;
+  --color-base-50: #9F9D96;
+  --color-base-60: #6F6E69;
+  --color-base-70: #65645F;  /* muted */
+  --color-base-100: #100F0F; /* ink */
+
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23CECDC3' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%239B9992'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23CECDC3' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%239B9992'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+body.composure-palette-dark-flexoki.theme-dark {
+  --composure-paper: #100F0F;
+  --composure-ink: #CECDC3;
+  --composure-muted: #918F8B;           /* was base-500 #878580 */
+  --composure-section-fill: #282726;
+  --composure-quote-fill: #1C1B1A;
+  --composure-rule: #403E3C;
+  --composure-link: #5C93C5;            /* was blue-400 #4385BE */
+  --composure-link-hover: #72A3CB;      /* blue-400 mixed 25% towards paper */
+  --composure-code-ink: #DC6F66;        /* was red-400 #D14D41 */
+  --composure-chrome: #1C1B1A;
+  --composure-focus: #4385BE;
+  --composure-control-border: #878580;
+  --composure-selection-tint: 25%;
+
+  --composure-code-fill: #1C1B1A;
+  --composure-syntax-keyword: #879A39;
+  --composure-syntax-string: #3AA99F;
+  --composure-syntax-function: #DA702C;
+  --composure-syntax-value: #8B7EC8;
+  --composure-syntax-property: #4B89C0; /* was blue-400 #4385BE */
+  --composure-syntax-tag: #CE5D97;
+
+  --composure-callout-blue: #4B89C0;    /* was blue-400 #4385BE */
+  --composure-callout-teal: #3AA99F;
+  --composure-callout-green: #879A39;
+  --composure-callout-ochre: #D0A215;
+  --composure-callout-orange: #DA702C;
+  --composure-callout-red: #D65D54;     /* was red-400 #D14D41 */
+  --composure-callout-purple: #8B7EC8;
+  --composure-callout-tint: 10%;
+
+  --accent-h: 208;
+  --accent-s: 49%;
+  --accent-l: 50%;
+
+  --color-base-00: #100F0F;  /* paper */
+  --color-base-05: #141313;
+  --color-base-10: #181716;
+  --color-base-20: #1C1B1A;  /* chrome, quote fill */
+  --color-base-25: #282726;  /* section fill */
+  --color-base-30: #343331;
+  --color-base-35: #403E3C;  /* rule */
+  --color-base-40: #575653;
+  --color-base-50: #6F6E69;
+  --color-base-60: #878580;
+  --color-base-70: #918F8B;  /* muted */
+  --color-base-100: #CECDC3; /* ink */
+
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23403E3C' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%23646260'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23403E3C' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23646260'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
