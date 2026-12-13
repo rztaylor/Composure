@@ -52,7 +52,7 @@ Width is a separate choice from the presentation, made the same way: add one wid
 
 | Class | Width |
 |---|---|
-| `composure-standard` | About 66 characters, at most 700px, centred (the default) |
+| `composure-standard` | About 72 characters, at most 760px, centred (the default) |
 | `composure-wide` | A wider centred column, at most 1050px |
 | `composure-full` | Fills the pane from its left margin, with no maximum; you set the line length by sizing the window or pane |
 
