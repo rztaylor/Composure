@@ -1,15 +1,17 @@
 /*
  * Links. Always underlined, with a slightly offset, softened underline that
  * strengthens on hover. Kinds differ in more than colour: internal links
- * have a solid underline, unresolved links a dotted one (20-palette.css),
- * external links Obsidian's arrow icon. Keyboard focus in Reading View gets a
+ * have a solid underline, unresolved links (to notes that do not exist yet)
+ * a dotted one in the palette's red under link-coloured text (COM-45; the
+ * dotted style is set in 20-palette.css), external links Obsidian's arrow
+ * icon. Keyboard focus in Reading View gets a
  * visible outline. In Live Preview links are spans inside the editor and are
  * reached with the caret, not with Tab.
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
   --link-decoration-thickness: 1px;
-  --link-unresolved-decoration-color: var(--link-unresolved-color);
+  --link-unresolved-decoration-color: var(--composure-callout-red);
   --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
 }
 
@@ -31,6 +33,13 @@
 .cm-s-obsidian span.cm-url:hover {
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
+}
+
+/* An unresolved link keeps its red underline on hover: the colour is what
+   says the note is missing. */
+.markdown-rendered a.internal-link.is-unresolved:hover,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline:hover {
+  text-decoration-color: var(--link-unresolved-decoration-color);
 }
 
 .markdown-rendered a:focus-visible {
