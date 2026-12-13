@@ -25,6 +25,8 @@
  *   66-callouts.css.
  * - Printed-manual callouts: body.composure-callouts-manual in
  *   66-callouts.css.
+ * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
+ *   (the same class works on one note, in cssclasses).
  */
 
 /* @settings
@@ -219,6 +221,17 @@ settings:
   - id: composure-callouts-manual
     title: Printed-manual callouts
     description: Every callout as icon, thin rule, then text, with its title in bold beside the icon. Add |bare to a callout (> [!tip|bare]) to drop its title.
+    type: class-toggle
+    default: false
+
+  - id: composure-section-embeds
+    title: Embedded notes
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-embed-seamless
+    title: Seamless embedded notes
+    description: Embedded notes, sections and blocks read as part of the page, with no rule, indent or title. Point at one to see its outline and the open-link button. For one note only, add composure-embed-seamless to its cssclasses.
     type: class-toggle
     default: false
 

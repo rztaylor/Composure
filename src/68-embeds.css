@@ -38,3 +38,58 @@
 .markdown-source-view.mod-cm6 .cm-embed-block.internal-embed {
   border-radius: 0;
 }
+
+/* ---- Seamless embeds (COM-69) ------------------------------------------
+   Opt-in: `composure-embed-seamless` in a note's cssclasses, or on body from
+   the Style Settings toggle of the same name. An embedded note, section or
+   block then reads as part of the page: no rule, no indent, no title, and
+   paragraph spacing that matches the text around it. The embed stays
+   discoverable: under the pointer it gets a dashed outline and the native
+   open-link button, which is hidden until then (kept faintly visible where
+   there is no pointer to hover with). Media embeds are not note embeds and
+   are untouched.
+
+   The class sits on the note wrapper (a note class), above it (body) or on
+   an embedded note's own wrapper, so the tokens are set on every wrapper at
+   or below the class; Obsidian reads them on the embed and on the embedded
+   wrapper inside it. */
+
+.composure-embed-seamless:is(.markdown-preview-view, .markdown-source-view),
+:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) :is(.markdown-preview-view, .markdown-source-view) {
+  --embed-border-start: none;
+  --embed-padding: 0;
+}
+
+:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-title {
+  display: none;
+}
+
+:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link {
+  opacity: 0;
+  background-color: var(--background-primary);
+}
+
+:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed:hover {
+  outline: 1px dashed var(--composure-rule-strong);
+  outline-offset: 6px;
+}
+
+:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed:hover > .markdown-embed-link,
+:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link:focus-visible {
+  opacity: 1;
+}
+
+/* An embedded section starts with its heading, which Obsidian sets flush
+   to the top of the embed. In the flow of the page it needs the gap a
+   heading has after a paragraph. The embed is its own formatting context,
+   so the heading's margin adds to the paragraph gap around the embed
+   instead of collapsing with it: give it the difference. */
+:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed .markdown-preview-sizer > .mod-ui + div:not(.mod-ui) > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: max(0px, var(--heading-spacing) - var(--p-spacing));
+}
+
+@media (hover: none) {
+  :is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link {
+    opacity: 0.6;
+  }
+}
