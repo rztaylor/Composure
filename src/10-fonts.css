@@ -28,22 +28,24 @@
 
 /* The *-theme variables sit behind Obsidian's own override variables, so a
    font chosen in Settings > Appearance still wins. The interface font is
-   left native (app chrome is out of scope here). */
-body {
-  --font-text-theme: "Composure Public Sans";
+   left native (app chrome is out of scope here).
+   Default text font: Inter (COM-54). It is not embedded: Obsidian 1.15.1
+   ships Inter with the app (its own @font-face), and a locally installed
+   Inter or Inter Variable also matches; where neither exists the stack
+   falls back to the embedded Public Sans. */
+body,
+body.composure-font-inter {
+  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
   --font-monospace-theme: ui-monospace, "SF Mono", SFMono-Regular, Menlo,
     "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 }
 
-/* Font choice in Style Settings (95-style-settings.css). Inter is not
-   embedded: Obsidian 1.15.1 ships Inter with the app (its own @font-face),
-   and a locally installed Inter or Inter Variable also matches; where
-   neither exists the stack falls back to the embedded Public Sans. System
-   is Obsidian's default sans-serif stack (the platform UI font). Both only
-   change the theme font, so a text font set in Settings > Appearance
-   still wins. */
-body.composure-font-inter {
-  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
+/* Font choice in Style Settings (95-style-settings.css). Public Sans is the
+   embedded font; System is Obsidian's default sans-serif stack (the
+   platform UI font). Both only change the theme font, so a text font set
+   in Settings > Appearance still wins. */
+body.composure-font-public-sans {
+  --font-text-theme: "Composure Public Sans";
 }
 
 body.composure-font-system {

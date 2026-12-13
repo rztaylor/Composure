@@ -134,22 +134,24 @@
 
 /* The *-theme variables sit behind Obsidian's own override variables, so a
    font chosen in Settings > Appearance still wins. The interface font is
-   left native (app chrome is out of scope here). */
-body {
-  --font-text-theme: "Composure Public Sans";
+   left native (app chrome is out of scope here).
+   Default text font: Inter (COM-54). It is not embedded: Obsidian 1.15.1
+   ships Inter with the app (its own @font-face), and a locally installed
+   Inter or Inter Variable also matches; where neither exists the stack
+   falls back to the embedded Public Sans. */
+body,
+body.composure-font-inter {
+  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
   --font-monospace-theme: ui-monospace, "SF Mono", SFMono-Regular, Menlo,
     "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 }
 
-/* Font choice in Style Settings (95-style-settings.css). Inter is not
-   embedded: Obsidian 1.15.1 ships Inter with the app (its own @font-face),
-   and a locally installed Inter or Inter Variable also matches; where
-   neither exists the stack falls back to the embedded Public Sans. System
-   is Obsidian's default sans-serif stack (the platform UI font). Both only
-   change the theme font, so a text font set in Settings > Appearance
-   still wins. */
-body.composure-font-inter {
-  --font-text-theme: "Inter", "Inter Variable", "Composure Public Sans";
+/* Font choice in Style Settings (95-style-settings.css). Public Sans is the
+   embedded font; System is Obsidian's default sans-serif stack (the
+   platform UI font). Both only change the theme font, so a text font set
+   in Settings > Appearance still wins. */
+body.composure-font-public-sans {
+  --font-text-theme: "Composure Public Sans";
 }
 
 body.composure-font-system {
@@ -402,7 +404,7 @@ body {
   --h5-letter-spacing: var(--composure-h5-tracking);
   --h6-letter-spacing: var(--composure-h6-tracking);
 
-  /* Public Sans has no small-caps glyphs; Chromium synthesises them. */
+  /* Without small-caps glyphs in the font, Chromium synthesises them. */
   --h5-variant: small-caps;
   --h6-style: italic;
 
@@ -623,7 +625,8 @@ body.composure-default-portfolio,
  * wrapper itself and wins over the default; nested (embedded) note wrappers
  * follow the host note; zero specificity, so Full beats Wider beats
  * Standard when a note lists several.
- * - Standard: about 78 characters, at most 800px, in every presentation.
+ * - Standard: about 66 characters, at most 700px, in every presentation
+ *   (COM-54).
  * - Wider: a centred column of at most 1050px.
  * - Full: the note fills the pane less its side margin (--composure-margin-x
  *   in 85-responsive.css: 32px, less on narrow panes), from the start edge,
@@ -638,7 +641,7 @@ body.composure-default-portfolio,
 body,
 body.composure-default-width-standard,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-standard):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
-  --composure-note-width: min(78ch, 800px);
+  --composure-note-width: min(66ch, 700px);
   --composure-width-scaled: 1;
 }
 
@@ -2435,12 +2438,12 @@ settings:
     description: The font of note text and headings. A text font chosen in Settings, Appearance takes precedence over this.
     type: class-select
     allowEmpty: false
-    default: composure-font-public-sans
+    default: composure-font-inter
     options:
-      - label: Public Sans (built in)
-        value: composure-font-public-sans
       - label: Inter
         value: composure-font-inter
+      - label: Public Sans (built in)
+        value: composure-font-public-sans
       - label: System font
         value: composure-font-system
   - id: composure-body-size-info
@@ -2463,7 +2466,7 @@ settings:
         value: '0.2'
   - id: composure-user-width-scale
     title: Text width
-    description: Scales the Standard (about 760px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
+    description: Scales the Standard (at most 700px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
     type: variable-select
     default: '1'
     options:

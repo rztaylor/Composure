@@ -52,7 +52,7 @@ Width is a separate choice from the presentation, made the same way: add one wid
 
 | Class | Width |
 |---|---|
-| `composure-standard` | About 78 characters, at most 800px, centred (the default) |
+| `composure-standard` | About 66 characters, at most 700px, centred (the default) |
 | `composure-wide` | A wider centred column, at most 1050px |
 | `composure-full` | Fills the pane from its left margin, with no maximum; you set the line length by sizing the window or pane |
 
@@ -86,7 +86,7 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 |---|---|---|---|
 | Default presentation | `composure-default` | Editorial, Technical, Portfolio | Presentation of notes without a Composure class. |
 | Default width | `composure-default-width` | Standard, Wider, Full width | Width of notes without a width class. |
-| Font | `composure-font` | Public Sans (built in), Inter, System font | Font of note text and headings. Inter is the copy Obsidian ships, or an installed Inter. |
+| Font | `composure-font` | Inter, Public Sans (built in), System font | Font of note text and headings. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
 | Line spacing | `composure-user-line-spacing` | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's line height (1.5, 1.65, 1.7). |
 | Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths (not Full), while Readable line length is on. |
 | Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
@@ -109,7 +109,7 @@ Known limits, most of them Obsidian's:
 - The page is the measure: Portfolio's wide image canvas and hero images print at the page width.
 - Wide tables (six or more columns) are fitted to the page in equal columns, so a long word in a narrow column can break mid-word. A block that must stay whole (an image, a table row) moves to the next page and can leave space at the foot of the previous one.
 - Folded callouts print open; a raw HTML `<details>` element prints as it is shown. Links keep their underline, but URLs are not printed.
-- A font chosen in Obsidian's Appearance settings is used in print instead of Public Sans. Tested on macOS desktop only; the mobile export is not tested.
+- A font chosen in Obsidian's Appearance settings is used in print instead of Composure's font. Tested on macOS desktop only; the mobile export is not tested.
 
 ## Companion plugin
 
