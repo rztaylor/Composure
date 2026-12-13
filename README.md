@@ -6,6 +6,8 @@ Composure is a document-first theme. The same theme makes an engineering runbook
 
 > **Status: in development.** Not yet released or submitted to the community theme directory.
 
+![Composure: mix three note styles across your vault, in light and dark. Three Obsidian windows, Technical, Editorial and Portfolio, each half light and half dark](docs/media/composure-listing@2x.png)
+
 ## Screenshots
 
 Obsidian 1.15.1 on macOS, Reading View, sidebars collapsed. The notes are fixtures from `composure-test-vault/`; the photographs are the author's (CC BY-NC 4.0, see [Licence](#licence)).

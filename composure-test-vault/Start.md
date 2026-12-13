@@ -62,6 +62,12 @@ Realistic documents, each written for its presentation, built from the same phot
 
 Two demos use [Patchwork](https://github.com/rztaylor/Patchwork), a separate plugin for galleries and collages that is enabled in this vault; each says so at the top. The others use Composure alone. Composure never needs Patchwork, and the two are built to work together.
 
+Short notes written to be photographed for the theme listing (`docs/media/poster/`), one per presentation, Composure alone:
+
+- [[Havana in colour]] — Portfolio: a panorama and photographs side by side.
+- [[Rome at first light]] — Editorial: standfirst, a photograph, a quotation with attribution.
+- [[Release checklist]] — Technical: callouts, a table, a code block and a task list.
+
 Earlier fixtures that also read as finished documents:
 
 - [[Editorial Rome essay|Rome in layers]] — an Editorial essay about a week in Rome.
