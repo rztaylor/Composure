@@ -72,12 +72,12 @@ settings:
     description: The font of note text and headings. A text font chosen in Settings, Appearance takes precedence over this.
     type: class-select
     allowEmpty: false
-    default: composure-font-public-sans
+    default: composure-font-inter
     options:
-      - label: Public Sans (built in)
-        value: composure-font-public-sans
       - label: Inter
         value: composure-font-inter
+      - label: Public Sans (built in)
+        value: composure-font-public-sans
       - label: System font
         value: composure-font-system
   - id: composure-body-size-info
@@ -100,7 +100,7 @@ settings:
         value: '0.2'
   - id: composure-user-width-scale
     title: Text width
-    description: Scales the Standard (about 760px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
+    description: Scales the Standard (at most 700px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
     type: variable-select
     default: '1'
     options:

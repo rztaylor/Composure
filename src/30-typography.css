@@ -115,7 +115,7 @@ body {
   --h5-letter-spacing: var(--composure-h5-tracking);
   --h6-letter-spacing: var(--composure-h6-tracking);
 
-  /* Public Sans has no small-caps glyphs; Chromium synthesises them. */
+  /* Without small-caps glyphs in the font, Chromium synthesises them. */
   --h5-variant: small-caps;
   --h6-style: italic;
 
