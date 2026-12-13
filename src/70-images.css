@@ -249,22 +249,20 @@
   max-height: var(--composure-image-max-height);
 }
 
-/* Patchwork collages use the canvas too. The plugin measures the width it
-   is given and lays its cells out again, keeping its own gaps, corners and
-   captions; nothing inside the blocks is styled. Galleries stay at the text
-   width (COM-49): Patchwork holds a row at most 1.6 times its row height
-   but stretches it across the full width, so on the wider canvas a short
-   row is zoomed in and heavily cropped (Patchwork PAT-193). A collage picks
-   the layout that crops least at any width. Floated and centred Patchwork
-   pictures stay in the prose column. */
-:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-div:has(> .callout.patchwork-collage-callout) {
+/* Patchwork galleries and collages use the canvas too. The plugin measures
+   the width it is given and lays its rows and cells out again, keeping its
+   own gaps, corners and captions; nothing inside the blocks is styled.
+   Floated and centred Patchwork pictures stay in the prose column.
+   Patchwork 1.1.1 or later keeps a short gallery row barely cropped on a
+   wide canvas; 1.1.0 stretched it and cropped heavily (COM-49). */
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > :is(.el-p:has(> .patchwork-gallery), .el-div:has(> .callout.patchwork-collage-callout)) {
   --composure-breakout: min(var(--composure-canvas), 100cqi);
   width: var(--composure-breakout);
   max-width: none;
   margin-inline: calc((100% - var(--composure-breakout)) / 2);
 }
 
-:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-embed-block:has(> .markdown-rendered > .callout.patchwork-collage-callout) {
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > :is(.patchwork-gallery, .cm-embed-block:has(> .markdown-rendered > .callout.patchwork-collage-callout)) {
   --composure-breakout: min(var(--composure-canvas), 100cqi);
   width: var(--composure-breakout);
   max-width: none;
