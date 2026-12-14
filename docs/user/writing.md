@@ -59,7 +59,7 @@ It has no rule, fill, icon or title. A featured quote that folds (`> [!quote|fea
 
 ## Lists and tasks
 
-Bullets are round in every presentation, and nested levels hang from a faint guide line. Technical sets list items a little closer together than Editorial and Portfolio. Completed tasks are checked, struck through and muted.
+Bullets are round in every presentation, and nested levels hang from a faint guide line. Technical sets list items a little closer together than Editorial and Portfolio. Completed tasks are ticked and muted, but not struck through, so a finished step stays easy to read. To bring the line back, add a CSS snippet with `.markdown-preview-view, .markdown-source-view { --checklist-done-decoration: line-through; }`.
 
 ![Bulleted, numbered and task lists with round bullets](../media/guide/lists-editorial.jpg)
 *Editorial (no class), Reading View, light.*

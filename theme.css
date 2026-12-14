@@ -1436,9 +1436,13 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
 /*
  * Lists and tasks. Obsidian's own markers and indentation are kept (no
  * generated markers); only their colour, shape and rhythm change. Bullets are
- * round in every presentation (COM-24). Task checkboxes are nearly square;
- * a completed task is checked, struck through and muted, so its state never
- * depends on colour alone. Both views read the same variables.
+ * round in every presentation (COM-24). Task checkboxes are nearly square.
+ * A completed task is checked and muted but not struck through (COM-74,
+ * proposed): the tick already shows its state without relying on colour, and
+ * the words stay easy to read when you look back at a command, path or
+ * version. Both views read the same variables. To bring the line back, a
+ * snippet can set the variable on the note views (body is too high up):
+ * `.markdown-preview-view, .markdown-source-view { --checklist-done-decoration: line-through; }`
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
@@ -1454,7 +1458,7 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   --checkbox-color-hover: var(--composure-ink);
   --checkbox-marker-color: var(--composure-paper);
   --checklist-done-color: var(--composure-muted);
-  --checklist-done-decoration: line-through;
+  --checklist-done-decoration: none;
 }
 
 /* ---- 62-tables.css ---- */

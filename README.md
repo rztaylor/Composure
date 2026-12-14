@@ -36,7 +36,7 @@ Callouts are square, lightly tinted and calm, in every colour Obsidian gives the
 
 ## Lists you can tick off at a glance
 
-Nested levels hang from a faint guide line. Finished tasks are checked, struck through and muted, so what is left to do is what you see. Technical sets its lists a little closer together, to fit a long checklist on one screen.
+Nested levels hang from a faint guide line. Finished tasks are ticked and muted, so what is left to do stands out, and what was done stays easy to read. Technical sets its lists a little closer together, to fit a long checklist on one screen.
 
 ![A task list in plain Markdown, beside how it looks in Editorial, half dark and half light](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/05-lists.jpg)
 

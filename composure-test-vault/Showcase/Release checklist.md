@@ -24,7 +24,7 @@ kubectl -n web set image deploy/api api=registry.example/api:2.4.0
 kubectl -n web rollout status deploy/api --timeout=5m
 ```
 
-- [x] Staging verified by QA
+- [x] Staging verified by QA on build `2026.12.3`
 - [x] Change approved in the release ticket
 - [ ] Production rollout complete
 - [ ] Smoke tests green
