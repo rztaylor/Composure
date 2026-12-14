@@ -200,3 +200,21 @@ for (const mode of ['light', 'dark']) {
     }
   });
 }
+
+// Unresolved links (COM-45): the dotted underline is the palette's red, a
+// non-text cue, so it needs 3:1 against every surface a link can sit on.
+const linksSource = readSource('64-links.css');
+
+test('unresolved links underline in the palette red', () => {
+  assert.match(linksSource, /--link-unresolved-decoration-color:\s*var\(--composure-callout-red\);/);
+});
+
+for (const mode of ['light', 'dark']) {
+  const palette = readPalette(source, mode);
+  for (const surface of SURFACES) {
+    test(`${mode}: the unresolved-link underline on ${surface} reaches 3:1`, () => {
+      const ratio = contrast(palette['callout-red'], palette[surface]);
+      assert.ok(ratio >= 3, `callout-red ${palette['callout-red']} on ${surface} ${palette[surface]} is ${ratio.toFixed(2)}:1`);
+    });
+  }
+}
