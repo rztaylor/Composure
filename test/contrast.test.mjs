@@ -80,6 +80,13 @@ for (const mode of ['light', 'dark']) {
       assert.ok(ratio >= AA, `callout ${name} ${hue} on ${surface} is ${ratio.toFixed(2)}:1`);
     });
 
+    // Printed-manual layout (66-callouts.css): no tint, so the title, icon and
+    // rule sit on the paper. The title is text (AA); icon and rule need 3:1.
+    test(`${mode}: printed-manual callout ${name} title reaches ${AA}:1 on the paper`, () => {
+      const ratio = contrast(hue, palette.paper);
+      assert.ok(ratio >= AA, `callout ${name} ${hue} on paper ${palette.paper} is ${ratio.toFixed(2)}:1`);
+    });
+
     for (const text of CALLOUT_BODY_TEXT) {
       test(`${mode}: ${text} on the ${name} callout surface reaches ${AA}:1`, () => {
         const surface = mix(hue, palette.paper, tint);

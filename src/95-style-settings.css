@@ -23,6 +23,8 @@
  *   presentation), drawn by 40-reading-view.css and 50-editor.css.
  * - Monochrome callouts: body.composure-callouts-monochrome in
  *   66-callouts.css.
+ * - Printed-manual callouts: body.composure-callouts-manual in
+ *   66-callouts.css.
  */
 
 /* @settings
@@ -212,6 +214,11 @@ settings:
   - id: composure-callouts-monochrome
     title: Monochrome callouts
     description: Every callout type in the muted ink. Types still differ by icon and title.
+    type: class-toggle
+    default: false
+  - id: composure-callouts-manual
+    title: Printed-manual callouts
+    description: Every callout as icon, thin rule, then text, with its title in bold beside the icon. Add |bare to a callout (> [!tip|bare]) to drop its title.
     type: class-toggle
     default: false
 
