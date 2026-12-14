@@ -15,7 +15,7 @@ export const readSource = (name) => readFileSync(join(root, 'src', name), 'utf8'
 // 20-palette.css, its neutral ramp in 80-chrome.css and its featured-quote
 // marks in 60-quotes.css, each in a plain `.theme-<mode>` block. Every other
 // palette is one block per mode in 21-palettes.css that holds all three.
-export const PALETTES = ['slate', 'graphite'];
+export const PALETTES = ['slate', 'graphite', 'flexoki'];
 export const MODES = ['light', 'dark'];
 
 function modeBlock(css, mode, palette = 'slate') {
