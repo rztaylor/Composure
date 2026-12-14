@@ -28,7 +28,7 @@ const ob = (...args) => {
 };
 const ev = (code) => ob("eval", `code=${code}`).replace(/^=> /, "");
 const disableCompanion = () =>
-  ev(`app.plugins.enabledPlugins.has('composure-companion') ? app.plugins.disablePlugin('composure-companion').then(() => 'off') : 'none'`);
+  ev(`!!app.plugins.plugins['composure-companion'] ? app.plugins.disablePlugin('composure-companion').then(() => 'off') : 'none'`);
 
 const desktop = [
   ["sc-havana", "Showcase/Havana in colour.md"],
@@ -63,7 +63,7 @@ async function shot(name, file, dark, { w, h, sidebar }) {
   console.log(`Captured ${name}`);
 }
 
-const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: app.plugins.enabledPlugins.has('composure-companion')})`));
+const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: !!app.plugins.plugins['composure-companion']})`));
 writeFileSync(join(tmp, "original-state.json"), JSON.stringify(original));
 try {
   disableCompanion();
@@ -81,7 +81,7 @@ try {
     ob("dev:mobile", "off");
     await sleep(4000);
   }
-  if (original.companion) ev(`app.plugins.enabledPlugins.has('composure-companion') ? 'on' : app.plugins.enablePlugin('composure-companion').then(() => 'on')`);
+  if (original.companion) ev(`!!app.plugins.plugins['composure-companion'] ? 'on' : app.plugins.enablePlugin('composure-companion').then(() => 'on')`);
   ev(`electronWindow.setBounds(${JSON.stringify(original.b)})`);
   ev(`app.changeTheme('${original.dark ? "obsidian" : "moonstone"}'); 'ok'`);
   ev(`app.workspace.leftSplit.${original.ls ? "collapse" : "expand"}(); 'ok'`);
