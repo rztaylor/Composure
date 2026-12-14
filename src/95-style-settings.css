@@ -137,7 +137,7 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#0068C0'
+    default-light: '#0066BC'
     default-dark: '#82B6E8'
 
   - id: composure-section-headings

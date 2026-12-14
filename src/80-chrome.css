@@ -26,16 +26,16 @@
    exists, so chrome and notes share one family. */
 .theme-light {
   --color-base-00: #FFFFFF;
-  --color-base-05: #FAFBFB;
-  --color-base-10: #F5F6F7;  /* paper */
-  --color-base-20: #EDF0F2;  /* chrome, quote fill */
-  --color-base-25: #E4E9ED;  /* section fill */
-  --color-base-30: #DAE0E5;
-  --color-base-35: #CDD5DB;  /* rule */
-  --color-base-40: #B3BEC7;
-  --color-base-50: #94A2AE;
-  --color-base-60: #6B7B88;
-  --color-base-70: #526372;  /* muted */
+  --color-base-05: #F8FAFC;
+  --color-base-10: #F2F5F8;  /* paper */
+  --color-base-20: #E9EEF3;  /* chrome, quote fill */
+  --color-base-25: #DFE7EE;  /* section fill */
+  --color-base-30: #D4DDE6;
+  --color-base-35: #C7D2DC;  /* rule */
+  --color-base-40: #AEBCC9;
+  --color-base-50: #90A1B0;
+  --color-base-60: #677A8B;
+  --color-base-70: #4F6274;  /* muted */
   --color-base-100: #293C4D; /* ink */
 }
 

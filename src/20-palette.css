@@ -4,24 +4,24 @@
  * the body mode class. test/contrast.test.mjs parses the `--composure-*`
  * hex values below; keep them as six-digit hex.
  *
- * Light link: #0068C0 instead of the specified #006FCC, which falls below
+ * Light link: #0066BC instead of the specified #006FCC, which falls below
  * 4.5:1 on the section and quote fills (see docs/dev/decisions.md).
  */
 
 .theme-light {
-  --composure-paper: #F5F6F7;
+  --composure-paper: #F2F5F8;
   --composure-ink: #293C4D;
-  --composure-muted: #526372;
-  --composure-section-fill: #E4E9ED;
-  --composure-quote-fill: #EDF0F2;
-  --composure-rule: #CDD5DB;
-  --composure-link: #0068C0;
+  --composure-muted: #4F6274;
+  --composure-section-fill: #DFE7EE;
+  --composure-quote-fill: #E9EEF3;
+  --composure-rule: #C7D2DC;
+  --composure-link: #0066BC;
   --composure-link-hover: #004F94;
-  --composure-code-ink: #C7254E;
-  --composure-chrome: #EDF0F2;
+  --composure-code-ink: #C2234C;
+  --composure-chrome: #E9EEF3;
   /* Interface states (80-chrome.css): keyboard focus rings and the outline
      of form controls, at least 3:1 on every chrome and note surface. */
-  --composure-focus: #0068C0;
+  --composure-focus: #0066BC;
   --composure-control-border: #6E7F8C;
   /* Text selection: the accent at this strength over the paper. */
   --composure-selection-tint: 20%;
@@ -29,7 +29,7 @@
   /* Code blocks: their own surface, a step darker and cooler than the
      section and quote fills, with a hairline (63-code.css). Syntax colours
      are restrained and AA on it. */
-  --composure-code-fill: #DCE3EB;
+  --composure-code-fill: #D7E1EB;
   --composure-syntax-keyword: #8B3A8F;
   --composure-syntax-string: #3A6B1F;
   --composure-syntax-function: #7A5200;

@@ -180,24 +180,24 @@ body.composure-font-system {
  * the body mode class. test/contrast.test.mjs parses the `--composure-*`
  * hex values below; keep them as six-digit hex.
  *
- * Light link: #0068C0 instead of the specified #006FCC, which falls below
+ * Light link: #0066BC instead of the specified #006FCC, which falls below
  * 4.5:1 on the section and quote fills (see docs/dev/decisions.md).
  */
 
 .theme-light {
-  --composure-paper: #F5F6F7;
+  --composure-paper: #F2F5F8;
   --composure-ink: #293C4D;
-  --composure-muted: #526372;
-  --composure-section-fill: #E4E9ED;
-  --composure-quote-fill: #EDF0F2;
-  --composure-rule: #CDD5DB;
-  --composure-link: #0068C0;
+  --composure-muted: #4F6274;
+  --composure-section-fill: #DFE7EE;
+  --composure-quote-fill: #E9EEF3;
+  --composure-rule: #C7D2DC;
+  --composure-link: #0066BC;
   --composure-link-hover: #004F94;
-  --composure-code-ink: #C7254E;
-  --composure-chrome: #EDF0F2;
+  --composure-code-ink: #C2234C;
+  --composure-chrome: #E9EEF3;
   /* Interface states (80-chrome.css): keyboard focus rings and the outline
      of form controls, at least 3:1 on every chrome and note surface. */
-  --composure-focus: #0068C0;
+  --composure-focus: #0066BC;
   --composure-control-border: #6E7F8C;
   /* Text selection: the accent at this strength over the paper. */
   --composure-selection-tint: 20%;
@@ -205,7 +205,7 @@ body.composure-font-system {
   /* Code blocks: their own surface, a step darker and cooler than the
      section and quote fills, with a hairline (63-code.css). Syntax colours
      are restrained and AA on it. */
-  --composure-code-fill: #DCE3EB;
+  --composure-code-fill: #D7E1EB;
   --composure-syntax-keyword: #8B3A8F;
   --composure-syntax-string: #3A6B1F;
   --composure-syntax-function: #7A5200;
@@ -1334,8 +1334,8 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
    properties, so each theme has its own pair, with colours taken from
    20-palette.css. */
 .theme-light {
-  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23CDD5DB' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%238B979F'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23CDD5DB' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%238B979F'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23C7D2DC' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%238895A2'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23C7D2DC' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%238895A2'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
 .theme-dark {
@@ -2666,16 +2666,16 @@ body.composure-callouts-monochrome {
    exists, so chrome and notes share one family. */
 .theme-light {
   --color-base-00: #FFFFFF;
-  --color-base-05: #FAFBFB;
-  --color-base-10: #F5F6F7;  /* paper */
-  --color-base-20: #EDF0F2;  /* chrome, quote fill */
-  --color-base-25: #E4E9ED;  /* section fill */
-  --color-base-30: #DAE0E5;
-  --color-base-35: #CDD5DB;  /* rule */
-  --color-base-40: #B3BEC7;
-  --color-base-50: #94A2AE;
-  --color-base-60: #6B7B88;
-  --color-base-70: #526372;  /* muted */
+  --color-base-05: #F8FAFC;
+  --color-base-10: #F2F5F8;  /* paper */
+  --color-base-20: #E9EEF3;  /* chrome, quote fill */
+  --color-base-25: #DFE7EE;  /* section fill */
+  --color-base-30: #D4DDE6;
+  --color-base-35: #C7D2DC;  /* rule */
+  --color-base-40: #AEBCC9;
+  --color-base-50: #90A1B0;
+  --color-base-60: #677A8B;
+  --color-base-70: #4F6274;  /* muted */
   --color-base-100: #293C4D; /* ink */
 }
 
@@ -3240,7 +3240,7 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#0068C0'
+    default-light: '#0066BC'
     default-dark: '#82B6E8'
 
   - id: composure-section-headings
