@@ -26,7 +26,7 @@ Technical rules its titles and shades its section headings, so a long reference 
 
 End a quotation with a name and it becomes a small, muted attribution. Mark one quote as featured, with `> [!quote|feature]`, and it is set large and in italic between quotation marks that hang in the margins. Portfolio sets every quotation in italic; Technical keeps them compact and upright.
 
-![A quotation with its attribution and a featured quote, in Technical, Editorial and Portfolio](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/03-quotes.jpg)
+![The Markdown for a quotation with an attribution and for a featured quote, beside how they look in Editorial, half dark and half light](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/03-quotes.jpg)
 
 ## Callouts that keep their composure
 
@@ -38,7 +38,7 @@ Callouts are square, lightly tinted and calm, in every colour Obsidian gives the
 
 Nested levels hang from a faint guide line. Finished tasks are checked, struck through and muted, so what is left to do is what you see. Technical sets its lists a little closer together, to fit a long checklist on one screen.
 
-![A task list and a numbered list with nested items, in Technical, Editorial and Portfolio](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/05-lists.jpg)
+![A task list in plain Markdown, beside how it looks in Editorial, half dark and half light](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/05-lists.jpg)
 
 ## Tables and code, set like a good manual
 
