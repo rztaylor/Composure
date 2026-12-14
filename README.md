@@ -170,6 +170,8 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths (not Full), while Readable line length is on. |
 | Light palette | `composure-palette-light` | Slate, Graphite, Flexoki | The colours used in light mode. See [Colour palettes](#colour-palettes). |
 | Dark palette | `composure-palette-dark` | Slate, Graphite, Flexoki | The colours used in dark mode, chosen separately. |
+| Light background contrast | `composure-chrome-light` | Default, Low contrast, Raised | How the panels sit against the note in light mode. See [Background contrast](#background-contrast). |
+| Dark background contrast | `composure-chrome-dark` | Default, Low contrast, True black | The same for dark mode. |
 | Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
 | Page title | `composure-title` | Title, Ruled title, Quiet | The file name above the note. Ruled title adds the presentation's H1 rule; Quiet sets it as a small muted label so the note's own first heading reads as its title. Hide it with Obsidian's Show inline title. |
 | Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
@@ -193,6 +195,17 @@ Composure's own palette is **Slate**: blue-grey ink on soft paper. With Style Se
 | Flexoki | `composure-palette-light-flexoki` | `composure-palette-dark-flexoki` | Warm paper and ink-like text, with muted accents: [Flexoki](https://stephango.com/flexoki) by Steph Ango |
 
 A palette changes colours only: the page, the text, fills, rules, links, code, callouts and the app's own panels. It never changes sizes, spacing or structure, and headings are never coloured by level, so a note keeps its hierarchy in any palette, and in greyscale. Every palette passes the same contrast checks as Slate; a few of Flexoki's published colours are nudged slightly darker or lighter to do so. The class names are what Style Settings puts on the app; a snippet may use them too.
+
+### Background contrast
+
+By default the sidebars, tabs and status bar sit on a surface slightly apart from the note. Style Settings can change that, separately for light and dark mode, with any palette:
+
+| Option | Mode | What it does |
+|---|---|---|
+| Default | both | Panels slightly apart from the note |
+| Low contrast | both | Panels and note share one surface, separated by firmer hairlines |
+| Raised | light | Panels a step darker than the note |
+| True black | dark | Pure black note and panels, for OLED screens; fills, rules and callouts are re-derived from the palette's ink so structure stays visible. Menus, the command palette, settings and a phone's sidebar drawers sit on a slightly raised dark surface so they stand out from the page |
 
 ## Printing and PDF
 

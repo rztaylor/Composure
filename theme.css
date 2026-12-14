@@ -562,6 +562,103 @@ body.composure-palette-dark-flexoki.theme-dark {
   --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23403E3C' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23646260'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
+/* ---- 22-surfaces.css ---- */
+/*
+ * Background contrast (COM-66): how the app's panels sit against the note.
+ * Optional, chosen in Style Settings separately for light and dark mode,
+ * and written only in terms of the palette's named colours, so every
+ * palette in 20-palette.css and 21-palettes.css takes each option without
+ * a line of its own. Comes after the palettes: the selectors have the same
+ * specificity as a palette block and must win.
+ *
+ *   Default        chrome slightly apart from the paper (no class effect)
+ *   Low contrast   panels share the paper; firmer hairlines separate them
+ *   Raised         light only: panels on the section fill, the darkest
+ *                  surface every palette is tested to carry muted text on
+ *   True black     dark only: pure black note and panels for OLED screens
+ *
+ * Nothing here changes a text colour, so contrast can only be judged by
+ * the surfaces: test/surfaces.test.mjs recomputes them for every palette.
+ */
+
+/* ---- Low contrast ------------------------------------------------------ */
+
+body.composure-chrome-light-low.theme-light,
+body.composure-chrome-dark-low.theme-dark {
+  --composure-chrome: var(--composure-paper);
+  /* With one surface, the hairlines do all the separating: use the firmer
+     rule (the same mix as --composure-rule-strong). */
+  --composure-chrome-line: color-mix(in srgb, var(--composure-rule) 60%, var(--composure-muted));
+  --divider-color: var(--composure-chrome-line);
+  --titlebar-border-color: var(--composure-chrome-line);
+  --tab-outline-color: var(--composure-chrome-line);
+  --tab-divider-color: var(--composure-chrome-line);
+  --status-bar-border-color: var(--composure-chrome-line);
+}
+
+/* ---- Raised (light) ---------------------------------------------------- */
+
+body.composure-chrome-light-raised.theme-light {
+  --composure-chrome: var(--composure-section-fill);
+}
+
+/* ---- True black (dark) -------------------------------------------------- */
+
+/* Paper and chrome are #000. The fills, rule and code surface cannot be
+   the palette's (they were chosen against its paper), so each is the
+   palette's ink mixed into black: structure keeps the palette's cast and
+   every surface is darker than the one it replaces, so text contrast only
+   rises. Callouts take a stronger tint, since 10% of a hue on black is
+   almost black. */
+body.composure-chrome-dark-black.theme-dark {
+  --composure-paper: #000000;
+  --composure-chrome: #000000;
+  --composure-section-fill: color-mix(in srgb, var(--composure-ink) 17%, #000000);
+  --composure-quote-fill: color-mix(in srgb, var(--composure-ink) 10%, #000000);
+  --composure-code-fill: color-mix(in srgb, var(--composure-ink) 7%, #000000);
+  --composure-rule: color-mix(in srgb, var(--composure-ink) 30%, #000000);
+  --composure-callout-tint: 16%;
+
+  --color-base-00: #000000;
+  --color-base-05: #000000;
+  --color-base-10: #000000;
+  --color-base-20: #000000;
+  --color-base-25: var(--composure-quote-fill);
+  --color-base-30: color-mix(in srgb, var(--composure-ink) 13%, #000000);
+  --color-base-35: var(--composure-section-fill);
+  --color-base-40: var(--composure-rule);
+
+  /* What floats is raised, not black. Menus, the command palette, modals,
+     settings, suggestions and a phone's sidebar drawers are short-lived, so
+     they cost an OLED screen little, and on black a shadow cannot lift
+     them: each sits on a dark surface of its own with a firmer edge.
+     Hover and selection are stronger for the same reason. The docked
+     sidebars, tab bar, note and mobile bars stay black. */
+  --composure-raised: color-mix(in srgb, var(--composure-ink) 9%, #000000);
+  --composure-raised-line: color-mix(in srgb, var(--composure-ink) 36%, #000000);
+  --menu-background: var(--composure-raised);
+  --menu-border-color: var(--composure-raised-line);
+  --modal-background: var(--composure-raised);
+  --modal-border-color: var(--composure-raised-line);
+  --settings-background: var(--composure-raised);
+  --setting-items-background: var(--composure-section-fill);
+  --prompt-background: var(--composure-raised);
+  --prompt-border-color: var(--composure-raised-line);
+  --suggestion-background: var(--composure-raised);
+  --dropdown-background: var(--composure-raised);
+  --mobile-sidebar-background: var(--composure-raised);
+  --tab-background-active: var(--composure-raised);
+  --background-modifier-hover: color-mix(in srgb, var(--composure-ink) 13%, transparent);
+  --nav-item-background-active: color-mix(in srgb, var(--composure-ink) 19%, transparent);
+}
+
+/* Hover previews and link suggestions draw --background-primary, which has
+   no variable of its own: re-point the paper inside them. */
+body.composure-chrome-dark-black.theme-dark :is(.popover, .suggestion-container) {
+  --composure-paper: var(--composure-raised);
+  --background-primary: var(--composure-raised);
+}
+
 /* ---- 30-typography.css ---- */
 /*
  * Typography tokens. The heading scale is the same in every presentation and
@@ -3278,6 +3375,32 @@ settings:
         value: composure-palette-dark-graphite
       - label: Flexoki
         value: composure-palette-dark-flexoki
+  - id: composure-chrome-light
+    title: Light background contrast
+    description: How the sidebars, tabs and status bar sit against the note in light mode. Low contrast puts everything on one surface; Raised sets the panels a step darker. Works with any palette.
+    type: class-select
+    allowEmpty: false
+    default: composure-chrome-light-default
+    options:
+      - label: Default
+        value: composure-chrome-light-default
+      - label: Low contrast
+        value: composure-chrome-light-low
+      - label: Raised
+        value: composure-chrome-light-raised
+  - id: composure-chrome-dark
+    title: Dark background contrast
+    description: The same choice for dark mode. True black makes the note and the panels pure black, for OLED screens. Works with any palette.
+    type: class-select
+    allowEmpty: false
+    default: composure-chrome-dark-default
+    options:
+      - label: Default
+        value: composure-chrome-dark-default
+      - label: Low contrast
+        value: composure-chrome-dark-low
+      - label: True black
+        value: composure-chrome-dark-black
 
   - id: composure-section-callouts
     title: Callouts
