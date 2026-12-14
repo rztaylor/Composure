@@ -13,7 +13,7 @@
 
 - Use Obsidian's official CSS variables first; add `--composure-*` variables for anything the theme owns.
 - Presets set tokens at the note wrapper (the element carrying the `cssclasses` class), never on `body`, so split panes with different notes do not leak. Body-level variables may only provide inherited defaults.
-- Style Settings (optional): class settings add classes to `body`; variable settings write `--composure-user-*` on `body` only after a change, read as `var(--composure-user-x, <preset value>)`. A vault default class (`body.composure-default-*`) only redefines inherited tokens on `body` and never selects a note wrapper, so an explicit class always wins (`test/presets.test.mjs`). Setting ids are public from 1.0 (README table).
+- Style Settings (optional): class settings add classes to `body`; variable settings write `--composure-user-*` on `body` only after a change, read as `var(--composure-user-x, <preset value>)`. A vault default class (`body.composure-default-*`) only redefines inherited tokens on `body` and never selects a note wrapper, so an explicit class always wins (`test/presets.test.mjs`). Setting ids are public from 1.0 (listed in `docs/user/settings.md`).
 - Keep specificity low with `:where()`. Scope custom rules to Markdown views.
 - Observed DOM, where `cssclasses` land and which official variables exist: `docs/dev/guides/Obsidian-DOM-notes.md`.
 - Reading View (`.markdown-preview-view`) and the CodeMirror editor (`.markdown-source-view`) have different DOM; give each its own adapter and verify selectors in the running app.

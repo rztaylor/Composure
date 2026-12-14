@@ -1,6 +1,7 @@
 # Docs
 
-- `README.md`: orientation, how to choose a presentation, install, links.
+- `README.md` (COM-30): for new users. What the theme is, the three presentations with real screenshots, install, choosing a presentation, the main settings in a few lines, compatibility, reporting problems, licence and credits. Detail belongs in `docs/user/`, developer content in `docs/dev/guides/Development.md`; keep the README short and link out.
+- `docs/dev/guides/Development.md`: build, test and screenshot commands and where the developer documents are.
 - `docs/dev/specs/`: `Specification.md` (product and visual intent), `Implementation-architecture.md`, `Acceptance.md` (the acceptance matrix), `References.md`. These came from the design hand-off; correct them when testing proves a statement wrong and note the deviation in the decision log.
 - `docs/dev/decisions.md`: durable decisions, newest first.
 - `docs/dev/guides/`: developer guides, for example DOM findings and selector notes from the running app.

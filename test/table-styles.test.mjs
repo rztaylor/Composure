@@ -1,6 +1,6 @@
 // Table style classes (COM-67, src/62-tables.css). The class names are a
 // public interface from 1.0: each must be used in the built CSS on the note
-// wrapper of both views, and documented in the README. How they render is
+// wrapper of both views, and documented in the user guide. How they render is
 // checked in Obsidian.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,16 +10,16 @@ import { build } from '../scripts/build.mjs';
 import { root } from '../scripts/contrast.mjs';
 
 const css = build().replace(/\/\*[\s\S]*?\*\//g, '');
-const readme = readFileSync(join(root, 'README.md'), 'utf8');
+const guide = readFileSync(join(root, 'docs/user/writing.md'), 'utf8');
 const CLASSES = ['numbers', 'striped', 'grid', 'tabular', 'small', 'nowrap', 'center'].map((n) => `composure-table-${n}`);
 
 for (const name of CLASSES) {
-  test(`${name} is a note class in both views and is in the README`, () => {
+  test(`${name} is a note class in both views and is in the user guide`, () => {
     assert.ok(
       css.includes(`.${name}:is(.markdown-preview-view, .markdown-source-view)`),
       `${name} is not used on the note wrapper`,
     );
-    assert.ok(readme.includes(`\`${name}\``), `${name} is not in the README`);
+    assert.ok(guide.includes(`\`${name}\``), `${name} is not in docs/user/writing.md`);
   });
 }
 
