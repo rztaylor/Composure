@@ -8,7 +8,7 @@
  *
  *   Default        chrome slightly apart from the paper (no class effect)
  *   Low contrast   panels share the paper; firmer hairlines separate them
- *   High contrast  light only: panels on the section fill, the darkest
+ *   Raised         light only: panels on the section fill, the darkest
  *                  surface every palette is tested to carry muted text on
  *   True black     dark only: pure black note and panels for OLED screens
  *
@@ -31,9 +31,9 @@ body.composure-chrome-dark-low.theme-dark {
   --status-bar-border-color: var(--composure-chrome-line);
 }
 
-/* ---- High contrast (light) --------------------------------------------- */
+/* ---- Raised (light) ---------------------------------------------------- */
 
-body.composure-chrome-light-high.theme-light {
+body.composure-chrome-light-raised.theme-light {
   --composure-chrome: var(--composure-section-fill);
 }
 

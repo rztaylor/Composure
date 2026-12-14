@@ -573,7 +573,7 @@ body.composure-palette-dark-flexoki.theme-dark {
  *
  *   Default        chrome slightly apart from the paper (no class effect)
  *   Low contrast   panels share the paper; firmer hairlines separate them
- *   High contrast  light only: panels on the section fill, the darkest
+ *   Raised         light only: panels on the section fill, the darkest
  *                  surface every palette is tested to carry muted text on
  *   True black     dark only: pure black note and panels for OLED screens
  *
@@ -596,9 +596,9 @@ body.composure-chrome-dark-low.theme-dark {
   --status-bar-border-color: var(--composure-chrome-line);
 }
 
-/* ---- High contrast (light) --------------------------------------------- */
+/* ---- Raised (light) ---------------------------------------------------- */
 
-body.composure-chrome-light-high.theme-light {
+body.composure-chrome-light-raised.theme-light {
   --composure-chrome: var(--composure-section-fill);
 }
 
@@ -3374,7 +3374,7 @@ settings:
         value: composure-palette-dark-flexoki
   - id: composure-chrome-light
     title: Light background contrast
-    description: How the sidebars, tabs and status bar sit against the note in light mode. Low contrast puts everything on one surface; High contrast darkens the panels. Works with any palette.
+    description: How the sidebars, tabs and status bar sit against the note in light mode. Low contrast puts everything on one surface; Raised sets the panels a step darker. Works with any palette.
     type: class-select
     allowEmpty: false
     default: composure-chrome-light-default
@@ -3383,8 +3383,8 @@ settings:
         value: composure-chrome-light-default
       - label: Low contrast
         value: composure-chrome-light-low
-      - label: High contrast
-        value: composure-chrome-light-high
+      - label: Raised
+        value: composure-chrome-light-raised
   - id: composure-chrome-dark
     title: Dark background contrast
     description: The same choice for dark mode. True black makes the note and the panels pure black, for OLED screens. Works with any palette.

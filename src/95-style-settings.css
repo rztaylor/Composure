@@ -244,7 +244,7 @@ settings:
         value: composure-palette-dark-flexoki
   - id: composure-chrome-light
     title: Light background contrast
-    description: How the sidebars, tabs and status bar sit against the note in light mode. Low contrast puts everything on one surface; High contrast darkens the panels. Works with any palette.
+    description: How the sidebars, tabs and status bar sit against the note in light mode. Low contrast puts everything on one surface; Raised sets the panels a step darker. Works with any palette.
     type: class-select
     allowEmpty: false
     default: composure-chrome-light-default
@@ -253,8 +253,8 @@ settings:
         value: composure-chrome-light-default
       - label: Low contrast
         value: composure-chrome-light-low
-      - label: High contrast
-        value: composure-chrome-light-high
+      - label: Raised
+        value: composure-chrome-light-raised
   - id: composure-chrome-dark
     title: Dark background contrast
     description: The same choice for dark mode. True black makes the note and the panels pure black, for OLED screens. Works with any palette.
