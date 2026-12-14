@@ -58,7 +58,7 @@ const windows = [
   ["app-rome", "Showcase/Rome at first light.md", { w: 1500, h: 940, sidebar: true }],
 ];
 // The note's own scrollbar is hidden for the narrow shots, where it would sit over the text edge.
-const scrollbar = (hide) => ev(`(() => { document.getElementById('composure-deck-capture')?.remove(); if (${hide}) { const st = document.createElement('style'); st.id = 'composure-deck-capture'; st.textContent = '.markdown-preview-view::-webkit-scrollbar { display: none; }'; document.head.append(st); } return 'ok'; })()`);
+const scrollbar = (hide) => ev(`(() => { document.getElementById('composure-deck-capture')?.remove(); if (${hide}) { const st = document.createElement('style'); st.id = 'composure-deck-capture'; st.textContent = '.markdown-preview-view { scrollbar-width: none !important; } .markdown-preview-view::-webkit-scrollbar { display: none !important; }'; document.head.append(st); } return 'ok'; })()`);
 
 const theme = (dark) => ev(`app.changeTheme('${dark ? "obsidian" : "moonstone"}'); 'ok'`);
 const readingView = () => ev(`(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } return 'ok'; })()`);
