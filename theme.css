@@ -301,6 +301,144 @@ body.composure-font-system {
   --link-unresolved-decoration-style: dotted;
 }
 
+/* ---- 21-palettes.css ---- */
+/*
+ * Palettes (COM-61). Composure's default palette, Slate, is 20-palette.css
+ * with the neutral ramp in 80-chrome.css and the featured-quote marks in
+ * 60-quotes.css. Each other palette is two blocks here, one for light mode
+ * and one for dark, chosen separately with the Style Settings options
+ * "Light palette" and "Dark palette" (95-style-settings.css), which put
+ * composure-palette-light-<name> / composure-palette-dark-<name> on body.
+ * A block is body.composure-palette-<mode>-<name>.theme-<mode>: keyed to the
+ * mode class, so the light choice does nothing in dark mode and the reverse. The class names are a public interface.
+ *
+ * A palette changes colours only: never sizes, spacing, weights, rules or
+ * which element carries which token. Hierarchy stays in type, weight, rules
+ * and tonal fills, so a greyscale screenshot keeps its structure, and
+ * headings are never coloured by level.
+ *
+ * Every block sets the complete set, so nothing of Slate shows through:
+ * - the named colours of 20-palette.css (paper, ink, muted, fills, rule,
+ *   link, inline code, chrome, focus, control border, selection tint, code
+ *   surface, six syntax colours, seven callout hues and their tint, accent);
+ * - the neutral ramp --color-base-00 to -100 (see 80-chrome.css);
+ * - the two featured-quote marks, whose SVG fills are written in as hex:
+ *   the muted ink mixed 65% into the paper, over the rule colour.
+ * test/contrast.test.mjs runs the same contrast checks on every palette
+ * listed in scripts/contrast.mjs (PALETTES); keep the hex values six digits
+ * and each block free of nested braces.
+ */
+
+/* ---- Graphite: neutral grey paper and near-black ink, no blue cast ------
+   The semantic hues (syntax, callouts) are Slate's; the light link is a
+   touch deeper, because it sits on a darker section fill. */
+
+body.composure-palette-light-graphite.theme-light {
+  --composure-paper: #F5F5F5;
+  --composure-ink: #1F1F1F;
+  --composure-muted: #5C5C5C;
+  --composure-section-fill: #E6E6E6;
+  --composure-quote-fill: #EEEEEE;
+  --composure-rule: #D2D2D2;
+  --composure-link: #005FB3;
+  --composure-link-hover: #00478A;
+  --composure-code-ink: #B8224A;
+  --composure-chrome: #EEEEEE;
+  --composure-focus: #005FB3;
+  --composure-control-border: #767676;
+  --composure-selection-tint: 20%;
+
+  --composure-code-fill: #E3E3E3;
+  --composure-syntax-keyword: #8B3A8F;
+  --composure-syntax-string: #3A6B1F;
+  --composure-syntax-function: #7A5200;
+  --composure-syntax-value: #9C4A0B;
+  --composure-syntax-property: #1E6470;
+  --composure-syntax-tag: #B02A3A;
+
+  --composure-callout-blue: #1F62A8;
+  --composure-callout-teal: #1C6670;
+  --composure-callout-green: #3A6B2A;
+  --composure-callout-ochre: #7D5A00;
+  --composure-callout-orange: #A04A10;
+  --composure-callout-red: #B02A3A;
+  --composure-callout-purple: #6E46A0;
+  --composure-callout-tint: 8%;
+
+  --accent-h: 208;
+  --accent-s: 100%;
+  --accent-l: 38%;
+
+  --color-base-00: #FFFFFF;
+  --color-base-05: #FAFAFA;
+  --color-base-10: #F5F5F5;  /* paper */
+  --color-base-20: #EEEEEE;  /* chrome, quote fill */
+  --color-base-25: #E6E6E6;  /* section fill */
+  --color-base-30: #DDDDDD;
+  --color-base-35: #D2D2D2;  /* rule */
+  --color-base-40: #BBBBBB;
+  --color-base-50: #9E9E9E;
+  --color-base-60: #767676;
+  --color-base-70: #5C5C5C;  /* muted */
+  --color-base-100: #1F1F1F; /* ink */
+
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23D2D2D2' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%23929292'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23D2D2D2' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23929292'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+body.composure-palette-dark-graphite.theme-dark {
+  --composure-paper: #1E1E1E;
+  --composure-ink: #E2E2E2;
+  --composure-muted: #ADADAD;
+  --composure-section-fill: #383838;
+  --composure-quote-fill: #2A2A2A;
+  --composure-rule: #555555;
+  --composure-link: #8AB8E6;
+  --composure-link-hover: #B0D0F0;
+  --composure-code-ink: #E8A1B2;
+  --composure-chrome: #181818;
+  --composure-focus: #8AB8E6;
+  --composure-control-border: #8A8A8A;
+  --composure-selection-tint: 25%;
+
+  --composure-code-fill: #171717;
+  --composure-syntax-keyword: #D9A7E0;
+  --composure-syntax-string: #A9CF8C;
+  --composure-syntax-function: #E6C27A;
+  --composure-syntax-value: #F0AC7D;
+  --composure-syntax-property: #83CBD6;
+  --composure-syntax-tag: #F2A0AB;
+
+  --composure-callout-blue: #82B6E8;
+  --composure-callout-teal: #7FC8CF;
+  --composure-callout-green: #9FCB86;
+  --composure-callout-ochre: #E2C170;
+  --composure-callout-orange: #F0A878;
+  --composure-callout-red: #F29DA8;
+  --composure-callout-purple: #C4AEEA;
+  --composure-callout-tint: 10%;
+
+  --accent-h: 210;
+  --accent-s: 68%;
+  --accent-l: 66%;
+
+  --color-base-00: #141414;
+  --color-base-05: #181818;  /* chrome */
+  --color-base-10: #1B1B1B;
+  --color-base-20: #1E1E1E;  /* paper */
+  --color-base-25: #2A2A2A;  /* quote fill */
+  --color-base-30: #303030;
+  --color-base-35: #383838;  /* section fill */
+  --color-base-40: #555555;  /* rule */
+  --color-base-50: #6E6E6E;
+  --color-base-60: #969696;
+  --color-base-70: #ADADAD;  /* muted */
+  --color-base-100: #E2E2E2; /* ink */
+
+  --composure-quote-marks-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23555555' transform='translate(2.6 2.6)'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='%237B7B7B'%3E%3Cg transform='rotate(180 19.5 15)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%23555555' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%237B7B7B'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
 /* ---- 30-typography.css ---- */
 /*
  * Typography tokens. The heading scale is the same in every presentation and
@@ -2791,6 +2929,9 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  *   body.composure-heading-font-* in 10-fonts.css (Appearance still wins).
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
+ * - Light palette and dark palette: body.composure-palette-light-* and
+ *   body.composure-palette-dark-* in 21-palettes.css. Slate, the default,
+ *   is the theme's own palette and its classes do nothing.
  * - Link colour: --composure-user-link, used in 20-palette.css.
  * - Page title: body.composure-title-* in 30-typography.css (and print in
  *   90-print.css).
@@ -2982,6 +3123,34 @@ settings:
         value: composure-h3-band
       - label: Left border
         value: composure-h3-left-border
+
+  - id: composure-section-colours
+    title: Colours
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-palette-light
+    title: Light palette
+    description: The colours used in light mode. Slate is blue-grey ink on soft paper; Graphite is neutral grey with near-black ink.
+    type: class-select
+    allowEmpty: false
+    default: composure-palette-light-slate
+    options:
+      - label: Slate
+        value: composure-palette-light-slate
+      - label: Graphite
+        value: composure-palette-light-graphite
+  - id: composure-palette-dark
+    title: Dark palette
+    description: The colours used in dark mode, chosen separately from the light palette.
+    type: class-select
+    allowEmpty: false
+    default: composure-palette-dark-slate
+    options:
+      - label: Slate
+        value: composure-palette-dark-slate
+      - label: Graphite
+        value: composure-palette-dark-graphite
 
   - id: composure-section-callouts
     title: Callouts

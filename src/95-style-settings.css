@@ -16,6 +16,9 @@
  *   body.composure-heading-font-* in 10-fonts.css (Appearance still wins).
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
+ * - Light palette and dark palette: body.composure-palette-light-* and
+ *   body.composure-palette-dark-* in 21-palettes.css. Slate, the default,
+ *   is the theme's own palette and its classes do nothing.
  * - Link colour: --composure-user-link, used in 20-palette.css.
  * - Page title: body.composure-title-* in 30-typography.css (and print in
  *   90-print.css).
@@ -207,6 +210,34 @@ settings:
         value: composure-h3-band
       - label: Left border
         value: composure-h3-left-border
+
+  - id: composure-section-colours
+    title: Colours
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-palette-light
+    title: Light palette
+    description: The colours used in light mode. Slate is blue-grey ink on soft paper; Graphite is neutral grey with near-black ink.
+    type: class-select
+    allowEmpty: false
+    default: composure-palette-light-slate
+    options:
+      - label: Slate
+        value: composure-palette-light-slate
+      - label: Graphite
+        value: composure-palette-light-graphite
+  - id: composure-palette-dark
+    title: Dark palette
+    description: The colours used in dark mode, chosen separately from the light palette.
+    type: class-select
+    allowEmpty: false
+    default: composure-palette-dark-slate
+    options:
+      - label: Slate
+        value: composure-palette-dark-slate
+      - label: Graphite
+        value: composure-palette-dark-graphite
 
   - id: composure-section-callouts
     title: Callouts

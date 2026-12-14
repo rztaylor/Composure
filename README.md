@@ -168,6 +168,8 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Heading font | `composure-heading-font` | Public Sans (built in), Same as text | Font of headings and the page title. |
 | Line spacing | `composure-user-line-spacing` | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's line height (1.5, 1.65, 1.7). |
 | Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths (not Full), while Readable line length is on. |
+| Light palette | `composure-palette-light` | Slate, Graphite | The colours used in light mode. See [Colour palettes](#colour-palettes). |
+| Dark palette | `composure-palette-dark` | Slate, Graphite | The colours used in dark mode, chosen separately. |
 | Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
 | Page title | `composure-title` | Title, Ruled title, Quiet | The file name above the note. Ruled title adds the presentation's H1 rule; Quiet sets it as a small muted label so the note's own first heading reads as its title. Hide it with Obsidian's Show inline title. |
 | Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
@@ -179,6 +181,17 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 - **Obsidian's own settings come first.** A text font chosen in Settings → Appearance overrides the Font choice. Text size is Obsidian's Font size setting (Appearance); headings, spacing and widths follow it, so Composure has no separate size setting. Obsidian's accent colour still colours the interface (selection, toggles, buttons); the Link colour setting only changes links in notes.
 - The settings also apply to PDF export.
 - The ids are stable: from version 1.0 renaming one is a breaking change.
+
+### Colour palettes
+
+Composure's own palette is **Slate**: blue-grey ink on soft paper. With Style Settings you can choose another, separately for light mode and for dark mode, so you can pair, say, Graphite by day with Slate at night.
+
+| Palette | Light | Dark | Character |
+|---|---|---|---|
+| Slate (default) | `composure-palette-light-slate` | `composure-palette-dark-slate` | Blue-grey ink on soft paper |
+| Graphite | `composure-palette-light-graphite` | `composure-palette-dark-graphite` | Neutral grey paper and near-black ink, with no blue cast |
+
+A palette changes colours only: the page, the text, fills, rules, links, code, callouts and the app's own panels. It never changes sizes, spacing or structure, and headings are never coloured by level, so a note keeps its hierarchy in any palette, and in greyscale. Every palette passes the same contrast checks as Slate. The class names are what Style Settings puts on the app; a snippet may use them too.
 
 ## Printing and PDF
 
