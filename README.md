@@ -115,6 +115,22 @@ Callouts take the note's presentation, with a coloured rule and a faint tint. Fo
 
 `bare` can share the option text with other words, separated by spaces. A callout that folds (`> [!tip|bare]-`) keeps its title, which holds the fold arrow. To give every callout the manual layout, with titles kept, turn on Printed-manual callouts in [Settings](#settings-optional). Patchwork collages keep their own layout.
 
+### Embedded notes
+
+An embedded note, section or block (`![[Note]]`, `![[Note#Heading]]`, `![[Note#^block]]`) is set apart by a thin rule on its left, with the note's name as a small label. It takes the presentation of the note that embeds it.
+
+When a document is assembled from other notes, the embedded text can read as part of the page instead. Add `composure-embed-seamless` to the note's `cssclasses`:
+
+```yaml
+---
+cssclasses:
+  - composure-editorial
+  - composure-embed-seamless
+---
+```
+
+The rule, the indent and the label go, and the embedded text keeps the same edge and paragraph spacing as the text around it. Point at an embed to see a dashed outline and Obsidian's open-link button. To make every note behave this way, turn on **Seamless embedded notes** in [Settings](#settings-optional). Images, audio, video and PDF embeds are not affected.
+
 ## Settings (optional)
 
 Composure needs no plugin. With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin installed, a **Composure** section offers a few vault-wide choices. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
@@ -132,6 +148,7 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
 | Monochrome callouts | `composure-callouts-monochrome` | Off, On | Every callout type in the muted ink; icons and titles still tell them apart. |
 | Printed-manual callouts | `composure-callouts-manual` | Off, On | Every callout as icon, thin rule, then text, with its title in bold beside the icon and no tint. See [Callouts](#callouts). |
+| Seamless embedded notes | `composure-embed-seamless` | Off, On | Embedded notes, sections and blocks read as part of the page: no rule, indent or label. The same class works on one note in `cssclasses`. See [Embedded notes](#embedded-notes). |
 
 - **A class on a note always wins.** A note with `composure-technical`, `composure-editorial` or `composure-portfolio` keeps that presentation whatever the default; the default applies only to notes without one (and to notes embedded in them, which follow the host note).
 - **Obsidian's own settings come first.** A text font chosen in Settings → Appearance overrides the Font choice. Text size is Obsidian's Font size setting (Appearance); headings, spacing and widths follow it, so Composure has no separate size setting. Obsidian's accent colour still colours the interface (selection, toggles, buttons); the Link colour setting only changes links in notes.

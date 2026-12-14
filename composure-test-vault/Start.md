@@ -85,6 +85,7 @@ Each page below isolates one part of the theme. Most come in three versions, one
 | **Callouts** | [[Callouts and embeds]] · [[Callouts and embeds technical]] · [[Callouts and embeds portfolio]] | Every callout type, folding, nesting, Mermaid and maths |
 | **Images** | [[Images]] · [[Images technical]] · [[Images portfolio]] | Single images, stacks, side-by-side rows, captions, the `hero` keyword, the Portfolio canvas |
 | **Embedded notes** | [[Embeds across presets]] · [[Embed source]] | An embed takes the presentation of the note that hosts it |
+| **Seamless embeds** | [[Embeds seamless editorial]] · [[Embeds seamless technical]] · [[Embeds seamless portfolio]] | With `composure-embed-seamless`, embedded text reads as part of the page |
 | **Properties** | [[Properties]] | Every property type: text, numbers, dates, checkboxes, lists, links |
 | **Presentation rules** | [[Preset conflict]] · [[Preset unknown class]] | Several classes at once (Portfolio wins), unknown or miscased classes (Editorial) |
 | **Same text, three ways** | [[Default sample]] · [[Editorial sample]] · [[Technical sample]] · [[Portfolio sample]] | Identical content in each presentation |
