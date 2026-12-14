@@ -24,6 +24,7 @@ To try the theme in another vault, copy `theme.css` and `manifest.json` into `<v
 Screenshots in the documentation are actual Obsidian, never the design prototype. Two scripts drive the running app through the Obsidian CLI, in the test vault only (macOS):
 
 - `node scripts/capture-guide.mjs` retakes the user guide's pictures in `docs/media/guide/`. Pass part of a name to retake some of them, for example `node scripts/capture-guide.mjs quotes`. Keep the captions in `docs/user/` in step with the shot list.
+- `node scripts/capture-deck.mjs`, then `node scripts/render-deck.mjs`, rebuild the README's slides in `docs/media/deck/`. The slides are HTML pages that place real captures under drawn headings and notes.
 - `node scripts/capture-poster.mjs`, then `node scripts/render-poster.mjs`, rebuild the listing posters; see `.agents/facts/docs.md`.
 
 ## Where things are

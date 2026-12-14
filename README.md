@@ -1,45 +1,96 @@
 # Composure
 
-**One theme. Many forms.** A clean theme for [Obsidian](https://obsidian.md), grounded in classic typography, with three note styles you can mix note by note across your vault, in light and dark.
+![Composure: one theme, many forms. Three Obsidian notes, a release checklist in Technical, an essay on Rome in Editorial and a Havana photo journal in Portfolio, each shown half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/01-hero.jpg)
 
-![Composure: mix three note styles across your vault, in light and dark. Three Obsidian windows, Technical, Editorial and Portfolio, each half light and half dark](docs/media/composure-listing@2x.png)
+Your vault is not one kind of writing, so why should every note look the same? Composure is a theme for [Obsidian](https://obsidian.md) with three note styles you can mix note by note: **Technical** for runbooks and reference, **Editorial** for essays and long reads, **Portfolio** for journals full of photographs.
 
-A vault is rarely just one kind of note. Composure gives each note the presentation that suits it:
+All three share one calm, typographic look, grounded in the way good books and manuals are set. Headings are told apart by size, weight and rules, not by colour, so a note reads as well in dark mode, in greyscale or printed as it does on screen. Quotations, callouts, tables, code and images are each drawn with care, in three colour palettes, in light and dark.
 
-- **Technical** keeps runbooks, specifications and reference notes tidy and easy to scan.
-- **Editorial**, the default, gives essays and long reads room to breathe.
-- **Portfolio** lets travel and photo journals shine, with images that spread wider than the text.
+There is nothing to learn and nothing to lock you in. A note chooses its style with one line in its properties, the theme is plain CSS with no scripts, network requests or tracking, and it needs no plugins.
 
-Hierarchy comes from type, weight, whitespace and rules rather than coloured headings, so notes read well in light, in dark, in greyscale and in a PDF. The theme is pure CSS: no scripts, no network requests, no tracking.
+> **Not released yet.** Composure is in development and is not in Obsidian's theme directory. Until it is, see [Install](#install) to add it by hand.
 
-> **Status: in development.** Composure has not been released yet and is not yet in Obsidian's theme directory. It is tested on macOS only; see [Compatibility](#compatibility).
+## Every note chooses its own style
 
-## The three presentations
+Keep a release checklist beside a travel journal and let each look the part, even side by side in split panes. The choice lives in the note itself, in Obsidian's own `cssclasses` property, so it travels with the note and survives a change of theme. Notes that say nothing are Editorial.
 
-![A runbook with a ruled title, shaded second-level headings, a numbered list and a code block](docs/media/guide/technical-reading-light.jpg)
-*Technical, Reading View, light.*
+![Two notes in split panes, a release checklist in Technical and a Havana photo journal in Portfolio, with the three lines of properties that choose a style](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/09-mix.jpg)
 
-![An essay with a thin rule under its first heading and plain headings below](docs/media/guide/editorial-reading-dark.jpg)
-*Editorial, Reading View, dark.*
+## Hierarchy from type, not colour
 
-![A travel journal with plain headings and a photograph wider than the text](docs/media/guide/portfolio-reading-light.jpg)
-*Portfolio, Reading View, light.*
+Technical rules its titles and shades its section headings, so a long reference note can be scanned in seconds. Editorial keeps one thin rule and lets even spacing do the rest. Portfolio drops the rules altogether and lets the words step back for the pictures. The body text is Inter and the headings are Public Sans, which is built into the theme.
 
-Screenshots are Obsidian 1.15.1 on macOS, taken in the theme's test vault. More, including Live Preview, phones and PDF, are in the [user guide](docs/user/README.md).
+![The opening of the same note in Technical, Editorial and Portfolio, sweeping from light mode to dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/02-typography.jpg)
+
+## Quotations with a voice
+
+End a quotation with a name and it becomes a small, muted attribution. Mark one quote as featured, with `> [!quote|feature]`, and it is set large and in italic between quotation marks that hang in the margins. Portfolio sets every quotation in italic; Technical keeps them compact and upright.
+
+![A quotation with its attribution and a featured quote, in Technical, Editorial and Portfolio](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/03-quotes.jpg)
+
+## Callouts that keep their composure
+
+Callouts are square, lightly tinted and calm, in every colour Obsidian gives them, and they stay readable in dark mode. If you would rather have less colour, one setting makes them monochrome. Another sets them like a printed manual: an icon, a thin rule and the text.
+
+![A tip, a warning and a note callout in Technical, Editorial and Portfolio](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/04-callouts.jpg)
+
+## Lists you can tick off at a glance
+
+Nested levels hang from a faint guide line. Finished tasks are checked, struck through and muted, so what is left to do is what you see. Technical sets its lists a little closer together, to fit a long checklist on one screen.
+
+![A task list and a numbered list with nested items, in Technical, Editorial and Portfolio](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/05-lists.jpg)
+
+## Tables and code, set like a good manual
+
+Tables take the width they need, with ruled headers and figures that line up. Seven optional classes add row numbers, stripes, a grid, smaller text and more, one note at a time. Code sits on a quiet panel with restrained syntax colours.
+
+![A small table and a code block in Technical, Editorial and Portfolio](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/06-tables.jpg)
+
+## Photographs get the room they deserve
+
+In Portfolio, pictures break out of the text column and run wider than the words, while the text keeps a comfortable line length. Put two images on one line and they sit side by side. Add `|hero` to an image, in any style, and it runs the full width of the pane. It is the image link you already write, and an image you sized yourself keeps its size.
+
+If you use [Patchwork](https://github.com/rztaylor/Patchwork), its galleries and collages are styled to match.
+
+![A Havana photo journal in Portfolio, its panorama wider than the text, half in light mode and half in dark, with four notes on how images behave](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/07-images.jpg)
+
+## Three palettes, each in light and dark
+
+Slate, the default, is cool blue-grey. Graphite is neutral, for those who want no tint at all. Flexoki is warm paper and ink, after [Steph Ango's palette](https://stephango.com/flexoki). Choose one for light mode and another for dark. A palette changes colours only, never sizes or spacing, and Obsidian's accent colour still works.
+
+![The same note in the Slate, Graphite and Flexoki palettes, each split between light and dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/08-palettes.jpg)
+
+## At the desk, on the phone, on paper
+
+The styles hold in a narrow pane and at phone width, and a PDF export prints on white with the page as the measure, whatever mode you were in.
+
+![An essay in the full Obsidian window, two notes at phone width and the first page of a PDF export](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/10-everywhere.jpg)
+
+## Make it yours
+
+Composure works with no settings at all. With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin you also get:
+
+- a default style and width for notes that have not chosen one;
+- fonts for text and headings, line spacing and text width;
+- the three palettes, chosen separately for light and dark;
+- how the sidebars sit against the note, including true black for OLED screens;
+- heading treatments, the page title, and callout and embed styles.
+
+It also respects Obsidian's own settings: accent colour, font size, a font chosen in Appearance, and Readable line length. [Every setting, with pictures](docs/user/settings.md).
 
 ## Install
 
-Composure is not in the community theme directory yet. Until it is, install it by hand:
+Composure is not in the community theme directory yet. Until it is:
 
 1. Download `theme.css` and `manifest.json` from this repository.
 2. Put both in a folder named `Composure` inside your vault's `.obsidian/themes/` folder.
 3. In Obsidian, open **Settings → Appearance** and choose **Composure** under Themes.
 
-Once it is listed, it will be under **Settings → Appearance → Themes → Manage**: search for Composure and select **Install and use**.
+Once it is listed, open **Settings → Appearance → Themes → Manage**, search for **Composure** and select **Install and use**.
 
-## Choose a presentation for a note
+## Quick start
 
-Every note uses Editorial until you say otherwise. To change one note, add a class to its `cssclasses` property:
+Every note is Editorial until you say otherwise. To change one, add a class to its `cssclasses` property:
 
 ```yaml
 ---
@@ -48,49 +99,30 @@ cssclasses:
 ---
 ```
 
-| Class | Presentation |
-|---|---|
-| `composure-technical` | Technical |
-| `composure-editorial` | Editorial (the default) |
-| `composure-portfolio` | Portfolio |
+| Write | To |
+| --- | --- |
+| `composure-technical` in `cssclasses` | Use Technical for this note |
+| `composure-editorial` | Use Editorial (the default) |
+| `composure-portfolio` | Use Portfolio |
+| `composure-standard`, `composure-wide`, `composure-full` | Choose the note's width |
+| `> - Name` as the last line of a quote | Add an attribution |
+| `> [!quote\|feature]` | Feature a quote |
+| `> [!tip\|bare]` | Set one callout as icon, rule and text |
+| `![[photo.jpg\|hero]]` | Run an image the full width of the pane |
+| `composure-table-striped` and six more in `cssclasses` | Style the note's tables |
 
-A note can also choose its width with `composure-standard`, `composure-wide` or `composure-full`. Each note keeps its own choices, even side by side in split panes, and a presentation never changes a note's content.
+Prefer a menu? The optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin, not yet released, adds one to every note's header and to the command palette.
 
-Prefer a menu? The optional **[Composure Companion](https://github.com/rztaylor/composure-companion)** plugin adds one to every note's header and to the command palette. It is not released yet. [More about the plugin](docs/user/companion-plugin.md).
-
-## Settings
-
-Composure works with no settings at all. If you use the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin, a Composure section adds a few vault-wide choices:
-
-- the default presentation and width for notes that have not chosen one;
-- text and heading fonts, line spacing and text width;
-- colour palettes (Slate, Graphite and Flexoki), chosen separately for light and dark;
-- how the sidebars sit against the note, including true black for OLED screens;
-- heading treatments, the page title, and callout and embed styles.
-
-Text size is Obsidian's own Font size setting. [All settings, with pictures](docs/user/settings.md).
-
-## User guide
-
-The [user guide](docs/user/README.md) shows everything with screenshots and examples to copy:
-
-- [Presentations and width](docs/user/presentations.md)
-- [Writing](docs/user/writing.md): quotations and attributions, featured quotes, table styles, printed-manual callouts, seamless embeds
-- [Images](docs/user/images.md): stacking, side by side, hero images, captions, Patchwork galleries
-- [PDF export, narrow panes and phones](docs/user/export-and-mobile.md)
-- [Settings](docs/user/settings.md)
-- [Companion plugin](docs/user/companion-plugin.md)
-- [Known limits](docs/user/limits.md)
+The [user guide](docs/user/README.md) covers everything else, with screenshots and examples to copy: [presentations and width](docs/user/presentations.md), [writing](docs/user/writing.md), [images](docs/user/images.md), [PDF export and phones](docs/user/export-and-mobile.md), [settings](docs/user/settings.md), the [companion plugin](docs/user/companion-plugin.md) and [known limits](docs/user/limits.md).
 
 ## Compatibility
 
-- **Obsidian 1.4.5 or later.** The minimum comes from research into the features the theme uses; only 1.15.1 has been tested.
+- **Obsidian 1.4.5 or later.** That minimum comes from research into the features the theme uses; only 1.15.1 has been tested.
 - **Desktop:** tested on macOS. Windows and Linux are untested.
-- **Mobile:** phone-width layouts are checked in Obsidian's mobile emulation only. Real iPhones, iPads and Android devices are untested. iOS needs 16.4 or later for everything the theme uses.
-- **Plugins:** none needed. Style Settings is optional. [Patchwork](https://github.com/rztaylor/Patchwork) galleries and collages (1.1.1 or later) and Dataview tables are styled to match.
-- Works with Obsidian's own settings: accent colour, font size, a font chosen in Appearance, and Readable line length.
+- **Mobile:** phone-width layouts are checked in Obsidian's mobile emulation only; real phones and tablets are untested. iOS needs 16.4 or later for everything the theme uses.
+- **Plugins:** none needed. Style Settings is optional. Patchwork (1.1.1 or later) and Dataview tables are styled to match.
 
-The full list is under [Known limits](docs/user/limits.md).
+The pictures on this page are built from screenshots of Obsidian 1.15.1 on macOS; the headings and notes around them are added. The full list of limits is in the [user guide](docs/user/limits.md).
 
 ## Problems and ideas
 
@@ -107,4 +139,4 @@ The theme: [MIT](LICENSE), © 2026 Robert Taylor.
 - **Public Sans**, embedded in `theme.css` for headings: © 2015 The Public Sans Project Authors, [SIL Open Font License 1.1](src/fonts/OFL.txt). The full licence travels inside `theme.css`.
 - **Inter**, used for note text, is the copy Obsidian ships; Composure does not include it.
 - **Flexoki** colour values, used by the Flexoki palette: © 2023 Steph Ango, [MIT](https://github.com/kepano/flexoki/blob/main/LICENSE). The notice travels inside `theme.css`.
-- **Photographs** in `composure-test-vault/images` and in the screenshots: © 2026 Robert Taylor, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit, non-commercial), not MIT. See [the notice](composure-test-vault/images/LICENSE.md). The k9s screenshots in `composure-test-vault/images/k9s/` are Apache-2.0, with their licence beside them.
+- **Photographs** in `composure-test-vault/images` and in the pictures on this page: © 2026 Robert Taylor, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit, non-commercial), not MIT. See [the notice](composure-test-vault/images/LICENSE.md). The k9s screenshots in `composure-test-vault/images/k9s/` are Apache-2.0, with their licence beside them.

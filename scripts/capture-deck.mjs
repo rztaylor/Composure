@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+// Captures the material for the README slides (docs/media/deck/) from the running Obsidian app,
+// through the Obsidian CLI, in composure-test-vault only. macOS (uses sips).
+// Usage: node scripts/capture-deck.mjs [name-part]     then: node scripts/render-deck.mjs
+//
+// Sections: one showcase note, Showcase/Four days to Machu Picchu.md, in a narrow 470 px window
+// (so the text stays readable when three captures sit side by side on a slide), in each
+// presentation, light and dark, cut from the section's heading down. The note has no cssclasses;
+// the presentation class is put on the rendered note for the shot, never in the file.
+// Palettes: the top of the same note in Graphite and Flexoki (set in Style Settings for the shot
+// and cleared afterwards; the script refuses to run if Style Settings has saved values).
+// Split: two notes side by side in one window, light and dark.
+// Windows: the three showcase notes from the top, and one with the file explorer open.
+// The slides also use the phone and PDF pictures in docs/media/guide/.
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const out = resolve(import.meta.dirname, "..", "docs", "media", "deck", "captures");
+const tmp = mkdtempSync(join(tmpdir(), "composure-deck-"));
+const only = process.argv[2];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ob = (...args) => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return execFileSync("obsidian", ["vault=composure-test-vault", ...args], { encoding: "utf8", timeout: 30000, killSignal: "SIGKILL" }).trim();
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      console.log(`retrying ${args[0]}`);
+    }
+  }
+};
+const ev = (code) => ob("eval", `code=${code}`).replace(/^=> /, "");
+const SS = `app.plugins.plugins['obsidian-style-settings'].settingsManager`;
+const view = `app.workspace.getMostRecentLeaf().view`;
+const NOTE = "Showcase/Four days to Machu Picchu.md";
+const W = 470, H = 1020;
+
+// key, heading text (null: the top of the note)
+const sections = [
+  ["text", null],
+  ["quotes", "Words to walk by"],
+  ["callouts", "Before you go"],
+  ["lists", "Packing list"],
+  ["tables", "The four days"],
+];
+const presentations = ["technical", "editorial", "portfolio"];
+const palettes = [
+  ["graphite", "composure-palette-light-graphite", "composure-palette-dark-graphite"],
+  ["flexoki", "composure-palette-light-flexoki", "composure-palette-dark-flexoki"],
+];
+
+const windows = [
+  ["win-release", "Showcase/Release checklist.md", { w: 1100, h: 1000, sidebar: false }],
+  ["win-rome", "Showcase/Rome at first light.md", { w: 1100, h: 1000, sidebar: false }],
+  ["win-havana", "Showcase/Havana in colour.md", { w: 1100, h: 1000, sidebar: false }],
+  ["app-rome", "Showcase/Rome at first light.md", { w: 1500, h: 940, sidebar: true }],
+];
+// The note's own scrollbar is hidden for the narrow shots, where it would sit over the text edge.
+const scrollbar = (hide) => ev(`(() => { document.getElementById('composure-deck-capture')?.remove(); if (${hide}) { const st = document.createElement('style'); st.id = 'composure-deck-capture'; st.textContent = '.markdown-preview-view::-webkit-scrollbar { display: none; }'; document.head.append(st); } return 'ok'; })()`);
+
+const theme = (dark) => ev(`app.changeTheme('${dark ? "obsidian" : "moonstone"}'); 'ok'`);
+const readingView = () => ev(`(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } return 'ok'; })()`);
+const setClass = (p) => ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) { el.classList.remove('composure-technical', 'composure-editorial', 'composure-portfolio'); ${p ? `el.classList.add('composure-${p}');` : ""} } return 'ok'; })()`);
+
+// Screenshot the window and keep the rectangle (css px) x, y, w, h.
+function grab(name, rect, quality = 80) {
+  const png = join(tmp, `${name}.png`);
+  ob("dev:screenshot", `path=${png}`);
+  const [x, y, w, h] = rect.map((n) => Math.round(n * 2));
+  execFileSync("sips", ["-c", String(h), String(w), "--cropOffset", String(y), String(x), "-s", "format", "jpeg", "-s", "formatOptions", String(quality), png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
+  console.log(`Captured ${name}`);
+}
+
+async function section(key, heading, p, dark) {
+  const name = `${key}-${p}-${dark ? "dark" : "light"}`;
+  if (only && !name.includes(only)) return;
+  theme(dark);
+  setClass(p);
+  await sleep(500);
+  const find = heading
+    ? `[...v.containerEl.querySelectorAll('.markdown-preview-view h2')].find(h => h.textContent.trim() === ${JSON.stringify(heading)})`
+    : `v.containerEl.querySelector('.markdown-preview-view .inline-title')`;
+  // Scroll the heading near the top, twice: pictures and late sections move it.
+  const line = heading ? `v.data.split('\\n').findIndex(l => l === ${JSON.stringify("## " + heading)})` : "0";
+  for (let i = 0; i < 2; i++) {
+    ev(`(() => { const v = ${view}; v.previewMode.applyScroll(Math.max(0, ${line})); return 'ok'; })()`);
+    await sleep(700);
+    ev(`(() => { const v = ${view}; const el = ${find}; if (!el) return 'none'; const sc = v.containerEl.querySelector('.markdown-preview-view'); sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - 24; document.activeElement?.blur(); return 'ok'; })()`);
+    await sleep(500);
+  }
+  const top = Number(ev(`(() => { const v = ${view}; const el = ${find}; return el ? el.getBoundingClientRect().top : -1; })()`));
+  if (!(top >= 0)) throw new Error(`${name}: heading not found`);
+  const y = Math.max(0, top - 22);
+  // 700 tall is more than any slide shows.
+  grab(name, [0, y, W, Math.min(700, H - y - 34)]);
+}
+
+async function palette(pal, lightValue, darkValue, dark) {
+  if (only && !`palette-${pal}-editorial-${dark ? "dark" : "light"}`.includes(only)) return;
+  ev(`${SS}.setSetting('composure', '${dark ? "composure-palette-dark" : "composure-palette-light"}', '${dark ? darkValue : lightValue}'); 'ok'`);
+  try {
+    await section(`palette-${pal}`, null, "editorial", dark);
+  } finally {
+    ev(`${SS}.clearSection('composure'); 'ok'`);
+  }
+}
+
+// A whole window: a showcase note from its top, with or without the file explorer.
+async function windowShot(key, file, dark, { w, h, sidebar }) {
+  const name = `${key}-${dark ? "dark" : "light"}`;
+  if (only && !name.includes(only)) return;
+  ev(`electronWindow.setBounds({x: 14, y: 39, width: ${w}, height: ${h}})`);
+  ev(`app.workspace.leftSplit.${sidebar ? "expand" : "collapse"}(); 'ok'`);
+  theme(dark);
+  ob("open", `path=${file}`);
+  if (sidebar) {
+    // Only the Showcase and Demo folders open in the file explorer.
+    ev(`(() => { const fe = app.workspace.getLeavesOfType('file-explorer')[0]?.view; if (!fe) return 'none'; for (const [p, item] of Object.entries(fe.fileItems)) { if (item.setCollapsed && p !== '/') item.setCollapsed(!['Showcase', 'Demo'].includes(p)); } return 'ok'; })()`);
+  }
+  await sleep(700);
+  readingView();
+  await sleep(1500);
+  ev(`(() => { const v = ${view}; v.containerEl.querySelectorAll('.metadata-container').forEach(c => c.classList.add('is-collapsed')); v.previewMode.applyScroll(0); document.activeElement?.blur(); return 'ok'; })()`);
+  await sleep(1300);
+  grab(name, [0, 0, w, h], 80);
+}
+
+async function split(dark) {
+  const name = `split-${dark ? "dark" : "light"}`;
+  if (only && !name.includes(only)) return;
+  const SW = 1500, SH = 900;
+  ev(`electronWindow.setBounds({x: 14, y: 39, width: ${SW}, height: ${SH}})`);
+  theme(dark);
+  ob("open", "path=Showcase/Release checklist.md");
+  await sleep(700);
+  ev(`(async () => { const leaf = app.workspace.getLeaf('split', 'vertical'); await leaf.openFile(app.vault.getAbstractFileByPath('Showcase/Havana in colour.md')); return 'ok'; })()`);
+  await sleep(900);
+  readingView();
+  await sleep(1500);
+  ev(`(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { l.view.previewMode.applyScroll(0); l.view.containerEl.querySelectorAll('.metadata-container').forEach(c => c.classList.add('is-collapsed')); } document.activeElement?.blur(); return 'ok'; })()`);
+  await sleep(1200);
+  grab(name, [0, 0, SW, SH], 78);
+  ev(`(() => { const ls = app.workspace.getLeavesOfType('markdown'); ls.slice(1).forEach(l => l.detach()); return 'ok'; })()`);
+  await sleep(500);
+}
+
+mkdirSync(out, { recursive: true });
+const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, rs: app.workspace.rightSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: !!app.plugins.plugins['composure-companion'], ss: Object.keys(${SS}?.settings ?? {}).length})`));
+if (original.ss) throw new Error("Style Settings has saved values; export and clear them before capturing.");
+try {
+  if (original.companion) ev(`app.plugins.disablePlugin('composure-companion').then(() => 'off')`);
+  await sleep(1000);
+  ev(`electronWindow.setBounds({x: 14, y: 39, width: ${W}, height: ${H}})`);
+  ev(`app.workspace.leftSplit.collapse(); app.workspace.rightSplit.collapse(); 'ok'`);
+  ob("open", `path=${NOTE}`);
+  await sleep(800);
+  readingView();
+  await sleep(1500);
+  scrollbar(true);
+  for (const [key, heading] of sections) {
+    for (const p of presentations) for (const dark of [false, true]) await section(key, heading, p, dark);
+  }
+  for (const [pal, l, d] of palettes) for (const dark of [false, true]) await palette(pal, l, d, dark);
+  setClass(null);
+  scrollbar(false);
+  for (const [key, file, o] of windows) for (const dark of [false, true]) await windowShot(key, file, dark, o);
+  ev(`app.workspace.leftSplit.collapse(); 'ok'`);
+  for (const dark of [false, true]) await split(dark);
+} finally {
+  try { ev(`${SS}.clearSection('composure'); 'ok'`); } catch {}
+  try { setClass(null); scrollbar(false); } catch {}
+  if (original.companion) ev(`app.plugins.plugins['composure-companion'] ? 'on' : app.plugins.enablePlugin('composure-companion').then(() => 'on')`);
+  ev(`electronWindow.setBounds(${JSON.stringify(original.b)})`);
+  theme(original.dark);
+  ev(`app.workspace.leftSplit.${original.ls ? "collapse" : "expand"}(); app.workspace.rightSplit.${original.rs ? "collapse" : "expand"}(); 'ok'`);
+  if (original.file) ob("open", `path=${original.file}`);
+  rmSync(tmp, { recursive: true, force: true });
+  console.log("Restored Obsidian");
+}
