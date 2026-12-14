@@ -54,3 +54,4 @@ header p { font-size: 19px; line-height: 1.4; color: var(--muted); margin-top: 1
 .source pre em { font-style: normal; color: #82B6E8; }
 .source pre i { font-style: normal; color: #AAB8C4; }
 .arrow { position: absolute; left: 604px; font-size: 26px; color: var(--muted); }
+.points code { font: 600 13px ui-monospace, Menlo, monospace; color: var(--ink); background: rgb(255 255 255 / .7); padding: 1px 4px; border-radius: 3px; }
