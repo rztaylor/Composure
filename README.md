@@ -138,7 +138,7 @@ cssclasses:
 ---
 ```
 
-The classes also reach tables that plugins draw as ordinary tables. Bases table views take the stripes, gridlines, aligned figures and small text; row numbers, no-wrap and centring do not apply to them. These classes never change a table's width.
+The classes also reach tables that plugins draw as ordinary tables. A table from a Dataview `TABLE` query looks like the note's Markdown tables and takes every class except `composure-table-center`: it always fills the width of the text, so there is nothing to centre. Bases table views take the stripes, gridlines, aligned figures and small text; row numbers, no-wrap and centring do not apply to them. These classes never change a table's width.
 
 ### Embedded notes
 

@@ -33,3 +33,28 @@ test('table style classes never set a width', () => {
     assert.doesNotMatch(body, /(^|[\s;])(max-|min-)?width\s*:/, body.trim());
   }
 });
+
+// Dataview tables (COM-73): Dataview's stylesheet resets its table cells with
+// `.table-view-table > thead > tr > th` and `... > tbody > tr > td`. Composure
+// restores its own header and row lines with one class more, and the grid
+// class reaches those cells. How they render is checked in Obsidian.
+test('Dataview table cells get Composure\'s header and row lines', () => {
+  const rule = (selector) => {
+    const at = css.indexOf(`${selector} {`);
+    assert.notEqual(at, -1, `${selector} has no rule`);
+    return css.slice(at, css.indexOf('}', at));
+  };
+  const th = rule('.markdown-rendered .table-view-table > thead > tr > th');
+  assert.match(th, /font-size:\s*var\(--table-header-size\)/);
+  assert.match(th, /font-weight:\s*var\(--table-header-weight\)/);
+  assert.match(th, /border:\s*var\(--table-border-width\) solid var\(--table-header-border-color\)/);
+  const td = rule('.markdown-rendered .table-view-table > tbody > tr > td');
+  assert.match(td, /border:\s*var\(--table-border-width\) solid var\(--table-border-color\)/);
+  assert.doesNotMatch(th + td, /!important/);
+});
+
+test('composure-table-grid reaches Dataview table cells', () => {
+  const grid = '.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) .table-view-table';
+  assert.ok(css.includes(`${grid} > :is(thead, tbody) > tr > :is(th, td)`), 'no inline borders');
+  assert.ok(css.includes(`${grid} > thead > tr > th`), 'no header top border');
+});

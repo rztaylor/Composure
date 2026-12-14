@@ -1473,6 +1473,30 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   padding: var(--composure-cell-pad-block) var(--composure-cell-pad-inline);
 }
 
+/* ---- Dataview tables (COM-73) -------------------------------------------
+   Dataview (an optional plugin; checked with 0.5.68) draws a TABLE query as
+   table.dataview.table-view-table inside .markdown-rendered in both views,
+   and its own stylesheet resets the cells: a larger, bolder header over a
+   heavy rule in the text colour, and no borders on body cells. These rules
+   give the cells back what a Markdown table in the same note has: the
+   header's size and weight, and Obsidian's row lines (the same variables,
+   so presets, palettes and the table style classes follow). One class more
+   than Dataview's selectors, so they win wherever its stylesheet loads.
+   Left as Dataview has them: the table fills the measure, and its cells
+   start at the left. */
+.markdown-rendered .table-view-table > thead > tr > th {
+  font-size: var(--table-header-size);
+  font-weight: var(--table-header-weight);
+  border: var(--table-border-width) solid var(--table-header-border-color);
+  border-top-width: var(--table-header-border-width);
+  border-inline-width: 0;
+}
+
+.markdown-rendered .table-view-table > tbody > tr > td {
+  border: var(--table-border-width) solid var(--table-border-color);
+  border-inline-width: 0;
+}
+
 /* Wide tables may use the canvas (Portfolio): a table keeps the measure
    unless its narrowest possible layout (its min-content width: long words,
    addresses, many columns) is wider, and then grows only as far as it needs,
@@ -1570,18 +1594,21 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   background-color: var(--composure-quote-fill);
 }
 
-/* Gridlines on every cell, the header's top edge included. */
+/* Gridlines on every cell, the header's top edge included. The Dataview
+   selectors repeat the two rules above its cell rules (COM-73). */
 .composure-table-grid:is(.markdown-preview-view, .markdown-source-view) {
   --table-column-first-border-width: var(--table-border-width);
   --table-column-last-border-width: var(--table-border-width);
   --bases-table-column-border-width: var(--table-border-width);
 }
 
-.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) :is(th, td) {
+.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) :is(th, td),
+.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) .table-view-table > :is(thead, tbody) > tr > :is(th, td) {
   border-inline-width: var(--table-border-width);
 }
 
-.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) thead th {
+.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) thead th,
+.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) .table-view-table > thead > tr > th {
   border-top-width: var(--table-border-width);
 }
 
