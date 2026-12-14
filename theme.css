@@ -627,6 +627,36 @@ body.composure-chrome-dark-black.theme-dark {
   --color-base-30: color-mix(in srgb, var(--composure-ink) 13%, #000000);
   --color-base-35: var(--composure-section-fill);
   --color-base-40: var(--composure-rule);
+
+  /* What floats is raised, not black. Menus, the command palette, modals,
+     settings, suggestions and a phone's sidebar drawers are short-lived, so
+     they cost an OLED screen little, and on black a shadow cannot lift
+     them: each sits on a dark surface of its own with a firmer edge.
+     Hover and selection are stronger for the same reason. The docked
+     sidebars, tab bar, note and mobile bars stay black. */
+  --composure-raised: color-mix(in srgb, var(--composure-ink) 9%, #000000);
+  --composure-raised-line: color-mix(in srgb, var(--composure-ink) 36%, #000000);
+  --menu-background: var(--composure-raised);
+  --menu-border-color: var(--composure-raised-line);
+  --modal-background: var(--composure-raised);
+  --modal-border-color: var(--composure-raised-line);
+  --settings-background: var(--composure-raised);
+  --setting-items-background: var(--composure-section-fill);
+  --prompt-background: var(--composure-raised);
+  --prompt-border-color: var(--composure-raised-line);
+  --suggestion-background: var(--composure-raised);
+  --dropdown-background: var(--composure-raised);
+  --mobile-sidebar-background: var(--composure-raised);
+  --tab-background-active: var(--composure-raised);
+  --background-modifier-hover: color-mix(in srgb, var(--composure-ink) 13%, transparent);
+  --nav-item-background-active: color-mix(in srgb, var(--composure-ink) 19%, transparent);
+}
+
+/* Hover previews and link suggestions draw --background-primary, which has
+   no variable of its own: re-point the paper inside them. */
+body.composure-chrome-dark-black.theme-dark :is(.popover, .suggestion-container) {
+  --composure-paper: var(--composure-raised);
+  --background-primary: var(--composure-raised);
 }
 
 /* ---- 30-typography.css ---- */
