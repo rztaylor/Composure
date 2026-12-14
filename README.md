@@ -205,7 +205,7 @@ By default the sidebars, tabs and status bar sit on a surface slightly apart fro
 | Default | both | Panels slightly apart from the note |
 | Low contrast | both | Panels and note share one surface, separated by firmer hairlines |
 | Raised | light | Panels a step darker than the note |
-| True black | dark | Pure black note and panels, for OLED screens; fills, rules and callouts are re-derived from the palette's ink so structure stays visible |
+| True black | dark | Pure black note and panels, for OLED screens; fills, rules and callouts are re-derived from the palette's ink so structure stays visible. Menus, the command palette, settings and a phone's sidebar drawers sit on a slightly raised dark surface so they stand out from the page |
 
 ## Printing and PDF
 

@@ -63,6 +63,21 @@ for (const pal of PALETTES) {
     assert.ok(contrast(p.rule, p.paper) >= 1.8, `rule: ${contrast(p.rule, p.paper).toFixed(2)}`);
   });
 
+  test(`true black, ${pal}: floating surfaces are raised off black and keep text legible`, () => {
+    const p = trueBlack(pal);
+    const raised = mix(p.ink, '#000000', pct('raised'));
+    const line = mix(p.ink, '#000000', pct('raised-line'));
+    assert.ok(contrast(raised, p.paper) >= 1.1, `raised against black: ${contrast(raised, p.paper).toFixed(2)}`);
+    assert.ok(contrast(p['section-fill'], raised) >= 1.1, 'settings groups differ from the raised surface');
+    assert.ok(contrast(line, raised) > contrast(p.rule, p.paper) - 0.5 && contrast(line, raised) >= 1.8, `edge on raised: ${contrast(line, raised).toFixed(2)}`);
+    for (const t of ['ink', 'muted', 'link', 'link-hover', 'code-ink'])
+      assert.ok(contrast(p[t], raised) >= 4.5, `${t} on raised: ${contrast(p[t], raised).toFixed(2)}`);
+    for (const t of ['focus', 'control-border'])
+      assert.ok(contrast(p[t], raised) >= 3, `${t} on raised: ${contrast(p[t], raised).toFixed(2)}`);
+    for (const v of ['menu', 'modal', 'prompt', 'suggestion', 'mobile-sidebar'])
+      assert.match(block, new RegExp(`--${v}-background: var\\(--composure-raised\\);`), `${v} is not raised`);
+  });
+
   test(`true black, ${pal}: focus, control borders and selection`, () => {
     const p = trueBlack(pal);
     for (const t of ['focus', 'control-border'])
