@@ -1,0 +1,188 @@
+# Writing
+
+[Guide index](README.md) · Previous: [Presentations and width](presentations.md) · Next: [Images](images.md)
+
+Ordinary Markdown is all you need. This page shows how each element looks and the few places where Composure adds an option you can type.
+
+## Headings and the page title
+
+Six heading levels are told apart by size, weight and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans; body text is Inter.
+
+![Six heading levels with a paragraph under each, from a large first level with a rule to a small sixth level](../media/guide/headings-reading-light.jpg)
+*Editorial (no class), Reading View, light.*
+
+![The same headings while editing](../media/guide/headings-live-light.jpg)
+*Editorial (no class), Live Preview, light.*
+
+The file name above the note is Obsidian's inline title. [Settings](settings.md#page-title) can give it a rule or make it a small label; Obsidian's own **Show inline title** setting hides it.
+
+## Quotations
+
+A quotation sits on a light fill with a rule on its left. Portfolio sets it a little larger, in italic. A quote inside a quote keeps a plain rule.
+
+![Quotations on a light fill with a rule on the left, two of them with a small attribution underneath](../media/guide/quotes-editorial.jpg)
+*Editorial, Reading View, light.*
+
+![The same quotations in Portfolio, larger and in italic](../media/guide/quotes-portfolio.jpg)
+*Portfolio, Reading View, light.*
+
+### Crediting a quotation
+
+End the quotation with a one-item list, or put the name in `<cite>`:
+
+```markdown
+> Travel is fatal to prejudice, bigotry, and narrow-mindedness.
+> - Mark Twain
+
+> The world is a book, and those who do not travel read only one page.
+> <cite>Attributed to Augustine</cite>
+```
+
+Both are set small and muted under the quotation, and the list form gets a dash in place of its bullet. A quotation that ends in a longer list is left as a list.
+
+In Live Preview the list form shows as typed (`- Mark Twain`), because Obsidian does not draw lists inside plain quotations there. Reading View and PDF export show the attribution. `<cite>` looks the same in both views.
+
+### Featured quotes
+
+For the odd quotation that should stand out, write a quote callout with `feature` after the pipe. It works in any presentation and is meant to be used sparingly.
+
+```markdown
+> [!quote|feature]
+> The world is a book, and those who do not travel read only one page.
+> - Augustine
+```
+
+![A featured quote in larger italic type between two quotation marks in the margins, with an attribution below](../media/guide/quotes-featured.jpg)
+*Editorial, Reading View, light. An ordinary quote callout is above it for comparison.*
+
+It has no rule, fill, icon or title. A featured quote that folds (`> [!quote|feature]-`) keeps its title, which holds the fold arrow. Its attribution shows in both views.
+
+## Lists and tasks
+
+Bullets are round in every presentation, and nested levels hang from a faint guide line. Technical sets list items a little closer together than Editorial and Portfolio. Completed tasks are checked, struck through and muted.
+
+![Bulleted, numbered and task lists with round bullets](../media/guide/lists-editorial.jpg)
+*Editorial (no class), Reading View, light.*
+
+![The same lists, set a little tighter](../media/guide/lists-technical.jpg)
+*Technical, Reading View, light.*
+
+## Tables
+
+Tables have a shaded header and a line between rows, and are only as wide as their content needs.
+
+![Tables with a shaded header row and horizontal lines between rows](../media/guide/tables-editorial.jpg)
+*Editorial (no class), Reading View, light.*
+
+### Table styles
+
+A note can change how all of its tables look by adding any of these classes to `cssclasses`. They combine freely.
+
+| Class | What it does |
+|---|---|
+| `composure-table-numbers` | A row number at the start of each row |
+| `composure-table-striped` | Every other row lightly shaded |
+| `composure-table-grid` | A border around every cell |
+| `composure-table-tabular` | Figures of equal width, so columns of numbers line up |
+| `composure-table-small` | Smaller text and tighter cells, to fit more columns |
+| `composure-table-nowrap` | Cells never wrap; a table too wide for the note scrolls sideways |
+| `composure-table-center` | A table narrower than the text is centred |
+
+```yaml
+---
+cssclasses:
+  - composure-editorial
+  - composure-table-numbers
+  - composure-table-striped
+  - composure-table-tabular
+---
+```
+
+![A table of figures with numbered rows, alternate rows shaded and the numbers aligned](../media/guide/table-styles.jpg)
+*Editorial with `composure-table-numbers`, `composure-table-striped` and `composure-table-tabular`, Reading View, light.*
+
+These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
+
+- A table from a Dataview `TABLE` query looks like the note's Markdown tables and takes every class except `composure-table-center`, because it always fills the width of the text.
+- Bases table views take the stripes, gridlines, aligned figures and small text. Row numbers, no-wrap and centring do not apply to them.
+
+## Code
+
+Code sits on a neutral surface with restrained syntax colours that keep enough contrast to read, in both modes. Inline code is a muted red. The copy button is Obsidian's own.
+
+![Code blocks in several languages on a pale grey surface](../media/guide/code-technical-light.jpg)
+*Technical, Reading View, light.*
+
+![Code blocks in dark mode](../media/guide/code-editorial-dark.jpg)
+*Editorial (no class), Reading View, dark.*
+
+## Links, rules, footnotes and tags
+
+Links are underlined, so they do not depend on colour alone. A link to a note that does not exist yet has a red dotted underline. External links carry a small arrow. Tags are outlined.
+
+![A horizontal rule, text with footnote markers, and outlined tags](../media/guide/links-tags.jpg)
+*Editorial (no class), Reading View, light.*
+
+## Callouts
+
+Callouts take the note's presentation: a coloured rule on the left, a faint tint of the same colour, and an icon and title. They are compact in Technical and roomier in Portfolio. Folding and nesting work as usual.
+
+![Callouts of several types, each with a coloured rule, a faint tint and an icon beside its title](../media/guide/callouts-light.jpg)
+*Editorial (no class), Reading View, light.*
+
+![The same callouts in dark mode](../media/guide/callouts-dark.jpg)
+*Editorial (no class), Reading View, dark.*
+
+### Printed-manual callouts
+
+For the look of a printed manual (the icon in a column of its own, a thin rule, then the text, with no title and no tint) add `bare` after the callout type:
+
+```markdown
+> [!tip|bare]
+> Keep a copy of the configuration before you upgrade.
+```
+
+![Callouts shown as an icon, a thin coloured rule and text, without titles or tints](../media/guide/callouts-bare.jpg)
+*Editorial, Reading View, light.*
+
+`bare` can share the option text with other words, separated by spaces. A callout that folds (`> [!tip|bare]-`) keeps its title, which holds the fold arrow. To give every callout this layout, with titles kept, turn on **Printed-manual callouts** in [Settings](settings.md#callouts). Patchwork collages keep their own layout.
+
+## Properties
+
+Properties read as a quiet block of metadata under a small capitals label, closed by a hairline at the width of the text. Nothing is hidden or disabled: editing, **Add property** and folding work as they do without Composure.
+
+![A note's properties of many types listed under a small PROPERTIES label](../media/guide/properties.jpg)
+*Editorial (no class), Reading View, light.*
+
+## Embedded notes
+
+An embedded note, section or block (`![[Note]]`, `![[Note#Heading]]`, `![[Note#^block]]`) is set apart by a thin rule on its left, with the note's name as a small label. It takes the presentation of the note that embeds it.
+
+![Embedded notes, each with a thin grey rule on the left and a small title](../media/guide/embeds.jpg)
+*Editorial (no class), Reading View, light.*
+
+### Seamless embeds
+
+When a document is assembled from other notes, the embedded text can read as part of the page instead. Add `composure-embed-seamless` to the note's `cssclasses`:
+
+```yaml
+---
+cssclasses:
+  - composure-editorial
+  - composure-embed-seamless
+---
+```
+
+![Embedded text that reads as part of the page, with no rule, indent or label](../media/guide/embeds-seamless.jpg)
+*Editorial with `composure-embed-seamless`, Reading View, light.*
+
+The rule, the indent and the label go, and the embedded text keeps the same edge and paragraph spacing as the text around it. Point at an embed to see a dashed outline and Obsidian's open-link button. To make every note behave this way, turn on **Seamless embedded notes** in [Settings](settings.md#embedded-notes). Images, audio, video and PDF embeds are not affected.
+
+## Diagrams, maths and HTML
+
+Mermaid diagrams are drawn in the theme's ink, rules and fills, in light and dark. Maths takes the colour of the text. Raw HTML in a note stays legible.
+
+![A Mermaid flowchart and sequence diagram drawn in greys](../media/guide/mermaid.jpg)
+*Editorial (no class), Reading View, light.*
+
+Next: [Images](images.md)
