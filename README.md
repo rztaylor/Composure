@@ -170,7 +170,7 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Text width | `composure-user-width-scale` | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths (not Full), while Readable line length is on. |
 | Light palette | `composure-palette-light` | Slate, Graphite, Flexoki | The colours used in light mode. See [Colour palettes](#colour-palettes). |
 | Dark palette | `composure-palette-dark` | Slate, Graphite, Flexoki | The colours used in dark mode, chosen separately. |
-| Light background contrast | `composure-chrome-light` | Default, Low contrast, High contrast | How the panels sit against the note in light mode. See [Background contrast](#background-contrast). |
+| Light background contrast | `composure-chrome-light` | Default, Low contrast, Raised | How the panels sit against the note in light mode. See [Background contrast](#background-contrast). |
 | Dark background contrast | `composure-chrome-dark` | Default, Low contrast, True black | The same for dark mode. |
 | Link colour | `composure-user-link` | `#0066BC` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
 | Page title | `composure-title` | Title, Ruled title, Quiet | The file name above the note. Ruled title adds the presentation's H1 rule; Quiet sets it as a small muted label so the note's own first heading reads as its title. Hide it with Obsidian's Show inline title. |
@@ -204,7 +204,7 @@ By default the sidebars, tabs and status bar sit on a surface slightly apart fro
 |---|---|---|
 | Default | both | Panels slightly apart from the note |
 | Low contrast | both | Panels and note share one surface, separated by firmer hairlines |
-| High contrast | light | Clearly darker panels around a light note |
+| Raised | light | Panels a step darker than the note |
 | True black | dark | Pure black note and panels, for OLED screens; fills, rules and callouts are re-derived from the palette's ink so structure stays visible |
 
 ## Printing and PDF

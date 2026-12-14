@@ -82,7 +82,7 @@ for (const pal of PALETTES) {
     });
   }
 
-  test(`high contrast, ${pal} light: panel text and controls pass on the section fill`, () => {
+  test(`raised, ${pal} light: panel text and controls pass on the section fill`, () => {
     const p = readPalette(paletteSources(pal).tokens, 'light', pal);
     const chrome = p['section-fill'];
     assert.ok(contrast(p.muted, chrome) >= 4.5 && contrast(p.ink, chrome) >= 4.5);
@@ -91,7 +91,7 @@ for (const pal of PALETTES) {
   });
 }
 
-test('the options set only custom properties, and Low and High leave text colours alone', () => {
+test('the options set only custom properties, and Low and Raised leave text colours alone', () => {
   const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
   for (const decl of body.matchAll(/^\s+([a-z-]+):/gm)) assert.ok(decl[1].startsWith('--'), `ordinary property ${decl[1]}`);
   assert.ok(!/--composure-(ink|muted|link|code-ink)\s*:/.test(body), 'a text colour is set');
