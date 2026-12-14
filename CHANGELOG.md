@@ -6,6 +6,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Added
 
+- Releases are published by a workflow: pushing a version tag checks it against the manifest, runs the checks and creates the GitHub release with `theme.css`, `manifest.json` and that version's changelog section as notes. `npm run bump -- <version>` keeps `manifest.json` and `package.json` in step.
 - A note's width is its own choice: `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, with a vault default in Style Settings. Full width fills the pane from its left margin. Technical notes now default to the same width as the other presentations.
 - Featured quotes, in any presentation: `> [!quote|feature]` sets a quotation larger and in italic between rounded two-tone quotation marks hanging in the margins, with no rule, fill, icon or title. Plain quotations are unchanged. In every presentation, a quotation that ends in a one-item list (`> - Name`) or contains `<cite>` shows its attribution small and muted; in plain quotations the list form shows in Reading View and PDF only, in featured quotes in both views.
 - Printed-manual callouts: `> [!tip|bare]` shows a callout as its icon, a thin rule in its colour, then the text, with no title and no tint. A Style Settings toggle (`composure-callouts-manual`) gives every callout this layout, with titles kept in bold beside the icon. Folding callouts keep their title and arrow; Patchwork collages are unchanged.

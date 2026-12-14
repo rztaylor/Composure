@@ -27,7 +27,7 @@ test('the theme loads nothing from the network', () => {
 test('the manifest names the theme and a version', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
   assert.equal(manifest.name, 'Composure');
-  assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+  assert.match(manifest.version, /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/);
   assert.match(manifest.minAppVersion, /^\d+\.\d+\.\d+$/);
 });
 
