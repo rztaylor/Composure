@@ -172,7 +172,7 @@ Composure needs no plugin. With the [Style Settings](https://github.com/obsidian
 | Dark palette | `composure-palette-dark` | Slate, Graphite, Flexoki | The colours used in dark mode, chosen separately. |
 | Light background contrast | `composure-chrome-light` | Default, Low contrast, Raised | How the panels sit against the note in light mode. See [Background contrast](#background-contrast). |
 | Dark background contrast | `composure-chrome-dark` | Default, Low contrast, True black | The same for dark mode. |
-| Link colour | `composure-user-link` | `#0068C0` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
+| Link colour | `composure-user-link` | `#0066BC` light, `#82B6E8` dark | Colour of links in notes. Keep 4.5:1 contrast with the page. |
 | Page title | `composure-title` | Title, Ruled title, Quiet | The file name above the note. Ruled title adds the presentation's H1 rule; Quiet sets it as a small muted label so the note's own first heading reads as its title. Hide it with Obsidian's Show inline title. |
 | Heading 1, 2, 3 | `composure-h1-treatment` … `composure-h3-treatment` | Presentation default, Plain, Rule below, Shaded band, Left border | Each level separately, in every presentation. |
 | Monochrome callouts | `composure-callouts-monochrome` | Off, On | Every callout type in the muted ink; icons and titles still tell them apart. |

@@ -36,6 +36,8 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
+- Slate in light mode is slightly bluer: the page, sidebars, fills and rules now have the blue-grey character the dark mode already had. Links and inline code are a shade darker to keep their contrast.
+
 - The optional companion plugin, Composure Companion, moved with its history to its own repository, [rztaylor/composure-companion](https://github.com/rztaylor/composure-companion), where its changes are now recorded. The theme never depended on it.
 
 - The theme now declares Obsidian 1.4.5 as its minimum (was a provisional 1.9.0), the first public release with Properties. The minimums are researched, not tested: only 1.15.1 is tested. Use a current Obsidian installer; on iPhone and iPad, iOS 16.4 or later.
