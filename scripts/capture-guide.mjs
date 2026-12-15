@@ -14,7 +14,7 @@
 //
 // The captions in docs/user/ name each shot's presentation, view and mode: keep them in step
 // with this list.
-import { obsidian, run } from "./run.mjs";
+import { obsidian, run, showWindow } from "./run.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -244,6 +244,8 @@ const companion = (on) =>
     : `app.plugins.plugins['composure-companion'] ? app.plugins.disablePlugin('composure-companion').then(() => 'off') : 'none'`);
 
 mkdirSync(out, { recursive: true });
+const minimiseAgain = showWindow();
+await sleep(800);
 const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, rs: app.workspace.rightSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: app.plugins.enabledPlugins.has('composure-companion'), ss: Object.keys(app.plugins.plugins['obsidian-style-settings']?.settingsManager?.settings ?? {}).length})`));
 if (original.ss > 0) throw new Error("Style Settings has saved values; clear them first, since the captures reset the Composure section.");
 try {
@@ -270,5 +272,7 @@ try {
   ev(`app.workspace.leftSplit.${original.ls ? "collapse" : "expand"}(); app.workspace.rightSplit.${original.rs ? "collapse" : "expand"}(); 'ok'`);
   if (original.file) ob("open", `path=${original.file}`);
   rmSync(tmp, { recursive: true, force: true });
+  await sleep(1500); // macOS ignores a minimise while the window is still resizing
+  minimiseAgain();
   console.log("Restored Obsidian");
 }

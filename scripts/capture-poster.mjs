@@ -8,7 +8,7 @@
 // so the listing shows the theme alone; it is enabled again afterwards (the change is not saved).
 // Desktop: a 1600 x 1000 window with the file explorer open. Phone: Obsidian's mobile emulation
 // at 430 x 900 (not a real device). Window size, mode, sidebar and open note are restored at the end.
-import { obsidian, run } from "./run.mjs";
+import { obsidian, run, showWindow } from "./run.mjs";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -54,6 +54,8 @@ async function shot(name, file, dark, { w, h, sidebar }) {
   console.log(`Captured ${name}`);
 }
 
+const minimiseAgain = showWindow();
+await sleep(800);
 const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: !!app.plugins.plugins['composure-companion']})`));
 writeFileSync(join(tmp, "original-state.json"), JSON.stringify(original));
 try {
@@ -78,5 +80,7 @@ try {
   ev(`app.workspace.leftSplit.${original.ls ? "collapse" : "expand"}(); 'ok'`);
   if (original.file) ob("open", `path=${original.file}`);
   rmSync(tmp, { recursive: true, force: true });
+  await sleep(1500); // macOS ignores a minimise while the window is still resizing
+  minimiseAgain();
   console.log("Restored Obsidian");
 }

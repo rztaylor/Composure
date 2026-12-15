@@ -26,3 +26,14 @@ export const obsidian = (args, { timeout = 30000, attempts = 3 } = {}) => {
     }
   }
 };
+
+// Obsidian cannot screenshot a minimised window: dev:screenshot then never
+// answers. Bring the window back for the run and return a function that
+// minimises it again afterwards, if it was minimised to begin with.
+export const showWindow = () => {
+  const was = obsidian(["eval", "code=(() => { const m = electronWindow.isMinimized(); if (m) electronWindow.restore(); electronWindow.show(); return String(m); })()"]).replace(/^=> /, "") === "true";
+  if (was) console.log("Obsidian was minimised; restored it for the capture");
+  return () => {
+    if (was) obsidian(["eval", "code=electronWindow.minimize(); 'ok'"]);
+  };
+};
