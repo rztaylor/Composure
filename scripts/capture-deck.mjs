@@ -118,6 +118,25 @@ async function windowShot(key, file, dark, { w, h, sidebar }) {
   grab(name, [0, 0, w, h], 80);
 }
 
+// The same note at each width, in a wide window; the class goes on the rendered note, never the file.
+async function widthShot(width, dark) {
+  const name = `width-${width}-${dark ? "dark" : "light"}`;
+  if (only && !name.includes(only)) return;
+  ev(`electronWindow.setBounds({x: 14, y: 39, width: 1500, height: 640})`);
+  ev(`app.workspace.leftSplit.collapse(); 'ok'`);
+  theme(dark);
+  ob("open", "path=Showcase/Rome at first light.md");
+  await sleep(700);
+  readingView();
+  await sleep(900);
+  ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) { el.classList.remove('composure-standard', 'composure-wide', 'composure-full'); el.classList.add('composure-${width}'); } return 'ok'; })()`);
+  await sleep(900);
+  ev(`(() => { const v = ${view}; v.containerEl.querySelectorAll('.metadata-container').forEach(c => c.classList.add('is-collapsed')); v.previewMode.applyScroll(0); document.activeElement?.blur(); return 'ok'; })()`);
+  await sleep(1300);
+  grab(name, [0, 0, 1500, 640], 80);
+  ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) el.classList.remove('composure-${width}'); return 'ok'; })()`);
+}
+
 async function split(dark) {
   const name = `split-${dark ? "dark" : "light"}`;
   if (only && !name.includes(only)) return;
@@ -159,6 +178,7 @@ try {
   setClass(null);
   scrollbar(false);
   for (const [key, file, o] of windows) for (const dark of [false, true]) await windowShot(key, file, dark, o);
+  for (const width of ["standard", "wide", "full"]) for (const dark of [false, true]) await widthShot(width, dark);
   ev(`app.workspace.leftSplit.collapse(); 'ok'`);
   for (const dark of [false, true]) await split(dark);
 } finally {

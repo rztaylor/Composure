@@ -2,7 +2,7 @@
 
 ![Composure: one theme, many forms. Three Obsidian notes, a release checklist in Technical, an essay on Rome in Editorial and a Havana photo journal in Portfolio, each shown half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/01-hero.jpg)
 
-Your vault is not one kind of writing, so why should every note look the same? Composure is a theme for [Obsidian](https://obsidian.md) with three note styles you can mix note by note: **Technical** for runbooks and reference, **Editorial** for essays and long reads, **Portfolio** for journals full of photographs.
+Your vault is not one kind of writing, so why should every note look the same? Composure is a theme for [Obsidian](https://obsidian.md) with three note styles you can mix note by note: **Technical** for runbooks and reference, **Editorial** for essays and long reads, **Portfolio** for journals full of photographs. Each note can also choose its width: a comfortable reading column, a wider one, or the whole pane.
 
 All three share one calm, typographic look, grounded in the way good books and manuals are set. Headings are told apart by size, weight and rules, not by colour, so a note reads as well in dark mode, in greyscale or printed as it does on screen. Quotations, callouts, tables, code and images are each drawn with care, in three colour palettes, in light and dark.
 
@@ -15,6 +15,12 @@ There is nothing to learn and nothing to lock you in. A note chooses its style w
 Keep a release checklist beside a travel journal and let each look the part, even side by side in split panes. The choice lives in the note itself, in Obsidian's own `cssclasses` property, so it travels with the note and survives a change of theme. Notes that say nothing are Editorial.
 
 ![Two notes in split panes, a release checklist in Technical and a Havana photo journal in Portfolio, with the three lines of properties that choose a style](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/09-mix.jpg)
+
+## A width for every note
+
+A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard** (about 72 characters a line, the default), **Wider**, or **Full width**, which fills the pane. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Set a default width for the vault in Style Settings.
+
+![The opening of the same essay at Standard, Wide and Full width, each half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/11-widths.jpg)
 
 ## Hierarchy from type, not colour
 
