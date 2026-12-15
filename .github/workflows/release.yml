@@ -1,0 +1,84 @@
+name: Release
+
+# Pushing a version tag (the bare version, no "v": 1.0.0 or 1.0.0-rc.1)
+# validates the tagged commit and publishes a GitHub release named after the
+# tag, with theme.css and manifest.json attached and that version's changelog
+# section as the notes. A tag with a pre-release part publishes a pre-release.
+# Policy: docs/dev/ops/release-governance.md.
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-*'
+
+# Nothing is granted by default; each job asks for what it needs.
+permissions: {}
+
+# One run per tag at a time, so a re-run cannot race the first run.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The tag equals the manifest and package versions
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node scripts/version.mjs --check "$TAG"
+      - run: npm run validate
+      - name: Release notes from the changelog
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node scripts/release-notes.mjs "$TAG" > release-notes.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            theme.css
+            manifest.json
+            release-notes.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release and upload its assets; nothing else
+    steps:
+      # No checkout: this job runs no code from the repository, only the
+      # files the validate job passed on.
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          prerelease=false
+          case "$TAG" in *-*) prerelease=true ;; esac
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # A re-run: refresh the existing release instead of making another.
+            gh release edit "$TAG" --title "$TAG" --notes-file release-notes.md --prerelease="$prerelease"
+            gh release upload "$TAG" theme.css manifest.json --clobber
+          else
+            gh release create "$TAG" theme.css manifest.json \
+              --verify-tag \
+              --title "$TAG" \
+              --notes-file release-notes.md \
+              --prerelease="$prerelease"
+          fi
