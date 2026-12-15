@@ -4,7 +4,7 @@
 // Output: docs/media/poster/out/<name>.png (512 x 288) and <name>@2x.png (1024 x 576).
 // The browser is CHROME, or the newest Playwright headless shell in ~/Library/Caches/ms-playwright.
 // Offline: the posters load only local files.
-import { execFileSync } from "node:child_process";
+import { run } from "./run.mjs";
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -36,7 +36,7 @@ mkdirSync(out, { recursive: true });
 for (const name of names) {
   const url = pathToFileURL(join(dir, `${name}.html`)).href;
   for (const [scale, suffix] of [[1, ""], [2, "@2x"]]) {
-    execFileSync(chrome, [
+    run(chrome, [
       "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
       `--force-device-scale-factor=${scale}`, "--window-size=512,288", "--virtual-time-budget=3000",
       `--screenshot=${join(out, `${name}${suffix}.png`)}`, url,

@@ -5,7 +5,7 @@
 // The browser is CHROME, or the newest Playwright headless shell in ~/Library/Caches/ms-playwright.
 // Offline: the slides load only local files. macOS (uses sips). Run scripts/capture-deck.mjs first:
 // docs/media/deck/captures/ is not kept in git.
-import { execFileSync } from "node:child_process";
+import { run } from "./run.mjs";
 import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -36,12 +36,12 @@ const names = readdirSync(dir).filter((f) => /^\d\d-.*\.html$/.test(f)).map((f) 
 const tmp = mkdtempSync(join(tmpdir(), "composure-deck-"));
 for (const name of names) {
   const png = join(tmp, `${name}.png`);
-  execFileSync(chrome, [
+  run(chrome, [
     "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
     "--force-device-scale-factor=2", "--window-size=1280,760", "--virtual-time-budget=4000",
     `--screenshot=${png}`, pathToFileURL(join(dir, `${name}.html`)).href,
   ], { stdio: "ignore" });
-  execFileSync("sips", ["-Z", "2000", "-s", "format", "jpeg", "-s", "formatOptions", "84", png, "--out", join(dir, `${name}.jpg`)], { stdio: "ignore" });
+  run("sips", ["-Z", "2000", "-s", "format", "jpeg", "-s", "formatOptions", "84", png, "--out", join(dir, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Rendered ${name}`);
 }
 rmSync(tmp, { recursive: true, force: true });
