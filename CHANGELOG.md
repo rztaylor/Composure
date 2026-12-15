@@ -39,6 +39,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
+- The README is now the theme's front page: a pitch and one illustrated section per feature, each shown in all three presentations and in light and dark. The detail it used to carry is in the user guide; build and release notes for developers are in `docs/dev/guides/Development.md`.
 - Slate in light mode is slightly bluer: the page, sidebars, fills and rules now have the blue-grey character the dark mode already had. Links and inline code are a shade darker to keep their contrast.
 
 - The optional companion plugin, Composure Companion, moved with its history to its own repository, [rztaylor/composure-companion](https://github.com/rztaylor/composure-companion), where its changes are now recorded. The theme never depended on it.

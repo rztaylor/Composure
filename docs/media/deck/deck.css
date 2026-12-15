@@ -1,0 +1,57 @@
+/* Slides for the README (COM-30). Each slide is a 1280 x 760 canvas, rendered at 2x by
+   scripts/render-deck.mjs. Every screenshot in them is a real Obsidian 1.15.1 capture
+   (captures/, from scripts/capture-deck.mjs; ../poster/captures/; ../guide/). Only the
+   headings, labels and notes around the captures are drawn here. */
+@font-face { font-family: "Public Sans"; src: url("../../../src/fonts/PublicSans-Latin.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "Public Sans"; src: url("../../../src/fonts/PublicSans-Italic-Latin.woff2") format("woff2"); font-style: italic; font-weight: 400 800; }
+:root { --ink: #293C4D; --muted: #526372; --rule: #C3CDD5; --link: #0068C0; --night: #1B2024; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1280px; height: 760px; overflow: hidden; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); position: relative; -webkit-font-smoothing: antialiased;
+  background: linear-gradient(160deg, #F1F4F6 0%, #DCE3E9 100%); }
+
+header { position: absolute; left: 56px; top: 50px; right: 56px; }
+h1 { font-size: 46px; font-weight: 800; letter-spacing: -0.022em; line-height: 1.08; }
+header p { font-size: 19px; line-height: 1.4; color: var(--muted); margin-top: 10px; max-width: 880px; font-weight: 450; }
+
+/* Three captures side by side. */
+.col { position: absolute; top: 196px; width: 372px; }
+.col:nth-of-type(1) { left: 56px; } .col:nth-of-type(2) { left: 454px; } .col:nth-of-type(3) { left: 852px; }
+.label { display: flex; align-items: baseline; gap: 10px; height: 26px; }
+.label b { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.label span { font-size: 13px; color: var(--muted); }
+.card { position: relative; width: 372px; height: 440px; border-radius: 10px; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 14px 34px rgb(20 30 40 / 0.20); }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.layer img { position: absolute; left: 0; display: block; }
+.note { font-size: 15px; line-height: 1.4; color: var(--muted); margin-top: 16px; padding-right: 8px; }
+.note b { color: var(--ink); font-weight: 700; }
+
+/* A whole-window capture. */
+.window { position: absolute; border-radius: 10px; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 18px 44px rgb(20 30 40 / 0.24); }
+
+/* Numbered notes beside a window. */
+.points { position: absolute; display: grid; gap: 22px; }
+.point { display: grid; grid-template-columns: 30px 1fr; gap: 12px; }
+.point i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+.point b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+.point span { display: block; font-size: 15px; line-height: 1.4; color: var(--muted); margin-top: 3px; }
+
+.snippet { position: absolute; background: var(--night); color: #DCE3EA; border-radius: 10px; padding: 18px 22px; font: 500 16px/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre;
+  box-shadow: 0 16px 40px rgb(10 16 22 / 0.35); }
+.snippet em { font-style: normal; color: #82B6E8; }
+.snippet small { display: block; font: 700 11px/1 "Public Sans", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #AAB8C4; margin-bottom: 10px; }
+.tagchip { position: absolute; padding: 6px 12px; border-radius: 5px; background: rgb(41 60 77 / 0.94); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; z-index: 5; }
+
+/* One large card beside the Markdown that makes it. */
+.solo { position: absolute; left: 640px; top: 206px; width: 584px; height: 520px; }
+.source { position: absolute; left: 56px; width: 540px; }
+.source .cap { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+.source .cap span { font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 8px; font-size: 14px; }
+.source pre { background: var(--night); color: #DCE3EA; border-radius: 10px; padding: 16px 20px; font: 500 15px/1.55 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap;
+  box-shadow: 0 12px 30px rgb(10 16 22 / 0.28); }
+.source pre em { font-style: normal; color: #82B6E8; }
+.source pre i { font-style: normal; color: #AAB8C4; }
+.arrow { position: absolute; left: 604px; font-size: 26px; color: var(--muted); }
+.points code { font: 600 13px ui-monospace, Menlo, monospace; color: var(--ink); background: rgb(255 255 255 / .7); padding: 1px 4px; border-radius: 3px; }
