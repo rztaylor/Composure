@@ -235,6 +235,7 @@ The demos and the Patchwork fixtures use the [Patchwork](https://github.com/rzta
 
 ## Documentation
 
+- **[User guide](docs/user/README.md)**: every presentation, element and option, with screenshots and examples to copy.
 - [Specification](docs/dev/specs/Specification.md): product and visual intent.
 - [Implementation architecture](docs/dev/specs/Implementation-architecture.md): build, persistence contract, optional plugin.
 - [Acceptance criteria](docs/dev/specs/Acceptance.md) and [references](docs/dev/specs/References.md).

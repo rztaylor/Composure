@@ -1,0 +1,72 @@
+# Known limits
+
+[Guide index](README.md) · Previous: [Companion plugin](companion-plugin.md)
+
+What Composure does not do, where the two views differ, and what has not been tested. Nothing on this page is hidden elsewhere in the guide.
+
+## Platforms
+
+- **Tested on macOS desktop with Obsidian 1.15.1 only.**
+- **Windows, Linux, iOS and Android are untested.** Phone-width layouts were checked in Obsidian's mobile emulation on a desktop, never on a real device.
+- **Minimum Obsidian version: 1.4.5.** This comes from research into the features the theme uses, not from running older versions.
+- **Older installers.** Obsidian's browser engine comes with its installer, not with in-app updates. Some of Composure's colours need an engine from an installer of about version 1.2.7 or later (confirmed for 1.4.5); on an older one those colours fall back. If you have updated Obsidian for years without reinstalling, download a fresh installer.
+- **iOS 16.4 or later** is needed for everything the theme uses, although Obsidian itself runs on iOS 15.
+- Right-to-left notes and screen readers have not been tested.
+
+## Reading View and Live Preview
+
+The two views match in structure, but not in every measurement.
+
+- **Paragraph spacing.** In Live Preview the gap between paragraphs is your blank line, so it is looser than in Reading View, in every presentation.
+- **Attribution in plain quotations.** A quotation's closing `- Name` line shows as typed in Live Preview and as a small attribution in Reading View and PDF. Use `<cite>` or a featured quote if it must look the same in both.
+- **Long code lines** wrap in Live Preview and scroll in Reading View.
+
+## Images
+
+- A hero image's alt text is the word "hero", which is what a screen reader reads.
+- A hero image is never enlarged beyond its own pixel width.
+- Alt text is never shown as a caption; use `<figure>` and `<figcaption>`, or Patchwork.
+
+## Tables
+
+- The table style classes apply to every table in the note, not to one table.
+- `composure-table-center` does not apply to Dataview tables. Row numbers, no-wrap and centring do not apply to Bases table views.
+
+## Embedded notes and previews
+
+- An embedded note always takes the presentation of the note that embeds it; it cannot keep its own.
+- A hover preview shows the linked note in its own presentation with full-size headings, which are large for a small pop-up.
+
+## PDF export
+
+Most of these are Obsidian's:
+
+- Properties are not part of the export.
+- "Include file name as title" prints the file name as a title above the note, even when the note starts with its own first-level heading.
+- The page is the measure: Portfolio's wide image canvas and hero images print at the page width.
+- Wide tables (six or more columns) are fitted to the page in equal columns, so a long word in a narrow column can break mid-word.
+- A block that must stay whole (an image, a table row) moves to the next page and can leave space at the foot of the previous one.
+- Folded callouts print open. A raw HTML `<details>` element prints as it is shown.
+- Links keep their underline, but their URLs are not printed.
+- A font chosen in Obsidian's Appearance settings is used in print instead of Composure's font.
+- Export from a phone or tablet is not tested.
+
+## Settings
+
+- The settings need the Style Settings plugin. Without it, the defaults apply and each note's `cssclasses` still work.
+- A text font chosen in Obsidian's Appearance settings overrides Composure's Font and Heading font choices.
+- There is no text size setting; use Obsidian's Font size.
+- Width classes and the Default width and Text width settings do nothing while Obsidian's Readable line length is off.
+
+## Accessibility
+
+- Text colours in every palette pass automated WCAG AA contrast checks, and keyboard focus is visible throughout the app.
+- Obsidian's copy button on code blocks has no accessible name; that is Obsidian's, and Composure cannot change it.
+
+## Companion plugin
+
+Not released yet. Its limits are on [its own page](companion-plugin.md#limits).
+
+## Reporting a problem
+
+Open an issue at [github.com/rztaylor/Composure/issues](https://github.com/rztaylor/Composure/issues). Say which Obsidian version and operating system you use, the note's `cssclasses`, the view and the mode, and add a screenshot if you can.
