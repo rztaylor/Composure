@@ -12,7 +12,7 @@
 // Split: two notes side by side in one window, light and dark.
 // Windows: the three showcase notes from the top, and one with the file explorer open.
 // The slides also use the phone and PDF pictures in docs/media/guide/.
-import { obsidian, run } from "./run.mjs";
+import { obsidian, run, showWindow } from "./run.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -118,6 +118,37 @@ async function windowShot(key, file, dark, { w, h, sidebar }) {
   grab(name, [0, 0, w, h], 80);
 }
 
+// The same note at each width, in a wide window; the class goes on the rendered note, never the file.
+// Widths: a busy runbook (prose, long table rows, a chart and terminal screenshots) at each width,
+// zoomed out so a 900 px window lays the note out like a 1640 px wide pane and a lot of it shows.
+// Light only: the slide is about width, not mode. The width class goes on the rendered note.
+const WW = 900, WH = 1040, ZOOM = 0.55;
+const WIDTH_NOTE = "Demo/Operating Kubernetes with k9s.md", WIDTH_FROM = "RB-2 Diagnose a crash-looping pod";
+async function widthShot(width) {
+  const name = `width-${width}-light`;
+  if (only && !name.includes(only)) return;
+  ev(`electronWindow.setBounds({x: 14, y: 39, width: ${WW}, height: ${WH}})`);
+  ev(`app.workspace.leftSplit.collapse(); app.workspace.rightSplit.collapse(); 'ok'`);
+  theme(false);
+  ob("open", `path=${WIDTH_NOTE}`);
+  await sleep(700);
+  readingView();
+  ev(`require('electron').webFrame.setZoomFactor(${ZOOM}); 'ok'`);
+  await sleep(900);
+  ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) { el.classList.remove('composure-standard', 'composure-wide', 'composure-full'); el.classList.add('composure-${width}'); } return 'ok'; })()`);
+  await sleep(1500);
+  // Scroll the section's heading to the top, twice: pictures above it load late and move it.
+  const line = `v.data.split('\\n').findIndex(l => l === ${JSON.stringify("## " + WIDTH_FROM)})`;
+  for (let i = 0; i < 2; i++) {
+    ev(`(() => { const v = ${view}; v.previewMode.applyScroll(Math.max(0, ${line})); return 'ok'; })()`);
+    await sleep(900);
+    ev(`(() => { const v = ${view}; const h = [...v.containerEl.querySelectorAll('.markdown-preview-view h2')].find(h => h.textContent.trim() === ${JSON.stringify(WIDTH_FROM)}); const sc = v.containerEl.querySelector('.markdown-preview-view'); sc.scrollTop += h.getBoundingClientRect().top - sc.getBoundingClientRect().top - 30; document.activeElement?.blur(); return 'ok'; })()`);
+    await sleep(1200);
+  }
+  grab(name, [0, 0, WW, WH], 82);
+  ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) el.classList.remove('composure-${width}'); return 'ok'; })()`);
+}
+
 async function split(dark) {
   const name = `split-${dark ? "dark" : "light"}`;
   if (only && !name.includes(only)) return;
@@ -138,6 +169,8 @@ async function split(dark) {
 }
 
 mkdirSync(out, { recursive: true });
+const minimiseAgain = showWindow();
+await sleep(800);
 const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, rs: app.workspace.rightSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: !!app.plugins.plugins['composure-companion'], ss: Object.keys(${SS}?.settings ?? {}).length})`));
 if (original.ss) throw new Error("Style Settings has saved values; export and clear them before capturing.");
 try {
@@ -157,6 +190,11 @@ try {
   setClass(null);
   scrollbar(false);
   for (const [key, file, o] of windows) for (const dark of [false, true]) await windowShot(key, file, dark, o);
+  try {
+    for (const width of ["standard", "wide", "full"]) await widthShot(width);
+  } finally {
+    ev(`require('electron').webFrame.setZoomFactor(1); 'ok'`);
+  }
   ev(`app.workspace.leftSplit.collapse(); 'ok'`);
   for (const dark of [false, true]) await split(dark);
 } finally {
@@ -168,5 +206,7 @@ try {
   ev(`app.workspace.leftSplit.${original.ls ? "collapse" : "expand"}(); app.workspace.rightSplit.${original.rs ? "collapse" : "expand"}(); 'ok'`);
   if (original.file) ob("open", `path=${original.file}`);
   rmSync(tmp, { recursive: true, force: true });
+  await sleep(1500); // macOS ignores a minimise while the window is still resizing
+  minimiseAgain();
   console.log("Restored Obsidian");
 }
