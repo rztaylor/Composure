@@ -12,7 +12,7 @@
 // Split: two notes side by side in one window, light and dark.
 // Windows: the three showcase notes from the top, and one with the file explorer open.
 // The slides also use the phone and PDF pictures in docs/media/guide/.
-import { execFileSync } from "node:child_process";
+import { obsidian, run } from "./run.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -21,16 +21,7 @@ const out = resolve(import.meta.dirname, "..", "docs", "media", "deck", "capture
 const tmp = mkdtempSync(join(tmpdir(), "composure-deck-"));
 const only = process.argv[2];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const ob = (...args) => {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return execFileSync("obsidian", ["vault=composure-test-vault", ...args], { encoding: "utf8", timeout: 30000, killSignal: "SIGKILL" }).trim();
-    } catch (e) {
-      if (attempt >= 3) throw e;
-      console.log(`retrying ${args[0]}`);
-    }
-  }
-};
+const ob = (...args) => obsidian(args);
 const ev = (code) => ob("eval", `code=${code}`).replace(/^=> /, "");
 const SS = `app.plugins.plugins['obsidian-style-settings'].settingsManager`;
 const view = `app.workspace.getMostRecentLeaf().view`;
@@ -69,7 +60,7 @@ function grab(name, rect, quality = 80) {
   const png = join(tmp, `${name}.png`);
   ob("dev:screenshot", `path=${png}`);
   const [x, y, w, h] = rect.map((n) => Math.round(n * 2));
-  execFileSync("sips", ["-c", String(h), String(w), "--cropOffset", String(y), String(x), "-s", "format", "jpeg", "-s", "formatOptions", String(quality), png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
+  run("sips", ["-c", String(h), String(w), "--cropOffset", String(y), String(x), "-s", "format", "jpeg", "-s", "formatOptions", String(quality), png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 }
 

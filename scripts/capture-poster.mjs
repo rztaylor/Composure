@@ -8,7 +8,7 @@
 // so the listing shows the theme alone; it is enabled again afterwards (the change is not saved).
 // Desktop: a 1600 x 1000 window with the file explorer open. Phone: Obsidian's mobile emulation
 // at 430 x 900 (not a real device). Window size, mode, sidebar and open note are restored at the end.
-import { execFileSync } from "node:child_process";
+import { obsidian, run } from "./run.mjs";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -16,16 +16,7 @@ import { join, resolve } from "node:path";
 const out = resolve(import.meta.dirname, "..", "docs", "media", "poster", "captures");
 const tmp = mkdtempSync(join(tmpdir(), "composure-poster-"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const ob = (...args) => {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return execFileSync("obsidian", ["vault=composure-test-vault", ...args], { encoding: "utf8", timeout: 30000 }).trim();
-    } catch (e) {
-      if (attempt >= 3) throw e;
-      console.log(`retrying ${args[0]}`);
-    }
-  }
-};
+const ob = (...args) => obsidian(args);
 const ev = (code) => ob("eval", `code=${code}`).replace(/^=> /, "");
 const disableCompanion = () =>
   ev(`!!app.plugins.plugins['composure-companion'] ? app.plugins.disablePlugin('composure-companion').then(() => 'off') : 'none'`);
@@ -59,7 +50,7 @@ async function shot(name, file, dark, { w, h, sidebar }) {
   if (!mode.includes("preview")) throw new Error(`${name}: not in Reading View (${mode})`);
   const png = join(tmp, `${name}.png`);
   ob("dev:screenshot", `path=${png}`);
-  execFileSync("sips", ["-Z", String(w), "-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
+  run("sips", ["-Z", String(w), "-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 }
 

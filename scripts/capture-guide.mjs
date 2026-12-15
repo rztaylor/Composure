@@ -14,7 +14,7 @@
 //
 // The captions in docs/user/ name each shot's presentation, view and mode: keep them in step
 // with this list.
-import { execFileSync } from "node:child_process";
+import { obsidian, run } from "./run.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -23,16 +23,7 @@ const out = resolve(import.meta.dirname, "..", "docs", "media", "guide");
 const tmp = mkdtempSync(join(tmpdir(), "composure-guide-"));
 const only = process.argv[2];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const ob = (...args) => {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return execFileSync("obsidian", ["vault=composure-test-vault", ...args], { encoding: "utf8", timeout: 30000 }).trim();
-    } catch (e) {
-      if (attempt >= 3) throw e;
-      console.log(`retrying ${args[0]}`);
-    }
-  }
-};
+const ob = (...args) => obsidian(args);
 const ev = (code) => ob("eval", `code=${code}`).replace(/^=> /, "");
 
 const SS = `app.plugins.plugins['obsidian-style-settings'].settingsManager`;
@@ -157,7 +148,7 @@ async function shot(name, target, opts = {}) {
   if (mode.includes("preview") === live) throw new Error(`${name}: wrong view (${mode})`);
   const png = join(tmp, `${name}.png`);
   ob("dev:screenshot", `path=${png}`);
-  execFileSync("sips", ["-Z", String(Math.max(w, h)), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
+  run("sips", ["-Z", String(Math.max(w, h)), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   if (setup) ev(`${SS}.clearSection('composure'); 'ok'`);
   if (cls) {
     // Put the classes back: Obsidian reuses these elements for the next note.
@@ -167,7 +158,7 @@ async function shot(name, target, opts = {}) {
 }
 
 const save = (name, png, size) => {
-  execFileSync("sips", ["-Z", String(size), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
+  run("sips", ["-Z", String(size), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 };
 const base = async ({ w = 1100, h = 760, dark = false } = {}) => {
@@ -242,7 +233,7 @@ async function pdf(name, path, dark) {
   const file = join(tmp, `${name}.pdf`);
   ev(`(async () => { const v = app.workspace.getMostRecentLeaf().view; let modal; Object.defineProperty(Object.prototype, 'ctaEl', {configurable: true, set(x) { modal = this; delete Object.prototype.ctaEl; this.ctaEl = x; }}); v.printToPdf(); delete Object.prototype.ctaEl; modal.close(); await modal.printToPdf({includeName: true, pageSize: 'A4', landscape: false, marginsType: 0, scale: 1, open: false, filepath: ${JSON.stringify(file)}}); return 'ok'; })()`);
   await sleep(2500);
-  execFileSync("pdftoppm", ["-r", "110", "-png", "-f", "1", "-l", "1", "-singlefile", file, join(tmp, name)]);
+  run("pdftoppm", ["-r", "110", "-png", "-f", "1", "-l", "1", "-singlefile", file, join(tmp, name)]);
   save(name, join(tmp, `${name}.png`), 1287);
 }
 
@@ -259,7 +250,7 @@ try {
   companion(false);
   await sleep(1200);
   for (const [name, target, opts] of wanted(shots)) await shot(name, target, opts);
-  for (const [name, run] of Object.entries(specials)) if (!only || name.includes(only)) await run();
+  for (const [name, take] of Object.entries(specials)) if (!only || name.includes(only)) await take();
   if (wanted(phone).length) {
     ob("dev:mobile", "on");
     await sleep(4000);
