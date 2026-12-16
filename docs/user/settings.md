@@ -15,15 +15,15 @@ Three things to know first:
 - **Obsidian's own settings come first.** A text font chosen in **Settings → Appearance** overrides the Font choices here. Text size is Obsidian's **Font size**; headings, spacing and widths follow it, so Composure has no size setting of its own. Obsidian's accent colour still colours the interface.
 - The choices also apply to PDF export.
 
-## Presentation
+## Note style
 
 | Setting | Choices (default first) | What it does |
 |---|---|---|
-| Default presentation | Editorial, Technical, Portfolio | The presentation of notes without a Composure class. |
+| Default note style | Editorial, Technical, Portfolio | The style of notes without a Composure class. |
 | Default width | Standard, Wider, Full width | The width of notes without a width class. Applies while Readable line length is on. |
 
-![A note with no class shown as Technical because the default presentation is set to Technical](../media/guide/set-default-technical.jpg)
-*A note with no class, Default presentation set to Technical, Reading View, light.*
+![A note with no class shown as Technical because the default note style is set to Technical](../media/guide/set-default-technical.jpg)
+*A note with no class, Default note style set to Technical, Reading View, light.*
 
 ## Text
 
@@ -31,8 +31,8 @@ Three things to know first:
 |---|---|---|
 | Font | Inter, Public Sans (built in), System font | The font of note text. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
 | Heading font | Public Sans (built in), Same as text | The font of headings and the page title. |
-| Line spacing | Presentation default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each presentation's own line height (1.5, 1.65, 1.7). |
-| Text width | Presentation default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths. Full width always fills the pane. Applies while Readable line length is on. |
+| Line spacing | Note style default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each note style's own line height (1.5, 1.65, 1.7). |
+| Text width | Note style default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths. Full width always fills the pane. Applies while Readable line length is on. |
 | Link colour | `#0066BC` in light mode, `#82B6E8` in dark | The colour of links in notes. Keep at least 4.5:1 contrast with the page. |
 
 The group also carries a note, **Text size**, pointing to Obsidian's Font size setting.
@@ -41,7 +41,7 @@ The group also carries a note, **Text size**, pointing to Obsidian's Font size s
 
 ### Page title
 
-The file name above the note. **Title** is the default; **Ruled title** adds the presentation's first-level rule; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings.
+The file name above the note. **Title** is the default; **Ruled title** adds the note style's first-level rule; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings.
 
 ![A page title with a rule beneath it](../media/guide/set-title-ruled.jpg)
 *Editorial, Page title set to Ruled title, Reading View, light.*
@@ -51,7 +51,7 @@ The file name above the note. **Title** is the default; **Ruled title** adds the
 
 ### Heading treatments
 
-**Heading 1**, **Heading 2** and **Heading 3** each offer: Presentation default, Plain, Rule below, Shaded band, Left border. A choice other than Presentation default applies to that level in every presentation.
+**Heading 1**, **Heading 2** and **Heading 3** each offer: Note style default, Plain, Rule below, Shaded band, Left border. A choice other than Note style default applies to that level in every note style.
 
 ![An essay whose first three heading levels each have a border on the left](../media/guide/set-headings-border.jpg)
 *Editorial, Heading 1 to 3 set to Left border, Reading View, light.*
@@ -133,7 +133,7 @@ For snippets and for sharing settings. The ids are stable: from version 1.0, ren
 
 | Setting | Id |
 |---|---|
-| Default presentation | `composure-default` |
+| Default note style | `composure-default` |
 | Default width | `composure-default-width` |
 | Font | `composure-font` |
 | Heading font | `composure-heading-font` |

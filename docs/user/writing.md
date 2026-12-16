@@ -1,6 +1,6 @@
 # Writing
 
-[Guide index](README.md) · Previous: [Presentations and width](presentations.md) · Next: [Images](images.md)
+[Guide index](README.md) · Previous: [Note styles and width](presentations.md) · Next: [Images](images.md)
 
 Ordinary Markdown is all you need. This page shows how each element looks and the few places where Composure adds an option you can type.
 
@@ -44,7 +44,7 @@ In Live Preview the list form shows as typed (`- Mark Twain`), because Obsidian 
 
 ### Featured quotes
 
-For the odd quotation that should stand out, write a quote callout with `feature` after the pipe. It works in any presentation and is meant to be used sparingly.
+For the odd quotation that should stand out, write a quote callout with `feature` after the pipe. It works in any note style and is meant to be used sparingly.
 
 ```markdown
 > [!quote|feature]
@@ -59,7 +59,7 @@ It has no rule, fill, icon or title. A featured quote that folds (`> [!quote|fea
 
 ## Lists and tasks
 
-Bullets are round in every presentation, and nested levels hang from a faint guide line. Technical sets list items a little closer together than Editorial and Portfolio. Completed tasks are ticked and muted, but not struck through, so a finished step stays easy to read. To bring the line back, add a CSS snippet with `.markdown-preview-view, .markdown-source-view { --checklist-done-decoration: line-through; }`.
+Bullets are round in every note style, and nested levels hang from a faint guide line. Technical sets list items a little closer together than Editorial and Portfolio. Completed tasks are ticked and muted, but not struck through, so a finished step stays easy to read. To bring the line back, add a CSS snippet with `.markdown-preview-view, .markdown-source-view { --checklist-done-decoration: line-through; }`.
 
 ![Bulleted, numbered and task lists with round bullets](../media/guide/lists-editorial.jpg)
 *Editorial (no class), Reading View, light.*
@@ -125,7 +125,7 @@ Links are underlined, so they do not depend on colour alone. A link to a note th
 
 ## Callouts
 
-Callouts take the note's presentation: a coloured rule on the left, a faint tint of the same colour, and an icon and title. They are compact in Technical and roomier in Portfolio. Folding and nesting work as usual.
+Callouts take the note's style: a coloured rule on the left, a faint tint of the same colour, and an icon and title. They are compact in Technical and roomier in Portfolio. Folding and nesting work as usual.
 
 ![Callouts of several types, each with a coloured rule, a faint tint and an icon beside its title](../media/guide/callouts-light.jpg)
 *Editorial (no class), Reading View, light.*
@@ -156,7 +156,7 @@ Properties read as a quiet block of metadata under a small capitals label, close
 
 ## Embedded notes
 
-An embedded note, section or block (`![[Note]]`, `![[Note#Heading]]`, `![[Note#^block]]`) is set apart by a thin rule on its left, with the note's name as a small label. It takes the presentation of the note that embeds it.
+An embedded note, section or block (`![[Note]]`, `![[Note#Heading]]`, `![[Note#^block]]`) is set apart by a thin rule on its left, with the note's name as a small label. It takes the note style of the note that embeds it.
 
 ![Embedded notes, each with a thin grey rule on the left and a small title](../media/guide/embeds.jpg)
 *Editorial (no class), Reading View, light.*

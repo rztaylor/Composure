@@ -16,9 +16,9 @@ patchwork: false
 > 2. Switch Obsidian between light and dark (Settings → Appearance, or the command *Toggle light/dark mode*). Every page is designed for both.
 > 3. Open the **Properties** of any demo and change `composure-editorial` to `composure-technical` or `composure-portfolio`. The note changes shape; its content does not.
 
-## Three presentations
+## Three note styles
 
-Each note picks its presentation with one class in the native `cssclasses` property. No plugin, no special syntax: if you remove the theme, the note is still a clean Markdown file.
+Each note picks its style with one class in the native `cssclasses` property. No plugin, no special syntax: if you remove the theme, the note is still a clean Markdown file.
 
 ```yaml
 ---
@@ -51,9 +51,9 @@ For notes where the pictures are the point. Photographs may run wider than the t
 
 ## The demos
 
-Realistic documents, each written for its presentation, built from the same photographs.
+Realistic documents, each written for its note style, built from the same photographs.
 
-| Demo | Presentation | Shows off |
+| Demo | Note style | Shows off |
 | --- | --- | --- |
 | [[The long way to Machu Picchu]] | Editorial | Long-form essay: standfirst, epigraph, figures with captions, side-by-side photographs, a hero, footnotes, a data table, a callout |
 | [[Water and stone]] | Portfolio | Photo journal with **Patchwork**: hero, wide canvas, a two-picture gallery, a floated moon gate, a centred captioned picture, a justified contact-sheet gallery |
@@ -62,7 +62,7 @@ Realistic documents, each written for its presentation, built from the same phot
 
 Two demos use [Patchwork](https://github.com/rztaylor/Patchwork), a separate plugin for galleries and collages that is enabled in this vault; each says so at the top. The others use Composure alone. Composure never needs Patchwork, and the two are built to work together.
 
-Short notes written to be photographed for the theme listing (`docs/media/poster/`), one per presentation, Composure alone:
+Short notes written to be photographed for the theme listing (`docs/media/poster/`), one per note style, Composure alone:
 
 - [[Havana in colour]] — Portfolio: a panorama and photographs side by side.
 - [[Rome at first light]] — Editorial: standfirst, a photograph, a quotation with attribution.
@@ -71,12 +71,12 @@ Short notes written to be photographed for the theme listing (`docs/media/poster
 Earlier fixtures that also read as finished documents:
 
 - [[Editorial Rome essay|Rome in layers]] — an Editorial essay about a week in Rome.
-- [[Portfolio travel journal|Old cars and sea walls]] and its twin [[Editorial travel journal]] — the same Cuba journal in two presentations; open them side by side.
+- [[Portfolio travel journal|Old cars and sea walls]] and its twin [[Editorial travel journal]] — the same Cuba journal in two note styles; open them side by side.
 - [[Technical runbook|Service recovery runbook]] — a shorter Technical runbook.
 
 ## Feature tour
 
-Each page below isolates one part of the theme. Most come in three versions, one per presentation, so you can compare them side by side (drag a tab to split the pane).
+Each page below isolates one part of the theme. Most come in three versions, one per note style, so you can compare them side by side (drag a tab to split the pane).
 
 | Feature | Pages | What to look at |
 | --- | --- | --- |
@@ -84,18 +84,18 @@ Each page below isolates one part of the theme. Most come in three versions, one
 | **Inline elements and blocks** | [[Elements]] · [[Elements technical]] · [[Elements portfolio]] | Emphasis, highlights, links, tags, footnotes, keyboard keys, quotations, lists, tasks, tables, code, rules |
 | **Callouts** | [[Callouts and embeds]] · [[Callouts and embeds technical]] · [[Callouts and embeds portfolio]] | Every callout type, folding, nesting, Mermaid and maths |
 | **Images** | [[Images]] · [[Images technical]] · [[Images portfolio]] | Single images, stacks, side-by-side rows, captions, the `hero` keyword, the Portfolio canvas |
-| **Embedded notes** | [[Embeds across presets]] · [[Embed source]] | An embed takes the presentation of the note that hosts it |
+| **Embedded notes** | [[Embeds across presets]] · [[Embed source]] | An embed takes the note style of the note that hosts it |
 | **Table styles** | [[Table styles editorial]] · [[Table styles technical]] · [[Table styles portfolio]] · [[Table styles none]] | Row numbers, stripes, gridlines, aligned figures, small text, no wrapping and centring, chosen with `composure-table-*` classes |
 | **Seamless embeds** | [[Embeds seamless editorial]] · [[Embeds seamless technical]] · [[Embeds seamless portfolio]] | With `composure-embed-seamless`, embedded text reads as part of the page |
 | **Properties** | [[Properties]] | Every property type: text, numbers, dates, checkboxes, lists, links |
-| **Presentation rules** | [[Preset conflict]] · [[Preset unknown class]] | Several classes at once (Portfolio wins), unknown or miscased classes (Editorial) |
-| **Same text, three ways** | [[Default sample]] · [[Editorial sample]] · [[Technical sample]] · [[Portfolio sample]] | Identical content in each presentation |
+| **Note style rules** | [[Preset conflict]] · [[Preset unknown class]] | Several classes at once (Portfolio wins), unknown or miscased classes (Editorial) |
+| **Same text, three ways** | [[Default sample]] · [[Editorial sample]] · [[Technical sample]] · [[Portfolio sample]] | Identical content in each note style |
 | **Print and PDF** | [[Print stress]] | Export it to PDF: white paper, no clipping, headings kept with their text |
 | **Patchwork** | [[Patchwork]] · [[Patchwork portfolio]] | Composure stays out of the way of the Patchwork gallery plugin |
 
 ## Width
 
-Width is a second, independent choice. Add one of these alongside the presentation:
+Width is a second, independent choice. Add one of these alongside the note style:
 
 - `composure-standard` — about 78 characters (the default).
 - `composure-wide` — a wider column, for tables and screenshots. The [[Operating Kubernetes with k9s|k9s runbook]] uses it.
@@ -111,7 +111,7 @@ Write images the usual way. Put them on consecutive lines to stack them, or on o
 
 ![[peru-lagoon.jpg]] ![[peru-dunes.jpg]]
 
-Write `hero` after the pipe (`![[harbour.jpg|hero]]`) to let one image run the full width of the pane in any presentation. For a caption, use a `<figure>` with a `<figcaption>`:
+Write `hero` after the pipe (`![[harbour.jpg|hero]]`) to let one image run the full width of the pane in any note style. For a caption, use a `<figure>` with a `<figcaption>`:
 
 <figure>
 <img src="images/peru-taquile-arch.jpg" alt="A stone arch on Taquile Island framing Lake Titicaca">
@@ -120,9 +120,9 @@ Write `hero` after the pipe (`![[harbour.jpg|hero]]`) to let one image run the f
 
 ## Settings, if you want them
 
-Composure needs no plugin. With **Style Settings** installed (it is, in this vault), a *Composure* section offers a few vault-wide choices: the default presentation and width, the font (Inter, the built-in Public Sans or the system font), the heading font, line spacing, text width, link colour, how the page title is shown, a treatment for each of H1 to H3, and monochrome callouts. A class on a note always wins over a default.
+Composure needs no plugin. With **Style Settings** installed (it is, in this vault), a *Composure* section offers a few vault-wide choices: the default note style and width, the font (Inter, the built-in Public Sans or the system font), the heading font, line spacing, text width, link colour, how the page title is shown, a treatment for each of H1 to H3, and monochrome callouts. A class on a note always wins over a default.
 
-The optional **Composure Companion** plugin (a prototype, enabled here as *Composure Presets*) adds a layout icon to each note's header so you can pick a presentation without typing a class name.
+The optional **Composure Companion** plugin (a prototype, enabled here as *Composure Presets*) adds a layout icon to each note's header so you can pick a note style without typing a class name.
 
 ## About this vault
 

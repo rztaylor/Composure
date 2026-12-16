@@ -2,6 +2,12 @@
 
 Durable product and architecture decisions, newest first. "Owner" is the repository owner. A default described as *proposed* has not been approved by the owner from real screenshots.
 
+## 2026-12-16
+
+- **The three looks are called "note styles" (COM-53, owner).** The owner chose "note style" on 2026-12-16 over "presentation", which sounds like slides. User-facing text says "note style" (short form "style", as on the companion plugin's Style button, CCP-14): README, user guide, the test vault's Start note, the README slides, the changelog and the Style Settings titles, descriptions and option labels ("Default note style", "Note style default"). Unchanged, so nothing breaks: the class names (`composure-technical`, `composure-editorial`, `composure-portfolio`), every Style Settings id (`composure-section-presentation`, `composure-default` and so on), the guide's file name `docs/user/presentations.md` (so existing links keep working), CSS identifiers, code comments and developer docs such as the specification, which may still say "presentation" or "preset". The plugin's menus, commands and notices are renamed in CCP-14.
+- **Release order clarified (owner).** "The theme is released first and the plugin after" (COM-32, 2026-12-12) means the theme's 1.0.0 is not blocked by the plugin, not that the plugin must wait for the theme. The two are released independently (plugin side: CCP-21).
+- **Breakout moves to theme 1.1 (COM-46, owner).** The per-note breakout switch (COM-46) and per-block widths (COM-76) are not part of 1.0.0, so the acceptance walk and screenshots are not redone for them.
+
 ## 2026-12-14
 
 - **Completed tasks are ticked and muted, not struck through (COM-74, proposed; suggested by the owner on 2026-12-14).** `src/61-lists.css` sets `--checklist-done-decoration: none` and keeps `--checklist-done-color` at the muted ink, which every palette is tested to carry at AA. The tick already shows that a task is done without relying on colour, so the line repeated it and made the words harder to read when you look back at a command, path or version. Obsidian applies both variables in Reading View and Live Preview, so one change covers both views and every presentation; nothing else in the theme strikes task text through. No Style Settings option. To bring the line back, a CSS snippet: `.markdown-preview-view, .markdown-source-view { --checklist-done-decoration: line-through; }`. Ordinary `~~strikethrough~~` text is unchanged.
