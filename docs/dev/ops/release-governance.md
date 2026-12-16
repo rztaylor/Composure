@@ -34,7 +34,7 @@ Re-running the workflow, or deleting and pushing the same tag again, updates the
 
 ### Steps for a release
 
-1. On a branch: `npm run bump -- 1.0.0`. This sets the version in `manifest.json` and `package.json` and moves the changelog's Unreleased entries under `## [1.0.0] - <today>`. Read the section through: it becomes the release notes word for word. Add the support boundaries above if they are not there.
+1. On a branch: `npm run bump -- 1.0.0`. This sets the version in `manifest.json` and `package.json`, rebuilds `theme.css` (its banner names the version) and moves the changelog's Unreleased entries under `## [1.0.0] - <today>`. Read the section through: it becomes the release notes word for word. Add the support boundaries above if they are not there.
 2. Open the pull request, let CI pass, and have the owner merge it.
 3. Tag the merge commit on `main` with the bare version and push the tag: `git tag 1.0.0 && git push origin 1.0.0`. The owner does this, or asks for it; a tag is a publication.
 4. Watch the Release workflow, then read the release page: title, notes, two assets.
