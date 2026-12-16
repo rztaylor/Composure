@@ -51,6 +51,31 @@ BRAT does not use releases for themes. It downloads `theme.css` (or `theme-beta.
 
 Submission to the community directory is no longer a pull request to `obsidian-releases`: sign in at community.obsidian.md with an Obsidian account, link GitHub and add the entry. The directory reads `manifest.json` at HEAD of the repository's default branch, then runs an automated review; later releases are picked up from new tags. See `docs/dev/specs/References.md`.
 
+When adding the entry, the form also asks for the **screenshot path** (`screenshot.png`) and the **supported modes** (both Dark and Light). After each release the directory scans the manifest, the release assets and the source, and rates each result as an error, a warning, a recommendation or a pass; only errors block installing. **Review branch → Run preview scan** on the entry runs the same scan on a branch, tag or commit before a release.
+
+Listing images (edited under **Edit listing**): up to 5 desktop screenshots at 1200 × 800 and up to 5 mobile screenshots at 900 × 1600, JPEG, PNG or WebP, at most 5 MB each.
+
+### Guidelines check (COM-40, 2026-12-16)
+
+Checked against Obsidian's developer docs as published in `obsidianmd/obsidian-developer-docs` (theme pages last changed 2026-12-03): *Submit your theme*, *Theme guidelines*, *Developer policies*, *Manage your plugin or theme*, *Set up and claim*, the *Manifest* reference and the theme self-critique checklist. The docs.obsidian.md URLs for these pages moved (the old `Themes/Releasing/…` paths return Not Found); they now live under `Themes/App themes/` and `Community directory/`.
+
+| Requirement | Result |
+|---|---|
+| `README.md`, `LICENSE`, `manifest.json` and a screenshot in the repository root | Pass |
+| Screenshot about 512 × 288 | Pass: `screenshot.png` is 512 × 288 |
+| Manifest: `name`, `version` (x.y.z), `minAppVersion`, `author` required; `authorUrl`, `fundingUrl` optional | Pass: no `fundingUrl` |
+| Name: short, Basic Latin, no "Theme", no "Obsidian", unique, cannot change after submission | Pass: "Composure", checked unique in COM-32 |
+| Release tag equals the manifest `version`; release carries `manifest.json` and `theme.css` | Pass in the workflow (COM-38); live run still to do |
+| No network: no remote fonts or images, no telemetry, nothing that updates itself | Pass: `test/build.test.mjs` refuses remote `url()` and `@import`; the quotation marks are inline `data:` SVG; Public Sans is embedded |
+| Licence file, the licences of included work honoured and credited in the README | Pass: MIT, plus Public Sans (OFL, embedded with its licence) and Flexoki (MIT, notice in `theme.css`) credited |
+| No suggestion of being a first-party Obsidian product | Pass |
+| Use CSS variables; low-specificity selectors | Pass: tokens on Obsidian's variables, custom rules inside `:where()`. Tokens are set at the note wrapper, not `body`, on purpose (per-note styles; see the decision log) |
+| Avoid `!important` | Recommendation, three uses, each overriding something Obsidian sets with `!important` or inline: the featured quote's `contain` in Live Preview (`60-quotes.css`), the hover preview image's inline `max-width` (`70-images.css`), hiding controls in print (`90-print.css`). A user snippet can still override them with its own `!important`. Kept. |
+| Avoid `:has()` unless necessary (performance, especially Canvas) | Recommendation, 35 uses in the source (images 24, quotes 6, print 5), all scoped to Markdown views or print. Not measured on a large Canvas: COM-77 |
+| No vertical margins on Live Preview editor lines | Pass: vertical margins only inside rendered widgets (callouts, figures, properties), never on `.cm-line` |
+| Name the minimum installer when using recent CSS | Fixed: the README's Compatibility now names the installer (about 1.2.7, confirmed 1.4.5) besides iOS 16.4 |
+| Automated scan | Not run: it needs the owner's directory account (**Run preview scan** on `main`) |
+
 ### Rollback
 
 Delete the release and the tag (`gh release delete <tag> --cleanup-tag`), fix, and tag a new patch version. Do not move a published stable tag to another commit.
