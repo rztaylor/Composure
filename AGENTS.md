@@ -11,7 +11,7 @@ Read `.agents/facts/*.md` for project facts before changing structure, docs, rel
 - `npm run vault:patchwork`: install the latest Patchwork release into `composure-test-vault/` (needs the network; keeps its settings).
 - `npm test`: build checks (deterministic, up to date, no network references) and any unit tests.
 - `npm run validate`: what CI runs (`build --check`, then tests).
-- `npm run bump -- <version>`: set the version in `manifest.json` and `package.json` together (a stable version also dates the changelog's Unreleased section). `npm run release:notes -- <version>` prints that version's release notes. Pushing the tag publishes the release; see `docs/dev/ops/release-governance.md`.
+- `npm run bump -- <version>`: set the version in `manifest.json` and `package.json` together and rebuild `theme.css`, whose banner names it (a stable version also dates the changelog's Unreleased section). `npm run release:notes -- <version>` prints that version's release notes. Pushing the tag publishes the release; see `docs/dev/ops/release-governance.md`.
 
 ## Rules
 

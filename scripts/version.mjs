@@ -1,8 +1,8 @@
 // Sets or checks the theme's version.
 //
-//   node scripts/version.mjs 1.0.0          set manifest.json and package.json, and
-//                                           date the changelog's Unreleased section
-//   node scripts/version.mjs 1.0.0-rc.1     set both files; the changelog is left alone
+//   node scripts/version.mjs 1.0.0          set manifest.json and package.json, rebuild
+//                                           theme.css, and date the changelog's Unreleased section
+//   node scripts/version.mjs 1.0.0-rc.1     set both files and rebuild theme.css; the changelog is left alone
 //   node scripts/version.mjs --check        the two files agree
 //   node scripts/version.mjs --check 1.0.0  ... and equal this tag
 //
@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build } from './build.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -90,7 +91,10 @@ function main(args) {
     files['CHANGELOG.md'] = withReleasedSection(read('CHANGELOG.md'), version, today);
   }
   for (const [name, text] of Object.entries(files)) writeFileSync(join(root, name), text);
-  console.log(`version: set ${version} in ${Object.keys(files).join(', ')}`);
+  // theme.css carries the version in its banner, so rebuild it from the new
+  // manifest; otherwise `build --check` fails on the release tag (COM-38).
+  writeFileSync(join(root, 'theme.css'), build());
+  console.log(`version: set ${version} in ${Object.keys(files).join(', ')}, and rebuilt theme.css`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
