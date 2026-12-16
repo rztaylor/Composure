@@ -2962,6 +2962,18 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   --file-margins: var(--file-margins-y) var(--file-margins-x);
 }
 
+/* On phones Obsidian runs a Bases view edge to edge with --bases-embed-width
+   and --bases-embed-transform, declared on body.is-phone, so their margin is
+   resolved on body (24px) rather than the note's tighter padding above (23.4px
+   at 390px): the view overshot the pane and the note scrolled sideways by a
+   pixel (COM-78). Declare them again on the note so they use its margin.
+   Obsidian's own reset inside callouts (.is-phone .callout-content) is closer
+   to the view and still wins. */
+:where(body.is-phone) :where(.workspace-leaf-content[data-type="markdown"]) :where(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller):not(:where(.markdown-embed *, .mod-sidedock *)) {
+  --bases-embed-width: calc(100% + var(--composure-margin-x) * 2);
+  --bases-embed-transform: translateX(calc(-1 * var(--composure-margin-x)));
+}
+
 /* ---- 90-print.css ---- */
 /*
  * Print and PDF export. Obsidian's "Export to PDF" renders the note into a
