@@ -2,20 +2,22 @@
 
 [Guide index](README.md) · Previous: [Settings](settings.md) · Next: [Known limits](limits.md)
 
-Composure needs no plugin: a presentation is a class in a note's `cssclasses`. **[Composure Companion](https://github.com/rztaylor/composure-companion)** is an optional plugin, in its own repository, for choosing that class from a menu instead of typing it, and for keeping Properties out of the way.
+Composure needs no plugin: a note style is a class in a note's `cssclasses`. **[Composure Companion](https://github.com/rztaylor/composure-companion)** is an optional plugin, in its own repository, for choosing that class from a menu instead of typing it, and for keeping Properties out of the way.
 
+> The plugin's menus and commands still say "presentation", the earlier name for a note style; a coming version renames them.
+>
 > The companion plugin is **not released yet** and is not in Obsidian's community directory. This page describes its current development version (0.1.0); details may change before its first release. Its own README is the full reference.
 
-## Choosing a presentation and a width
+## Choosing a note style and a width
 
-Every Markdown note gets a layout icon in its header, labelled **Presentation**. It opens a menu in two parts:
+Every Markdown note gets a layout icon in its header, labelled **Presentation**. It opens a menu in two parts, one for the note style and one for the width:
 
 - **Presentation**: Use default, Technical, Editorial, Portfolio.
 - **Width**: Use default, Standard, Wider, Full width.
 
 Each part ticks the note's own choice, or Use default when it has none.
 
-![The Presentation menu open from a note's header, listing presentations and widths](../media/guide/plugin-menu.jpg)
+![The Presentation menu open from a note's header, listing note styles and widths](../media/guide/plugin-menu.jpg)
 *The header menu on an Editorial note, light. Obsidian's own menus (native menus off).*
 
 The same choices are at the end of the file menu (right-click a note in the file explorer, or the note's More options menu) and in the command palette:

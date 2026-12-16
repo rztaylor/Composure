@@ -46,7 +46,7 @@ Put images on consecutive lines to stack them with a small gap. Put them on one 
 
 ## Hero images
 
-To let one image run the full width of the pane, in any presentation, write `hero` after the pipe:
+To let one image run the full width of the pane, in any note style, write `hero` after the pipe:
 
 ```markdown
 ![[harbour.jpg|hero]]

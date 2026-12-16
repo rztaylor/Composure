@@ -3202,13 +3202,13 @@ name: Composure
 id: composure
 settings:
   - id: composure-section-presentation
-    title: Presentation
+    title: Note style
     type: heading
     level: 1
     collapsed: true
   - id: composure-default
-    title: Default presentation
-    description: For notes without a Composure class in cssclasses. A note with composure-technical, composure-editorial or composure-portfolio always keeps its own presentation.
+    title: Default note style
+    description: For notes without a Composure class in cssclasses. A note with composure-technical, composure-editorial or composure-portfolio always keeps its own style.
     type: class-select
     allowEmpty: false
     default: composure-default-editorial
@@ -3265,17 +3265,17 @@ settings:
         value: composure-heading-font-text
   - id: composure-body-size-info
     title: Text size
-    description: Set the size of note text with Font size in Settings, Appearance. Headings, spacing and widths in every presentation follow it.
+    description: Set the size of note text with Font size in Settings, Appearance. Headings, spacing and widths in every note style follow it.
     type: info-text
   - id: composure-user-line-spacing
     title: Line spacing
-    description: Added to each presentation's own line height (Technical 1.5, Editorial 1.65, Portfolio 1.7).
+    description: Added to each note style's own line height (Technical 1.5, Editorial 1.65, Portfolio 1.7).
     type: variable-select
     default: '0'
     options:
       - label: Tighter (-0.1)
         value: '-0.1'
-      - label: Presentation default
+      - label: Note style default
         value: '0'
       - label: Looser (+0.1)
         value: '0.1'
@@ -3289,7 +3289,7 @@ settings:
     options:
       - label: Narrower (90%)
         value: '0.9'
-      - label: Presentation default
+      - label: Note style default
         value: '1'
       - label: Wider (115%)
         value: '1.15'
@@ -3324,7 +3324,7 @@ settings:
         value: composure-title-quiet
   - id: composure-headings-info
     title: Heading treatments
-    description: Each choice applies to every presentation. Presentation default keeps the look of the note's presentation.
+    description: Each choice applies to every note style. Note style default keeps the look of the note's style.
     type: info-text
   - id: composure-h1-treatment
     title: Heading 1
@@ -3332,7 +3332,7 @@ settings:
     allowEmpty: false
     default: composure-h1-preset
     options:
-      - label: Presentation default
+      - label: Note style default
         value: composure-h1-preset
       - label: Plain
         value: composure-h1-plain
@@ -3348,7 +3348,7 @@ settings:
     allowEmpty: false
     default: composure-h2-preset
     options:
-      - label: Presentation default
+      - label: Note style default
         value: composure-h2-preset
       - label: Plain
         value: composure-h2-plain
@@ -3364,7 +3364,7 @@ settings:
     allowEmpty: false
     default: composure-h3-preset
     options:
-      - label: Presentation default
+      - label: Note style default
         value: composure-h3-preset
       - label: Plain
         value: composure-h3-plain

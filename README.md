@@ -119,7 +119,7 @@ cssclasses:
 
 Prefer a menu? The optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin, not yet released, adds one to every note's header and to the command palette.
 
-The [user guide](docs/user/README.md) covers everything else, with screenshots and examples to copy: [presentations and width](docs/user/presentations.md), [writing](docs/user/writing.md), [images](docs/user/images.md), [PDF export and phones](docs/user/export-and-mobile.md), [settings](docs/user/settings.md), the [companion plugin](docs/user/companion-plugin.md) and [known limits](docs/user/limits.md).
+The [user guide](docs/user/README.md) covers everything else, with screenshots and examples to copy: [note styles and width](docs/user/presentations.md), [writing](docs/user/writing.md), [images](docs/user/images.md), [PDF export and phones](docs/user/export-and-mobile.md), [settings](docs/user/settings.md), the [companion plugin](docs/user/companion-plugin.md) and [known limits](docs/user/limits.md).
 
 ## Compatibility
 

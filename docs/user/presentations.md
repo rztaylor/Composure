@@ -1,10 +1,10 @@
-# Presentations and width
+# Note styles and width
 
 [Guide index](README.md) · Next: [Writing](writing.md)
 
-A presentation is a complete look for one note: its rhythm, its heading treatments and how much room pictures get. There are three. A presentation changes only how a note looks, never what it contains.
+A note style is a complete look for one note: its rhythm, its heading treatments and how much room pictures get. There are three. A note style changes only how a note looks, never what it contains.
 
-## The three presentations
+## The three note styles
 
 | | Technical | Editorial (the default) | Portfolio |
 |---|---|---|---|
@@ -50,12 +50,12 @@ Dark mode changes colours only. Sizes, spacing and structure are the same.
 
 ### While you edit
 
-Live Preview shows the same presentation as Reading View, so a note does not change shape when you start typing. A few details differ; they are listed under [Known limits](limits.md#reading-view-and-live-preview).
+Live Preview shows the same note style as Reading View, so a note does not change shape when you start typing. A few details differ; they are listed under [Known limits](limits.md#reading-view-and-live-preview).
 
 ![The runbook in Live Preview, with the same rules and bands as in Reading View](../media/guide/technical-live-light.jpg)
 *Technical, Live Preview, light.*
 
-## Choosing a presentation for a note
+## Choosing a note's style
 
 Add one class to the note's `cssclasses` property. In Source mode it looks like this:
 
@@ -68,23 +68,23 @@ cssclasses:
 
 Or open the note's Properties, add a property named `cssclasses` and type the class as its value. The [companion plugin](companion-plugin.md) does the same from a menu.
 
-- A note without a Composure class uses Editorial, or the default presentation you chose in [Settings](settings.md).
+- A note without a Composure class uses Editorial, or the default note style you chose in [Settings](settings.md).
 - Class names are case-sensitive: `composure-technical`, not `Composure-Technical`.
 - Other classes in `cssclasses` are left alone.
-- If a note lists more than one presentation class, Portfolio wins over Technical, and Technical over Editorial.
+- If a note lists more than one note style class, Portfolio wins over Technical, and Technical over Editorial.
 
-## Each note keeps its own presentation
+## Each note keeps its own style
 
-Presentations belong to notes, not to the vault, so two notes open side by side each keep their own look.
+Note styles belong to notes, not to the vault, so two notes open side by side each keep their own look.
 
 ![Two notes side by side: a Technical runbook on the left and a Portfolio travel journal on the right](../media/guide/split-technical-portfolio.jpg)
 *Technical (left) and Portfolio (right) in a split, Reading View, light.*
 
-An embedded note (`![[Note]]`) takes the presentation of the note that embeds it, so one page keeps one rhythm. A hover preview shows the linked note in its own presentation.
+An embedded note (`![[Note]]`) takes the note style of the note that embeds it, so one page keeps one rhythm. A hover preview shows the linked note in its own style.
 
 ## Width
 
-Width is a separate choice, made the same way: add one width class to `cssclasses`. It combines with any presentation.
+Width is a separate choice, made the same way: add one width class to `cssclasses`. It combines with any note style.
 
 | Class | Width |
 |---|---|
@@ -112,7 +112,7 @@ cssclasses:
 - A note without a width class uses Standard, or the default width chosen in [Settings](settings.md).
 - If a note lists several width classes, Full wins over Wider, and Wider over Standard.
 - Embedded notes follow the note that embeds them.
-- Width classes apply while Obsidian's **Readable line length** setting is on. With it off, every note fills the pane in every presentation, as it does without Composure.
+- Width classes apply while Obsidian's **Readable line length** setting is on. With it off, every note fills the pane in every note style, as it does without Composure.
 - In Portfolio, images may be wider than the text at any of these widths. See [Images](images.md).
 
 Next: [Writing](writing.md)

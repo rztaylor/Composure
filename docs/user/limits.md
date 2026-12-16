@@ -17,7 +17,7 @@ What Composure does not do, where the two views differ, and what has not been te
 
 The two views match in structure, but not in every measurement.
 
-- **Paragraph spacing.** In Live Preview the gap between paragraphs is your blank line, so it is looser than in Reading View, in every presentation.
+- **Paragraph spacing.** In Live Preview the gap between paragraphs is your blank line, so it is looser than in Reading View, in every note style.
 - **Attribution in plain quotations.** A quotation's closing `- Name` line shows as typed in Live Preview and as a small attribution in Reading View and PDF. Use `<cite>` or a featured quote if it must look the same in both.
 - **Long code lines** wrap in Live Preview and scroll in Reading View.
 
@@ -34,8 +34,8 @@ The two views match in structure, but not in every measurement.
 
 ## Embedded notes and previews
 
-- An embedded note always takes the presentation of the note that embeds it; it cannot keep its own.
-- A hover preview shows the linked note in its own presentation with full-size headings, which are large for a small pop-up.
+- An embedded note always takes the note style of the note that embeds it; it cannot keep its own.
+- A hover preview shows the linked note in its own style with full-size headings, which are large for a small pop-up.
 
 ## PDF export
 
