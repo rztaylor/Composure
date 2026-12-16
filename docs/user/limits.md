@@ -31,7 +31,6 @@ The two views match in structure, but not in every measurement.
 
 - The table style classes apply to every table in the note, not to one table.
 - `composure-table-center` does not apply to Dataview tables. Row numbers, no-wrap and centring do not apply to Bases table views.
-- On a phone about 390px wide, a note with an embedded Bases view can scroll sideways by a pixel.
 
 ## Embedded notes and previews
 
@@ -51,7 +50,6 @@ Most of these are Obsidian's:
 - Links keep their underline, but their URLs are not printed.
 - A font chosen in Obsidian's Appearance settings is used in print instead of Composure's font.
 - Export from a phone or tablet is not tested.
-- With seamless embeds, a heading embedded on its own (`![[Note#Heading]]`) prints with almost no space above its heading. On screen it is spaced normally.
 
 ## Settings
 

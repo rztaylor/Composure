@@ -194,4 +194,22 @@
   .print .markdown-preview-view {
     --embed-padding: 0 0 0 var(--size-4-5);
   }
+
+  /* An embedded section starts with its heading. The print view builds
+     embeds without the sizer, so that heading is the first child of the
+     embedded wrapper and Obsidian zeroes its top margin: it printed flush
+     against the paragraph above (about 3pt instead of 33pt), with or
+     without seamless embeds (COM-79). Give it the gap a heading has after a
+     paragraph. In an ordinary embed the (empty) title is a flex box, so the
+     heading's margin adds to the paragraph's: the difference, as on screen.
+     A seamless embed hides the title, so the two margins collapse: the full
+     heading spacing. */
+  .print .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child {
+    margin-top: max(0px, var(--heading-spacing) - var(--p-spacing));
+  }
+
+  body.composure-embed-seamless .print .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child,
+  .print .composure-embed-seamless .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child {
+    margin-top: var(--heading-spacing);
+  }
 }
