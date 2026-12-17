@@ -34,6 +34,7 @@ Screenshots in the documentation are actual Obsidian, never the design prototype
 - [Acceptance criteria](../specs/Acceptance.md), the [acceptance evidence](../ops/Acceptance-evidence.md) (what was and was not tested) and [references](../specs/References.md).
 - [Decisions](../decisions.md) and the [changelog](../../../CHANGELOG.md).
 - [Obsidian DOM notes](Obsidian-DOM-notes.md): selectors, variables and API findings from the running app.
+- [Settings contract](Settings-contract.md): the list of settings the companion plugin sets, its format and when its version changes.
 - [Release governance](../ops/release-governance.md): versioning, blockers and how a release is published.
 - Design prototype: open `docs/dev/design/mockups/preview.html` in a browser. It illustrates the design; it is not a screenshot of the theme.
 - Project facts for agents and contributors: `.agents/facts/`, and `AGENTS.md` for the working rules.

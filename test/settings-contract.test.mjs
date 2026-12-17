@@ -1,0 +1,98 @@
+// The settings contract (settings-contract.json): every setting the theme
+// reads, for the companion plugin to show and apply (COM-83). These checks
+// keep the contract and the built CSS in agreement in both directions, so a
+// renamed class or variable fails here before the plugin sets a dead name.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { build } from '../scripts/build.mjs';
+
+const contract = JSON.parse(readFileSync(new URL('../settings-contract.json', import.meta.url), 'utf8'));
+const css = build();
+// CSS without comments (the Style Settings YAML is a comment too).
+const cssOnly = css.replace(/\/\*[\s\S]*?\*\//g, '');
+const rules = [...cssOnly.matchAll(/([^{}]+)\{/g)].map((m) => m[1].split(',').map((s) => s.trim()));
+
+const KINDS = new Set(['choice', 'toggle', 'variable-choice', 'themed-colour', 'info']);
+const settings = contract.sections.flatMap((s) => s.settings);
+const ofKind = (kind) => settings.filter((s) => s.kind === kind);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
+
+test('the contract names its theme, a whole-number version and its sections', () => {
+  assert.equal(contract.theme, 'Composure');
+  assert.ok(Number.isInteger(contract.version) && contract.version >= 1, 'version is a whole number from 1');
+  assert.ok(contract.sections.length >= 1);
+  for (const s of contract.sections) {
+    assert.match(s.id, /^composure-section-[a-z-]+$/, `section id ${s.id}`);
+    assert.ok(s.title, `${s.id} has a title`);
+    assert.ok(s.settings.length >= 1, `${s.id} has settings`);
+  }
+});
+
+test('every setting has a unique id, a title and a known kind', () => {
+  const ids = [...contract.sections.map((s) => s.id), ...settings.map((s) => s.id)];
+  assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
+  for (const s of settings) {
+    assert.match(s.id, /^composure-[a-z0-9-]+$/, `${s.id} is not a composure- id`);
+    assert.ok(s.title, `${s.id} has no title`);
+    assert.ok(KINDS.has(s.kind), `${s.id} has unknown kind ${s.kind}`);
+    if (s.kind === 'info') assert.ok(s.description, `${s.id} is help text without text`);
+  }
+});
+
+test('choices have distinct labelled options and a default among them', () => {
+  for (const s of [...ofKind('choice'), ...ofKind('variable-choice')]) {
+    assert.ok(s.options.length >= 2, `${s.id} has options`);
+    const values = s.options.map((o) => o.value);
+    assert.ok(s.options.every((o) => o.label && typeof o.value === 'string' && o.value), `${s.id} option without label or value`);
+    assert.equal(new Set(values).size, values.length, `${s.id} repeats a value`);
+    assert.ok(values.includes(s.default), `${s.id} default ${s.default} is not an option`);
+  }
+  const classes = [...ofKind('choice').flatMap((s) => s.options.map((o) => o.value)), ...ofKind('toggle').map((s) => s.class)];
+  assert.equal(new Set(classes).size, classes.length, 'a class belongs to two settings');
+  for (const c of classes) assert.match(c, /^composure-[a-z0-9-]+$/, `class ${c}`);
+});
+
+test('every class the contract names is used on body by the theme', () => {
+  for (const s of ofKind('choice')) {
+    for (const { value } of s.options) {
+      if (value === s.default) continue;
+      assert.match(cssOnly, new RegExp(`body\\.${esc(value)}(?![\\w-])`), `class ${value} is not used`);
+    }
+  }
+  for (const s of ofKind('toggle')) {
+    assert.equal(s.default, false, `${s.id} toggles start off`);
+    assert.match(cssOnly, new RegExp(`body\\.${esc(s.class)}(?![\\w-])`), `class ${s.class} is not used`);
+  }
+});
+
+test('a default class changes nothing, so leaving a setting at its default can add no class', () => {
+  for (const s of ofKind('choice')) {
+    for (const selectors of rules) {
+      if (!selectors.some((sel) => new RegExp(`body\\.${esc(s.default)}(?![\\w-])`).test(sel))) continue;
+      assert.ok(selectors.includes('body'), `body.${s.default} appears without plain body beside it: ${selectors.join(', ')}`);
+    }
+  }
+});
+
+test('every variable the contract names is read by the theme with a fallback and never declared', () => {
+  for (const s of [...ofKind('variable-choice'), ...ofKind('themed-colour')]) {
+    assert.match(s.variable, /^--composure-user-[a-z0-9-]+$/, `${s.id} variable ${s.variable}`);
+    assert.match(cssOnly, new RegExp(`var\\(${esc(s.variable)},`), `${s.variable} is not read with a fallback`);
+    assert.doesNotMatch(cssOnly, new RegExp(`${esc(s.variable)}\\s*:`), `${s.variable} is declared by the theme`);
+  }
+  for (const s of ofKind('themed-colour')) {
+    for (const mode of ['light', 'dark']) assert.match(s.default[mode], /^#[0-9A-Fa-f]{6}$/, `${s.id} ${mode} default`);
+  }
+});
+
+test('every setting class and user variable in the theme is in the contract', () => {
+  const classes = new Set([...ofKind('choice').flatMap((s) => s.options.map((o) => o.value)), ...ofKind('toggle').map((s) => s.class)]);
+  for (const [, name] of cssOnly.matchAll(/body\.(composure-[\w-]+)/g)) {
+    assert.ok(classes.has(name), `body.${name} is not in the contract`);
+  }
+  const variables = new Set(settings.map((s) => s.variable).filter(Boolean));
+  for (const [, name] of cssOnly.matchAll(/var\((--composure-user-[\w-]+)/g)) {
+    assert.ok(variables.has(name), `${name} is not in the contract`);
+  }
+});

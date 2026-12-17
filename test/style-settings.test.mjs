@@ -5,6 +5,7 @@
 // Whether the plugin parses and applies it is checked in Obsidian.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { build } from '../scripts/build.mjs';
 
 const css = build();
@@ -74,32 +75,29 @@ test('selects have options with values, and their default is one of them', () =>
   assert.equal(new Set(classValues).size, classValues.length, 'class values are shared between selects');
 });
 
-test('every class a setting can add is used in the CSS (its default may be a no-op)', () => {
-  for (const i of byType('class-select')) {
-    for (const { value } of i.options) {
-      if (value === i.default) continue;
-      assert.match(cssOnly, new RegExp(`body\\.${value}\\b`), `class ${value} is not used`);
+// The settings contract (settings-contract.json) is the source of truth and is
+// checked against the CSS in test/settings-contract.test.mjs. Until COM-84
+// removes this block, it must offer exactly what the contract lists.
+test('the @settings block offers exactly the settings in the contract', () => {
+  const contract = JSON.parse(readFileSync(new URL('../settings-contract.json', import.meta.url), 'utf8'));
+  const KIND = { 'class-select': 'choice', 'class-toggle': 'toggle', 'variable-select': 'variable-choice',
+    'variable-themed-color': 'themed-colour', 'info-text': 'info' };
+  const fromBlock = [];
+  for (const i of items) {
+    if (i.type === 'heading') { fromBlock.push({ section: i.id, title: i.title }); continue; }
+    const s = { id: i.id, title: i.title, kind: KIND[i.type], description: i.description };
+    if (i.type === 'class-select' || i.type === 'variable-select') {
+      s.default = i.default;
+      s.options = i.options.map(({ label, value }) => ({ label, value }));
     }
+    if (i.type === 'class-toggle') { s.class = i.id; s.default = i.default === 'true'; }
+    if (i.type.startsWith('variable-')) s.variable = `--${i.id}`;
+    if (i.type === 'variable-themed-color') s.default = { light: i['default-light'], dark: i['default-dark'] };
+    fromBlock.push(s);
   }
-  for (const i of byType('class-toggle')) assert.match(cssOnly, new RegExp(`body\\.${i.id}\\b`), `class ${i.id} is not used`);
-});
-
-test('every variable a setting writes is read by the CSS, with a fallback', () => {
-  for (const i of items.filter((x) => x.type.startsWith('variable-'))) {
-    assert.match(cssOnly, new RegExp(`var\\(--${i.id},`), `--${i.id} is not read with a fallback`);
-    assert.doesNotMatch(cssOnly, new RegExp(`--${i.id}\\s*:`), `--${i.id} is declared by the theme`);
-  }
-});
-
-test('every settings class and user variable in the CSS is offered by a setting', () => {
-  const offered = new Set([
-    ...byType('class-select').flatMap((i) => i.options.map((o) => o.value)),
-    ...byType('class-toggle').map((i) => i.id),
-  ]);
-  const used = new Set([...cssOnly.matchAll(/body\.(composure-[\w-]+)/g)].map((m) => m[1]));
-  for (const name of used) assert.ok(offered.has(name), `body.${name} has no setting`);
-  const variables = new Set(items.map((i) => i.id));
-  for (const [, name] of cssOnly.matchAll(/var\(--(composure-user-[\w-]+)/g)) {
-    assert.ok(variables.has(name), `--${name} has no setting`);
-  }
+  const fromContract = contract.sections.flatMap((sec) => [{ section: sec.id, title: sec.title },
+    ...sec.settings.map(({ id, title, kind, description, default: d, options, class: c, variable }) =>
+      ({ id, title, kind, description, default: d, options, class: c, variable }))]);
+  const clean = (list) => JSON.parse(JSON.stringify(list));
+  assert.deepEqual(clean(fromBlock), clean(fromContract));
 });
