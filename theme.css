@@ -2332,6 +2332,13 @@ body.composure-callouts-monochrome {
   --mermaid-radius: 0;
 }
 
+/* Diagrams are figures: centre them in the column. Obsidian draws the svg
+   inline at the start of the line; max-width: 100% still fits wide ones. */
+.markdown-rendered .mermaid > svg {
+  display: block;
+  margin-inline: auto;
+}
+
 /* Raw HTML: a details element reads as a quiet disclosure. */
 .markdown-rendered details > summary {
   cursor: var(--cursor);
