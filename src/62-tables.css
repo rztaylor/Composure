@@ -115,7 +115,8 @@
    composure-table-tabular   figures of equal width, so columns of numbers align
    composure-table-small     smaller text and tighter cells
    composure-table-nowrap    cells never wrap; the table scrolls sideways
-   composure-table-center    a table narrower than the text sits centred
+   composure-table-center    a table narrower than the text sits centred, even
+                             when Style Settings' Table alignment is Left
 
    Row lines only (no vertical borders) is Composure's default table, so it
    has no class. */
@@ -200,9 +201,23 @@
   --table-white-space: nowrap;
 }
 
-/* Centred: only a table narrower than its wrapper has room to move. In
-   Live Preview the table sits in .table-wrapper, which is as wide as the
-   table and carries the row and column buttons, so that is what moves. */
+/* Centred by default (COM-81): only a table narrower than its wrapper has
+   room to move. In Live Preview the table sits in .table-wrapper, which is
+   as wide as the table and carries the row and column buttons, so that is
+   what moves. Style Settings' Table alignment: Left
+   (body.composure-tables-start) keeps tables at the start of the line; a
+   note with composure-table-center stays centred (its rule is the more
+   specific). */
+:where(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
+:where(.markdown-source-view.mod-cm6) .cm-table-widget > .table-wrapper {
+  margin-inline: auto;
+}
+
+body.composure-tables-start :where(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
+body.composure-tables-start :where(.markdown-source-view.mod-cm6) .cm-table-widget > .table-wrapper {
+  margin-inline: 0;
+}
+
 .composure-table-center:is(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
 .composure-table-center.markdown-source-view.mod-cm6 .cm-table-widget > .table-wrapper {
   margin-inline: auto;

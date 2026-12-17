@@ -4,7 +4,7 @@
 
 Composure needs no settings. If you install the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin, a **Composure** section offers the vault-wide choices on this page. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
 
-Open them with **Settings → Style Settings → Composure**. The section has six groups, each folded until you open it.
+Open them with **Settings → Style Settings → Composure**. The section has seven groups, each folded until you open it.
 
 ![The Style Settings panel with the Composure section and its groups](../media/guide/style-settings-panel.jpg)
 *The Composure section in Style Settings 1.0.9, light.*
@@ -127,6 +127,13 @@ By default the sidebars, tabs and status bar sit on a surface slightly apart fro
 |---|---|---|
 | Seamless embedded notes | Off | Embedded notes, sections and blocks read as part of the page, with no rule, indent or label. For one note only, add `composure-embed-seamless` to its `cssclasses`; see [Writing](writing.md#seamless-embeds). |
 
+## Diagrams and tables
+
+| Setting | Choices (default first) | What it does |
+|---|---|---|
+| Diagram alignment | Centred, Left | Where a Mermaid diagram narrower than the text sits. Wide diagrams always fit the text. |
+| Table alignment | Centred, Left | Where a table narrower than the text sits. A note with `composure-table-center` in its `cssclasses` keeps its tables centred; see [Writing](writing.md#tables). |
+
 ## Setting ids
 
 For snippets and for sharing settings. The ids are stable: from version 1.0, renaming one is a breaking change.
@@ -147,6 +154,7 @@ For snippets and for sharing settings. The ids are stable: from version 1.0, ren
 | Monochrome callouts | `composure-callouts-monochrome` |
 | Printed-manual callouts | `composure-callouts-manual` |
 | Seamless embedded notes | `composure-embed-seamless` |
+| Diagram alignment, Table alignment | `composure-diagram-align`, `composure-table-align` |
 
 Style Settings applies a palette by putting a class on the app: `composure-palette-light-slate`, `-graphite` or `-flexoki`, and the same with `composure-palette-dark-`. A snippet may use those classes too.
 
