@@ -1284,7 +1284,10 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
  * whose side margin cannot hold a mark, so the marks never leave the pane.
  * A callout renders as the same div.callout in both views. A featured quote that
  * folds keeps its title, which holds the arrow. Plain `>` quotes are
- * unchanged.
+ * unchanged. Like a hero image, a featured quote stands on its own: inside
+ * another callout `feature` is ignored and the quote is an ordinary callout
+ * (`:not(:where(.callout .callout))`, which adds no specificity). A plain `>`
+ * quote around it is not a callout, so the feature still applies there.
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
@@ -1329,13 +1332,13 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
 }
 
 /* Attribution: a closing one-item list, as a byline. */
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) {
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) {
   margin-block-start: 0.5em;
   padding-inline-start: 0;
   list-style: none;
 }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li {
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li {
   margin-inline-start: 0;
   padding-inline-start: 0;
   font-size: 0.8em;
@@ -1343,16 +1346,16 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   color: var(--composure-muted);
 }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li > .list-bullet {
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li > .list-bullet {
   display: none;
 }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-content) > ul:last-child:has(> li:only-child) > li::before {
+:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li::before {
   content: "\2014\2002";
 }
 
 /* Attribution: <cite> in a quote or featured quote. */
-:is(.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote .cm-html-embed, .markdown-rendered .callout[data-callout-metadata~="feature" i]) cite {
+:is(.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote .cm-html-embed, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))) cite {
   font-size: 0.8em;
   font-style: normal;
   color: var(--composure-muted);
@@ -1373,7 +1376,7 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   --composure-quote-marks-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 33'%3E%3Cg fill='%234E606E' transform='translate(2.6 2.6)'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%237A858E'%3E%3Cg%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3Cg transform='translate(21 0)'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5'/%3E%3Cpath d='M17 8.5C17 18.5 11 25.5 2.5 29L1.5 27C7 24 9.6 20.4 10.2 16.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
-.markdown-rendered .callout[data-callout-metadata~="feature" i] {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) {
   --composure-feature-hang: 1.95em;
   --composure-feature-pad: max(0px, calc(var(--composure-feature-hang) + 0.3em - var(--composure-margin-x, 16px)));
   position: relative;
@@ -1387,25 +1390,25 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   color: var(--composure-ink);
 }
 
-.markdown-rendered .callout[data-callout-metadata~="feature" i][data-callout-fold=""] > .callout-title {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))[data-callout-fold=""] > .callout-title {
   display: none;
 }
 
-.markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-title {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-title {
   font-style: normal;
   color: var(--composure-muted);
 }
 
-.markdown-rendered .callout[data-callout-metadata~="feature" i] > .callout-title > .callout-icon {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-title > .callout-icon {
   display: none;
 }
 
-.markdown-rendered .callout[data-callout-metadata~="feature" i][data-callout-fold=""] > .callout-content > :first-child {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))[data-callout-fold=""] > .callout-content > :first-child {
   margin-top: 0;
 }
 
 /* The marks, decorative and level with the first line. */
-.markdown-rendered .callout[data-callout-metadata~="feature" i]::after {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))::after {
   content: "";
   position: absolute;
   inset-inline: calc(var(--composure-feature-pad) - var(--composure-feature-hang));
@@ -1418,17 +1421,17 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
 /* Live Preview: Obsidian gives every widget `contain: paint !important`
    (.cm-content > [contenteditable="false"]), which clips the hanging marks.
    Lift it for featured quotes only; only !important can. */
-.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout[data-callout-metadata~="feature" i]) {
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-callout:has(> .markdown-rendered > .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))) {
   contain: none !important;
 }
 
 /* The widget already spaces blocks; Reading View's margins would double it. */
-.markdown-source-view.mod-cm6 .cm-embed-block > .markdown-rendered > .callout[data-callout-metadata~="feature" i] {
+.markdown-source-view.mod-cm6 .cm-embed-block > .markdown-rendered > .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) {
   margin-block: 0;
 }
 
 /* Right to left: the opening mark comes first, on the right. */
-.markdown-rendered .callout[data-callout-metadata~="feature" i]:dir(rtl)::after {
+.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)):dir(rtl)::after {
   background: var(--composure-quote-marks-open) right top / auto 100% no-repeat, var(--composure-quote-marks-close) left top / auto 100% no-repeat;
 }
 
@@ -1996,13 +1999,14 @@ body.composure-callouts-monochrome {
  * body.composure-callouts-manual (titles kept, in bold beside the icon).
  * Obsidian writes a title even when none was typed ("Note"), and the two
  * cannot be told apart in CSS, so only `bare` removes it; a folding callout
- * keeps its title, which holds the fold arrow. Patchwork collages keep
- * their own layout.
+ * keeps its title, which holds the fold arrow. Patchwork collages and
+ * top-level featured quotes keep their own layout; a featured quote inside
+ * another callout is an ordinary callout, so `bare` and the toggle apply.
  *
  * Grid: icon | rule (the callout's ::before) | title | fold arrow (just
  * after the title), then the content under the title. The icon column narrows with the pane.
  */
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) {
   --composure-manual-icon: clamp(1.25em, 5cqi, 1.75em);
   --composure-manual-gap: clamp(0.5em, 2cqi, 0.875em);
   display: grid;
@@ -2014,18 +2018,18 @@ body.composure-callouts-monochrome {
   background-color: transparent;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i])::before {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout)))::before {
   content: "";
   grid-column: 2;
   grid-row: 1 / -1;
   background-color: var(--callout-color);
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-title {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title {
   display: contents;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-title > .callout-icon {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-icon {
   grid-column: 1;
   grid-row: 1 / -1;
   align-self: start;
@@ -2036,19 +2040,19 @@ body.composure-callouts-monochrome {
   align-items: center;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-title > .callout-icon .svg-icon {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-icon .svg-icon {
   width: 1.15em;
   height: 1.15em;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-title > .callout-title-inner {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-title-inner {
   grid-column: 3;
   grid-row: 1;
   font-size: 1em;
   line-height: var(--line-height-normal);
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-title > .callout-fold {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-fold {
   grid-column: 4;
   grid-row: 1;
   align-self: start;
@@ -2059,21 +2063,21 @@ body.composure-callouts-monochrome {
   align-items: center;
 }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-content {
+.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-content {
   grid-column: 3 / -1;
   grid-row: 2;
 }
 
 /* Bare: no title (unless it folds); the text starts on the icon's line. */
-.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-title > .callout-title-inner {
+.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-title-inner {
   display: none;
 }
 
-.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-content {
+.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-content {
   grid-row: 1 / -1;
 }
 
-.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]) > .callout-content > :first-child {
+.markdown-rendered .callout[data-callout-metadata~="bare" i][data-callout-fold=""]:not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-content > :first-child {
   margin-top: 0;
 }
 

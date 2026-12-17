@@ -55,7 +55,7 @@ For the odd quotation that should stand out, write a quote callout with `feature
 ![A featured quote in larger italic type between two quotation marks in the margins, with an attribution below](../media/guide/quotes-featured.jpg)
 *Editorial, Reading View, light. An ordinary quote callout is above it for comparison.*
 
-It has no rule, fill, icon or title. A featured quote that folds (`> [!quote|feature]-`) keeps its title, which holds the fold arrow. Its attribution shows in both views.
+It has no rule, fill, icon or title. A featured quote that folds (`> [!quote|feature]-`) keeps its title, which holds the fold arrow. Its attribution shows in both views. Like a hero image, a featured quote stands on its own at the top level of the note: inside another callout, `feature` is ignored and the quote is an ordinary quote callout (with `bare` as well, an ordinary printed manual). Inside a plain `>` quotation it is still featured.
 
 ## Lists and tasks
 
