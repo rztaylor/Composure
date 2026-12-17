@@ -30,6 +30,9 @@
  *   66-callouts.css.
  * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
  *   (the same class works on one note, in cssclasses).
+ * - Diagram alignment and table alignment: body.composure-diagrams-start in
+ *   69-rich-content.css and body.composure-tables-start in 62-tables.css.
+ *   Centred, the default, is the theme's own and its classes do nothing.
  */
 
 /* @settings
@@ -295,6 +298,34 @@ settings:
     description: Embedded notes, sections and blocks read as part of the page, with no rule, indent or title. Point at one to see its outline and the open-link button. For one note only, add composure-embed-seamless to its cssclasses.
     type: class-toggle
     default: false
+
+  - id: composure-section-figures
+    title: Diagrams and tables
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-diagram-align
+    title: Diagram alignment
+    description: Where a Mermaid diagram narrower than the text sits. Wide diagrams always fit the text.
+    type: class-select
+    allowEmpty: false
+    default: composure-diagrams-center
+    options:
+      - label: Centred
+        value: composure-diagrams-center
+      - label: Left
+        value: composure-diagrams-start
+  - id: composure-table-align
+    title: Table alignment
+    description: Where a table narrower than the text sits. A note with composure-table-center in its cssclasses keeps its tables centred.
+    type: class-select
+    allowEmpty: false
+    default: composure-tables-center
+    options:
+      - label: Centred
+        value: composure-tables-center
+      - label: Left
+        value: composure-tables-start
 
 */
 

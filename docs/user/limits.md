@@ -30,7 +30,7 @@ The two views match in structure, but not in every measurement.
 ## Tables
 
 - The table style classes apply to every table in the note, not to one table.
-- `composure-table-center` does not apply to Dataview tables. Row numbers, no-wrap and centring do not apply to Bases table views.
+- Centring does not apply to Dataview tables, which always fill the width of the text. Row numbers, no-wrap and centring do not apply to Bases table views.
 
 ## Embedded notes and previews
 

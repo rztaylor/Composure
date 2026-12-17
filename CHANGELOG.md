@@ -39,6 +39,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
+- Mermaid diagrams and tables narrower than the text sit centred, in Reading View, Live Preview and PDF export, instead of against the left edge. Style Settings' new **Diagram alignment** and **Table alignment** (Diagrams and tables) put them back at the left; a note with `composure-table-center` keeps its tables centred either way.
 - Completed tasks are ticked and muted but no longer struck through, so what was done stays easy to read. A CSS snippet brings the line back; the user guide gives it.
 - The README is now the theme's front page: a pitch and one illustrated section per feature, each shown in light and dark. The detail it used to carry is in the user guide; build and release notes for developers are in `docs/dev/guides/Development.md`.
 - Slate in light mode is slightly bluer: the page, sidebars, fills and rules now have the blue-grey character the dark mode already had. Links and inline code are a shade darker to keep their contrast.

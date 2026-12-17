@@ -1582,7 +1582,8 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
    composure-table-tabular   figures of equal width, so columns of numbers align
    composure-table-small     smaller text and tighter cells
    composure-table-nowrap    cells never wrap; the table scrolls sideways
-   composure-table-center    a table narrower than the text sits centred
+   composure-table-center    a table narrower than the text sits centred, even
+                             when Style Settings' Table alignment is Left
 
    Row lines only (no vertical borders) is Composure's default table, so it
    has no class. */
@@ -1667,9 +1668,23 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
   --table-white-space: nowrap;
 }
 
-/* Centred: only a table narrower than its wrapper has room to move. In
-   Live Preview the table sits in .table-wrapper, which is as wide as the
-   table and carries the row and column buttons, so that is what moves. */
+/* Centred by default (COM-81): only a table narrower than its wrapper has
+   room to move. In Live Preview the table sits in .table-wrapper, which is
+   as wide as the table and carries the row and column buttons, so that is
+   what moves. Style Settings' Table alignment: Left
+   (body.composure-tables-start) keeps tables at the start of the line; a
+   note with composure-table-center stays centred (its rule is the more
+   specific). */
+:where(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
+:where(.markdown-source-view.mod-cm6) .cm-table-widget > .table-wrapper {
+  margin-inline: auto;
+}
+
+body.composure-tables-start :where(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
+body.composure-tables-start :where(.markdown-source-view.mod-cm6) .cm-table-widget > .table-wrapper {
+  margin-inline: 0;
+}
+
 .composure-table-center:is(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
 .composure-table-center.markdown-source-view.mod-cm6 .cm-table-widget > .table-wrapper {
   margin-inline: auto;
@@ -2330,6 +2345,19 @@ body.composure-callouts-monochrome {
   --mermaid-border-color: var(--composure-rule-strong);
   --mermaid-accent: var(--composure-link);
   --mermaid-radius: 0;
+}
+
+/* Diagrams are figures: centre them in the column (COM-81). Obsidian draws
+   the svg inline at the start of the line; max-width: 100% still fits wide
+   ones. Style Settings' Diagram alignment: Left
+   (body.composure-diagrams-start) keeps them at the start of the line. */
+.markdown-rendered .mermaid > svg {
+  display: block;
+  margin-inline: auto;
+}
+
+body.composure-diagrams-start .markdown-rendered .mermaid > svg {
+  margin-inline: 0;
 }
 
 /* Raw HTML: a details element reads as a quiet disclosure. */
@@ -3228,6 +3256,9 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  *   66-callouts.css.
  * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
  *   (the same class works on one note, in cssclasses).
+ * - Diagram alignment and table alignment: body.composure-diagrams-start in
+ *   69-rich-content.css and body.composure-tables-start in 62-tables.css.
+ *   Centred, the default, is the theme's own and its classes do nothing.
  */
 
 /* @settings
@@ -3493,6 +3524,34 @@ settings:
     description: Embedded notes, sections and blocks read as part of the page, with no rule, indent or title. Point at one to see its outline and the open-link button. For one note only, add composure-embed-seamless to its cssclasses.
     type: class-toggle
     default: false
+
+  - id: composure-section-figures
+    title: Diagrams and tables
+    type: heading
+    level: 1
+    collapsed: true
+  - id: composure-diagram-align
+    title: Diagram alignment
+    description: Where a Mermaid diagram narrower than the text sits. Wide diagrams always fit the text.
+    type: class-select
+    allowEmpty: false
+    default: composure-diagrams-center
+    options:
+      - label: Centred
+        value: composure-diagrams-center
+      - label: Left
+        value: composure-diagrams-start
+  - id: composure-table-align
+    title: Table alignment
+    description: Where a table narrower than the text sits. A note with composure-table-center in its cssclasses keeps its tables centred.
+    type: class-select
+    allowEmpty: false
+    default: composure-tables-center
+    options:
+      - label: Centred
+        value: composure-tables-center
+      - label: Left
+        value: composure-tables-start
 
 */
 

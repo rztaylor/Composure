@@ -80,7 +80,7 @@ Composure works with no settings at all. With the [Style Settings](https://githu
 - fonts for text and headings, line spacing and text width;
 - the three palettes, chosen separately for light and dark;
 - how the sidebars sit against the note, including true black for OLED screens;
-- heading treatments, the page title, and callout and embed styles.
+- heading treatments, the page title, callout and embed styles, and whether small tables and diagrams sit centred or at the left.
 
 It also respects Obsidian's own settings: accent colour, font size, a font chosen in Appearance, and Readable line length. [Every setting, with pictures](docs/user/settings.md).
 
