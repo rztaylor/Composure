@@ -339,6 +339,8 @@ settings:
 body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0em;
@@ -349,6 +351,8 @@ body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
 body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-rule-gap: 0.28em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0em;
@@ -359,6 +363,8 @@ body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-vi
 body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
   --composure-h1-fill: var(--composure-section-fill);
   --composure-h1-pad-block: 0.22em;
   --composure-h1-pad-inline: 0.4em;
@@ -369,6 +375,8 @@ body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
 body.composure-h1-left-border :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0.45em;

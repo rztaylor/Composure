@@ -133,3 +133,29 @@ test('every width sets the same tokens, and no presentation sets the width', () 
   for (const t of rest) assert.deepEqual(t, first);
   for (const { body } of presetRules) assert.doesNotMatch(body, /--composure-(note|line)-width/);
 });
+
+// Ruled title (COM-86): the page title draws the H1 rule where the heading
+// has one, and Editorial's 1px strong rule where it has none (Portfolio,
+// and the Plain, Shaded band and Left border treatments), so the setting
+// always shows a rule. Every block that sets the H1 rule sets the title's.
+const FALLBACK = { rule: '1px solid var(--composure-rule-strong)', gap: '0.28em' };
+const value = (body, token) => body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1].trim();
+
+test('every block that sets the H1 rule gives the title a rule, the H1 rule or the 1px fallback', () => {
+  const blocks = rules(build()).filter((r) => value(r.body, '--composure-h1-rule') !== undefined);
+  assert.ok(blocks.length >= 7, 'three presets and four H1 treatments');
+  for (const { selector, body } of blocks) {
+    const h1 = { rule: value(body, '--composure-h1-rule'), gap: value(body, '--composure-h1-rule-gap') };
+    const title = { rule: value(body, '--composure-h1-title-rule'), gap: value(body, '--composure-h1-title-rule-gap') };
+    assert.deepEqual(title, h1.rule === 'none' ? FALLBACK : h1, `title rule in ${selector}`);
+  }
+});
+
+test('Ruled title draws the title rule tokens, on screen and in the PDF export', () => {
+  const ruled = rules(build()).filter((r) => r.selector.includes('body.composure-title-ruled'));
+  assert.equal(ruled.length, 2, 'one rule for the views, one for print');
+  for (const { body } of ruled) {
+    assert.equal(value(body, 'border-bottom'), 'var(--composure-h1-title-rule)');
+    assert.equal(value(body, 'padding-bottom'), 'var(--composure-h1-title-rule-gap)');
+  }
+});

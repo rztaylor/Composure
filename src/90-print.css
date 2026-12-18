@@ -81,11 +81,11 @@
   }
 
   /* The Page title setting follows into the export (the export copies the
-     body classes): Ruled title adds the H1 rule; Quiet comes through the
+     body classes): Ruled title adds the title rule; Quiet comes through the
      --inline-title-* values above. */
   body.composure-title-ruled .print .markdown-preview-view > h1:first-child {
-    border-bottom: var(--composure-h1-rule);
-    padding-bottom: var(--composure-h1-rule-gap);
+    border-bottom: var(--composure-h1-title-rule);
+    padding-bottom: var(--composure-h1-title-rule-gap);
   }
 
   /* ---- Text -------------------------------------------------------------- */

@@ -146,14 +146,15 @@ body {
 
 /* Page title (Style Settings, COM-18). Title, the default and the look
    without the plugin, is the block above: H1 type, no rule. Ruled title
-   adds the presentation's H1 rule (none in Portfolio; an H1 treatment from
-   Style Settings changes it too). Quiet sets the title as a label about the
+   adds the H1 rule, or Editorial's 1px strong rule where the H1 has none
+   (Portfolio, and the Plain, Shaded band and Left border treatments), so it
+   always shows a rule (COM-86; the presets and treatments set the tokens). Quiet sets the title as a label about the
    body size in the muted ink, so a note's own first H1 reads as its title;
    it stays Obsidian's editable title. The PDF export follows in
    90-print.css. */
 body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view) .inline-title {
-  border-bottom: var(--composure-h1-rule);
-  padding-bottom: var(--composure-h1-rule-gap);
+  border-bottom: var(--composure-h1-title-rule);
+  padding-bottom: var(--composure-h1-title-rule-gap);
 }
 
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
