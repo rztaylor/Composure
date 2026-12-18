@@ -47,7 +47,7 @@ settings:
     collapsed: true
   - id: composure-default
     title: Default note style
-    description: For notes without a Composure class in cssclasses. A note with composure-technical, composure-editorial or composure-portfolio always keeps its own style.
+    description: For notes without a style class in cssclasses.
     type: class-select
     allowEmpty: false
     default: composure-default-editorial
@@ -61,7 +61,7 @@ settings:
 
   - id: composure-default-width
     title: Default width
-    description: For notes without a width class in cssclasses (composure-standard, composure-wide, composure-full). Applies while Readable line length is on.
+    description: For notes without a width class, while Readable line length is on.
     type: class-select
     allowEmpty: false
     default: composure-default-width-standard
@@ -80,7 +80,7 @@ settings:
     collapsed: true
   - id: composure-font
     title: Font
-    description: The font of note text. A text font chosen in Settings, Appearance takes precedence over this.
+    description: Note text. A text font set in Appearance takes precedence.
     type: class-select
     allowEmpty: false
     default: composure-font-inter
@@ -93,7 +93,7 @@ settings:
         value: composure-font-system
   - id: composure-heading-font
     title: Heading font
-    description: The font of headings and the page title. A text font chosen in Settings, Appearance takes precedence over this.
+    description: Headings and the page title. A text font set in Appearance takes precedence.
     type: class-select
     allowEmpty: false
     default: composure-heading-font-public-sans
@@ -104,11 +104,11 @@ settings:
         value: composure-heading-font-text
   - id: composure-body-size-info
     title: Text size
-    description: Set the size of note text with Font size in Settings, Appearance. Headings, spacing and widths in every note style follow it.
+    description: Set it with Font size in Appearance; headings, spacing and widths follow it.
     type: info-text
   - id: composure-user-line-spacing
     title: Line spacing
-    description: Added to each note style's own line height (Technical 1.5, Editorial 1.65, Portfolio 1.7).
+    description: Added to each note style's own line height.
     type: variable-select
     default: '0'
     options:
@@ -122,7 +122,7 @@ settings:
         value: '0.2'
   - id: composure-user-width-scale
     title: Text width
-    description: Scales the Standard (at most 760px) and Wider (1050px) widths. Full width always fills the pane. Applies while Readable line length is on.
+    description: Scales the Standard and Wider widths, while Readable line length is on.
     type: variable-select
     default: '1'
     options:
@@ -136,7 +136,7 @@ settings:
         value: '1.3'
   - id: composure-user-link
     title: Link colour
-    description: Links in notes. Keep at least 4.5:1 contrast with the page. The accent colour in Settings, Appearance still colours the interface.
+    description: Links in notes. Keep at least 4.5:1 contrast with the page.
     type: variable-themed-color
     format: hex
     opacity: false
@@ -150,7 +150,7 @@ settings:
     collapsed: true
   - id: composure-title
     title: Page title
-    description: The file name shown above the note (and printed with "Include file name as title"). Quiet steps back so a note's own first heading reads as its title. To hide it, turn off Show inline title in Settings, Appearance.
+    description: The file name above the note. Quiet lets the note's first heading lead.
     type: class-select
     allowEmpty: false
     default: composure-title-full
@@ -163,7 +163,7 @@ settings:
         value: composure-title-quiet
   - id: composure-headings-info
     title: Heading treatments
-    description: Each choice applies to every note style. Note style default keeps the look of the note's style.
+    description: Each applies to every note style; Note style default keeps the style's look.
     type: info-text
   - id: composure-h1-treatment
     title: Heading 1
@@ -221,7 +221,7 @@ settings:
     collapsed: true
   - id: composure-palette-light
     title: Light palette
-    description: The colours used in light mode. Slate is blue-grey ink on soft paper; Graphite is neutral grey with near-black ink; Flexoki is warm paper with ink-like text.
+    description: Slate is blue-grey on soft paper, Graphite neutral grey, Flexoki warm paper.
     type: class-select
     allowEmpty: false
     default: composure-palette-light-slate
@@ -234,7 +234,7 @@ settings:
         value: composure-palette-light-flexoki
   - id: composure-palette-dark
     title: Dark palette
-    description: The colours used in dark mode, chosen separately from the light palette.
+    description: Chosen separately from the light palette.
     type: class-select
     allowEmpty: false
     default: composure-palette-dark-slate
@@ -247,7 +247,7 @@ settings:
         value: composure-palette-dark-flexoki
   - id: composure-chrome-light
     title: Light background contrast
-    description: How the sidebars, tabs and status bar sit against the note in light mode. Low contrast puts everything on one surface; Raised sets the panels a step darker. Works with any palette.
+    description: How sidebars, tabs and the status bar sit against the note in light mode.
     type: class-select
     allowEmpty: false
     default: composure-chrome-light-default
@@ -260,7 +260,7 @@ settings:
         value: composure-chrome-light-raised
   - id: composure-chrome-dark
     title: Dark background contrast
-    description: The same choice for dark mode. True black makes the note and the panels pure black, for OLED screens. Works with any palette.
+    description: The same for dark mode; True black is for OLED screens.
     type: class-select
     allowEmpty: false
     default: composure-chrome-dark-default
@@ -279,12 +279,12 @@ settings:
     collapsed: true
   - id: composure-callouts-monochrome
     title: Monochrome callouts
-    description: Every callout type in the muted ink. Types still differ by icon and title.
+    description: Every callout type in the muted ink; icons and titles still differ.
     type: class-toggle
     default: false
   - id: composure-callouts-manual
     title: Printed-manual callouts
-    description: Every callout as icon, thin rule, then text, with its title in bold beside the icon. Add |bare to a callout (> [!tip|bare]) to drop its title.
+    description: Icon, thin rule, then text. Add |bare to a callout to drop its title.
     type: class-toggle
     default: false
 
@@ -295,7 +295,7 @@ settings:
     collapsed: true
   - id: composure-embed-seamless
     title: Seamless embedded notes
-    description: Embedded notes, sections and blocks read as part of the page, with no rule, indent or title. Point at one to see its outline and the open-link button. For one note only, add composure-embed-seamless to its cssclasses.
+    description: Embeds read as part of the page; point at one to see its outline.
     type: class-toggle
     default: false
 
@@ -317,7 +317,7 @@ settings:
         value: composure-diagrams-start
   - id: composure-table-align
     title: Table alignment
-    description: Where a table narrower than the text sits. A note with composure-table-center in its cssclasses keeps its tables centred.
+    description: Where a table narrower than the text sits. composure-table-center keeps a note's centred.
     type: class-select
     allowEmpty: false
     default: composure-tables-center

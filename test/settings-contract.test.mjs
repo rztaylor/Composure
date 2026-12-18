@@ -40,6 +40,14 @@ test('every setting has a unique id, a title and a known kind', () => {
   }
 });
 
+// The companion plugin shows each description under its setting; one short
+// line keeps the page scannable (COM-85). Detail belongs in docs/user/settings.md.
+test('every description fits one line of at most 90 characters', () => {
+  for (const s of settings) {
+    if (s.description) assert.ok(s.description.length <= 90, `${s.id} description is ${s.description.length} characters`);
+  }
+});
+
 test('choices have distinct labelled options and a default among them', () => {
   for (const s of [...ofKind('choice'), ...ofKind('variable-choice')]) {
     assert.ok(s.options.length >= 2, `${s.id} has options`);
