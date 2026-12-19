@@ -24,7 +24,7 @@
 
 /* Body line height, also registered so it computes once at the note
    wrapper: the preset's value plus the optional Line spacing adjustment
-   (Style Settings, --composure-user-line-spacing; 0 when unset). */
+   (settings, --composure-user-line-spacing; 0 when unset). */
 @property --composure-leading {
   syntax: "<number>";
   inherits: true;
@@ -74,7 +74,7 @@ body {
 }
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  /* The optional Style Settings adjustments (95-style-settings.css) are
+  /* The optional settings adjustments (95-settings.css) are
      relative, so each preset keeps its own character: a line spacing added
      to the preset's line height and a scale for its measure. Unset, they
      are 0 and 1 and the preset values pass through unchanged. */
@@ -144,8 +144,8 @@ body {
   --inline-title-margin-bottom: 0.5em;
 }
 
-/* Page title (Style Settings, COM-18). Title, the default and the look
-   without the plugin, is the block above: H1 type, no rule. Ruled title
+/* Page title (setting, COM-18). Title, the default and the look
+   with no setting, is the block above: H1 type, no rule. Ruled title
    adds the H1 rule, or Editorial's 1px strong rule where the H1 has none
    (Portfolio, and the Plain, Shaded band and Left border treatments), so it
    always shows a rule (COM-86; the presets and treatments set the tokens). Quiet sets the title as a label about the

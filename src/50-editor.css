@@ -31,7 +31,7 @@
 /* H1-H3 treatments: a bottom rule is a border on the line; vertical padding
    sits inside the line box, so the fold arrow and `#` markers stay in the
    line's normal flow. As in Reading View, only a vault-wide heading
-   treatment (95-style-settings.css) sets the H1 and H3 fill and padding and
+   treatment (95-settings.css) sets the H1 and H3 fill and padding and
    any start rule; the fallbacks are the preset look.
 
    The heading text starts at the line's own edge, like body text, and the
