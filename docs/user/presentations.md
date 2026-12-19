@@ -101,7 +101,7 @@ cssclasses:
 ```
 
 ![A runbook at the standard width, with wide margins either side in a large window](../media/guide/width-standard.jpg)
-*Technical at Standard width, Reading View, light, in a 1500px window.*
+*Technical with `composure-standard`, Reading View, light, in a 1500px window.*
 
 ![The same runbook at the wider width](../media/guide/width-wide.jpg)
 *Technical with `composure-wide`, Reading View, light, same window.*
@@ -109,7 +109,7 @@ cssclasses:
 ![The same runbook filling the pane from its left margin](../media/guide/width-full.jpg)
 *Technical with `composure-full`, Reading View, light, same window.*
 
-- A note without a width class uses Standard, or the default width chosen in [Settings](settings.md).
+- A note without a width class uses its note style's default width: Wider for Technical, so code, tables and diagrams have room, and Standard for Editorial and Portfolio. A note without a note style class uses the default note style's width. Each note style's default can be changed in [Settings](settings.md).
 - If a note lists several width classes, Full wins over Wider, and Wider over Standard.
 - Embedded notes follow the note that embeds them.
 - Width classes apply while Obsidian's **Readable line length** setting is on. With it off, every note fills the pane in every note style, as it does without Composure.

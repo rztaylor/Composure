@@ -29,23 +29,65 @@
           ]
         },
         {
-          "id": "composure-default-width",
-          "title": "Default width",
+          "id": "composure-width-technical",
+          "title": "Technical width",
           "kind": "choice",
-          "description": "For notes without a width class, while Readable line length is on.",
-          "default": "composure-default-width-standard",
+          "description": "For Technical notes without a width class, while Readable line length is on.",
+          "default": "composure-width-technical-wide",
           "options": [
             {
-              "label": "Standard",
-              "value": "composure-default-width-standard"
+              "label": "Wider",
+              "value": "composure-width-technical-wide"
             },
             {
-              "label": "Wider",
-              "value": "composure-default-width-wide"
+              "label": "Standard",
+              "value": "composure-width-technical-standard"
             },
             {
               "label": "Full width",
-              "value": "composure-default-width-full"
+              "value": "composure-width-technical-full"
+            }
+          ]
+        },
+        {
+          "id": "composure-width-editorial",
+          "title": "Editorial width",
+          "kind": "choice",
+          "description": "For Editorial notes without a width class, while Readable line length is on.",
+          "default": "composure-width-editorial-standard",
+          "options": [
+            {
+              "label": "Standard",
+              "value": "composure-width-editorial-standard"
+            },
+            {
+              "label": "Wider",
+              "value": "composure-width-editorial-wide"
+            },
+            {
+              "label": "Full width",
+              "value": "composure-width-editorial-full"
+            }
+          ]
+        },
+        {
+          "id": "composure-width-portfolio",
+          "title": "Portfolio width",
+          "kind": "choice",
+          "description": "For Portfolio notes without a width class, while Readable line length is on.",
+          "default": "composure-width-portfolio-standard",
+          "options": [
+            {
+              "label": "Standard",
+              "value": "composure-width-portfolio-standard"
+            },
+            {
+              "label": "Wider",
+              "value": "composure-width-portfolio-wide"
+            },
+            {
+              "label": "Full width",
+              "value": "composure-width-portfolio-full"
             }
           ]
         }

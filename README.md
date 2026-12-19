@@ -18,7 +18,7 @@ Keep a release checklist beside a travel journal and let each look the part, eve
 
 ## A width for every note
 
-A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard** (about 72 characters a line, the default), **Wider**, or **Full width**, which fills the pane. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Set a default width for the vault in the [settings](docs/user/settings.md).
+A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard** (about 72 characters a line), **Wider**, or **Full width**, which fills the pane. Technical notes start Wider; Editorial and Portfolio notes start Standard. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Change each note style's default width in the [settings](docs/user/settings.md).
 
 ![The same Technical runbook, zoomed out, at Standard, Wider and Full width: the diagram, the terminal screenshot and the table grow with the width](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/11-widths.jpg)
 

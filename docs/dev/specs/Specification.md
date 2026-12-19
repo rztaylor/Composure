@@ -30,8 +30,7 @@ They share identity, not three independent themes. Editorial default. Technical:
 |---|---|---|---|
 | Body size | 16px | 16px | 16px |
 | Line height | 1.5 | 1.65 | 1.7 |
-| Max document width | 850px | 800px | 1100px |
-| Prose measure | ~80ch | ~78ch | ~78ch within wider canvas |
+| Default width (COM-88) | Wider, 1050px | Standard, ~72ch up to 760px | Standard; images may use a 1100px canvas |
 | Paragraph gap | .65em | .9em | 1em |
 | Major section gap | 1.4em | 1.7em | 2em |
 | H1 | 40px, strong rule | 40px, thin rule | 40px, no rule |
