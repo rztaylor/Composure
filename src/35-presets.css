@@ -39,6 +39,8 @@ body.composure-default-editorial,
 
   --composure-h1-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-rule-gap: 0.28em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -84,6 +86,8 @@ body.composure-default-technical,
 
   --composure-h1-rule: 3px solid var(--composure-ink);
   --composure-h1-rule-gap: 0.25em;
+  --composure-h1-title-rule: 3px solid var(--composure-ink);
+  --composure-h1-title-rule-gap: 0.25em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: var(--composure-section-fill);
@@ -130,6 +134,8 @@ body.composure-default-portfolio,
 
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;

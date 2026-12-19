@@ -41,7 +41,7 @@ The group also carries a note, **Text size**, pointing to Obsidian's Font size s
 
 ### Page title
 
-The file name above the note. **Title** is the default; **Ruled title** adds the note style's first-level rule; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings. The page title is also printed when **Include file name as title** is on in the PDF export.
+The file name above the note. **Title** is the default; **Ruled title** draws a rule under it: the first-level heading's rule, or a thin rule where that heading has none, as in Portfolio or with Heading 1 set to Plain, Shaded band or Left border; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings. The page title is also printed when **Include file name as title** is on in the PDF export.
 
 ![A page title with a rule beneath it](../media/guide/set-title-ruled.jpg)
 *Editorial, Page title set to Ruled title, Reading View, light.*
