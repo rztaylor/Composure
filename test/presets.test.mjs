@@ -23,7 +23,7 @@ const presetRules = rules(presetCss).filter((r) => /\.composure-(editorial|techn
 const parts = (selector) => selector.split(/,\s*(?![^(]*\))/).map((p) => p.trim());
 const wrapperParts = (selector) => parts(selector).filter((p) => !/^body\b/.test(p));
 const DEFAULT_PART = /^body\.composure-default-(editorial|technical|portfolio)$/;
-const WIDTH_DEFAULT_PART = /^body\.composure-default-width-(standard|wide|full)$/;
+const WIDTH_DEFAULT_PART = /^body\.composure-width-(editorial|technical|portfolio)-(standard|wide|full)$/;
 
 test('theme.css names all three preset classes', () => {
   const css = build();
@@ -77,8 +77,8 @@ test('preset tokens on the wrapper skip nested (embedded) note wrappers', () => 
 test('a vault default class only sets inherited values on body, in its own preset block', () => {
   for (const { selector } of rules(build())) {
     for (const part of parts(selector)) {
-      if (part.includes('composure-default-width-')) assert.match(part, WIDTH_DEFAULT_PART, `default width class beyond body: ${part}`);
-      else if (part.includes('composure-default-')) assert.match(part, DEFAULT_PART, `default class beyond body: ${part}`);
+      if (part.includes('composure-width-')) assert.match(part, WIDTH_DEFAULT_PART, `default width class beyond body: ${part}`);
+      if (part.includes('composure-default-')) assert.match(part, DEFAULT_PART, `default class beyond body: ${part}`);
     }
   }
   for (const { selector } of presetRules) {
@@ -101,37 +101,64 @@ test('heading treatment classes set only their own heading tokens on note wrappe
   }
 });
 
-// Widths (COM-21) follow the presets' contract: one block per width in
-// priority order Standard < Wider < Full, the class only inside :where() on
-// wrappers that skip nested notes, each default class beside its explicit
-// class, Standard on plain body, the same tokens in every block, and no
-// presentation sets the width.
+// Widths (COM-21, COM-88): one class block per width in priority order
+// Standard < Wider < Full, after the presentations, the class only inside
+// :where() on wrappers that skip nested notes, the same tokens in every
+// block. A note without a width class takes its presentation's default:
+// every presentation sets the width from its own token, which body sets
+// (Technical Wider, the others Standard) and a setting class redefines on
+// body alone, one class per presentation and width.
+const value = (body, token) => body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1].trim();
 const WIDTHS = ['standard', 'wide', 'full'];
+const DEFAULT_WIDTHS = { editorial: 'standard', technical: 'wide', portfolio: 'standard' };
 const widthRules = rules(presetCss).filter((r) => /\.composure-(standard|wide|full)\b/.test(r.selector));
 
-test('each width is one block, in priority order Standard < Wider < Full', () => {
+test('each width is one block, in priority order Standard < Wider < Full, after the presentations', () => {
   const order = widthRules.map((r) => WIDTHS.find((w) => r.selector.includes(`.composure-${w})`)));
   assert.deepEqual(order, WIDTHS);
+  const at = (rule) => presetCss.indexOf(rule.selector);
+  assert.ok(at(widthRules[0]) > at(presetRules.at(-1)), 'width classes come after the presentations');
 });
 
-test('width classes reach note wrappers only inside :where(), skipping embeds, beside their default', () => {
+test('width classes reach note wrappers only, inside :where(), skipping embeds', () => {
   for (const { selector } of widthRules) {
-    const wrappers = wrapperParts(selector);
-    assert.equal(wrappers.length, 1, selector);
-    const outsideWhere = wrappers[0].replace(/:where\((?:[^()]|\([^()]*\))*\)/g, '');
-    assert.doesNotMatch(outsideWhere, /\.composure-/, `class outside :where(): ${wrappers[0]}`);
-    assert.match(wrappers[0], /:not\(:where\(\.markdown-preview-view \*, \.markdown-source-view \*\)\)$/);
-    const width = WIDTHS.find((w) => wrappers[0].includes(`.composure-${w})`));
-    assert.ok(parts(selector).includes(`body.composure-default-width-${width}`), `no default class for ${width}`);
+    assert.deepEqual(wrapperParts(selector), parts(selector), `width class rule also selects body: ${selector}`);
+    assert.equal(parts(selector).length, 1, selector);
+    const outsideWhere = selector.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, '');
+    assert.doesNotMatch(outsideWhere, /\.composure-/, `class outside :where(): ${selector}`);
+    assert.match(selector, /:not\(:where\(\.markdown-preview-view \*, \.markdown-source-view \*\)\)$/);
   }
-  assert.ok(parts(widthRules[0].selector).includes('body'), 'Standard is the default without a setting');
 });
 
-test('every width sets the same tokens, and no presentation sets the width', () => {
-  const [first, ...rest] = widthRules.map((r) => tokens(r.body));
-  assert.deepEqual(first, ['--composure-note-width', '--composure-width-scaled']);
-  for (const t of rest) assert.deepEqual(t, first);
-  for (const { body } of presetRules) assert.doesNotMatch(body, /--composure-(note|line)-width/);
+test('every width class sets the same tokens, from the width values', () => {
+  for (const [i, { body }] of widthRules.entries()) {
+    assert.deepEqual(tokens(body), ['--composure-note-width', '--composure-width-scaled']);
+    assert.equal(value(body, '--composure-note-width'), `var(--composure-width-${WIDTHS[i]})`);
+    assert.equal(value(body, '--composure-width-scaled'), WIDTHS[i] === 'full' ? '0' : '1');
+  }
+});
+
+test('every presentation sets its width from its own default token', () => {
+  for (const { selector, body } of presetRules) {
+    const p = PRESETS.find((name) => selector.includes(`.composure-${name})`));
+    assert.equal(value(body, '--composure-note-width'), `var(--composure-${p}-width)`);
+    assert.equal(value(body, '--composure-width-scaled'), `var(--composure-${p}-width-scaled)`);
+  }
+});
+
+test('each presentation has a default width class for every width; plain body has the shipped default', () => {
+  const defaults = rules(presetCss).filter((r) => /body\.composure-width-/.test(r.selector));
+  for (const p of PRESETS) {
+    for (const w of WIDTHS) {
+      const rule = defaults.find((r) => parts(r.selector).includes(`body.composure-width-${p}-${w}`));
+      assert.ok(rule, `no class for ${p} ${w}`);
+      assert.deepEqual(tokens(rule.body), [`--composure-${p}-width`, `--composure-${p}-width-scaled`].sort());
+      assert.equal(value(rule.body, `--composure-${p}-width`), `var(--composure-width-${w})`);
+      assert.equal(value(rule.body, `--composure-${p}-width-scaled`), w === 'full' ? '0' : '1');
+      assert.equal(parts(rule.selector).includes('body'), w === DEFAULT_WIDTHS[p], `plain body and ${p} ${w}`);
+      assert.ok(parts(rule.selector).every((part) => /^body(\.composure-width-[\w-]+)?$/.test(part)), `beyond body: ${rule.selector}`);
+    }
+  }
 });
 
 // Ruled title (COM-86): the page title draws the H1 rule where the heading
@@ -139,7 +166,6 @@ test('every width sets the same tokens, and no presentation sets the width', () 
 // and the Plain, Shaded band and Left border treatments), so the setting
 // always shows a rule. Every block that sets the H1 rule sets the title's.
 const FALLBACK = { rule: '1px solid var(--composure-rule-strong)', gap: '0.28em' };
-const value = (body, token) => body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1].trim();
 
 test('every block that sets the H1 rule gives the title a rule, the H1 rule or the 1px fallback', () => {
   const blocks = rules(build()).filter((r) => value(r.body, '--composure-h1-rule') !== undefined);
