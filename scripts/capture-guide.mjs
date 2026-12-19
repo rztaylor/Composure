@@ -44,7 +44,7 @@ const shots = [
   ["editorial-reading-dark", F + "Editorial essay.md", { dark: true }],
   ["portfolio-reading-dark", F + "Portfolio travel journal.md", { dark: true }],
   ["technical-live-light", F + "Technical runbook.md", { live: true }],
-  ["width-standard", "Demo/Operating Kubernetes with k9s.md", { at: "## RB-1 Orient on the cluster", w: 1500, h: 820, cls: { remove: "composure-wide" } }],
+  ["width-standard", "Demo/Operating Kubernetes with k9s.md", { at: "## RB-1 Orient on the cluster", w: 1500, h: 820, cls: { remove: "composure-wide", add: "composure-standard" } }],
   ["width-wide", "Demo/Operating Kubernetes with k9s.md", { at: "## RB-1 Orient on the cluster", w: 1500, h: 820 }],
   ["width-full", "Demo/Operating Kubernetes with k9s.md", { at: "## RB-1 Orient on the cluster", w: 1500, h: 820, cls: { remove: "composure-wide", add: "composure-full" } }],
 
