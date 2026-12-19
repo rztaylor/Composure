@@ -20,7 +20,7 @@ User-supplied screenshots of https://marxi.co/; private reference only. Exact or
 - https://docs.obsidian.md/plugins/editor (CM6)
 - https://help.obsidian.md/properties (native cssclasses)
 - https://community.obsidian.md/plugins/obsidian-style-settings
-- https://github.com/community-archive/obsidian-style-settings
+- https://github.com/community-archive/obsidian-style-settings (archived; the theme no longer offers Style Settings options since COM-84)
 - https://community.obsidian.md/plugins/patchwork
 
 ## Naming decision (12 December 2026)

@@ -9,7 +9,7 @@ import { build } from '../scripts/build.mjs';
 
 const contract = JSON.parse(readFileSync(new URL('../settings-contract.json', import.meta.url), 'utf8'));
 const css = build();
-// CSS without comments (the Style Settings YAML is a comment too).
+// CSS without comments.
 const cssOnly = css.replace(/\/\*[\s\S]*?\*\//g, '');
 const rules = [...cssOnly.matchAll(/([^{}]+)\{/g)].map((m) => m[1].split(',').map((s) => s.trim()));
 
@@ -103,4 +103,12 @@ test('every setting class and user variable in the theme is in the contract', ()
   for (const [, name] of cssOnly.matchAll(/var\((--composure-user-[\w-]+)/g)) {
     assert.ok(variables.has(name), `${name} is not in the contract`);
   }
+});
+
+// Composure Companion applies the settings (COM-84): the theme no longer
+// carries a block for the archived Style Settings plugin, which would offer
+// the same options a second time and could disagree with the companion.
+test('the theme carries no Style Settings block', () => {
+  assert.doesNotMatch(css, /\/\*!?\s*@settings/, 'an @settings comment');
+  assert.doesNotMatch(cssOnly, /style-settings|obsidian-style-settings/, 'CSS for the Style Settings plugin');
 });

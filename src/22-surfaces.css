@@ -1,6 +1,6 @@
 /*
  * Background contrast (COM-66): how the app's panels sit against the note.
- * Optional, chosen in Style Settings separately for light and dark mode,
+ * Optional, chosen in the settings separately for light and dark mode,
  * and written only in terms of the palette's named colours, so every
  * palette in 20-palette.css and 21-palettes.css takes each option without
  * a line of its own. Comes after the palettes: the selectors have the same

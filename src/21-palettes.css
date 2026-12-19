@@ -2,8 +2,8 @@
  * Palettes (COM-61). Composure's default palette, Slate, is 20-palette.css
  * with the neutral ramp in 80-chrome.css and the featured-quote marks in
  * 60-quotes.css. Each other palette is two blocks here, one for light mode
- * and one for dark, chosen separately with the Style Settings options
- * "Light palette" and "Dark palette" (95-style-settings.css), which put
+ * and one for dark, chosen separately with the settings "Light palette"
+ * and "Dark palette" (95-settings.css), which put
  * composure-palette-light-<name> / composure-palette-dark-<name> on body.
  * A block is body.composure-palette-<mode>-<name>.theme-<mode>: keyed to the
  * mode class, so the light choice does nothing in dark mode and the reverse. The class names are a public interface.

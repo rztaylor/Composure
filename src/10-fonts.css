@@ -40,7 +40,7 @@ body.composure-font-inter {
     "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 }
 
-/* Font choice in Style Settings (95-style-settings.css). Public Sans is the
+/* Font choice in the theme settings (95-settings.css). Public Sans is the
    embedded font; System is Obsidian's default sans-serif stack (the
    platform UI font). Both only change the theme font, so a text font set
    in Settings > Appearance still wins. */
@@ -52,7 +52,7 @@ body.composure-font-public-sans {
    suit display sizes, while Inter suits running text. A text font chosen
    in Settings > Appearance (--font-text-override, the "??" placeholder
    when unset, so the stack falls through) still wins for headings too.
-   Heading font "Same as text" in Style Settings follows the body font.
+   Heading font "Same as text" in the settings follows the body font.
    30-typography.css hands the token to Obsidian's --h1-font ... --h6-font
    and --inline-title-font. */
 body {

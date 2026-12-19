@@ -2,6 +2,10 @@
 
 Durable product and architecture decisions, newest first. "Owner" is the repository owner. A default described as *proposed* has not been approved by the owner from real screenshots.
 
+## 2026-12-19
+
+- **The Style Settings block is removed (COM-84).** Carries out the 2026-12-17 decision (COM-82). The `@settings` YAML is gone from the theme and `src/95-style-settings.css` is now `src/95-settings.css`, which keeps the heading-treatment token sets last in the build so they still follow the presets; without comments the built rules are unchanged. A contract test fails if an `@settings` block returns. Users change settings in Composure Companion; without it the defaults apply, and only the three variable settings (Line spacing, Text width, Link colour) can be set from a CSS snippet. The capture scripts put settings on `body` from the contract (`scripts/theme-settings.mjs`) with the companion turned off, as Style Settings did. The guide's settings page shows the companion's page instead of the Style Settings panel. The specification's "Style Settings-compatible controls" now reads as settings changed in the companion plugin.
+
 ## 2026-12-18
 
 - **Ruled title always shows a rule (COM-86, owner; the fallback rule proposed).** Ruled title drew the first-level heading's rule under the page title, so where that heading has none (every Portfolio note, and any note style with Heading 1 set to Plain, Shaded band or Left border) the setting changed nothing. The owner chose a fallback: the title takes Editorial's 1px strong rule (`1px solid var(--composure-rule-strong)`, 0.28em gap) there, and keeps the heading's own rule where it has one, so Technical's title still matches its 3px ink rule. Each note style and Heading 1 treatment sets `--composure-h1-title-rule` and `--composure-h1-title-rule-gap` beside its H1 rule tokens; the title reads those on screen and in the PDF export. The look of the fallback stays proposed until the owner reviews the screenshots. Amends the Page title entry of COM-18.

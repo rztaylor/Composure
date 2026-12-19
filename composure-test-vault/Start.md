@@ -120,9 +120,9 @@ Write `hero` after the pipe (`![[harbour.jpg|hero]]`) to let one image run the f
 
 ## Settings, if you want them
 
-Composure needs no plugin. With **Style Settings** installed (it is, in this vault), a *Composure* section offers a few vault-wide choices: the default note style and width, the font (Inter, the built-in Public Sans or the system font), the heading font, line spacing, text width, link colour, how the page title is shown, a treatment for each of H1 to H3, and monochrome callouts. A class on a note always wins over a default.
+Composure needs no plugin. The optional **Composure Companion** plugin (enabled in this vault) offers the vault-wide choices under **Settings → Composure Companion**: the default note style and width, fonts, line spacing, text width, link colour, how the page title is shown, a treatment for each of H1 to H3, palettes and background contrast, callout and embed styles, and diagram and table alignment. A class on a note always wins over a default.
 
-The optional **Composure Companion** plugin (a prototype, enabled here as *Composure Presets*) adds a layout icon to each note's header so you can pick a note style without typing a class name.
+The plugin also adds Style and Width buttons to each note's header, so you can pick a note style or width without typing a class name.
 
 ## About this vault
 

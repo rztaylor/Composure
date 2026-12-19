@@ -17,7 +17,7 @@ Use Obsidian's **Export to PDF** (command palette, or the note's More options me
 - Tables wrap to fit the page and repeat their header row.
 - Images are never taller than a page.
 - Copy buttons, fold arrows and other controls are left out.
-- Your [Style Settings](settings.md) choices apply to the PDF too.
+- Your [settings](settings.md) apply to the PDF too.
 
 Page size, margins, landscape and scale are Obsidian's export options. The limits of the export are listed under [Known limits](limits.md#pdf-export).
 

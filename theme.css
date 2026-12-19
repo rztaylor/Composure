@@ -146,7 +146,7 @@ body.composure-font-inter {
     "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 }
 
-/* Font choice in Style Settings (95-style-settings.css). Public Sans is the
+/* Font choice in the theme settings (95-settings.css). Public Sans is the
    embedded font; System is Obsidian's default sans-serif stack (the
    platform UI font). Both only change the theme font, so a text font set
    in Settings > Appearance still wins. */
@@ -158,7 +158,7 @@ body.composure-font-public-sans {
    suit display sizes, while Inter suits running text. A text font chosen
    in Settings > Appearance (--font-text-override, the "??" placeholder
    when unset, so the stack falls through) still wins for headings too.
-   Heading font "Same as text" in Style Settings follows the body font.
+   Heading font "Same as text" in the settings follows the body font.
    30-typography.css hands the token to Obsidian's --h1-font ... --h6-font
    and --inline-title-font. */
 body {
@@ -286,7 +286,7 @@ body.composure-font-system {
   --text-faint: var(--composure-faint);
   --heading-formatting: var(--composure-faint);
 
-  /* Links in notes. An optional link colour from Style Settings
+  /* Links in notes. An optional link colour from the settings
      (--composure-user-link, light and dark) replaces the palette's; it then
      keeps its colour on hover, where the underline still thickens. The
      focus colour stays the palette's (80-chrome.css). */
@@ -306,8 +306,8 @@ body.composure-font-system {
  * Palettes (COM-61). Composure's default palette, Slate, is 20-palette.css
  * with the neutral ramp in 80-chrome.css and the featured-quote marks in
  * 60-quotes.css. Each other palette is two blocks here, one for light mode
- * and one for dark, chosen separately with the Style Settings options
- * "Light palette" and "Dark palette" (95-style-settings.css), which put
+ * and one for dark, chosen separately with the settings "Light palette"
+ * and "Dark palette" (95-settings.css), which put
  * composure-palette-light-<name> / composure-palette-dark-<name> on body.
  * A block is body.composure-palette-<mode>-<name>.theme-<mode>: keyed to the
  * mode class, so the light choice does nothing in dark mode and the reverse. The class names are a public interface.
@@ -565,7 +565,7 @@ body.composure-palette-dark-flexoki.theme-dark {
 /* ---- 22-surfaces.css ---- */
 /*
  * Background contrast (COM-66): how the app's panels sit against the note.
- * Optional, chosen in Style Settings separately for light and dark mode,
+ * Optional, chosen in the settings separately for light and dark mode,
  * and written only in terms of the palette's named colours, so every
  * palette in 20-palette.css and 21-palettes.css takes each option without
  * a line of its own. Comes after the palettes: the selectors have the same
@@ -686,7 +686,7 @@ body.composure-chrome-dark-black.theme-dark :is(.popover, .suggestion-container)
 
 /* Body line height, also registered so it computes once at the note
    wrapper: the preset's value plus the optional Line spacing adjustment
-   (Style Settings, --composure-user-line-spacing; 0 when unset). */
+   (settings, --composure-user-line-spacing; 0 when unset). */
 @property --composure-leading {
   syntax: "<number>";
   inherits: true;
@@ -736,7 +736,7 @@ body {
 }
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  /* The optional Style Settings adjustments (95-style-settings.css) are
+  /* The optional settings adjustments (95-settings.css) are
      relative, so each preset keeps its own character: a line spacing added
      to the preset's line height and a scale for its measure. Unset, they
      are 0 and 1 and the preset values pass through unchanged. */
@@ -806,8 +806,8 @@ body {
   --inline-title-margin-bottom: 0.5em;
 }
 
-/* Page title (Style Settings, COM-18). Title, the default and the look
-   without the plugin, is the block above: H1 type, no rule. Ruled title
+/* Page title (setting, COM-18). Title, the default and the look
+   with no setting, is the block above: H1 type, no rule. Ruled title
    adds the H1 rule, or Editorial's 1px strong rule where the H1 has none
    (Portfolio, and the Plain, Shaded band and Left border treatments), so it
    always shows a rule (COM-86; the presets and treatments set the tokens). Quiet sets the title as a label about the
@@ -841,9 +841,9 @@ body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view)
  *
  * Where the tokens live:
  * - `body` holds the vault default, only as inherited values: Editorial, or
- *   the presentation chosen in Style Settings, which adds
+ *   the presentation chosen in the settings, which adds
  *   composure-default-technical or composure-default-portfolio to body
- *   (95-style-settings.css). A note without a recognised class inherits it.
+ *   (95-settings.css). A note without a recognised class inherits it.
  * - A recognised class sets the tokens on the note wrapper itself
  *   (.markdown-preview-view or .markdown-source-view), so split panes never
  *   share them, and an explicit class always beats the vault default: the
@@ -1010,7 +1010,7 @@ body.composure-default-portfolio,
  * Widths (COM-21). The width of a note is its own choice, independent of
  * its presentation, with a class in `cssclasses` and the same rules as the
  * presentations: no class is the vault default (Standard, or the width
- * chosen in Style Settings, which adds composure-default-width-wide or
+ * chosen in the settings, which adds composure-default-width-wide or
  * composure-default-width-full to body); a class sets the width on the note
  * wrapper itself and wins over the default; nested (embedded) note wrappers
  * follow the host note; zero specificity, so Full beats Wider beats
@@ -1025,7 +1025,7 @@ body.composure-default-portfolio,
  *   both views); the reader sets the line length with the pane.
  * The width only applies while Readable line length is on; with it off
  * Obsidian lets every note fill the pane, whatever its class. Text width in
- * Style Settings scales Standard and Wider (--composure-width-scaled), not
+ * the settings scales Standard and Wider (--composure-width-scaled), not
  * Full. 30-typography.css turns the token into the measure.
  */
 body,
@@ -1058,7 +1058,7 @@ body.composure-default-width-full,
 /* H1-H3 treatments. A preset sets a bottom rule and, for the Technical H2,
    a band: a fill with modest padding inside the heading box. The fill,
    padding and start rule of H1 and H3, and the start rule of H2, are only
-   set by a vault-wide heading treatment (95-style-settings.css); the
+   set by a vault-wide heading treatment (95-settings.css); the
    fallbacks are the preset look.
 
    A heading of the note itself (not one in an embed, callout or list) is
@@ -1174,7 +1174,7 @@ body.composure-default-width-full,
 /* H1-H3 treatments: a bottom rule is a border on the line; vertical padding
    sits inside the line box, so the fold arrow and `#` markers stay in the
    line's normal flow. As in Reading View, only a vault-wide heading
-   treatment (95-style-settings.css) sets the H1 and H3 fill and padding and
+   treatment (95-settings.css) sets the H1 and H3 fill and padding and
    any start rule; the fallbacks are the preset look.
 
    The heading text starts at the line's own edge, like body text, and the
@@ -1590,7 +1590,7 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
    composure-table-small     smaller text and tighter cells
    composure-table-nowrap    cells never wrap; the table scrolls sideways
    composure-table-center    a table narrower than the text sits centred, even
-                             when Style Settings' Table alignment is Left
+                             when the Table alignment setting is Left
 
    Row lines only (no vertical borders) is Composure's default table, so it
    has no class. */
@@ -1678,7 +1678,7 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
 /* Centred by default (COM-81): only a table narrower than its wrapper has
    room to move. In Live Preview the table sits in .table-wrapper, which is
    as wide as the table and carries the row and column buttons, so that is
-   what moves. Style Settings' Table alignment: Left
+   what moves. The Table alignment setting Left
    (body.composure-tables-start) keeps tables at the start of the line; a
    note with composure-table-center stays centred (its rule is the more
    specific). */
@@ -2017,7 +2017,7 @@ body.composure-callouts-monochrome {
  * The printed-manual layout (proposed): the icon in a column of its own, a
  * thin rule in the callout's colour, then the text; no tint and no outer
  * rule. Per callout with the option `bare` (`> [!tip|bare]`, which also
- * drops the title), or for every callout with the Style Settings toggle
+ * drops the title), or for every callout with the setting
  * body.composure-callouts-manual (titles kept, in bold beside the icon).
  * Obsidian writes a title even when none was typed ("Note"), and the two
  * cannot be told apart in CSS, so only `bare` removes it; a folding callout
@@ -2277,7 +2277,7 @@ body.composure-callouts-monochrome {
 
 /* ---- Seamless embeds (COM-69) ------------------------------------------
    Opt-in: `composure-embed-seamless` in a note's cssclasses, or on body from
-   the Style Settings toggle of the same name. An embedded note, section or
+   the setting of the same name. An embedded note, section or
    block then reads as part of the page: no rule, no indent, no title, and
    paragraph spacing that matches the text around it. The embed stays
    discoverable: under the pointer it gets a dashed outline and the native
@@ -2356,7 +2356,7 @@ body.composure-callouts-monochrome {
 
 /* Diagrams are figures: centre them in the column (COM-81). Obsidian draws
    the svg inline at the start of the line; max-width: 100% still fits wide
-   ones. Style Settings' Diagram alignment: Left
+   ones. The Diagram alignment setting Left
    (body.composure-diagrams-start) keeps them at the start of the line. */
 .markdown-rendered .mermaid > svg {
   display: block;
@@ -3081,7 +3081,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
 
   /* The file name, printed as a title when "Include file name as title" is
      on, is set like the inline title: H1 type without the rule (or any H1
-     band or border chosen in Style Settings), so a note that starts with
+     band or border chosen in the settings), so a note that starts with
      its own H1 does not show two ruled titles. */
   .print .markdown-preview-view > h1:first-child {
     border-bottom: none;
@@ -3230,18 +3230,18 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   }
 }
 
-/* ---- 95-style-settings.css ---- */
+/* ---- 95-settings.css ---- */
 /*
- * Optional settings for the Style Settings plugin. Composure never needs the
- * plugin: without it, or with it installed and nothing changed, notes look
- * exactly as they do without it. The block below is read by the plugin from
- * theme.css; its ids are a public interface (README, "Settings"): renaming
- * one loses the users' saved choice.
+ * Vault-wide settings. Composure needs none of them: with no setting class
+ * or variable on body, notes look as the defaults below and in each partial
+ * describe. The settings contract (settings-contract.json, guide in
+ * docs/dev/guides/Settings-contract.md) lists every setting, its body class
+ * or --composure-user-* variable, options and default; Composure Companion
+ * applies it, and a person can set the same names on body by hand.
  *
- * How the plugin applies a choice: a class-select or class-toggle adds a
- * class to body; a variable-* setting writes a custom property on body,
- * only once it has been changed. The CSS that acts on them sits with the
- * feature it changes:
+ * A choice or toggle adds a class to body; a variable setting writes a
+ * custom property on body, only once it has been changed. The CSS that acts
+ * on them sits with the feature it changes:
  * - Default presentation and default width: body.composure-default-* in
  *   35-presets.css. Only inherited values; a note with a recognised class
  *   keeps its own.
@@ -3252,11 +3252,13 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  * - Light palette and dark palette: body.composure-palette-light-* and
  *   body.composure-palette-dark-* in 21-palettes.css. Slate, the default,
  *   is the theme's own palette and its classes do nothing.
+ * - Background contrast: body.composure-chrome-* in 22-surfaces.css.
  * - Link colour: --composure-user-link, used in 20-palette.css.
  * - Page title: body.composure-title-* in 30-typography.css (and print in
  *   90-print.css).
  * - Heading treatments: the token sets below (vault-wide, every
- *   presentation), drawn by 40-reading-view.css and 50-editor.css.
+ *   presentation), drawn by 40-reading-view.css and 50-editor.css. They
+ *   stay last so they follow the presets.
  * - Monochrome callouts: body.composure-callouts-monochrome in
  *   66-callouts.css.
  * - Printed-manual callouts: body.composure-callouts-manual in
@@ -3267,300 +3269,6 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  *   69-rich-content.css and body.composure-tables-start in 62-tables.css.
  *   Centred, the default, is the theme's own and its classes do nothing.
  */
-
-/* @settings
-
-name: Composure
-id: composure
-settings:
-  - id: composure-section-presentation
-    title: Note style
-    type: heading
-    level: 1
-    collapsed: true
-  - id: composure-default
-    title: Default note style
-    description: For notes without a style class in cssclasses.
-    type: class-select
-    allowEmpty: false
-    default: composure-default-editorial
-    options:
-      - label: Editorial
-        value: composure-default-editorial
-      - label: Technical
-        value: composure-default-technical
-      - label: Portfolio
-        value: composure-default-portfolio
-
-  - id: composure-default-width
-    title: Default width
-    description: For notes without a width class, while Readable line length is on.
-    type: class-select
-    allowEmpty: false
-    default: composure-default-width-standard
-    options:
-      - label: Standard
-        value: composure-default-width-standard
-      - label: Wider
-        value: composure-default-width-wide
-      - label: Full width
-        value: composure-default-width-full
-
-  - id: composure-section-text
-    title: Text
-    type: heading
-    level: 1
-    collapsed: true
-  - id: composure-font
-    title: Font
-    description: Note text. A text font set in Appearance takes precedence.
-    type: class-select
-    allowEmpty: false
-    default: composure-font-inter
-    options:
-      - label: Inter
-        value: composure-font-inter
-      - label: Public Sans (built in)
-        value: composure-font-public-sans
-      - label: System font
-        value: composure-font-system
-  - id: composure-heading-font
-    title: Heading font
-    description: Headings and the page title. A text font set in Appearance takes precedence.
-    type: class-select
-    allowEmpty: false
-    default: composure-heading-font-public-sans
-    options:
-      - label: Public Sans (built in)
-        value: composure-heading-font-public-sans
-      - label: Same as text
-        value: composure-heading-font-text
-  - id: composure-body-size-info
-    title: Text size
-    description: Set it with Font size in Appearance; headings, spacing and widths follow it.
-    type: info-text
-  - id: composure-user-line-spacing
-    title: Line spacing
-    description: Added to each note style's own line height.
-    type: variable-select
-    default: '0'
-    options:
-      - label: Tighter (-0.1)
-        value: '-0.1'
-      - label: Note style default
-        value: '0'
-      - label: Looser (+0.1)
-        value: '0.1'
-      - label: Loosest (+0.2)
-        value: '0.2'
-  - id: composure-user-width-scale
-    title: Text width
-    description: Scales the Standard and Wider widths, while Readable line length is on.
-    type: variable-select
-    default: '1'
-    options:
-      - label: Narrower (90%)
-        value: '0.9'
-      - label: Note style default
-        value: '1'
-      - label: Wider (115%)
-        value: '1.15'
-      - label: Widest (130%)
-        value: '1.3'
-  - id: composure-user-link
-    title: Link colour
-    description: Links in notes. Keep at least 4.5:1 contrast with the page.
-    type: variable-themed-color
-    format: hex
-    opacity: false
-    default-light: '#0066BC'
-    default-dark: '#82B6E8'
-
-  - id: composure-section-headings
-    title: Headings
-    type: heading
-    level: 1
-    collapsed: true
-  - id: composure-title
-    title: Page title
-    description: The file name above the note. Quiet lets the note's first heading lead.
-    type: class-select
-    allowEmpty: false
-    default: composure-title-full
-    options:
-      - label: Title
-        value: composure-title-full
-      - label: Ruled title
-        value: composure-title-ruled
-      - label: Quiet
-        value: composure-title-quiet
-  - id: composure-headings-info
-    title: Heading treatments
-    description: Each applies to every note style; Note style default keeps the style's look.
-    type: info-text
-  - id: composure-h1-treatment
-    title: Heading 1
-    type: class-select
-    allowEmpty: false
-    default: composure-h1-preset
-    options:
-      - label: Note style default
-        value: composure-h1-preset
-      - label: Plain
-        value: composure-h1-plain
-      - label: Rule below
-        value: composure-h1-bottom-rule
-      - label: Shaded band
-        value: composure-h1-band
-      - label: Left border
-        value: composure-h1-left-border
-  - id: composure-h2-treatment
-    title: Heading 2
-    type: class-select
-    allowEmpty: false
-    default: composure-h2-preset
-    options:
-      - label: Note style default
-        value: composure-h2-preset
-      - label: Plain
-        value: composure-h2-plain
-      - label: Rule below
-        value: composure-h2-bottom-rule
-      - label: Shaded band
-        value: composure-h2-band
-      - label: Left border
-        value: composure-h2-left-border
-  - id: composure-h3-treatment
-    title: Heading 3
-    type: class-select
-    allowEmpty: false
-    default: composure-h3-preset
-    options:
-      - label: Note style default
-        value: composure-h3-preset
-      - label: Plain
-        value: composure-h3-plain
-      - label: Rule below
-        value: composure-h3-bottom-rule
-      - label: Shaded band
-        value: composure-h3-band
-      - label: Left border
-        value: composure-h3-left-border
-
-  - id: composure-section-colours
-    title: Colours
-    type: heading
-    level: 1
-    collapsed: true
-  - id: composure-palette-light
-    title: Light palette
-    description: Slate is blue-grey on soft paper, Graphite neutral grey, Flexoki warm paper.
-    type: class-select
-    allowEmpty: false
-    default: composure-palette-light-slate
-    options:
-      - label: Slate
-        value: composure-palette-light-slate
-      - label: Graphite
-        value: composure-palette-light-graphite
-      - label: Flexoki
-        value: composure-palette-light-flexoki
-  - id: composure-palette-dark
-    title: Dark palette
-    description: Chosen separately from the light palette.
-    type: class-select
-    allowEmpty: false
-    default: composure-palette-dark-slate
-    options:
-      - label: Slate
-        value: composure-palette-dark-slate
-      - label: Graphite
-        value: composure-palette-dark-graphite
-      - label: Flexoki
-        value: composure-palette-dark-flexoki
-  - id: composure-chrome-light
-    title: Light background contrast
-    description: How sidebars, tabs and the status bar sit against the note in light mode.
-    type: class-select
-    allowEmpty: false
-    default: composure-chrome-light-default
-    options:
-      - label: Default
-        value: composure-chrome-light-default
-      - label: Low contrast
-        value: composure-chrome-light-low
-      - label: Raised
-        value: composure-chrome-light-raised
-  - id: composure-chrome-dark
-    title: Dark background contrast
-    description: The same for dark mode; True black is for OLED screens.
-    type: class-select
-    allowEmpty: false
-    default: composure-chrome-dark-default
-    options:
-      - label: Default
-        value: composure-chrome-dark-default
-      - label: Low contrast
-        value: composure-chrome-dark-low
-      - label: True black
-        value: composure-chrome-dark-black
-
-  - id: composure-section-callouts
-    title: Callouts
-    type: heading
-    level: 1
-    collapsed: true
-  - id: composure-callouts-monochrome
-    title: Monochrome callouts
-    description: Every callout type in the muted ink; icons and titles still differ.
-    type: class-toggle
-    default: false
-  - id: composure-callouts-manual
-    title: Printed-manual callouts
-    description: Icon, thin rule, then text. Add |bare to a callout to drop its title.
-    type: class-toggle
-    default: false
-
-  - id: composure-section-embeds
-    title: Embedded notes
-    type: heading
-    level: 1
-    collapsed: true
-  - id: composure-embed-seamless
-    title: Seamless embedded notes
-    description: Embeds read as part of the page; point at one to see its outline.
-    type: class-toggle
-    default: false
-
-  - id: composure-section-figures
-    title: Diagrams and tables
-    type: heading
-    level: 1
-    collapsed: true
-  - id: composure-diagram-align
-    title: Diagram alignment
-    description: Where a Mermaid diagram narrower than the text sits. Wide diagrams always fit the text.
-    type: class-select
-    allowEmpty: false
-    default: composure-diagrams-center
-    options:
-      - label: Centred
-        value: composure-diagrams-center
-      - label: Left
-        value: composure-diagrams-start
-  - id: composure-table-align
-    title: Table alignment
-    description: Where a table narrower than the text sits. composure-table-center keeps a note's centred.
-    type: class-select
-    allowEmpty: false
-    default: composure-tables-center
-    options:
-      - label: Centred
-        value: composure-tables-center
-      - label: Left
-        value: composure-tables-start
-
-*/
 
 /* ---- Heading treatments ------------------------------------------------ */
 

@@ -8,9 +8,9 @@
  *
  * Where the tokens live:
  * - `body` holds the vault default, only as inherited values: Editorial, or
- *   the presentation chosen in Style Settings, which adds
+ *   the presentation chosen in the settings, which adds
  *   composure-default-technical or composure-default-portfolio to body
- *   (95-style-settings.css). A note without a recognised class inherits it.
+ *   (95-settings.css). A note without a recognised class inherits it.
  * - A recognised class sets the tokens on the note wrapper itself
  *   (.markdown-preview-view or .markdown-source-view), so split panes never
  *   share them, and an explicit class always beats the vault default: the
@@ -177,7 +177,7 @@ body.composure-default-portfolio,
  * Widths (COM-21). The width of a note is its own choice, independent of
  * its presentation, with a class in `cssclasses` and the same rules as the
  * presentations: no class is the vault default (Standard, or the width
- * chosen in Style Settings, which adds composure-default-width-wide or
+ * chosen in the settings, which adds composure-default-width-wide or
  * composure-default-width-full to body); a class sets the width on the note
  * wrapper itself and wins over the default; nested (embedded) note wrappers
  * follow the host note; zero specificity, so Full beats Wider beats
@@ -192,7 +192,7 @@ body.composure-default-portfolio,
  *   both views); the reader sets the line length with the pane.
  * The width only applies while Readable line length is on; with it off
  * Obsidian lets every note fill the pane, whatever its class. Text width in
- * Style Settings scales Standard and Wider (--composure-width-scaled), not
+ * the settings scales Standard and Wider (--composure-width-scaled), not
  * Full. 30-typography.css turns the token into the measure.
  */
 body,

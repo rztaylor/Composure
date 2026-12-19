@@ -116,7 +116,7 @@
    composure-table-small     smaller text and tighter cells
    composure-table-nowrap    cells never wrap; the table scrolls sideways
    composure-table-center    a table narrower than the text sits centred, even
-                             when Style Settings' Table alignment is Left
+                             when the Table alignment setting is Left
 
    Row lines only (no vertical borders) is Composure's default table, so it
    has no class. */
@@ -204,7 +204,7 @@
 /* Centred by default (COM-81): only a table narrower than its wrapper has
    room to move. In Live Preview the table sits in .table-wrapper, which is
    as wide as the table and carries the row and column buttons, so that is
-   what moves. Style Settings' Table alignment: Left
+   what moves. The Table alignment setting Left
    (body.composure-tables-start) keeps tables at the start of the line; a
    note with composure-table-center stays centred (its rule is the more
    specific). */

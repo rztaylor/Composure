@@ -70,7 +70,7 @@ test('preset tokens on the wrapper skip nested (embedded) note wrappers', () => 
   }
 });
 
-// The vault-wide default (Style Settings) may only change what an unclassed
+// The vault-wide default (a setting) may only change what an unclassed
 // note inherits: a default class sits on body alone, never in a selector
 // that reaches a note wrapper, so a wrapper's explicit class always wins.
 // Each default shares its block with the explicit class of the same preset.
@@ -89,7 +89,7 @@ test('a vault default class only sets inherited values on body, in its own prese
   assert.ok(parts(presetRules[0].selector).includes('body'), 'Editorial is the default without a setting');
 });
 
-// Heading treatments (Style Settings) apply to every presentation, so they
+// Heading treatments (settings) apply to every presentation, so they
 // may reach note wrappers, but only with heading tokens of their own level.
 test('heading treatment classes set only their own heading tokens on note wrappers', () => {
   const treatments = rules(build()).filter((r) => /body\.composure-h[1-6]-/.test(r.selector) && tokens(r.body).length > 0);

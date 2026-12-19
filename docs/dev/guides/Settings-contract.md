@@ -2,7 +2,7 @@
 
 `settings-contract.json` in the repository root lists every setting the theme reads: the `body` classes and the `--composure-user-*` variables. Composure Companion builds its settings page from it and sets those names (CCP-25). The theme never needs it: with nothing set, every default is in the CSS.
 
-`test/settings-contract.test.mjs` keeps the contract and the built `theme.css` in agreement in both directions. It fails when the contract names a class or variable the theme does not use, or when the theme uses a `body.composure-*` class or a `--composure-user-*` variable the contract does not list. Until COM-84 removes the Style Settings block, `test/style-settings.test.mjs` also checks that the block offers exactly what the contract lists.
+`test/settings-contract.test.mjs` keeps the contract and the built `theme.css` in agreement in both directions. It fails when the contract names a class or variable the theme does not use, or when the theme uses a `body.composure-*` class or a `--composure-user-*` variable the contract does not list. It also fails if a Style Settings `@settings` block returns (COM-84).
 
 ## Format
 
@@ -37,7 +37,7 @@ After 1.0.0, increase it when a change would make a plugin built against the old
 ## Changing a setting
 
 1. Change the CSS that acts on it, in the partial of the feature it changes.
-2. Change `settings-contract.json` to match (and, until COM-84, the `@settings` block in `src/95-style-settings.css`).
+2. Change `settings-contract.json` to match.
 3. Change `docs/user/settings.md`.
 4. Run `npm run validate`.
 5. Tell the companion plugin: it pins a theme version of the contract and runs the same check against it.

@@ -287,7 +287,7 @@ See `.agents/facts/testing.md`: the modal instance can be captured and `modal.pr
 
 ## Style Settings (COM-9)
 
-Observed with Style Settings 1.0.9 (`obsidian-style-settings`) in Obsidian 1.15.1.
+Observed with Style Settings 1.0.9 (`obsidian-style-settings`) in Obsidian 1.15.1. Kept as a record: since COM-84 the theme has no `@settings` block, and Composure Companion applies the settings (it puts the same classes and variables on `body` itself, see `docs/dev/guides/Settings-contract.md`). The Obsidian findings below (Font size, Inter, PDF export copying body classes) still hold.
 
 - The plugin reads `/* @settings … */` (also `/*! @settings`) YAML comments from every loaded stylesheet, the theme included; the build keeps comments. Parse errors would appear in the plugin's `errorList` and the console; Composure's block parsed with none (15 entries).
 - `body` gets `css-settings-manager`. A class-select adds its current option's value to `body`, **including the default option** when nothing is saved; a class-toggle adds its id when on. Classes are removed and re-added on every change.

@@ -23,7 +23,7 @@
 
 /* Diagrams are figures: centre them in the column (COM-81). Obsidian draws
    the svg inline at the start of the line; max-width: 100% still fits wide
-   ones. Style Settings' Diagram alignment: Left
+   ones. The Diagram alignment setting Left
    (body.composure-diagrams-start) keeps them at the start of the line. */
 .markdown-rendered .mermaid > svg {
   display: block;

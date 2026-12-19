@@ -7,12 +7,14 @@
 // (so the text stays readable when three captures sit side by side on a slide), in each
 // presentation, light and dark, cut from the section's heading down. The note has no cssclasses;
 // the presentation class is put on the rendered note for the shot, never in the file.
-// Palettes: the top of the same note in Graphite and Flexoki (set in Style Settings for the shot
-// and cleared afterwards; the script refuses to run if Style Settings has saved values).
+// Palettes: the top of the same note in Graphite and Flexoki (set on body for the shot, as
+// Composure Companion would, and cleared afterwards; the script refuses to run if a setting is
+// already on body with the companion off).
 // Split: two notes side by side in one window, light and dark.
 // Windows: the three showcase notes from the top, and one with the file explorer open.
 // The slides also use the phone and PDF pictures in docs/media/guide/.
 import { obsidian, run, showWindow } from "./run.mjs";
+import { settingJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -23,7 +25,6 @@ const only = process.argv[2];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ob = (...args) => obsidian(args);
 const ev = (code) => ob("eval", `code=${code}`).replace(/^=> /, "");
-const SS = `app.plugins.plugins['obsidian-style-settings'].settingsManager`;
 const view = `app.workspace.getMostRecentLeaf().view`;
 const NOTE = "Showcase/Four days to Machu Picchu.md";
 const W = 470, H = 1020;
@@ -90,11 +91,11 @@ async function section(key, heading, p, dark) {
 
 async function palette(pal, lightValue, darkValue, dark) {
   if (only && !`palette-${pal}-editorial-${dark ? "dark" : "light"}`.includes(only)) return;
-  ev(`${SS}.setSetting('composure', '${dark ? "composure-palette-dark" : "composure-palette-light"}', '${dark ? darkValue : lightValue}'); 'ok'`);
+  ev(settingJs(dark ? "composure-palette-dark" : "composure-palette-light", dark ? darkValue : lightValue));
   try {
     await section(`palette-${pal}`, null, "editorial", dark);
   } finally {
-    ev(`${SS}.clearSection('composure'); 'ok'`);
+    ev(clearSettingsJs());
   }
 }
 
@@ -171,11 +172,11 @@ async function split(dark) {
 mkdirSync(out, { recursive: true });
 const minimiseAgain = showWindow();
 await sleep(800);
-const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, rs: app.workspace.rightSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: !!app.plugins.plugins['composure-companion'], ss: Object.keys(${SS}?.settings ?? {}).length})`));
-if (original.ss) throw new Error("Style Settings has saved values; export and clear them before capturing.");
+const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, rs: app.workspace.rightSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: !!app.plugins.plugins['composure-companion']})`));
 try {
   if (original.companion) ev(`app.plugins.disablePlugin('composure-companion').then(() => 'off')`);
   await sleep(1000);
+  if (ev(settingsPresentJs()) !== "0") throw new Error("Composure setting classes or variables are on body with the companion off; remove their source first.");
   ev(`electronWindow.setBounds({x: 14, y: 39, width: ${W}, height: ${H}})`);
   ev(`app.workspace.leftSplit.collapse(); app.workspace.rightSplit.collapse(); 'ok'`);
   ob("open", `path=${NOTE}`);
@@ -198,7 +199,7 @@ try {
   ev(`app.workspace.leftSplit.collapse(); 'ok'`);
   for (const dark of [false, true]) await split(dark);
 } finally {
-  try { ev(`${SS}.clearSection('composure'); 'ok'`); } catch {}
+  try { ev(clearSettingsJs()); } catch {}
   try { setClass(null); scrollbar(false); } catch {}
   if (original.companion) ev(`app.plugins.plugins['composure-companion'] ? 'on' : app.plugins.enablePlugin('composure-companion').then(() => 'on')`);
   ev(`electronWindow.setBounds(${JSON.stringify(original.b)})`);

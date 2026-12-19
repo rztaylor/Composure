@@ -115,7 +115,7 @@ body.composure-callouts-monochrome {
  * The printed-manual layout (proposed): the icon in a column of its own, a
  * thin rule in the callout's colour, then the text; no tint and no outer
  * rule. Per callout with the option `bare` (`> [!tip|bare]`, which also
- * drops the title), or for every callout with the Style Settings toggle
+ * drops the title), or for every callout with the setting
  * body.composure-callouts-manual (titles kept, in bold beside the icon).
  * Obsidian writes a title even when none was typed ("Note"), and the two
  * cannot be told apart in CSS, so only `bare` removes it; a folding callout

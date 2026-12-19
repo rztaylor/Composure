@@ -41,7 +41,7 @@
 
 /* ---- Seamless embeds (COM-69) ------------------------------------------
    Opt-in: `composure-embed-seamless` in a note's cssclasses, or on body from
-   the Style Settings toggle of the same name. An embedded note, section or
+   the setting of the same name. An embedded note, section or
    block then reads as part of the page: no rule, no indent, no title, and
    paragraph spacing that matches the text around it. The embed stays
    discoverable: under the pointer it gets a dashed outline and the native

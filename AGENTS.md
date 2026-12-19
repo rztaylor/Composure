@@ -18,7 +18,7 @@ Read `.agents/facts/*.md` for project facts before changing structure, docs, rel
 - Work on a feature branch and open a pull request; never push to `main` directly. Work in small reviewable commits.
 - Edit the partials in `src/`, never `theme.css` by hand. Commit the rebuilt `theme.css` with the change.
 - The specification is product intent, not verified DOM or API fact. Inspect the installed Obsidian DOM and the current official docs before choosing selectors, variables or APIs. The HTML prototype illustrates design, not Obsidian's structure.
-- Theme first; the companion plugin is an independent deliverable and the theme must be fully useful without it or Style Settings.
+- Theme first; the companion plugin is an independent deliverable and the theme must be fully useful without it or any other plugin.
 - The theme contains no JavaScript, network requests, telemetry or data writes. Keep CSS scoped, low specificity, accessible, offline and native-first.
 - Test only in `composure-test-vault/`. Never change a user's real vault.
 - Do not commit or redistribute the Marxico screenshots (`docs/dev/design/references/`, ignored by git) or any font without a verified licence.

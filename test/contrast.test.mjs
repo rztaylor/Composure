@@ -168,7 +168,7 @@ for (const { pal, mode, tokens: source, ramp, marks } of VARIANTS) {
   });
 }
 
-// Monochrome callouts (Style Settings) use the muted ink for every type, the
+// Monochrome callouts (a setting) use the muted ink for every type, the
 // hue already checked above as the quote callout.
 test('monochrome callouts set every hue to the muted ink', () => {
   const block = calloutSource.match(/body\.composure-callouts-monochrome\s*\{([^}]*)\}/);

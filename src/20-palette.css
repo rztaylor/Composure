@@ -110,7 +110,7 @@
   --text-faint: var(--composure-faint);
   --heading-formatting: var(--composure-faint);
 
-  /* Links in notes. An optional link colour from Style Settings
+  /* Links in notes. An optional link colour from the settings
      (--composure-user-link, light and dark) replaces the palette's; it then
      keeps its colour on hover, where the underline still thickens. The
      focus colour stays the palette's (80-chrome.css). */

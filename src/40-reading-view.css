@@ -8,7 +8,7 @@
 /* H1-H3 treatments. A preset sets a bottom rule and, for the Technical H2,
    a band: a fill with modest padding inside the heading box. The fill,
    padding and start rule of H1 and H3, and the start rule of H2, are only
-   set by a vault-wide heading treatment (95-style-settings.css); the
+   set by a vault-wide heading treatment (95-settings.css); the
    fallbacks are the preset look.
 
    A heading of the note itself (not one in an embed, callout or list) is
