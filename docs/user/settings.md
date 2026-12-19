@@ -33,7 +33,7 @@ Three things to know first:
 | Heading font | Public Sans (built in), Same as text | The font of headings and the page title. |
 | Line spacing | Note style default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each note style's own line height (1.5, 1.65, 1.7). |
 | Text width | Note style default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths. Full width always fills the pane. Applies while Readable line length is on. |
-| Link colour | `#0066BC` in light mode, `#82B6E8` in dark | The colour of links in notes. Keep at least 4.5:1 contrast with the page. |
+| Link colour | `#0066BC` in light mode, `#82B6E8` in dark | The colour of links in notes. Keep at least 4.5:1 contrast with the page. Obsidian's Accent colour, in Appearance, still colours the interface. |
 
 The group also carries a note, **Text size**, pointing to Obsidian's Font size setting.
 
@@ -41,7 +41,7 @@ The group also carries a note, **Text size**, pointing to Obsidian's Font size s
 
 ### Page title
 
-The file name above the note. **Title** is the default; **Ruled title** adds the note style's first-level rule; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings.
+The file name above the note. **Title** is the default; **Ruled title** adds the note style's first-level rule; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings. The page title is also printed when **Include file name as title** is on in the PDF export.
 
 ![A page title with a rule beneath it](../media/guide/set-title-ruled.jpg)
 *Editorial, Page title set to Ruled title, Reading View, light.*
