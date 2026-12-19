@@ -20,7 +20,9 @@ Three things to know first:
 | Setting | Choices (default first) | What it does |
 |---|---|---|
 | Default note style | Editorial, Technical, Portfolio | The style of notes without a Composure class. |
-| Default width | Standard, Wider, Full width | The width of notes without a width class. Applies while Readable line length is on. |
+| Technical width | Wider, Standard, Full width | The width of Technical notes without a width class. Applies while Readable line length is on. |
+| Editorial width | Standard, Wider, Full width | The width of Editorial notes without a width class. Applies while Readable line length is on. |
+| Portfolio width | Standard, Wider, Full width | The width of Portfolio notes without a width class. Applies while Readable line length is on. |
 
 ![A note with no class shown as Technical because the default note style is set to Technical](../media/guide/set-default-technical.jpg)
 *A note with no class, Default note style set to Technical, Reading View, light.*
@@ -141,7 +143,7 @@ The names in the theme's settings contract, which Composure Companion saves your
 | Setting | Id |
 |---|---|
 | Default note style | `composure-default` |
-| Default width | `composure-default-width` |
+| Technical width, Editorial width, Portfolio width | `composure-width-technical`, `composure-width-editorial`, `composure-width-portfolio` |
 | Font | `composure-font` |
 | Heading font | `composure-heading-font` |
 | Line spacing | `composure-user-line-spacing` |
