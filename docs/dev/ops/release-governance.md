@@ -4,7 +4,7 @@ Composure has not been released. The first release is 1.0.0 of the theme, follow
 
 ## Versioning and tags
 
-Semver. The git tag equals `version` in `manifest.json` exactly, with no `v` prefix. Before 1.0.0 the visual defaults may change in any release. From 1.0.0 the three class names (`composure-technical`, `composure-editorial`, `composure-portfolio`) and the documented Style Settings ids are a public interface: renaming or removing one needs a major version.
+Semver. The git tag equals `version` in `manifest.json` exactly, with no `v` prefix. Before 1.0.0 the visual defaults may change in any release. From 1.0.0 the three class names (`composure-technical`, `composure-editorial`, `composure-portfolio`) and the setting ids, classes and variables in the settings contract (`settings-contract.json`) are a public interface: renaming or removing one needs a major version.
 
 ## What a release contains
 

@@ -24,6 +24,7 @@ Record actual version, OS/device, mode, preset and screenshot for each test. Do 
 - [ ] No-op/reselect, missing or empty properties, legacy scalar, unknown classes, multiple recognised classes, malformed YAML or unsupported types handled safely.
 - [ ] Note switch while menu open, concurrent panes, rename/delete, externally changed metadata, sync arrival, failed write, unload/reload. Never write wrong file; no duplicate actions.
 - [ ] Keyboard/menu and mobile command access, accessible labels and feedback, theme not installed/active handled gracefully. No writes at startup or when opening a note.
+- [ ] Every setting in the theme's settings contract can be changed on the plugin's settings page and applies at once; a setting at its default adds nothing to `body`; another theme or disabling the plugin removes everything it added.
 - [ ] Unit-test normalisation and conflict priority; integration-test processFrontMatter behaviour and YAML formatting; document any serializer limitations.
 
 ## Release checklist

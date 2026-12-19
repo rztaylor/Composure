@@ -2,12 +2,12 @@
 
 [Guide index](README.md) · Previous: [PDF export, narrow panes and phones](export-and-mobile.md) · Next: [Companion plugin](companion-plugin.md)
 
-Composure needs no settings. If you install the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin, a **Composure** section offers the vault-wide choices on this page. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
+Composure needs no settings. The vault-wide choices on this page are made in the optional **[Composure Companion](companion-plugin.md)** plugin. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
 
-Open them with **Settings → Style Settings → Composure**. The section has seven groups, each folded until you open it.
+Open them with **Settings → Composure Companion**. The theme's settings come first, in seven groups under Obsidian's own section headings, followed by the plugin's own settings. A change applies at once. The settings apply only while Composure is the active theme; choose another theme, or turn the plugin off, and they are all removed.
 
-![The Style Settings panel with the Composure section and its groups](../media/guide/style-settings-panel.jpg)
-*The Composure section in Style Settings 1.0.9, light.*
+![The Composure Companion settings page with the theme's Note style and Text groups](../media/guide/companion-settings.jpg)
+*The top of Settings → Composure Companion, Obsidian 1.15.1, light.*
 
 Three things to know first:
 
@@ -136,7 +136,7 @@ By default the sidebars, tabs and status bar sit on a surface slightly apart fro
 
 ## Setting ids
 
-For snippets and for sharing settings. The ids are stable: from version 1.0, renaming one is a breaking change.
+The names in the theme's settings contract, which Composure Companion saves your choices under. The ids are stable: from version 1.0, renaming one is a breaking change.
 
 | Setting | Id |
 |---|---|
@@ -156,6 +156,6 @@ For snippets and for sharing settings. The ids are stable: from version 1.0, ren
 | Seamless embedded notes | `composure-embed-seamless` |
 | Diagram alignment, Table alignment | `composure-diagram-align`, `composure-table-align` |
 
-Style Settings applies a palette by putting a class on the app: `composure-palette-light-slate`, `-graphite` or `-flexoki`, and the same with `composure-palette-dark-`. A snippet may use those classes too.
+A choice is applied as a class on the app's `body`, for example `composure-palette-light-graphite` or `composure-palette-dark-flexoki`, and a snippet may use those classes too. Line spacing, Text width and Link colour are CSS variables (`--composure-user-line-spacing`, `--composure-user-width-scale`, `--composure-user-link`), so without the plugin a [CSS snippet](https://help.obsidian.md/snippets) can set them on `body`; the other settings need the plugin.
 
 Next: [Companion plugin](companion-plugin.md)

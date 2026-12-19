@@ -18,7 +18,7 @@ Keep a release checklist beside a travel journal and let each look the part, eve
 
 ## A width for every note
 
-A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard** (about 72 characters a line, the default), **Wider**, or **Full width**, which fills the pane. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Set a default width for the vault in Style Settings.
+A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard** (about 72 characters a line, the default), **Wider**, or **Full width**, which fills the pane. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Set a default width for the vault in the [settings](docs/user/settings.md).
 
 ![The same Technical runbook, zoomed out, at Standard, Wider and Full width: the diagram, the terminal screenshot and the table grow with the width](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/11-widths.jpg)
 
@@ -74,7 +74,7 @@ The styles hold in a narrow pane and at phone width, and a PDF export prints on 
 
 ## Make it yours
 
-Composure works with no settings at all. With the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin you also get:
+Composure works with no settings at all. With the optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin you also get, on its settings page:
 
 - a default style and width for notes that have not chosen one;
 - fonts for text and headings, line spacing and text width;
@@ -127,7 +127,7 @@ The [user guide](docs/user/README.md) covers everything else, with screenshots a
 - **Installer:** some colours need the browser engine of an Obsidian installer from about 1.2.7 or later (confirmed with 1.4.5). The engine comes with the installer, not with in-app updates, so if you have updated for years without reinstalling, download a fresh installer.
 - **Desktop:** tested on macOS. Windows and Linux are untested.
 - **Mobile:** phone-width layouts are checked in Obsidian's mobile emulation only; real phones and tablets are untested. iOS needs 16.4 or later for everything the theme uses.
-- **Plugins:** none needed. Style Settings is optional. Patchwork (1.1.1 or later) and Dataview tables are styled to match.
+- **Plugins:** none needed. Composure Companion is optional. Patchwork (1.1.1 or later) and Dataview tables are styled to match.
 
 The pictures on this page are built from screenshots of Obsidian 1.15.1 on macOS; the headings and notes around them are added. The full list of limits is in the [user guide](docs/user/limits.md).
 

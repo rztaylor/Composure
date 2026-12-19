@@ -11,7 +11,7 @@ Composure is a theme for [Obsidian](https://obsidian.md) that makes notes read l
 2. [Writing](writing.md): headings, quotations, lists, tables, code, callouts, properties, embedded notes and diagrams.
 3. [Images](images.md): sizes, stacking, side by side, hero images, captions and Patchwork galleries.
 4. [PDF export, narrow panes and phones](export-and-mobile.md).
-5. [Settings](settings.md): the optional Style Settings controls, palettes and background contrast.
+5. [Settings](settings.md): the vault-wide choices in the optional companion plugin, palettes and background contrast.
 6. [Companion plugin](companion-plugin.md): choose a note style from a menu instead of typing a class.
 7. [Known limits](limits.md): what does not work, what differs between views, and what has not been tested.
 
@@ -28,7 +28,7 @@ Composure is a theme for [Obsidian](https://obsidian.md) that makes notes read l
    ```
 
    Use `composure-technical`, `composure-editorial` or `composure-portfolio`.
-3. Nothing else is needed. The [Style Settings](settings.md) plugin and the [companion plugin](companion-plugin.md) are optional.
+3. Nothing else is needed. The [companion plugin](companion-plugin.md), which also holds the [settings](settings.md), is optional.
 
 ## About the pictures
 

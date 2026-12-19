@@ -42,6 +42,10 @@ Obsidian rewrites a note's whole properties block when any plugin changes a prop
 
 A value the plugin cannot read safely (a number, or text with a comma, in `cssclasses`) is refused with a notice and the note is left unchanged.
 
+## Theme settings
+
+**Settings → Composure Companion** also holds every Composure setting: the default note style and width, fonts, line spacing, text width, link colour, headings, palettes, background contrast, callouts, embedded notes, and diagram and table alignment. They are described on the [Settings](settings.md) page. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing.
+
 ## Properties display
 
 Under **Settings → Composure Companion**. These options change only what is shown; nothing is written to a note.

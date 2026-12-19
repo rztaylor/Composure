@@ -48,7 +48,7 @@ Add no-op detection (before write where safe), error handling, conflict indicati
 1. Establish a test vault, record Obsidian versions, compare screenshots and fonts; implement palette and typographic hierarchy in both modes.
 2. Add three preset scopes and view adapters; use fixture notes to establish parity and mobile layouts.
 3. Polish tables, callouts, code, metadata, images, Patchwork compatibility and UI; accessibility and print audit.
-4. Add optional settings for default and font, then advanced settings only if needed. Test absence of Style Settings.
+4. Add optional settings for default and font, then advanced settings only if needed. The theme publishes them as a settings contract and the companion plugin applies them (COM-82). Test with no plugin.
 5. Publish theme after acceptance. Separately prototype selector with public APIs and unit tests for persistence. Release independently once stable.
 
 Do not treat the HTML prototype as drop-in Obsidian CSS; it illustrates design, not Obsidian DOM structure. Prefer a minimal initial release over a huge settings surface.

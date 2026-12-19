@@ -7,14 +7,15 @@
 //
 // Each shot opens a note (optionally at a heading) in Reading View or Live Preview, light or
 // dark, with Properties folded and keyboard focus cleared, in a 1100 x 760 window with both
-// sidebars collapsed, and saves a JPEG 1100 px wide. Style Settings values a shot sets are
-// cleared straight after it. The companion plugin is disabled while capturing, except for its
+// sidebars collapsed, and saves a JPEG 1100 px wide. Theme settings a shot sets (classes and
+// variables on body, from settings-contract.json) are cleared straight after it. The companion plugin is disabled while capturing, except for its
 // own shots, and PDF pages come from Obsidian's own export. Phone shots use Obsidian's mobile emulation (not a real device). Window size, mode,
 // sidebars, open note and plugin state are restored at the end.
 //
 // The captions in docs/user/ name each shot's presentation, view and mode: keep them in step
 // with this list.
 import { obsidian, run, showWindow } from "./run.mjs";
+import { settingJs, settingsJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -26,14 +27,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ob = (...args) => obsidian(args);
 const ev = (code) => ob("eval", `code=${code}`).replace(/^=> /, "");
 
-const SS = `app.plugins.plugins['obsidian-style-settings'].settingsManager`;
-const set = (id, value) => `${SS}.setSetting('composure', '${id}', ${JSON.stringify(value)}); 'ok'`;
-const sets = (pairs) => pairs.map(([id, value]) => `${SS}.setSetting('composure', '${id}', ${JSON.stringify(value)})`).join("; ") + "; 'ok'";
+const set = settingJs;
+const sets = settingsJs;
 
 const F = "Fixtures/";
 // name, note (path, or path#Heading), then options: live (Live Preview), dark, props (leave
 // Properties open), w/h (window), setup (JavaScript run in Obsidian before the shot; anything it
-// sets in Style Settings is cleared afterwards), at (scroll to the first source line containing
+// sets on body is cleared afterwards), at (scroll to the first source line containing
 // this text), cls (a width class borrowed for the shot), sidebar (file explorer open).
 const shots = [
   // Presentations
@@ -79,7 +79,7 @@ const shots = [
   ["patchwork-gallery", F + "Patchwork portfolio.md#A justified gallery", { w: 1400, h: 900 }],
   ["patchwork-collage", F + "Patchwork portfolio.md#A template collage", { w: 1400, h: 900 }],
 
-  // Settings (Style Settings)
+  // Settings (set on body, as Composure Companion does)
   ["set-default-technical", F + "Default sample.md", { setup: set("composure-default", "composure-default-technical") }],
   ["set-palette-graphite-light", F + "Technical runbook.md", { setup: set("composure-palette-light", "composure-palette-light-graphite") }],
   ["set-palette-flexoki-light", F + "Editorial essay.md", { setup: set("composure-palette-light", "composure-palette-light-flexoki") }],
@@ -149,7 +149,7 @@ async function shot(name, target, opts = {}) {
   const png = join(tmp, `${name}.png`);
   ob("dev:screenshot", `path=${png}`);
   run("sips", ["-Z", String(Math.max(w, h)), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
-  if (setup) ev(`${SS}.clearSection('composure'); 'ok'`);
+  if (setup) ev(clearSettingsJs());
   if (cls) {
     // Put the classes back: Obsidian reuses these elements for the next note.
     ev(`(() => { for (const el of ${leafView}.containerEl.querySelectorAll('.markdown-preview-view, .markdown-source-view')) { ${cls.add ? `el.classList.remove('${cls.add}');` : ""} ${cls.remove ? `el.classList.add('${cls.remove}');` : ""} } return 'ok'; })()`);
@@ -189,15 +189,19 @@ const specials = {
   // Obsidian's own PDF export, without the dialog (see .agents/facts/testing.md); page 1 at 110 dpi.
   "pdf-technical": () => pdf("pdf-technical", F + "Technical runbook.md", false),
   "pdf-editorial": () => pdf("pdf-editorial", F + "Editorial essay.md", true),
-  // The Composure section of the Style Settings panel, opened in a tab.
-  "style-settings-panel": async () => {
+  // The top of the companion plugin's settings page, where the theme's settings start. Obsidian
+  // 1.15 opens Settings in a window of its own, which dev:screenshot does not capture.
+  "companion-settings": async () => {
     await base();
-    ev(`app.commands.executeCommandById('obsidian-style-settings:show-style-settings-leaf'); 'ok'`);
+    companion(true);
     await sleep(1500);
-    ev(`(() => { document.querySelector('.workspace-leaf.mod-active .style-settings-heading.is-collapsed')?.click(); document.activeElement?.blur(); return 'ok'; })()`);
-    await sleep(800);
-    grab("style-settings-panel", 1100);
-    ev(`app.workspace.getLeavesOfType('style-settings').forEach(l => l.detach()); 'ok'`);
+    ev(`(() => { app.setting.open(); app.setting.openTabById('composure-companion'); return 'ok'; })()`);
+    await sleep(1500);
+    const png = join(tmp, "companion-settings.png");
+    ev(`(async () => { const w = app.setting.win?.electronWindow; if (!w) return 'no window'; w.setSize(1000, 760); await new Promise(r => setTimeout(r, 800)); app.setting.win.document.activeElement?.blur(); const img = await w.webContents.capturePage(); require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return 'ok'; })()`);
+    ev(`(() => { app.setting.close(); return 'ok'; })()`);
+    save("companion-settings", png, 1000);
+    companion(false);
   },
   // The companion plugin's header menu and folded Properties. Needs the plugin installed in the
   // test vault.
@@ -246,11 +250,13 @@ const companion = (on) =>
 mkdirSync(out, { recursive: true });
 const minimiseAgain = showWindow();
 await sleep(800);
-const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, rs: app.workspace.rightSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: app.plugins.enabledPlugins.has('composure-companion'), ss: Object.keys(app.plugins.plugins['obsidian-style-settings']?.settingsManager?.settings ?? {}).length})`));
-if (original.ss > 0) throw new Error("Style Settings has saved values; clear them first, since the captures reset the Composure section.");
+const original = JSON.parse(ev(`JSON.stringify({b: electronWindow.getBounds(), ls: app.workspace.leftSplit.collapsed, rs: app.workspace.rightSplit.collapsed, dark: document.body.classList.contains('theme-dark'), file: app.workspace.getActiveFile()?.path, companion: app.plugins.enabledPlugins.has('composure-companion')})`));
 try {
   companion(false);
   await sleep(1200);
+  // With the companion off, nothing should be left on body; something that still is (another
+  // plugin or a snippet) would show in every shot.
+  if (ev(settingsPresentJs()) !== "0") throw new Error("Composure setting classes or variables are on body with the companion off; remove their source first.");
   for (const [name, target, opts] of wanted(shots)) await shot(name, target, opts);
   for (const [name, take] of Object.entries(specials)) if (!only || name.includes(only)) await take();
   if (wanted(phone).length) {
@@ -265,7 +271,7 @@ try {
     ob("dev:mobile", "off");
     await sleep(4000);
   }
-  ev(`${SS}.clearSection('composure'); 'ok'`);
+  ev(clearSettingsJs());
   if (original.companion) companion(true);
   ev(`electronWindow.setBounds(${JSON.stringify(original.b)})`);
   ev(`app.changeTheme('${original.dark ? "obsidian" : "moonstone"}'); 'ok'`);
