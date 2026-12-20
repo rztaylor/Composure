@@ -31,10 +31,11 @@ const set = settingJs;
 const sets = settingsJs;
 
 const F = "Fixtures/";
-// name, note (path, or path#Heading), then options: live (Live Preview), dark, props (leave
-// Properties open), w/h (window), setup (JavaScript run in Obsidian before the shot; anything it
-// sets on body is cleared afterwards), at (scroll to the first source line containing
-// this text), cls (a width class borrowed for the shot), sidebar (file explorer open).
+// name, note (path, or path#Heading), then options: live (Live Preview), dark, props (Properties
+// unfolded, without saving the fold; otherwise folded), w/h (window), setup (JavaScript run in
+// Obsidian before the shot; anything it sets on body is cleared afterwards), at (scroll to the
+// first source line containing this text), cls (a note class, such as a width, borrowed for
+// the shot), sidebar (file explorer open).
 const shots = [
   // Presentations
   ["technical-reading-light", F + "Technical runbook.md"],
