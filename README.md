@@ -144,6 +144,7 @@ The theme is built from partials in `src/` into `theme.css`. To build it, run th
 The theme: [MIT](LICENSE), © 2026 Robert Taylor.
 
 - **Public Sans**, embedded in `theme.css` for headings: © 2015 The Public Sans Project Authors, [SIL Open Font License 1.1](src/fonts/OFL.txt). The full licence travels inside `theme.css`.
+- **Source Serif 4**, embedded in `theme.css` as "Composure Serif" for the note styles that use a serif: © 2014–2023 Adobe, with Reserved Font Name "Source", [SIL Open Font License 1.1](src/fonts/SourceSerif4-OFL.txt). Subset and renamed, as the licence asks of a modified version; the full licence travels inside `theme.css`.
 - **Inter**, used for note text, is the copy Obsidian ships; Composure does not include it.
 - **Flexoki** colour values, used by the Flexoki palette: © 2023 Steph Ango, [MIT](https://github.com/kepano/flexoki/blob/main/LICENSE). The notice travels inside `theme.css`.
 - **Photographs** in `composure-test-vault/images` and in the pictures on this page: © 2026 Robert Taylor, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit, non-commercial), not MIT. See [the notice](composure-test-vault/images/LICENSE.md). The k9s screenshots in `composure-test-vault/images/k9s/` are Apache-2.0, with their licence beside them.

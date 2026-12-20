@@ -12,7 +12,7 @@ Open them with **Settings → Composure Companion**. The theme's settings come f
 Three things to know first:
 
 - **A class on a note always wins.** A default set here applies only to notes that have not chosen for themselves in `cssclasses`.
-- **Obsidian's own settings come first.** A text font chosen in **Settings → Appearance** overrides the Font choices here. Text size is Obsidian's **Font size**; headings, spacing and widths follow it, so Composure has no size setting of its own. Obsidian's accent colour still colours the interface.
+- **Obsidian's own settings come first.** A text font chosen in **Settings → Appearance** overrides the Font, Heading font and Serif font choices here. Text size is Obsidian's **Font size**; headings, spacing and widths follow it, so Composure has no size setting of its own. Obsidian's accent colour still colours the interface.
 - The choices also apply to PDF export.
 
 ## Note style
@@ -32,6 +32,7 @@ A note without a style class is always Everyday; there is no setting for a defau
 |---|---|---|
 | Font | Inter, Public Sans (built in), System font | The font of note text. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
 | Heading font | Public Sans (built in), Same as text | The font of headings and the page title in Technical, Editorial and Portfolio notes. Everyday notes always use the text font. |
+| Serif font | Source Serif 4 (built in), System serif | The serif of the note styles that set their titles or text in one. Source Serif 4 is built into the theme; System serif uses the serif your system provides (on a Mac, Iowan Old Style). No note style uses it yet: Editorial's titles and Portfolio's text will. |
 | Line spacing | Note style default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each note style's own line height (Everyday 1.55, Technical 1.5, Editorial 1.65, Portfolio 1.7). |
 | Text width | Note style default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths. Full width always fills the pane. Applies while Readable line length is on. |
 | Link colour | `#0066BC` in light mode, `#82B6E8` in dark | The colour of links in notes. Keep at least 4.5:1 contrast with the page. Obsidian's Accent colour, in Appearance, still colours the interface. |
@@ -144,6 +145,7 @@ The names in the theme's settings contract, which Composure Companion saves your
 | Everyday width, Technical width, Editorial width, Portfolio width | `composure-width-everyday`, `composure-width-technical`, `composure-width-editorial`, `composure-width-portfolio` |
 | Font | `composure-font` |
 | Heading font | `composure-heading-font` |
+| Serif font | `composure-serif-font` |
 | Line spacing | `composure-user-line-spacing` |
 | Text width | `composure-user-width-scale` |
 | Link colour | `composure-user-link` |

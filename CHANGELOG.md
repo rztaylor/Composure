@@ -6,6 +6,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Added
 
+- An embedded serif, Source Serif 4 (Latin subset, upright and italic, regular to bold; SIL OFL 1.1, renamed "Composure Serif"), for the serif note styles to come, and a **Serif font** setting: Source Serif 4 (built in) or System serif. A text font chosen in Appearance still wins. Nothing uses it yet, so no note changes; `theme.css` grows by about 150 KB.
 - A user guide in `docs/user/`: the three note styles and widths, every element and the options you can type, images, PDF export and phones, the settings, the companion plugin and the known limits, each shown with screenshots from Obsidian.
 - Releases are published by a workflow: pushing a version tag checks it against the manifest, runs the checks and creates the GitHub release with `theme.css`, `manifest.json` and that version's changelog section as notes. `npm run bump -- <version>` keeps `manifest.json` and `package.json` in step.
 - A note's width is its own choice: `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and each note style has its own default: Technical notes open Wider, for code, tables and diagrams; Editorial and Portfolio notes open at Standard. The settings change each note style's default width separately. Full width fills the pane from its left margin.

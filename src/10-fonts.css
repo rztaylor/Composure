@@ -26,6 +26,37 @@
   font-display: swap;
 }
 
+/*!
+ * Source Serif 4 (Latin subset, weights 400-700, text optical size, upright
+ * and italic)
+ * Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font
+ * Name 'Source' (https://github.com/adobe-fonts/source-serif). Version 4.005.
+ * Licensed under the SIL Open Font License, Version 1.1
+ * (https://openfontlicense.org), whose full text follows. Subset,
+ * weight-limited and pinned to the text optical size for embedding by
+ * scripts/subset-source-serif.py; as a modified version it may not use the
+ * Reserved Font Name, so the family is renamed "Composure Serif", which also
+ * never shadows an installed copy.
+ *
+ * @licence-text fonts/SourceSerif4-OFL.txt
+ */
+
+@font-face {
+  font-family: "Composure Serif";
+  src: url("embed:fonts/SourceSerif4-Latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Composure Serif";
+  src: url("embed:fonts/SourceSerif4-Italic-Latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 /* The *-theme variables sit behind Obsidian's own override variables, so a
    font chosen in Settings > Appearance still wins. The interface font is
    left native (app chrome is out of scope here).
@@ -48,6 +79,10 @@ body.composure-font-public-sans {
   --font-text-theme: "Composure Public Sans";
 }
 
+body.composure-font-system {
+  --font-text-theme: var(--font-default);
+}
+
 /* Headings and the page title use Public Sans (COM-57): its wider letters
    suit display sizes, while Inter suits running text. A text font chosen
    in Settings > Appearance (--font-text-override, the "??" placeholder
@@ -65,6 +100,29 @@ body.composure-heading-font-text {
   --composure-heading-font: var(--font-text);
 }
 
-body.composure-font-system {
-  --font-text-theme: var(--font-default);
+/* The serif (COM-94), for the note styles that set titles or text in a
+   serif: Source Serif 4, embedded as "Composure Serif". Like the heading
+   font, it yields to a text font chosen in Settings > Appearance
+   (--font-text-override, "??" when unset, so the stack falls through).
+   Obsidian resolves --font-text on body, so a style that wants serif body
+   text declares --font-text: var(--composure-serif-font) on its own note
+   wrapper; setting --font-text-theme there would change nothing.
+   Serif font "System serif" in the settings skips the embedded face. The
+   system stack names the platform serif first (ui-serif, which Safari's
+   engine maps to New York; Obsidian 1.15.1 on macOS, a Chromium engine,
+   matches neither it nor "New York" and lands on Iowan Old Style), then
+   common installed serifs, then the generic serif. The embedded face is
+   followed by the same stack, for when it cannot load. */
+body {
+  --composure-serif-system: ui-serif, "New York", "Iowan Old Style", Charter,
+    Cambria, Georgia, "Noto Serif", serif;
+}
+
+body,
+body.composure-serif-font-source-serif {
+  --composure-serif-font: var(--font-text-override), "Composure Serif", var(--composure-serif-system);
+}
+
+body.composure-serif-font-system {
+  --composure-serif-font: var(--font-text-override), var(--composure-serif-system);
 }
