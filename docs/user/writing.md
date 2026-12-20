@@ -6,9 +6,9 @@ Ordinary Markdown is all you need. This page shows how each element looks and th
 
 ## Headings and the page title
 
-Six heading levels are told apart by size, weight and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans, except in Everyday notes, which use the text font; body text is Inter.
+Six heading levels are told apart by size, weight, case and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans in Technical and Portfolio notes, in the text font in Everyday notes, and in a serif (Source Serif 4) in Editorial notes, whose third-level headings are small capital labels in the text font; body text is Inter.
 
-![Six heading levels with a paragraph under each, from a large first level with a rule to a small sixth level](../media/guide/headings-reading-light.jpg)
+![Six heading levels with a paragraph under each: a centred serif first level with a short rule, a centred opening paragraph, a serif second level and a small capital third level, down to a small sixth level](../media/guide/headings-reading-light.jpg)
 *Editorial, Reading View, light.*
 
 ![The same headings while editing](../media/guide/headings-live-light.jpg)
@@ -118,9 +118,9 @@ Code sits on a neutral surface with restrained syntax colours that keep enough c
 
 ## Links, rules, footnotes and tags
 
-Links are underlined, so they do not depend on colour alone. A link to a note that does not exist yet has a red dotted underline. External links carry a small arrow. Tags are outlined.
+A `---` break is a thin rule across the text, and in Editorial a short centred one. Links are underlined, so they do not depend on colour alone. A link to a note that does not exist yet has a red dotted underline. External links carry a small arrow. Tags are outlined.
 
-![A horizontal rule, text with footnote markers, and outlined tags](../media/guide/links-tags.jpg)
+![A short centred rule, text with footnote markers, and outlined tags](../media/guide/links-tags.jpg)
 *Editorial, Reading View, light.*
 
 ## Callouts

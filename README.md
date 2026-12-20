@@ -24,7 +24,7 @@ A long read wants a narrow column; a runbook full of tables and wide code wants 
 
 ## Hierarchy from type, not colour
 
-Technical draws a rule above every section heading, so a long reference note can be scanned in seconds. Editorial keeps one thin rule and lets even spacing do the rest. Portfolio drops the rules altogether and lets the words step back for the pictures. The body text is Inter and the headings are Public Sans, which is built into the theme.
+Technical draws a rule above every section heading, so a long reference note can be scanned in seconds. Editorial reads like a journal: a centred serif title over a short rule, serif headings and a quiet opening paragraph. Portfolio drops the rules altogether and lets the words step back for the pictures. The body text is Inter and the headings are Public Sans, which is built into the theme.
 
 ![The opening of the same note in Technical, Editorial and Portfolio, sweeping from light mode to dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/02-typography.jpg)
 

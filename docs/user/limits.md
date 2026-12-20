@@ -20,6 +20,7 @@ The two views match in structure, but not in every measurement.
 - **Paragraph spacing.** In Live Preview the gap between paragraphs is your blank line, so it is looser than in Reading View, in every note style.
 - **Attribution in plain quotations.** A quotation's closing `- Name` line shows as typed in Live Preview and as a small attribution in Reading View and PDF. Use `<cite>` or a featured quote if it must look the same in both.
 - **Long code lines** wrap in Live Preview and scroll in Reading View.
+- **Editorial's opening paragraph** (the standfirst) is recognised only when it is a plain paragraph. A paragraph with a line break inside it (Shift+Enter, or Obsidian's Strict line breaks off and a single Enter), with an image or embed inside it, or that starts with an HTML tag or a `%%` comment is set as ordinary text, in both views. In Live Preview the standfirst is the note's first paragraph as typed, so typing a new first line above it makes that line the standfirst.
 - **A heading after a `---` break** shows only the break, not its rule above as well; in Live Preview the rule above comes back while the cursor is on the break's own line, because the break is then shown as `---`, and the heading moves down by the rule and its gap (about 11px under a Technical second-level heading) until the cursor leaves.
 
 ## Images
@@ -35,7 +36,7 @@ The two views match in structure, but not in every measurement.
 
 ## Embedded notes and previews
 
-- An embedded note always takes the note style of the note that embeds it; it cannot keep its own.
+- An embedded note always takes the note style of the note that embeds it; it cannot keep its own. An embedded note never has Editorial's standfirst or the short rule under its title, and nor does a hover preview.
 - A hover preview shows the linked note in its own style with full-size headings, which are large for a small pop-up.
 
 ## PDF export
@@ -55,7 +56,8 @@ Most of these are Obsidian's:
 ## Settings
 
 - The settings need the Composure Companion plugin. Without it, the defaults apply and each note's `cssclasses` still work; a CSS snippet can set only Line spacing, Text width and Link colour.
-- A text font chosen in Obsidian's Appearance settings overrides Composure's Font, Heading font and Serif font choices.
+- A text font chosen in Obsidian's Appearance settings overrides Composure's Font, Heading font and Serif font choices, including the serif of Editorial's title, headings and opening paragraph.
+- Heading font does not reach Editorial notes, whose headings are set in the serif (and third-level headings in the text font).
 - System serif is tested only on macOS, where Obsidian uses Iowan Old Style. On Windows, Linux, iPhone, iPad and Android it should take the system's serif (Cambria, Georgia or Noto Serif, or New York on Apple's mobile devices), but that is not checked.
 - There is no text size setting; use Obsidian's Font size.
 - Width classes and the Everyday, Technical, Editorial and Portfolio width settings and the Text width setting do nothing while Obsidian's Readable line length is off.

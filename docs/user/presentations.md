@@ -11,8 +11,8 @@ A note style is a complete look for one note: its rhythm, its heading treatments
 | Good for | Lists, reminders, household and quick notes | Runbooks, specifications, meeting and reference notes | Essays, journals, long reads | Travel and photo journals, galleries, visual notes |
 | Class | none | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 | Line height | 1.55 | 1.5 | 1.65 | 1.7 |
-| Headings | A modest bold title, small bold headings in the text font, no rules or fills | A compact bold title with no rule, a rule above each H2, plain bold H3 | Thin rule under H1, plain H2, subtle rule under H3 | Plain headings throughout |
-| Details | Tight paragraph gaps, understated quotations | Compact tables at the left, compact callouts | Understated quotations | Larger italic quotations, more room around images, images may be wider than the text |
+| Headings | A modest bold title, small bold headings in the text font, no rules or fills | A compact bold title with no rule, a rule above each H2, plain bold H3 | A centred serif title with a short rule beneath it, serif H2, H3 as a small capital label | Plain headings throughout |
+| Details | Tight paragraph gaps, understated quotations | Compact tables at the left, compact callouts | A centred serif opening paragraph, a short centred `---` break, a narrower column, understated quotations | Larger italic quotations, more room around images, images may be wider than the text |
 
 ### Everyday
 
@@ -30,9 +30,11 @@ Dense and easy to scan. A rule above each second-level heading marks where every
 
 ### Editorial
 
-Calm and made for reading. Structure comes from a thin rule and plain headings, with more space between lines and before headings.
+Calm and made for reading, like a journal. The title and a first-level heading at the top of the note are centred in a serif, each with a short rule beneath it. Second-level headings are serif too; third-level headings are small capital labels in the text font. The text itself stays in the text font, in a narrower column (about 68 characters, at most 680px), with more space between lines and before headings. A `---` break is a short centred rule, not a line across the page.
 
-![An essay: a title, a first-level heading with a thin rule, plain second-level headings and paragraphs](../media/guide/editorial-reading-light.jpg)
+The note's opening paragraph is set as a standfirst: centred, in the serif, a little larger and muted. It is the first thing in the note when that is a plain paragraph, or the paragraph straight after a first-level heading that opens the note. If the note starts with anything else (a list, a heading other than a first-level one, an image, a callout, a quotation, a table or code), there is no standfirst. Properties do not count. Write the standfirst as one paragraph without line breaks inside it; see [Known limits](limits.md#reading-view-and-live-preview).
+
+![An essay: a centred serif title and first-level heading, each with a short rule, a centred opening paragraph, a serif second-level heading and a small capital third-level heading](../media/guide/editorial-reading-light.jpg)
 *Editorial, Reading View, light.*
 
 ### Portfolio
@@ -95,7 +97,7 @@ Width is a separate choice, made the same way: add one width class to `cssclasse
 
 | Class | Width |
 |---|---|
-| `composure-standard` | About 72 characters, at most 760px, centred (the default) |
+| `composure-standard` | About 72 characters, at most 760px, centred (the default); in Editorial about 68 characters, at most 680px |
 | `composure-wide` | A wider centred column, at most 1050px |
 | `composure-full` | Fills the pane from its left margin, with no maximum; you set the line length by sizing the window or pane |
 
@@ -116,7 +118,7 @@ cssclasses:
 ![The same runbook filling the pane from its left margin](../media/guide/width-full.jpg)
 *Technical with `composure-full`, Reading View, light, same window.*
 
-- A note without a width class uses its note style's default width: Wider for Technical, so code, tables and diagrams have room, and Standard for Everyday, Editorial and Portfolio. Each note style's default can be changed in [Settings](settings.md).
+- A note without a width class uses its note style's default width: Wider for Technical, so code, tables and diagrams have room, and Standard for Everyday, Editorial and Portfolio. Editorial's Standard is its own narrower essay column. Each note style's default can be changed in [Settings](settings.md).
 - If a note lists several width classes, Full wins over Wider, and Wider over Standard.
 - Embedded notes follow the note that embeds them.
 - Width classes apply while Obsidian's **Readable line length** setting is on. With it off, every note fills the pane in every note style, as it does without Composure.

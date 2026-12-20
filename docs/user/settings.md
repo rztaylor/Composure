@@ -23,7 +23,7 @@ A note without a style class is always Everyday; there is no setting for a defau
 |---|---|---|
 | Everyday width | Standard, Wider, Full width | The width of Everyday notes (notes without a style class) without a width class. Applies while Readable line length is on. |
 | Technical width | Wider, Standard, Full width | The width of Technical notes without a width class. Applies while Readable line length is on. |
-| Editorial width | Standard, Wider, Full width | The width of Editorial notes without a width class. Applies while Readable line length is on. |
+| Editorial width | Standard, Wider, Full width | The width of Editorial notes without a width class. Editorial's Standard is its narrower essay column, about 68 characters and at most 680px. Applies while Readable line length is on. |
 | Portfolio width | Standard, Wider, Full width | The width of Portfolio notes without a width class. Applies while Readable line length is on. |
 
 ## Text
@@ -31,8 +31,8 @@ A note without a style class is always Everyday; there is no setting for a defau
 | Setting | Choices (default first) | What it does |
 |---|---|---|
 | Font | Inter, Public Sans (built in), System font | The font of note text. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
-| Heading font | Public Sans (built in), Same as text | The font of headings and the page title in Technical, Editorial and Portfolio notes. Everyday notes always use the text font. |
-| Serif font | Source Serif 4 (built in), System serif | The serif of the note styles that set their titles or text in one. Source Serif 4 is built into the theme; System serif uses the serif your system provides (on a Mac, Iowan Old Style). No note style uses it yet: Editorial's titles and Portfolio's text will. |
+| Heading font | Public Sans (built in), Same as text | The font of headings and the page title in Technical and Portfolio notes. Everyday notes always use the text font, and Editorial notes the serif (with third-level headings in the text font). |
+| Serif font | Source Serif 4 (built in), System serif | The serif of the note styles that set their titles or text in one: Editorial's title, headings and opening paragraph. Source Serif 4 is built into the theme; System serif uses the serif your system provides (on a Mac, Iowan Old Style). |
 | Line spacing | Note style default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each note style's own line height (Everyday 1.55, Technical 1.5, Editorial 1.65, Portfolio 1.7). |
 | Text width | Note style default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths. Full width always fills the pane. Applies while Readable line length is on. |
 | Link colour | `#0066BC` in light mode, `#82B6E8` in dark | The colour of links in notes. Keep at least 4.5:1 contrast with the page. Obsidian's Accent colour, in Appearance, still colours the interface. |
@@ -43,12 +43,12 @@ The group also carries a note, **Text size**, pointing to Obsidian's Font size s
 
 ### Page title
 
-The file name above the note. **Title** is the default; **Ruled title** draws a rule under it: the first-level heading's rule, or a thin rule where that heading has none, as in Technical and Portfolio or with Heading 1 set to Plain, Rule above, Shaded band or Left border; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings. The page title is also printed when **Include file name as title** is on in the PDF export.
+The file name above the note. **Title** is the default; **Ruled title** draws a rule under it: the first-level heading's rule, or a thin rule where that heading has none, as in Everyday, Technical and Portfolio or with Heading 1 set to Plain, Rule above, Shaded band or Left border. Editorial's title already has a short rule of its own, so Ruled title changes nothing there. **Quiet** sets it as a small muted label at the start of the line, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings. The page title is also printed when **Include file name as title** is on in the PDF export.
 
 ![A page title with a rule beneath it](../media/guide/set-title-ruled.jpg)
-*Editorial, Page title set to Ruled title, Reading View, light.*
+*Technical, Page title set to Ruled title, Reading View, light.*
 
-![A page title as a small muted label above the note's first heading](../media/guide/set-title-quiet.jpg)
+![A page title as a small muted label above Properties and the note's own centred first heading](../media/guide/set-title-quiet.jpg)
 *Editorial, Page title set to Quiet, Reading View, light.*
 
 ### Heading treatments

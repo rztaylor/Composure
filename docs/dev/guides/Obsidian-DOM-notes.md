@@ -72,6 +72,16 @@ div.markdown-source-view.mod-cm6
 - Source lines keep the blank lines of the Markdown, so vertical rhythm differs from Reading View unless compensated. Composure pads heading lines by `--heading-spacing` minus one body line.
 - A border and padding on the `.cm-line` itself left caret placement, selection, folding (`editor:toggle-fold`) and wrapping working in testing. Avoid transforms and positioning on lines.
 
+## The opening of a note (COM-95)
+
+How Editorial finds its first body block (Obsidian 1.15.1):
+
+- **Reading View:** the sizer's children are `.markdown-preview-pusher`, `.mod-header` (inline title, properties), then `.el-pre.mod-frontmatter.mod-ui` when the note has front matter, then one `.el-*` per block. A paragraph with a soft line break is one `p` with a `br` child. The first blocks can be lazily removed when a long note is scrolled; the first body block's selector then matches nothing, never a later paragraph (checked by scrolling a long note to the end).
+- **Live Preview:** `.cm-content`'s first child is a bare `div[contenteditable=false]` (the front matter widget) when there is front matter, then `.cm-line`s; a blank line is `.cm-line > br`. Lines carry `HyperMD-*` classes for headings, lists, quotes, callouts, code, tables and math; a break is `div.hr.cm-line > br + hr`; callouts, tables, math and HTML render as `.cm-embed-block` widgets, a note embed as `div.internal-embed.markdown-embed`, an image line as a `.cm-line` containing `.internal-embed`. While the cursor reveals a widget's source, the source lines have the classes above (`.cm-formatting-embed`, `.cm-hmd-html-begin`, `.cm-comment-start` for the plain-looking ones). A soft-broken paragraph is two plain `.cm-line`s, indistinguishable from two paragraphs without a blank line. A table cell being edited is a nested CodeMirror (`.table-cell-wrapper .cm-scroller > .cm-content`, without `.cm-contentContainer`).
+- **Embeds and hover previews** contain a full `.markdown-preview-view` with its own sizer, `.mod-header` and `.mod-frontmatter`, so first-block selectors must exclude `.markdown-embed *`.
+- **Print:** `.print > .markdown-preview-view > [h1] + .mod-frontmatter + div…`, one plain `div` per block (see the print DOM below); an Editorial note always has front matter (its `cssclasses`).
+- Obsidian's Live Preview `hr` is a flex item (`.markdown-source-view.mod-cm6 hr { flex: 1 0 0; margin: 0 }`), so a short rule needs `max-width`, not `width`.
+
 ## Inline title
 
 `div.inline-title` (contenteditable) is the first child of `.mod-header` in Reading View and of `.cm-sizer` in the editor. It inherits from the view root, so tokens set on the note wrapper reach it. Its type comes from `--inline-title-*` variables. It is shown when `body.show-inline-title` is present.
