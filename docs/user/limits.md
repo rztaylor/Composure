@@ -20,7 +20,7 @@ The two views match in structure, but not in every measurement.
 - **Paragraph spacing.** In Live Preview the gap between paragraphs is your blank line, so it is looser than in Reading View, in every note style.
 - **Attribution in plain quotations.** A quotation's closing `- Name` line shows as typed in Live Preview and as a small attribution in Reading View and PDF. Use `<cite>` or a featured quote if it must look the same in both.
 - **Long code lines** wrap in Live Preview and scroll in Reading View.
-- **A heading after a `---` break** shows only the break, not its rule above as well; in Live Preview the rule above comes back while the cursor is on the break's own line, because the break is then shown as `---`.
+- **A heading after a `---` break** shows only the break, not its rule above as well; in Live Preview the rule above comes back while the cursor is on the break's own line, because the break is then shown as `---`, and the heading moves down by the rule and its gap (about 11px under a Technical second-level heading) until the cursor leaves.
 
 ## Images
 
