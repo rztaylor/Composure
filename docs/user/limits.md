@@ -56,7 +56,7 @@ Most of these are Obsidian's:
 - The settings need the Composure Companion plugin. Without it, the defaults apply and each note's `cssclasses` still work; a CSS snippet can set only Line spacing, Text width and Link colour.
 - A text font chosen in Obsidian's Appearance settings overrides Composure's Font and Heading font choices.
 - There is no text size setting; use Obsidian's Font size.
-- Width classes and the Technical, Editorial and Portfolio width settings and the Text width setting do nothing while Obsidian's Readable line length is off.
+- Width classes and the Everyday, Technical, Editorial and Portfolio width settings and the Text width setting do nothing while Obsidian's Readable line length is off.
 
 ## Accessibility
 

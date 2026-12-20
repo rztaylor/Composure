@@ -17,23 +17,22 @@ Three things to know first:
 
 ## Note style
 
+A note without a style class is always Everyday; there is no setting for a default note style. To make a note Technical, Editorial or Portfolio, name the style in its `cssclasses` ([Note styles and width](presentations.md)).
+
 | Setting | Choices (default first) | What it does |
 |---|---|---|
-| Default note style | Editorial, Technical, Portfolio | The style of notes without a Composure class. |
+| Everyday width | Standard, Wider, Full width | The width of Everyday notes (notes without a style class) without a width class. Applies while Readable line length is on. |
 | Technical width | Wider, Standard, Full width | The width of Technical notes without a width class. Applies while Readable line length is on. |
 | Editorial width | Standard, Wider, Full width | The width of Editorial notes without a width class. Applies while Readable line length is on. |
 | Portfolio width | Standard, Wider, Full width | The width of Portfolio notes without a width class. Applies while Readable line length is on. |
-
-![A note with no class shown as Technical because the default note style is set to Technical](../media/guide/set-default-technical.jpg)
-*A note with no class, Default note style set to Technical, Reading View, light.*
 
 ## Text
 
 | Setting | Choices (default first) | What it does |
 |---|---|---|
 | Font | Inter, Public Sans (built in), System font | The font of note text. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
-| Heading font | Public Sans (built in), Same as text | The font of headings and the page title. |
-| Line spacing | Note style default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each note style's own line height (1.5, 1.65, 1.7). |
+| Heading font | Public Sans (built in), Same as text | The font of headings and the page title in Technical, Editorial and Portfolio notes. Everyday notes always use the text font. |
+| Line spacing | Note style default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each note style's own line height (Everyday 1.55, Technical 1.5, Editorial 1.65, Portfolio 1.7). |
 | Text width | Note style default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths. Full width always fills the pane. Applies while Readable line length is on. |
 | Link colour | `#0066BC` in light mode, `#82B6E8` in dark | The colour of links in notes. Keep at least 4.5:1 contrast with the page. Obsidian's Accent colour, in Appearance, still colours the interface. |
 
@@ -118,10 +117,10 @@ By default the sidebars, tabs and status bar sit on a surface slightly apart fro
 | Printed-manual callouts | Off | Every callout as icon, thin rule, then text, with its title in bold beside the icon and no tint. Add `bare` to one callout (`> [!tip|bare]`) to drop its title; see [Writing](writing.md#printed-manual-callouts). |
 
 ![Callouts all in one muted grey, told apart by icon and title](../media/guide/set-callouts-mono.jpg)
-*Editorial (no class), Monochrome callouts on, Reading View, light.*
+*Editorial, Monochrome callouts on, Reading View, light.*
 
 ![Callouts as an icon, a thin rule and text, with bold titles](../media/guide/set-callouts-manual.jpg)
-*Editorial (no class), Printed-manual callouts on, Reading View, light.*
+*Editorial, Printed-manual callouts on, Reading View, light.*
 
 ## Embedded notes
 
@@ -142,8 +141,7 @@ The names in the theme's settings contract, which Composure Companion saves your
 
 | Setting | Id |
 |---|---|
-| Default note style | `composure-default` |
-| Technical width, Editorial width, Portfolio width | `composure-width-technical`, `composure-width-editorial`, `composure-width-portfolio` |
+| Everyday width, Technical width, Editorial width, Portfolio width | `composure-width-everyday`, `composure-width-technical`, `composure-width-editorial`, `composure-width-portfolio` |
 | Font | `composure-font` |
 | Heading font | `composure-heading-font` |
 | Line spacing | `composure-user-line-spacing` |

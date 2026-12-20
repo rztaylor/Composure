@@ -1,6 +1,6 @@
 # Composure user guide
 
-Composure is a theme for [Obsidian](https://obsidian.md) that makes notes read like published documents. It has three note styles, Technical, Editorial and Portfolio, and each note chooses its own. This guide shows what each one looks like, what to type to get it, and where the limits are.
+Composure is a theme for [Obsidian](https://obsidian.md) that makes notes read like published documents. Notes without a style are plain (Everyday), and each note can choose one of three note styles, Technical, Editorial and Portfolio. This guide shows what each one looks like, what to type to get it, and where the limits are.
 
 ![Three notes in Obsidian with Composure, each half in light mode and half in dark: a Technical runbook, an Editorial essay and a Portfolio travel journal](../media/composure-listing@2x.png)
 *Technical, Editorial and Portfolio, light and dark. A composed image made from Obsidian screenshots.*
@@ -17,7 +17,7 @@ Composure is a theme for [Obsidian](https://obsidian.md) that makes notes read l
 
 ## In one minute
 
-1. Install Composure and select it under **Settings → Appearance → Themes**. Every note now uses the Editorial note style.
+1. Install Composure and select it under **Settings → Appearance → Themes**. Every note now uses Everyday, the plain note style for notes without a class.
 2. To give one note a different note style, add a class to its `cssclasses` property:
 
    ```yaml

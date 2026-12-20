@@ -12,13 +12,13 @@ There is nothing to learn and nothing to lock you in. A note chooses its style w
 
 ## Every note chooses its own style
 
-Keep a release checklist beside a travel journal and let each look the part, even side by side in split panes. The choice lives in the note itself, in Obsidian's own `cssclasses` property, so it travels with the note and survives a change of theme. Notes that say nothing are Editorial.
+Keep a release checklist beside a travel journal and let each look the part, even side by side in split panes. The choice lives in the note itself, in Obsidian's own `cssclasses` property, so it travels with the note and survives a change of theme. Notes that say nothing are Everyday: plain, bold, small headings and tight lines, for lists and quick notes.
 
 ![Two notes in split panes, a release checklist in Technical and a Havana photo journal in Portfolio, with the three lines of properties that choose a style](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/09-mix.jpg)
 
 ## A width for every note
 
-A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard** (about 72 characters a line), **Wider**, or **Full width**, which fills the pane. Technical notes start Wider; Editorial and Portfolio notes start Standard. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Change each note style's default width in the [settings](docs/user/settings.md).
+A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard** (about 72 characters a line), **Wider**, or **Full width**, which fills the pane. Technical notes start Wider; the others start Standard. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Change each note style's default width in the [settings](docs/user/settings.md).
 
 ![The same Technical runbook, zoomed out, at Standard, Wider and Full width: the diagram, the terminal screenshot and the table grow with the width](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/11-widths.jpg)
 
@@ -76,7 +76,7 @@ The styles hold in a narrow pane and at phone width, and a PDF export prints on 
 
 Composure works with no settings at all. With the optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin you also get, on its settings page:
 
-- a default style and width for notes that have not chosen one;
+- a default width for each note style, for notes that have not chosen one;
 - fonts for text and headings, line spacing and text width;
 - the three palettes, chosen separately for light and dark;
 - how the sidebars sit against the note, including true black for OLED screens;
@@ -108,7 +108,7 @@ cssclasses:
 | Write | To |
 | --- | --- |
 | `composure-technical` in `cssclasses` | Use Technical for this note |
-| `composure-editorial` | Use Editorial (the default) |
+| `composure-editorial` | Use Editorial |
 | `composure-portfolio` | Use Portfolio |
 | `composure-standard`, `composure-wide`, `composure-full` | Choose the note's width |
 | `> - Name` as the last line of a quote | Add an attribution |

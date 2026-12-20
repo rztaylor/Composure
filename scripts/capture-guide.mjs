@@ -38,6 +38,7 @@ const F = "Fixtures/";
 const shots = [
   // Presentations
   ["technical-reading-light", F + "Technical runbook.md"],
+  ["everyday-reading-light", F + "Weekend jobs.md"],
   ["editorial-reading-light", F + "Editorial essay.md"],
   ["portfolio-reading-light", F + "Portfolio travel journal.md"],
   ["technical-reading-dark", F + "Technical runbook.md", { dark: true }],
@@ -80,7 +81,6 @@ const shots = [
   ["patchwork-collage", F + "Patchwork portfolio.md#A template collage", { w: 1400, h: 900 }],
 
   // Settings (set on body, as Composure Companion does)
-  ["set-default-technical", F + "Default sample.md", { setup: set("composure-default", "composure-default-technical") }],
   ["set-palette-graphite-light", F + "Technical runbook.md", { setup: set("composure-palette-light", "composure-palette-light-graphite") }],
   ["set-palette-flexoki-light", F + "Editorial essay.md", { setup: set("composure-palette-light", "composure-palette-light-flexoki") }],
   ["set-palette-graphite-dark", F + "Technical runbook.md", { dark: true, setup: set("composure-palette-dark", "composure-palette-dark-graphite") }],
