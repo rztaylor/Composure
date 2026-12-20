@@ -26,7 +26,8 @@ const wrapperParts = (selector) => parts(selector).filter((p) => !/^body\b/.test
 const WIDTH_DEFAULT_PART = /^body\.composure-width-(everyday|editorial|technical|portfolio)-(standard|wide|full)$/;
 // Everyday (COM-92): the default for a note without a style class, the
 // token block on plain body. It has no class of its own.
-const everydayRule = rules(presetCss).find((r) => r.selector === 'body' && tokens(r.body).includes('--composure-line-height'));
+const everydayRules = rules(presetCss).filter((r) => r.selector === 'body' && tokens(r.body).includes('--composure-line-height'));
+const [everydayRule] = everydayRules;
 
 test('theme.css names all three preset classes', () => {
   const css = build();
@@ -60,8 +61,7 @@ test('preset wrapper selectors carry the class only inside :where(), so source o
 });
 
 test('Everyday is one block on plain body, before the presets', () => {
-  assert.ok(everydayRule, 'no Everyday block on body');
-  assert.equal(rules(presetCss).filter((r) => r.selector === 'body' && tokens(r.body).includes('--composure-line-height')).length, 1);
+  assert.equal(everydayRules.length, 1, 'Everyday is not exactly one block on body');
   assert.ok(presetCss.indexOf(everydayRule.body) < presetCss.indexOf(presetRules[0].selector), 'Everyday comes first');
 });
 
@@ -76,6 +76,22 @@ test('Everyday headings are plain: no rule or fill on H1-H3, in the text font', 
   for (const t of ['--composure-h1-rule', '--composure-h2-rule', '--composure-h3-rule']) assert.equal(v(t), 'none', t);
   assert.equal(v('--composure-h2-fill'), 'transparent');
   assert.equal(v('--composure-note-heading-font'), 'var(--font-text)');
+});
+
+// The Heading font setting (--composure-heading-font) reaches headings only
+// through each style's --composure-note-heading-font, which Everyday sets to
+// the text font: one mechanism, no per-element exceptions.
+test('headings take the note style heading font; only the chosen styles read the Heading font setting', () => {
+  const css = stripComments(build());
+  for (const m of css.matchAll(/(--h[1-6]-font)\s*:\s*([^;]+);/g)) {
+    assert.equal(m[2].trim(), 'var(--composure-note-heading-font)', m[1]);
+  }
+  const readers = rules(css).filter((r) => r.body.includes('var(--composure-heading-font)'));
+  assert.deepEqual(readers.map((r) => r.selector), presetRules.map((r) => r.selector), 'blocks that read the Heading font');
+  for (const { body } of readers) {
+    const uses = [...body.matchAll(/([\w-]+)\s*:[^;]*var\(--composure-heading-font\)/g)].map((m) => m[1]);
+    assert.deepEqual(uses, ['--composure-note-heading-font']);
+  }
 });
 
 test('preset tokens on the wrapper skip nested (embedded) note wrappers', () => {
