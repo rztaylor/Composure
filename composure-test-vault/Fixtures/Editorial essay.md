@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - composure-editorial
 tags:
   - essay
   - design-test

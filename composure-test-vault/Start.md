@@ -18,7 +18,7 @@ patchwork: false
 
 ## Three note styles
 
-Each note picks its style with one class in the native `cssclasses` property. No plugin, no special syntax: if you remove the theme, the note is still a clean Markdown file.
+Each note picks its style with one class in the native `cssclasses` property. No plugin, no special syntax: if you remove the theme, the note is still a clean Markdown file. A note without a style class is **Everyday**: a modest bold title, small bold headings, tight lines, nothing ruled or shaded, for lists, reminders and quick notes.
 
 ```yaml
 ---
@@ -33,7 +33,7 @@ cssclasses:
 | **Rhythm** | Dense and ruled | Calm, a book-like measure | Airy, generous space around images |
 | **Headings** | Strong rule under H1, shaded band behind H2 | Thin rule under H1, plain H2, fine rule under H3 | Plain, light and large |
 | **Images** | Within the text column | Within the text column | May run wider than the text |
-| **Class** | `composure-technical` | `composure-editorial` *(default)* | `composure-portfolio` |
+| **Class** | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 
 ![[south-africa-penguin.jpg]] ![[peru-silencio.jpg]] ![[china-moon-gate.jpg]]
 
@@ -43,7 +43,7 @@ Hierarchy you can scan in an incident. Shaded section bands, compact tables, cod
 
 ### Editorial
 
-The default for any note without a class. A comfortable line length, a quiet heading scale and quotations that sit back from the text. Made for reading in one sitting: [[The long way to Machu Picchu]].
+A comfortable line length, a quiet heading scale and quotations that sit back from the text. Made for reading in one sitting: [[The long way to Machu Picchu]].
 
 ### Portfolio
 
@@ -88,8 +88,9 @@ Each page below isolates one part of the theme. Most come in three versions, one
 | **Table styles** | [[Table styles editorial]] · [[Table styles technical]] · [[Table styles portfolio]] · [[Table styles none]] | Row numbers, stripes, gridlines, aligned figures, small text, no wrapping and centring, chosen with `composure-table-*` classes |
 | **Seamless embeds** | [[Embeds seamless editorial]] · [[Embeds seamless technical]] · [[Embeds seamless portfolio]] | With `composure-embed-seamless`, embedded text reads as part of the page |
 | **Properties** | [[Properties]] | Every property type: text, numbers, dates, checkboxes, lists, links |
-| **Note style rules** | [[Preset conflict]] · [[Preset unknown class]] | Several classes at once (Portfolio wins), unknown or miscased classes (Editorial) |
-| **Same text, three ways** | [[Default sample]] · [[Editorial sample]] · [[Technical sample]] · [[Portfolio sample]] | Identical content in each note style |
+| **Note style rules** | [[Preset conflict]] · [[Preset unknown class]] | Several classes at once (Portfolio wins), unknown or miscased classes (Everyday) |
+| **Everyday** | [[Weekend jobs]] | A quick note with no style class: the plain default |
+| **Same text, four ways** | [[Default sample]] · [[Editorial sample]] · [[Technical sample]] · [[Portfolio sample]] | Identical content in each note style (Default sample has no style class, so it is Everyday) |
 | **Print and PDF** | [[Print stress]] | Export it to PDF: white paper, no clipping, headings kept with their text |
 | **Patchwork** | [[Patchwork]] · [[Patchwork portfolio]] | Composure stays out of the way of the Patchwork gallery plugin |
 
@@ -120,7 +121,7 @@ Write `hero` after the pipe (`![[harbour.jpg|hero]]`) to let one image run the f
 
 ## Settings, if you want them
 
-Composure needs no plugin. The optional **Composure Companion** plugin (enabled in this vault) offers the vault-wide choices under **Settings → Composure Companion**: the default note style and width, fonts, line spacing, text width, link colour, how the page title is shown, a treatment for each of H1 to H3, palettes and background contrast, callout and embed styles, and diagram and table alignment. A class on a note always wins over a default.
+Composure needs no plugin. The optional **Composure Companion** plugin (enabled in this vault) offers the vault-wide choices under **Settings → Composure Companion**: each note style's default width, fonts, line spacing, text width, link colour, how the page title is shown, a treatment for each of H1 to H3, palettes and background contrast, callout and embed styles, and diagram and table alignment. A class on a note always wins over a default.
 
 The plugin also adds Style and Width buttons to each note's header, so you can pick a note style or width without typing a class name.
 
