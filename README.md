@@ -26,7 +26,7 @@ A long read wants a narrow column; a runbook full of tables and wide code wants 
 
 Technical draws a rule above every section heading, so a long reference note can be scanned in seconds. Editorial reads like a journal: a centred serif title over a short rule, serif headings and a quiet opening paragraph. Portfolio is set like a photobook: a centred serif italic title, centred headings and serif text in a narrow column, with no rules at all. Everyday notes keep it plain: small bold headings, no rules. The text is Inter; Technical's headings are Public Sans and the serif is Source Serif 4, both built into the theme.
 
-![The opening of the same note in Technical, Editorial and Portfolio, sweeping from light mode to dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/02-typography.jpg)
+![The opening of the same note in Everyday, the default, and in Technical, Editorial and Portfolio, each cut by a wave from light mode to dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/02-typography.jpg)
 
 ## Quotations with a voice
 
