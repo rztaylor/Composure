@@ -26,6 +26,37 @@
   font-display: swap;
 }
 
+/*!
+ * Source Serif 4 (Latin subset, weights 400-700, text optical size, upright
+ * and italic)
+ * Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font
+ * Name 'Source' (https://github.com/adobe-fonts/source-serif). Version 4.005.
+ * Licensed under the SIL Open Font License, Version 1.1
+ * (https://openfontlicense.org), whose full text follows. Subset,
+ * weight-limited and pinned to the text optical size for embedding by
+ * scripts/subset-source-serif.py; as a modified version it may not use the
+ * Reserved Font Name, so the family is renamed "Composure Serif", which also
+ * never shadows an installed copy.
+ *
+ * @licence-text fonts/SourceSerif4-OFL.txt
+ */
+
+@font-face {
+  font-family: "Composure Serif";
+  src: url("embed:fonts/SourceSerif4-Latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Composure Serif";
+  src: url("embed:fonts/SourceSerif4-Italic-Latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 /* The *-theme variables sit behind Obsidian's own override variables, so a
    font chosen in Settings > Appearance still wins. The interface font is
    left native (app chrome is out of scope here).
@@ -68,3 +99,4 @@ body.composure-heading-font-text {
 body.composure-font-system {
   --font-text-theme: var(--font-default);
 }
+

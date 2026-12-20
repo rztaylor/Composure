@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from '../scripts/build.mjs';
@@ -31,11 +31,30 @@ test('the manifest names the theme and a version', () => {
   assert.match(manifest.minAppVersion, /^\d+\.\d+\.\d+$/);
 });
 
-test('the embedded font carries its full licence text', () => {
+// Every embedded font names its licence with a ` * @licence-text <file>` line
+// in its notice; the build replaces it with the whole text (SIL OFL 1.1 asks
+// that the licence travel with every copy, and theme.css is the release).
+test('each embedded font carries its full licence text', () => {
   const css = build();
-  const ofl = readFileSync(join(root, 'src/fonts/OFL.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
-  for (const line of ofl.split('\n').filter(Boolean)) {
-    assert.ok(css.includes(` * ${line}\n`), `theme.css lacks the OFL line: ${line}`);
+  const sources = readdirSync(join(root, 'src')).filter((n) => n.endsWith('.css'))
+    .map((n) => readFileSync(join(root, 'src', n), 'utf8')).join('\n');
+  const licences = [...sources.matchAll(/^ \* @licence-text (\S+)$/gm)].map((m) => m[1]);
+  assert.deepEqual(licences.sort(), ['fonts/OFL.txt', 'fonts/SourceSerif4-OFL.txt']);
+  for (const rel of licences) {
+    const text = readFileSync(join(root, 'src', rel), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+    for (const line of text.split('\n').filter(Boolean)) {
+      assert.ok(css.includes(` * ${line}\n`), `theme.css lacks the ${rel} line: ${line}`);
+    }
   }
   assert.doesNotMatch(css, /@licence-text/, 'every licence placeholder is replaced');
+});
+
+test('every embedded face has a renamed Composure family and inline data', () => {
+  const css = build();
+  const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1]);
+  assert.ok(faces.length >= 4);
+  for (const face of faces) {
+    assert.match(face, /font-family:\s*"Composure [^"]+"/, 'a family name that cannot shadow an installed copy');
+    assert.match(face, /src:\s*url\("data:font\/woff2;base64,/);
+  }
 });
