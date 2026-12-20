@@ -27,6 +27,14 @@ Screenshots in the documentation are actual Obsidian, never the design prototype
 - `node scripts/capture-deck.mjs`, then `node scripts/render-deck.mjs`, rebuild the README's slides in `docs/media/deck/`. The slides are HTML pages that place real captures under drawn headings and notes.
 - `node scripts/capture-poster.mjs`, then `node scripts/render-poster.mjs`, rebuild the listing posters; see `.agents/facts/docs.md`.
 
+## Driving Obsidian by hand
+
+Call the Obsidian CLI through the wrapper, never bare: `node scripts/obsidian.mjs <command> [key=value ...]`, for example `node scripts/obsidian.mjs eval code="app.vault.getName()"`. It always uses the test vault, stops a call with no answer after 20 seconds (`--timeout=<seconds>`; exit 124), exits 1 when the tool prints `Error:` (the bare tool exits 0 then), restores a minimised window before `dev:screenshot`, and retries only with `--retry`. A bare call can wait forever: an eval whose promise never settles, a stop signal the tool ignores, or a screenshot of a minimised window. The capture scripts use the same code (`scripts/run.mjs`).
+
+### Agent hooks
+
+`.claude/settings.json` (checked in; the rest of `.claude/` is not) adds a Claude Code hook before every Bash command: `scripts/hooks/obsidian-guard.mjs` refuses a command that runs the CLI directly and points to the wrapper. It matches the tool's name only where the shell runs it as a command, not in a path, an argument or backticks (`scripts/obsidian.mjs`, `grep obsidian`); `test/obsidian-guard.test.mjs` lists both kinds. A line of a heredoc that itself starts with the bare name followed by a space is refused too; reword it. A session loads the hook when it starts.
+
 ## Where things are
 
 - [Specification](../specs/Specification.md): product and visual intent.

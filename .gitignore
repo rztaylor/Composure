@@ -23,7 +23,8 @@ docs/media/deck/captures/
 composure-test-vault/.obsidian/appearance.json
 composure-test-vault/.obsidian/app.json
 
-# Local agent and app state
-.claude/
+# Local agent and app state; the shared Claude Code settings (the Obsidian hook, COM-90) are kept
+.claude/*
+!.claude/settings.json
 composure-test-vault/.obsidian/graph.json
 
