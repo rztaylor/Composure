@@ -17,8 +17,8 @@ Every Markdown note gets a layout icon in its header, labelled **Presentation**.
 
 Each part ticks the note's own choice, or Use default when it has none.
 
-![The Presentation menu open from a note's header, listing note styles and widths](../media/guide/plugin-menu.jpg)
-*The header menu on an Editorial note, light. Obsidian's own menus (native menus off).*
+![The Style menu open from a note's header, listing the note styles and the Properties layouts](../media/guide/plugin-menu.jpg)
+*The Style menu on an Editorial note, light. Obsidian's own menus (native menus off).*
 
 The same choices are at the end of the file menu (right-click a note in the file explorer, or the note's More options menu) and in the command palette:
 
