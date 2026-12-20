@@ -14,7 +14,7 @@
 //
 // The captions in docs/user/ name each shot's presentation, view and mode: keep them in step
 // with this list.
-import { obsidian, run, showWindow } from "./run.mjs";
+import { obsidian, run, screenshot, showWindow } from "./run.mjs";
 import { settingJs, settingsJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -136,14 +136,10 @@ const save = (name, png, size) => {
   run("sips", ["-Z", String(size), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 };
-// The window's picture, as dev:screenshot takes it (webContents.capturePage), but asking for a
-// fresh frame first: capturePage waits for one, and dev:screenshot sometimes got none for 30 s
-// (three retries in a full run, COM-103). Up to three tries of 7 s, within the CLI's limit.
+// The window's picture, through run.mjs's screenshot (a fresh frame, up to three tries).
 const grab = (name, size) => {
   const png = join(tmp, `${name}.png`);
-  const r = ev(`(async () => { const wc = electronWindow.webContents; for (let i = 1; i <= 3; i++) { wc.invalidate(); const img = await Promise.race([wc.capturePage(), new Promise(r => setTimeout(r, 7000))]); if (img) { require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return String(i); } } return 'timed out'; })()`);
-  if (r === "timed out") throw new Error(`${name}: no picture of the window within 21 s`);
-  if (r !== "1") console.log(`${name}: picture on try ${r}`);
+  screenshot(png, { label: name });
   save(name, png, size);
 };
 const reading = `(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } document.activeElement?.blur(); return 'ok'; })()`;

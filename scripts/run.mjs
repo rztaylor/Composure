@@ -39,3 +39,15 @@ export const showWindow = () => {
     if (was) obsidian(["eval", "code=electronWindow.minimize(); 'ok'"]);
   };
 };
+
+// The main window's picture, as dev:screenshot takes it (webContents.capturePage), but asking
+// for a fresh frame first: capturePage waits for one, and dev:screenshot sometimes got none for
+// 30 s (COM-103). Up to three tries of 7 s in one eval, within the CLI's limit. Writes the PNG to
+// `png` and returns the try that worked; throws if none did.
+export const screenshot = (png, { label } = {}) => {
+  const code = `(async () => { const wc = electronWindow.webContents; for (let i = 1; i <= 3; i++) { wc.invalidate(); const img = await Promise.race([wc.capturePage(), new Promise(r => setTimeout(r, 7000))]); if (img) { require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return String(i); } } return 'timed out'; })()`;
+  const answer = obsidian(["eval", `code=${code}`], { label }).replace(/^=> /, "");
+  if (answer !== "1" && answer !== "2" && answer !== "3") throw new Error(`${label ? `${label}: ` : ""}no picture of the window (${answer.slice(0, 120)})`);
+  if (answer !== "1") console.log(`${label ? `${label}: ` : ""}picture on try ${answer}`);
+  return Number(answer);
+};

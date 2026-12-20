@@ -8,7 +8,7 @@
 // so the listing shows the theme alone; it is enabled again afterwards (the change is not saved).
 // Desktop: a 1600 x 1000 window with the file explorer open. Phone: Obsidian's mobile emulation
 // at 430 x 900 (not a real device). Window size, mode, sidebar and open note are restored at the end.
-import { obsidian, run, showWindow } from "./run.mjs";
+import { obsidian, run, screenshot, showWindow } from "./run.mjs";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -49,7 +49,7 @@ async function shot(name, file, dark, { w, h, sidebar }) {
   const mode = ev(`app.workspace.getMostRecentLeaf().view.getMode()`);
   if (!mode.includes("preview")) throw new Error(`${name}: not in Reading View (${mode})`);
   const png = join(tmp, `${name}.png`);
-  ob("dev:screenshot", `path=${png}`);
+  screenshot(png, { label: name });
   run("sips", ["-Z", String(w), "-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 }
