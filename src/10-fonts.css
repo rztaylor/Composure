@@ -100,3 +100,29 @@ body.composure-font-system {
   --font-text-theme: var(--font-default);
 }
 
+/* The serif (COM-94), for the note styles that set titles or text in a
+   serif: Source Serif 4, embedded as "Composure Serif". Like the heading
+   font, it yields to a text font chosen in Settings > Appearance
+   (--font-text-override, "??" when unset, so the stack falls through).
+   Obsidian resolves --font-text on body, so a style that wants serif body
+   text declares --font-text: var(--composure-serif-font) on its own note
+   wrapper; setting --font-text-theme there would change nothing.
+   Serif font "System serif" in the settings skips the embedded face. The
+   system stack names the platform serif first (ui-serif, which Safari's
+   engine maps to New York; Obsidian 1.15.1 on macOS, a Chromium engine,
+   matches neither it nor "New York" and lands on Iowan Old Style), then
+   common installed serifs, then the generic serif. The embedded face is followed by the
+   same stack, for when it cannot load. */
+body {
+  --composure-serif-system: ui-serif, "New York", "Iowan Old Style", Charter,
+    Cambria, Georgia, "Noto Serif", serif;
+}
+
+body,
+body.composure-serif-font-source-serif {
+  --composure-serif-font: var(--font-text-override), "Composure Serif", var(--composure-serif-system);
+}
+
+body.composure-serif-font-system {
+  --composure-serif-font: var(--font-text-override), var(--composure-serif-system);
+}

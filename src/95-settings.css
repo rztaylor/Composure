@@ -11,8 +11,9 @@
  * on them sits with the feature it changes:
  * - Each note style's default width: body.composure-width-* in
  *   35-presets.css. Only inherited values; a width class on a note wins.
- * - Font and heading font: body.composure-font-* and
- *   body.composure-heading-font-* in 10-fonts.css (Appearance still wins).
+ * - Font, heading font and serif font: body.composure-font-*,
+ *   body.composure-heading-font-* and body.composure-serif-font-* in
+ *   10-fonts.css (Appearance still wins).
  *   Everyday sets its headings in the text font, so the heading font
  *   reaches Technical, Editorial and Portfolio only.
  * - Line spacing and text width: --composure-user-line-spacing and

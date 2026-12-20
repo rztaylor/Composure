@@ -136,6 +136,23 @@
           ]
         },
         {
+          "id": "composure-serif-font",
+          "title": "Serif font",
+          "kind": "choice",
+          "description": "Serif titles and text in the styles that use one. A text font set in Appearance wins.",
+          "default": "composure-serif-font-source-serif",
+          "options": [
+            {
+              "label": "Source Serif 4 (built in)",
+              "value": "composure-serif-font-source-serif"
+            },
+            {
+              "label": "System serif",
+              "value": "composure-serif-font-system"
+            }
+          ]
+        },
+        {
           "id": "composure-body-size-info",
           "title": "Text size",
           "kind": "info",
