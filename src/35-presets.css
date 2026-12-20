@@ -40,8 +40,8 @@ body {
   --composure-p-gap: 0.6;          /* x body size */
   --composure-section-gap: 1.35;   /* x heading size, above a heading */
 
-  /* Headings: the title (filename or H1) and H2-H4 in the text font; the
-     Heading font setting does not apply. */
+  /* Headings: the title (filename or H1) and every heading in the text font;
+     the Heading font setting does not apply. */
   --composure-note-heading-font: var(--font-text);
   --composure-h1-size: 1.625em;
   --composure-h2-size: 1.25em;

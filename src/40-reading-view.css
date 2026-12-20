@@ -68,9 +68,9 @@
 }
 
 /* The room beneath a large heading is the note style's: a little more than
-   a paragraph gap in Technical, Editorial and Portfolio, a tight 0.3em in
-   Everyday (35-presets.css). In Live Preview the conventional blank line
-   after a heading does this. */
+   a paragraph gap in Technical, Editorial and Portfolio, tighter in
+   Everyday (--composure-heading-gap-below, 35-presets.css). In Live
+   Preview the conventional blank line after a heading does this. */
 .markdown-rendered :is(h1, h2, h3) {
   margin-block-end: var(--composure-heading-gap-below);
 }
