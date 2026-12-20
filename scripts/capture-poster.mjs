@@ -49,7 +49,8 @@ async function shot(name, file, dark, { w, h, sidebar }) {
   const mode = ev(`app.workspace.getMostRecentLeaf().view.getMode()`);
   if (!mode.includes("preview")) throw new Error(`${name}: not in Reading View (${mode})`);
   const png = join(tmp, `${name}.png`);
-  screenshot(png, { label: name });
+  // Two pixels per point on any display, except under mobile emulation (its own device metrics).
+  screenshot(png, { label: name, scale: sidebar ? 2 : undefined });
   run("sips", ["-Z", String(w), "-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 }

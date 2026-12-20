@@ -44,9 +44,16 @@ export const showWindow = () => {
 // for a fresh frame first: capturePage waits for one, and dev:screenshot sometimes got none for
 // 30 s (COM-103). Up to three tries of 7 s in one eval, within the CLI's limit. Writes the PNG to
 // `png` and returns the try that worked; throws if none did.
-export const screenshot = (png, { label } = {}) => {
-  const code = `(async () => { const wc = electronWindow.webContents; for (let i = 1; i <= 3; i++) { wc.invalidate(); const img = await Promise.race([wc.capturePage(), new Promise(r => setTimeout(r, 7000))]); if (img) { require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return String(i); } } return 'timed out'; })()`;
-  const answer = obsidian(["eval", `code=${code}`], { label }).replace(/^=> /, "");
+// capturePage gives the display's own pixels, so on a non-Retina display the picture is 1x. With
+// `scale` (such as 2), the picture is taken through the DevTools protocol instead, with the device
+// scale factor emulated for the shot and cleared afterwards, so it has that many pixels per point
+// on any display (COM-98). Not under mobile emulation, which sets its own device metrics.
+export const screenshot = (png, { label, scale } = {}) => {
+  const write = `require('fs').writeFileSync(${JSON.stringify(png)}, data)`;
+  const take = scale
+    ? `const d = electronWindow.webContents.debugger; const was = d.isAttached(); if (!was) d.attach('1.3'); try { await d.sendCommand('Emulation.setDeviceMetricsOverride', {width: 0, height: 0, deviceScaleFactor: ${Number(scale)}, mobile: false}); await new Promise(r => setTimeout(r, 400)); for (let i = 1; i <= 3; i++) { const r = await Promise.race([d.sendCommand('Page.captureScreenshot', {format: 'png'}), new Promise(r => setTimeout(r, 7000))]); if (r) { const data = Buffer.from(r.data, 'base64'); ${write}; return String(i); } } return 'timed out'; } finally { await d.sendCommand('Emulation.clearDeviceMetricsOverride').catch(() => {}); if (!was) d.detach(); }`
+    : `const wc = electronWindow.webContents; for (let i = 1; i <= 3; i++) { wc.invalidate(); const img = await Promise.race([wc.capturePage(), new Promise(r => setTimeout(r, 7000))]); if (img) { const data = img.toPNG(); ${write}; return String(i); } } return 'timed out';`;
+  const answer = obsidian(["eval", `code=(async () => { ${take} })()`], { label }).replace(/^=> /, "");
   if (answer !== "1" && answer !== "2" && answer !== "3") throw new Error(`${label ? `${label}: ` : ""}no picture of the window (${answer.slice(0, 120)})`);
   if (answer !== "1") console.log(`${label ? `${label}: ` : ""}picture on try ${answer}`);
   return Number(answer);

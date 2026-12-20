@@ -78,7 +78,7 @@ const shots = [
   ["lists-editorial", F + "Elements.md#Lists"],
   ["lists-technical", F + "Elements technical.md#Lists"],
   ["tables-editorial", F + "Elements.md#Tables"],
-  ["table-styles", F + "Table styles editorial.md#A numeric table"],
+  ["table-styles", F + "Table styles editorial.md#A numeric table", { cls: { add: "composure-wide" } }],
   ["code-technical-light", F + "Elements technical.md#Code"],
   ["code-editorial-dark", F + "Elements.md#Code", { dark: true }],
   ["links-tags", F + "Elements.md#Rules, footnotes and tags"],
@@ -136,10 +136,13 @@ const save = (name, png, size) => {
   run("sips", ["-Z", String(size), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 };
-// The window's picture, through run.mjs's screenshot (a fresh frame, up to three tries).
+// The window's picture, through run.mjs's screenshot (a fresh frame, up to three tries), at two
+// pixels per point on any display, then scaled to the size saved; phone shots, under mobile
+// emulation, take the display's own pixels.
+let scale = 2;
 const grab = (name, size) => {
   const png = join(tmp, `${name}.png`);
-  screenshot(png, { label: name });
+  screenshot(png, { label: name, scale });
   save(name, png, size);
 };
 const reading = `(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } document.activeElement?.blur(); return 'ok'; })()`;
@@ -230,7 +233,7 @@ const specials = {
       waitFor(`app.setting.win?.electronWindow && app.setting.activeTab?.id === 'composure-companion'`, "the companion's settings page");
       await sleep(1500);
       const png = join(tmp, "companion-settings.png");
-      const done = ev(`(async () => { const w = app.setting.win.electronWindow; w.setSize(1000, 760); await new Promise(r => setTimeout(r, 800)); app.setting.win.document.activeElement?.blur(); const img = await Promise.race([w.webContents.capturePage(), new Promise(r => setTimeout(r, 15000))]); if (!img) return 'timed out'; require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return 'ok'; })()`);
+      const done = ev(`(async () => { const w = app.setting.win.electronWindow; w.setSize(1000, 760); await new Promise(r => setTimeout(r, 800)); const doc = app.setting.win.document; for (let i = 0; i < 3; i++) { doc.activeElement?.blur(); await new Promise(r => setTimeout(r, 200)); } if (doc.activeElement && doc.activeElement !== doc.body) return 'focus still on ' + doc.activeElement.tagName; const img = await Promise.race([w.webContents.capturePage(), new Promise(r => setTimeout(r, 15000))]); if (!img) return 'timed out'; require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return 'ok'; })()`);
       if (done !== "ok") throw new Error(`companion-settings: capture ${done}`);
       save("companion-settings", png, 1000);
     } finally {
@@ -308,6 +311,7 @@ try {
   }
   if (wanted(phone).length) {
     current = "mobile emulation";
+    scale = undefined;
     ob("dev:mobile", "on");
     await sleep(4000);
     companion(false); // mobile emulation reloads the app and its plugins
