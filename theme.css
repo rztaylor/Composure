@@ -3010,15 +3010,19 @@ body.composure-callouts-monochrome {
  * which beats List. The class is read on the note wrapper as the style
  * classes are: a nested (embedded) wrapper follows the host note, though
  * Obsidian hides an embed's Properties anyway. Hover previews follow their
- * own note. The selector list below is repeated on every strip rule and has
- * zero specificity, so each rule weighs what its own Properties selector does.
+ * own note. That scope is written once, and every strip rule is nested in it
+ * (`&`). The scope is a :where(), and `&` adds only the scope's weight, zero,
+ * so each rule weighs what its own Properties selector does, and
+ * Obsidian's inline display: none on a folded block still wins. CSS nesting
+ * needs Chromium 112 or iOS 16.5; an older engine drops the block, so the
+ * Properties stay a list there (docs/user/limits.md).
  *
  * Only the expanded list changes. The heading line (title, fold arrow, the
  * folded count and the companion plugin's Show all) and folding are exactly
  * as in List; nothing is forced open or hidden except the cssclasses row,
  * which the note style menu or the List layout and Source mode edit. Every
  * control stays: the type icon before each key (it opens the property menu:
- * type, rename, remove), the value's own buttons (date picker, open daily
+ * type, cut, copy, paste, remove; the key itself renames), the value's own buttons (date picker, open daily
  * note, a pill's remove button, the field for a new list item) and Add
  * property, which ends the strip. Each pair is one item that never breaks
  * between key and value; a long value wraps inside its pair, which then
@@ -3026,122 +3030,91 @@ body.composure-callouts-monochrome {
  * of their own: at 390px most pairs take a line each and short ones share.
  */
 
-/* The pairs flow; Add property follows the last pair. Open only: a folded
-   block keeps Obsidian's (and the companion's) own layout of its rows. */
 :where(
   body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
   :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-container:not(.is-collapsed) .metadata-content {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.15em 1.25em;
-}
+) {
+  /* The pairs flow; Add property follows the last pair. Open only: a folded
+     block keeps Obsidian's (and the companion's) own layout of its rows. */
+  & .metadata-container:not(.is-collapsed) .metadata-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15em 1.25em;
+  }
 
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-container:not(.is-collapsed) .metadata-properties {
-  display: contents;
-}
+  & .metadata-container:not(.is-collapsed) .metadata-properties {
+    display: contents;
+  }
 
-/* Folded rows the companion keeps shown still flow as a strip. */
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-container.is-collapsed .metadata-properties {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.15em 1.25em;
-}
+  /* Folded rows the companion keeps shown still flow as a strip. */
+  & .metadata-container.is-collapsed .metadata-properties {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15em 1.25em;
+  }
 
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-property {
-  flex: 0 1 auto;
-  max-width: 100%;
-  gap: 0.35em;
-  padding-inline: 0.2em;
-}
+  & .metadata-property {
+    flex: 0 1 auto;
+    max-width: 100%;
+    gap: 0.35em;
+    padding-inline: 0.2em;
+  }
 
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-property[data-property-key="cssclasses" i] {
-  display: none;
-}
+  & .metadata-property[data-property-key="cssclasses" i] {
+    display: none;
+  }
 
-/* The key as wide as its name: small capitals, tracked, muted. The icon
-   stays before it, faint and small. */
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-property-key {
-  width: auto;
-  min-width: 0;
-}
+  /* The key as wide as its name: small capitals, tracked, muted. The icon
+     stays before it, faint and small. */
+  & .metadata-property-key {
+    width: auto;
+    min-width: 0;
+  }
 
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-property-icon {
-  --icon-size: var(--icon-xs);
-  --icon-stroke: var(--icon-xs-stroke-width);
-}
+  & .metadata-property-icon {
+    --icon-size: var(--icon-xs);
+    --icon-stroke: var(--icon-xs-stroke-width);
+  }
 
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) input.metadata-property-key-input {
-  field-sizing: content;
-  flex: none;
-  width: auto;
-  min-width: 2em;
-  padding-inline: 0.35em 0.1em;
-  font-size: 0.6875em;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--composure-muted);
-}
+  & input.metadata-property-key-input {
+    field-sizing: content;
+    flex: none;
+    width: auto;
+    min-width: 2em;
+    padding-inline: 0.35em 0.1em;
+    font-size: 0.6875em;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--composure-muted);
+  }
 
-/* The value as wide as its content, wrapping inside its pair when long. */
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-property-value {
-  flex: 0 1 auto;
-  min-width: 0;
-  --metadata-input-font-size: 0.8125em;
-}
+  /* The value as wide as its content, wrapping inside its pair when long. */
+  & .metadata-property-value {
+    flex: 0 1 auto;
+    min-width: 0;
+    --metadata-input-font-size: 0.8125em;
+  }
 
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-property-value :is(.metadata-input-longtext, .metadata-input-text, .metadata-input-number) {
-  flex-grow: 0;
-  field-sizing: content;
-  width: auto;
-  min-width: 2em;
-  padding-inline: 0.15em;
-}
+  & .metadata-property-value :is(.metadata-input-longtext, .metadata-input-text, .metadata-input-number) {
+    flex-grow: 0;
+    field-sizing: content;
+    width: auto;
+    min-width: 2em;
+    padding-inline: 0.15em;
+  }
 
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-property-value .multi-select-container {
-  padding-inline: 0.15em;
-}
+  & .metadata-property-value .multi-select-container {
+    padding-inline: 0.15em;
+  }
 
-:where(
-  body.composure-properties-display-strip :is(.markdown-preview-view, .markdown-source-view):not(.composure-properties-list, :where(.markdown-preview-view *, .markdown-source-view *)),
-  :is(.markdown-preview-view, .markdown-source-view).composure-properties-strip:not(:where(.markdown-preview-view *, .markdown-source-view *))
-) .metadata-container .metadata-add-button {
-  margin-top: 0;
-  padding-block: 0;
-  min-height: var(--input-height);
+  & .metadata-container .metadata-add-button {
+    margin-top: 0;
+    padding-block: 0;
+    min-height: var(--input-height);
+  }
 }
 
 /* ---- 68-embeds.css ---- */
