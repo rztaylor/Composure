@@ -14,7 +14,7 @@
 //
 // The captions in docs/user/ name each shot's presentation, view and mode: keep them in step
 // with this list.
-import { obsidian, run, showWindow } from "./run.mjs";
+import { obsidian, run, screenshot, showWindow } from "./run.mjs";
 import { settingJs, settingsJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -75,12 +75,12 @@ const shots = [
   ["quotes-editorial", F + "Quotes editorial.md"],
   ["quotes-portfolio", F + "Quotes portfolio.md"],
   ["quotes-featured", F + "Quotes editorial.md", { at: "[!quote|feature]" }],
-  ["lists-editorial", F + "Elements.md#Lists"],
+  ["lists-editorial", F + "Elements.md", { at: "## Lists" }],
   ["lists-technical", F + "Elements technical.md#Lists"],
   ["tables-editorial", F + "Elements.md#Tables"],
-  ["table-styles", F + "Table styles editorial.md#A numeric table"],
+  ["table-styles", F + "Table styles editorial.md#A numeric table", { cls: { add: "composure-wide" } }],
   ["code-technical-light", F + "Elements technical.md#Code"],
-  ["code-editorial-dark", F + "Elements.md#Code", { dark: true }],
+  ["code-editorial-dark", F + "Elements.md", { at: "## Code", dark: true }],
   ["links-tags", F + "Elements.md#Rules, footnotes and tags"],
   ["callouts-light", F + "Callouts and embeds.md#Callout types"],
   ["callouts-dark", F + "Callouts and embeds.md#Callout types", { dark: true }],
@@ -97,7 +97,7 @@ const shots = [
   ["image-consecutive", F + "Images portfolio.md#Consecutive images", { w: 1400, h: 900 }],
   ["image-sizes", F + "Images.md#Explicit sizes are kept"],
   ["image-caption", F + "Images portfolio.md#A real caption", { w: 1400, h: 900 }],
-  ["image-hero", F + "Images portfolio.md", { at: "## A hero, by choice" }],
+  ["image-hero", F + "Images portfolio.md", { at: "`![[photo.jpg|hero]]` runs" }],
   ["patchwork-gallery", F + "Patchwork portfolio.md#A justified gallery", { w: 1400, h: 900 }],
   ["patchwork-collage", F + "Patchwork portfolio.md#A template collage", { w: 1400, h: 900 }],
 
@@ -121,7 +121,7 @@ const shots = [
 // Phone-width shots, in Obsidian's mobile emulation.
 const phone = [
   ["phone-technical-light", F + "Technical runbook.md"],
-  ["phone-portfolio-light", F + "Portfolio travel journal.md#Havana"],
+  ["phone-portfolio-light", F + "Portfolio travel journal.md", { at: "## Havana" }],
   ["phone-editorial-dark", F + "Editorial essay.md", { dark: true }],
 ];
 
@@ -136,14 +136,12 @@ const save = (name, png, size) => {
   run("sips", ["-Z", String(size), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 };
-// The window's picture, as dev:screenshot takes it (webContents.capturePage), but asking for a
-// fresh frame first: capturePage waits for one, and dev:screenshot sometimes got none for 30 s
-// (three retries in a full run, COM-103). Up to three tries of 7 s, within the CLI's limit.
-const grab = (name, size) => {
+// The window's picture, through run.mjs's screenshot (a fresh frame, up to three tries), at two
+// pixels per point on any display, then scaled to the size saved. Phone shots (`phone`), under
+// mobile emulation, take the display's own pixels: emulation sets its own device metrics.
+const grab = (name, size, { phone = false } = {}) => {
   const png = join(tmp, `${name}.png`);
-  const r = ev(`(async () => { const wc = electronWindow.webContents; for (let i = 1; i <= 3; i++) { wc.invalidate(); const img = await Promise.race([wc.capturePage(), new Promise(r => setTimeout(r, 7000))]); if (img) { require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return String(i); } } return 'timed out'; })()`);
-  if (r === "timed out") throw new Error(`${name}: no picture of the window within 21 s`);
-  if (r !== "1") console.log(`${name}: picture on try ${r}`);
+  screenshot(png, { label: name, scale: phone ? undefined : 2 });
   save(name, png, size);
 };
 const reading = `(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } document.activeElement?.blur(); return 'ok'; })()`;
@@ -152,7 +150,7 @@ const swapClasses = (remove, add) =>
   ev(`(() => { for (const el of ${leafView}.containerEl.querySelectorAll('.markdown-preview-view, .markdown-source-view')) { ${remove ? `el.classList.remove('${remove}');` : ""} ${add ? `el.classList.add('${add}');` : ""} } return 'ok'; })()`);
 
 async function shot(name, target, opts = {}) {
-  const { live = false, dark = false, props = false, w = 1100, h = 760, sidebar = false, setup, cls, at, sel } = opts;
+  const { live = false, dark = false, props = false, w = 1100, h = 760, sidebar = false, setup, cls, at, sel, phone = false } = opts;
   const [path, heading] = target.split("#");
   await base({ w, h, dark, sidebar });
   try {
@@ -193,7 +191,7 @@ async function shot(name, target, opts = {}) {
     await sleep(300);
     const mode = ev(`${leafView}.getMode()`);
     if (mode.includes("preview") === live) throw new Error(`${name}: wrong view (${mode})`);
-    grab(name, Math.max(w, h));
+    grab(name, Math.max(w, h), { phone });
   } finally {
     // Undo what the shot set, even when it failed: Obsidian reuses these elements for the next note.
     if (setup) ev(clearSettingsJs());
@@ -234,7 +232,7 @@ const specials = {
       waitFor(`app.setting.win?.electronWindow && app.setting.activeTab?.id === 'composure-companion'`, "the companion's settings page");
       await sleep(1500);
       const png = join(tmp, "companion-settings.png");
-      const done = ev(`(async () => { const w = app.setting.win.electronWindow; w.setSize(1000, 760); await new Promise(r => setTimeout(r, 800)); app.setting.win.document.activeElement?.blur(); const img = await Promise.race([w.webContents.capturePage(), new Promise(r => setTimeout(r, 15000))]); if (!img) return 'timed out'; require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return 'ok'; })()`);
+      const done = ev(`(async () => { const w = app.setting.win.electronWindow; w.setSize(1000, 760); await new Promise(r => setTimeout(r, 800)); const doc = app.setting.win.document; for (let i = 0; i < 3; i++) { doc.activeElement?.blur(); await new Promise(r => setTimeout(r, 200)); } if (doc.activeElement && doc.activeElement !== doc.body) return 'focus still on ' + doc.activeElement.tagName; const img = await Promise.race([w.webContents.capturePage(), new Promise(r => setTimeout(r, 15000))]); if (!img) return 'timed out'; require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return 'ok'; })()`);
       if (done !== "ok") throw new Error(`companion-settings: capture ${done}`);
       save("companion-settings", png, 1000);
     } finally {
@@ -318,7 +316,7 @@ try {
     await sleep(1500);
     for (const [name, target, opts] of wanted(phone)) {
       current = name;
-      await shot(name, target, { ...opts, w: 430, h: 900 });
+      await shot(name, target, { ...opts, w: 430, h: 900, phone: true });
     }
   }
 } finally {

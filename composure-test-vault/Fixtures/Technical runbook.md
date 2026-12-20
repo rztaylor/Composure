@@ -7,7 +7,7 @@ tags:
 ---
 # Service recovery runbook
 
-Use this runbook to establish the scope of a service degradation and record evidence before choosing a recovery action. It is an example for judging the Technical presentation; the commands are illustrative.
+Use this runbook to establish the scope of a service degradation and record evidence before choosing a recovery action. It is an example for judging the Technical note style; the commands are illustrative.
 
 ## Initial assessment
 

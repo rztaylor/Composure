@@ -39,3 +39,25 @@ export const showWindow = () => {
     if (was) obsidian(["eval", "code=electronWindow.minimize(); 'ok'"]);
   };
 };
+
+// The main window's picture, as dev:screenshot takes it (webContents.capturePage), but asking
+// for a fresh frame first: capturePage waits for one, and dev:screenshot sometimes got none for
+// 30 s (COM-103). Up to three tries of 7 s in one eval, within the CLI's limit. Writes the PNG to
+// `png` and returns the try that worked; throws if none did.
+// capturePage gives the display's own pixels, so on a non-Retina display the picture is 1x. With
+// `scale` (such as 2), the picture is taken through the DevTools protocol instead, with the device
+// scale factor emulated for the shot and cleared afterwards, so it has that many pixels per point
+// on any display (COM-98). The override is cleared in the eval's own `finally`, which runs in
+// Obsidian even if this process is killed, and every protocol call has a time limit so that
+// `finally` is always reached; detaching the debugger (when this call attached it) also drops it.
+// Refused under mobile emulation, which sets its own device metrics that clearing would undo.
+export const screenshot = (png, { label, scale } = {}) => {
+  const write = `require('fs').writeFileSync(${JSON.stringify(png)}, data)`;
+  const take = scale
+    ? `if (app.isMobile) return 'refused: a scale is not for mobile emulation'; const d = electronWindow.webContents.debugger; const limit = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]); const was = d.isAttached(); if (!was) d.attach('1.3'); try { if (!(await limit(d.sendCommand('Emulation.setDeviceMetricsOverride', {width: 0, height: 0, deviceScaleFactor: ${Number(scale)}, mobile: false}), 3000))) return 'scale not applied within 3 s'; await new Promise(r => setTimeout(r, 400)); for (let i = 1; i <= 3; i++) { const r = await Promise.race([d.sendCommand('Page.captureScreenshot', {format: 'png'}), new Promise(r => setTimeout(r, 7000))]); if (r) { const data = Buffer.from(r.data, 'base64'); ${write}; return String(i); } } return 'timed out'; } finally { await limit(d.sendCommand('Emulation.clearDeviceMetricsOverride').catch(() => {}), 2000); if (!was) d.detach(); }`
+    : `const wc = electronWindow.webContents; for (let i = 1; i <= 3; i++) { wc.invalidate(); const img = await Promise.race([wc.capturePage(), new Promise(r => setTimeout(r, 7000))]); if (img) { const data = img.toPNG(); ${write}; return String(i); } } return 'timed out';`;
+  const answer = obsidian(["eval", `code=(async () => { ${take} })()`], { label }).replace(/^=> /, "");
+  if (answer !== "1" && answer !== "2" && answer !== "3") throw new Error(`${label ? `${label}: ` : ""}no picture of the window (${answer.slice(0, 120)})`);
+  if (answer !== "1") console.log(`${label ? `${label}: ` : ""}picture on try ${answer}`);
+  return Number(answer);
+};

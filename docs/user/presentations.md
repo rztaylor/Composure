@@ -101,8 +101,8 @@ Width is a separate choice, made the same way: add one width class to `cssclasse
 
 | Class | Width |
 |---|---|
-| `composure-standard` | About 72 characters, at most 760px, centred (the default); in Editorial about 68 characters, at most 680px; in Portfolio at most 580px |
-| `composure-wide` | A wider centred column, at most 1050px |
+| `composure-standard` | About 72 characters, at most 760px, centred; in Editorial about 68 characters, at most 680px; in Portfolio at most 580px. The default for Everyday, Editorial and Portfolio |
+| `composure-wide` | A wider centred column, at most 1050px. The default for Technical |
 | `composure-full` | Fills the pane from its left margin, with no maximum; you set the line length by sizing the window or pane |
 
 ```yaml

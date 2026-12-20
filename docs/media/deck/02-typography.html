@@ -1,7 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="deck.css"><style></style></head>
-<body data-split="450 46 1168 0.05 below">
-<header><h1>Hierarchy from type, not colour</h1><p>Headings are set apart by size, weight, rules and bands, never by a rainbow of colours. A note reads the same in light, in dark, in greyscale and on paper.</p></header>
-<div class="col"><div class="label"><b>Technical</b><span>runbooks and reference</span></div><div class="card" data-shot="text-technical" data-crop="0 0 470"></div><div class="note"><b>Ruled titles and shaded section bands.</b> Tight spacing, made for scanning.</div></div>
-<div class="col"><div class="label"><b>Editorial</b><span>essays and long reads</span></div><div class="card" data-shot="text-editorial" data-crop="0 0 470"></div><div class="note"><b>One thin rule, then plain headings.</b> Even spacing and room to breathe.</div></div>
-<div class="col"><div class="label"><b>Portfolio</b><span>journals and photographs</span></div><div class="card" data-shot="text-portfolio" data-crop="0 0 470"></div><div class="note"><b>Plain headings, no rules or bands.</b> The words step back for the pictures.</div></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="deck.css"><style>
+/* Four captures side by side: Everyday, the default, then the three chosen note styles. */
+.col { width: 278px; }
+.col:nth-of-type(1) { left: 56px; } .col:nth-of-type(2) { left: 356px; } .col:nth-of-type(3) { left: 656px; } .col:nth-of-type(4) { left: 956px; }
+.card { width: 278px; height: 400px; }
+.label { gap: 8px; }
+.label span { font-size: 12px; }
+.note { font-size: 14px; }
+</style></head>
+<body data-split="440 40 1168 0.05 below">
+<header><h1>Hierarchy from type, not colour</h1><p>Every note is Everyday until it chooses a style. Headings are set apart by size, weight, case, rules and the serif, never by colour, so a note reads the same in light, in dark, in greyscale and on paper.</p></header>
+<div class="col"><div class="label"><b>Everyday</b><span>the default</span></div><div class="card" data-shot="text-everyday" data-crop="0 0 470"></div><div class="note"><b>Small bold headings, no rules.</b> Tight and plain, for lists and quick notes.</div></div>
+<div class="col"><div class="label"><b>Technical</b><span>runbooks, reference</span></div><div class="card" data-shot="text-technical" data-crop="0 0 470"></div><div class="note"><b>A rule above every section.</b> Compact and made for scanning.</div></div>
+<div class="col"><div class="label"><b>Editorial</b><span>essays, long reads</span></div><div class="card" data-shot="text-editorial" data-crop="0 0 470"></div><div class="note"><b>A centred serif title over a short rule.</b> A quiet opening paragraph, serif headings.</div></div>
+<div class="col"><div class="label"><b>Portfolio</b><span>photo journals</span></div><div class="card" data-shot="text-portfolio" data-crop="0 0 470"></div><div class="note"><b>Serif italics and spaced capitals, centred.</b> Narrow serif text; pictures run wider.</div></div>
 <script src="deck.js"></script></body></html>

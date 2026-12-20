@@ -5,7 +5,7 @@ patchwork: false
 ---
 # Images (Technical)
 
-How images sit in a note. Compare the three presentations (`Images`, `Images technical`, `Images portfolio`) and both views. Patchwork is turned off here so these are Obsidian's own embeds.
+How images sit in a note. Compare the three note styles (`Images`, `Images technical`, `Images portfolio`) and both views. Patchwork is turned off here so these are Obsidian's own embeds.
 
 ## A landscape on its own
 

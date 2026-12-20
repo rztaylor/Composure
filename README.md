@@ -2,9 +2,9 @@
 
 ![Composure: one theme, many forms. Three Obsidian notes, a release checklist in Technical, an essay on Rome in Editorial and a Havana photo journal in Portfolio, each shown half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/01-hero.jpg)
 
-Your vault is not one kind of writing, so why should every note look the same? Composure is a theme for [Obsidian](https://obsidian.md) with three note styles you can mix note by note: **Technical** for runbooks and reference, **Editorial** for essays and long reads, **Portfolio** for journals full of photographs. Each note can also choose its width: a comfortable reading column, a wider one, or the whole pane.
+Your vault is not one kind of writing, so why should every note look the same? Composure is a theme for [Obsidian](https://obsidian.md) with a plain default for everyday notes and three note styles you can mix note by note: **Technical** for runbooks and reference, **Editorial** for essays and long reads, **Portfolio** for journals full of photographs. Each note can also choose its width: a comfortable reading column, a wider one, or the whole pane.
 
-All three share one calm, typographic look, grounded in the way good books and manuals are set. Headings are told apart by size, weight and rules, not by colour, so a note reads as well in dark mode, in greyscale or printed as it does on screen. Quotations, callouts, tables, code and images are each drawn with care, in three colour palettes, in light and dark.
+All of them share one calm, typographic look, grounded in the way good books and manuals are set. Headings are told apart by size, weight and rules, not by colour, so a note reads as well in dark mode, in greyscale or printed as it does on screen. Quotations, callouts, tables, code and images are each drawn with care, in three colour palettes, in light and dark.
 
 There is nothing to learn and nothing to lock you in. A note chooses its style with one line in its properties, the theme is plain CSS with no scripts, network requests or tracking, and it needs no plugins.
 
@@ -18,15 +18,15 @@ Keep a release checklist beside a travel journal and let each look the part, eve
 
 ## A width for every note
 
-A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard** (about 72 characters a line), **Wider**, or **Full width**, which fills the pane. Technical notes start Wider; the others start Standard. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Change each note style's default width in the [settings](docs/user/settings.md).
+A long read wants a narrow column; a runbook full of tables and wide code wants room. Pick **Standard**, a reading column (about 72 characters a line, narrower in Editorial and Portfolio), **Wider**, or **Full width**, which fills the pane. Technical notes start Wider; the others start Standard. Width is chosen the same way as the style, with `composure-standard`, `composure-wide` or `composure-full` in `cssclasses`, and any width goes with any style. Change each note style's default width in the [settings](docs/user/settings.md).
 
 ![The same Technical runbook, zoomed out, at Standard, Wider and Full width: the diagram, the terminal screenshot and the table grow with the width](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/11-widths.jpg)
 
 ## Hierarchy from type, not colour
 
-Technical draws a rule above every section heading, so a long reference note can be scanned in seconds. Editorial reads like a journal: a centred serif title over a short rule, serif headings and a quiet opening paragraph. Portfolio drops the rules altogether and lets the words step back for the pictures. The body text is Inter and the headings are Public Sans, which is built into the theme.
+Technical draws a rule above every section heading, so a long reference note can be scanned in seconds. Editorial reads like a journal: a centred serif title over a short rule, serif headings and a quiet opening paragraph. Portfolio is set like a photobook: a centred serif italic title, centred headings and serif text in a narrow column, with no rules at all. Everyday notes keep it plain: small bold headings, no rules. The text is Inter; Technical's headings are Public Sans and the serif is Source Serif 4, both built into the theme.
 
-![The opening of the same note in Technical, Editorial and Portfolio, sweeping from light mode to dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/02-typography.jpg)
+![The opening of the same note in Everyday, the default, and in Technical, Editorial and Portfolio, each cut by a wave from light mode to dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/02-typography.jpg)
 
 ## Quotations with a voice
 
@@ -77,10 +77,10 @@ The styles hold in a narrow pane and at phone width, and a PDF export prints on 
 Composure works with no settings at all. With the optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin you also get, on its settings page:
 
 - a default width for each note style, for notes that have not chosen one;
-- fonts for text and headings, line spacing and text width;
+- fonts for text, headings and the serif, line spacing and text width;
 - the three palettes, chosen separately for light and dark;
 - how the sidebars sit against the note, including true black for OLED screens;
-- heading treatments, the page title, callout and embed styles, and whether small tables and diagrams sit centred or at the left.
+- heading treatments, the page title, callout and embed styles, Properties as a list or a one-line strip, and whether small tables and diagrams sit centred or at the left.
 
 It also respects Obsidian's own settings: accent colour, font size, a font chosen in Appearance, and Readable line length. [Every setting, with pictures](docs/user/settings.md).
 
@@ -96,7 +96,7 @@ Once it is listed, open **Settings → Appearance → Themes → Manage**, searc
 
 ## Quick start
 
-Every note is Editorial until you say otherwise. To change one, add a class to its `cssclasses` property:
+Every note is Everyday, the plain default, until you say otherwise. To change one, add a class to its `cssclasses` property:
 
 ```yaml
 ---
@@ -117,7 +117,7 @@ cssclasses:
 | `![[photo.jpg\|hero]]` | Run an image the full width of the pane |
 | `composure-table-striped` and six more in `cssclasses` | Style the note's tables |
 
-Prefer a menu? The optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin, not yet released, adds one to every note's header and to the command palette.
+Prefer a menu? The optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin, not yet released, adds Style and Width buttons to every note's header, and commands to the command palette.
 
 The [user guide](docs/user/README.md) covers everything else, with screenshots and examples to copy: [note styles and width](docs/user/presentations.md), [writing](docs/user/writing.md), [images](docs/user/images.md), [PDF export and phones](docs/user/export-and-mobile.md), [settings](docs/user/settings.md), the [companion plugin](docs/user/companion-plugin.md) and [known limits](docs/user/limits.md).
 
@@ -143,7 +143,7 @@ The theme is built from partials in `src/` into `theme.css`. To build it, run th
 
 The theme: [MIT](LICENSE), © 2026 Robert Taylor.
 
-- **Public Sans**, embedded in `theme.css` for headings: © 2015 The Public Sans Project Authors, [SIL Open Font License 1.1](src/fonts/OFL.txt). The full licence travels inside `theme.css`.
+- **Public Sans**, embedded in `theme.css` for Technical's headings and as a text fallback: © 2015 The Public Sans Project Authors, [SIL Open Font License 1.1](src/fonts/OFL.txt). The full licence travels inside `theme.css`.
 - **Source Serif 4**, embedded in `theme.css` as "Composure Serif" for the note styles that use a serif: © 2014–2023 Adobe, with Reserved Font Name "Source", [SIL Open Font License 1.1](src/fonts/SourceSerif4-OFL.txt). Subset and renamed, as the licence asks of a modified version; the full licence travels inside `theme.css`.
 - **Inter**, used for note text, is the copy Obsidian ships; Composure does not include it.
 - **Flexoki** colour values, used by the Flexoki palette: © 2023 Steph Ango, [MIT](https://github.com/kepano/flexoki/blob/main/LICENSE). The notice travels inside `theme.css`.
