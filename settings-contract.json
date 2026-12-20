@@ -504,11 +504,11 @@
           "title": "Table alignment",
           "kind": "choice",
           "description": "Where a table narrower than the text sits: centred by default, at the left in Technical.",
-          "default": "composure-tables-center",
+          "default": "composure-tables-preset",
           "options": [
             {
               "label": "Note style default",
-              "value": "composure-tables-center"
+              "value": "composure-tables-preset"
             },
             {
               "label": "Left",
