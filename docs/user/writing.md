@@ -6,13 +6,13 @@ Ordinary Markdown is all you need. This page shows how each element looks and th
 
 ## Headings and the page title
 
-Six heading levels are told apart by size, weight and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans; body text is Inter.
+Six heading levels are told apart by size, weight and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans, except in Everyday notes, which use the text font; body text is Inter.
 
 ![Six heading levels with a paragraph under each, from a large first level with a rule to a small sixth level](../media/guide/headings-reading-light.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 ![The same headings while editing](../media/guide/headings-live-light.jpg)
-*Editorial (no class), Live Preview, light.*
+*Editorial, Live Preview, light.*
 
 The file name above the note is Obsidian's inline title. [Settings](settings.md#page-title) can give it a rule or make it a small label; Obsidian's own **Show inline title** setting hides it.
 
@@ -62,7 +62,7 @@ It has no rule, fill, icon or title. A featured quote that folds (`> [!quote|fea
 Bullets are round in every note style, and nested levels hang from a faint guide line. Technical sets list items a little closer together than Editorial and Portfolio. Completed tasks are ticked and muted, but not struck through, so a finished step stays easy to read. To bring the line back, add a CSS snippet with `.markdown-preview-view, .markdown-source-view { --checklist-done-decoration: line-through; }`.
 
 ![Bulleted, numbered and task lists with round bullets](../media/guide/lists-editorial.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 ![The same lists, set a little tighter](../media/guide/lists-technical.jpg)
 *Technical, Reading View, light.*
@@ -72,7 +72,7 @@ Bullets are round in every note style, and nested levels hang from a faint guide
 Tables have a shaded header and a line between rows, and are only as wide as their content needs.
 
 ![Tables with a shaded header row and horizontal lines between rows](../media/guide/tables-editorial.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 ### Table styles
 
@@ -114,24 +114,24 @@ Code sits on a neutral surface with restrained syntax colours that keep enough c
 *Technical, Reading View, light.*
 
 ![Code blocks in dark mode](../media/guide/code-editorial-dark.jpg)
-*Editorial (no class), Reading View, dark.*
+*Editorial, Reading View, dark.*
 
 ## Links, rules, footnotes and tags
 
 Links are underlined, so they do not depend on colour alone. A link to a note that does not exist yet has a red dotted underline. External links carry a small arrow. Tags are outlined.
 
 ![A horizontal rule, text with footnote markers, and outlined tags](../media/guide/links-tags.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 ## Callouts
 
 Callouts take the note's style: a coloured rule on the left, a faint tint of the same colour, and an icon and title. They are compact in Technical and roomier in Portfolio. Folding and nesting work as usual.
 
 ![Callouts of several types, each with a coloured rule, a faint tint and an icon beside its title](../media/guide/callouts-light.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 ![The same callouts in dark mode](../media/guide/callouts-dark.jpg)
-*Editorial (no class), Reading View, dark.*
+*Editorial, Reading View, dark.*
 
 ### Printed-manual callouts
 
@@ -152,14 +152,14 @@ For the look of a printed manual (the icon in a column of its own, a thin rule, 
 Properties read as a quiet block of metadata under a small capitals label, closed by a hairline at the width of the text. Nothing is hidden or disabled: editing, **Add property** and folding work as they do without Composure.
 
 ![A note's properties of many types listed under a small PROPERTIES label](../media/guide/properties.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 ## Embedded notes
 
 An embedded note, section or block (`![[Note]]`, `![[Note#Heading]]`, `![[Note#^block]]`) is set apart by a thin rule on its left, with the note's name as a small label. It takes the note style of the note that embeds it.
 
 ![Embedded notes, each with a thin grey rule on the left and a small title](../media/guide/embeds.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 ### Seamless embeds
 
@@ -183,6 +183,6 @@ The rule, the indent and the label go, and the embedded text keeps the same edge
 Mermaid diagrams are drawn in the theme's ink, rules and fills, in light and dark. A diagram narrower than the text sits centred; **Diagram alignment** in [Settings](settings.md#diagrams-and-tables) can put it at the left instead. Maths takes the colour of the text. Raw HTML in a note stays legible.
 
 ![A Mermaid flowchart and sequence diagram drawn in greys](../media/guide/mermaid.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 Next: [Images](images.md)

@@ -2,17 +2,24 @@
 
 [Guide index](README.md) · Next: [Writing](writing.md)
 
-A note style is a complete look for one note: its rhythm, its heading treatments and how much room pictures get. There are three. A note style changes only how a note looks, never what it contains.
+A note style is a complete look for one note: its rhythm, its heading treatments and how much room pictures get. A note without a style class is Everyday, a plain look for quick notes; three more, Technical, Editorial and Portfolio, are chosen note by note. A note style changes only how a note looks, never what it contains.
 
-## The three note styles
+## The note styles
 
-| | Technical | Editorial (the default) | Portfolio |
-|---|---|---|---|
-| Good for | Runbooks, specifications, meeting and reference notes | Essays, journals, general notes | Travel and photo journals, galleries, visual notes |
-| Class | `composure-technical` | `composure-editorial` | `composure-portfolio` |
-| Line height | 1.5 | 1.65 | 1.7 |
-| Headings | Strong rule under H1, shaded band behind H2, rule under H3 | Thin rule under H1, plain H2, subtle rule under H3 | Plain headings throughout |
-| Details | Square bullets, compact tables and callouts | Round bullets, understated quotations | Larger italic quotations, more room around images, images may be wider than the text |
+| | Everyday (no class) | Technical | Editorial | Portfolio |
+|---|---|---|---|---|
+| Good for | Lists, reminders, household and quick notes | Runbooks, specifications, meeting and reference notes | Essays, journals, long reads | Travel and photo journals, galleries, visual notes |
+| Class | none | `composure-technical` | `composure-editorial` | `composure-portfolio` |
+| Line height | 1.55 | 1.5 | 1.65 | 1.7 |
+| Headings | A modest bold title, small bold headings in the text font, no rules or fills | Strong rule under H1, shaded band behind H2, rule under H3 | Thin rule under H1, plain H2, subtle rule under H3 | Plain headings throughout |
+| Details | Tight paragraph gaps, understated quotations | Compact tables and callouts | Understated quotations | Larger italic quotations, more room around images, images may be wider than the text |
+
+### Everyday
+
+The plain default, used by every note that names no note style. The title and headings are bold and modest, in the same font as the text, with tighter lines and paragraph gaps and nothing ruled or shaded, so a shopping list or a page of reminders stays a list.
+
+![A short note of weekend jobs: a bold title, a task list, and two small bold headings with a bulleted list and a line of text](../media/guide/everyday-reading-light.jpg)
+*Everyday, Reading View, light.*
 
 ### Technical
 
@@ -23,7 +30,7 @@ Dense and easy to scan. The shaded band behind each second-level heading makes s
 
 ### Editorial
 
-The calm default, used by every note that has no Composure class. Structure comes from a thin rule and plain headings, with more space between lines and before headings.
+Calm and made for reading. Structure comes from a thin rule and plain headings, with more space between lines and before headings.
 
 ![An essay: a title, a first-level heading with a thin rule, plain second-level headings and paragraphs](../media/guide/editorial-reading-light.jpg)
 *Editorial, Reading View, light.*
@@ -68,7 +75,7 @@ cssclasses:
 
 Or open the note's Properties, add a property named `cssclasses` and type the class as its value. The [companion plugin](companion-plugin.md) does the same from a menu.
 
-- A note without a Composure class uses Editorial, or the default note style you chose in [Settings](settings.md).
+- A note without a note style class is Everyday. There is no setting that changes this, so a note looks the same in every vault.
 - Class names are case-sensitive: `composure-technical`, not `Composure-Technical`.
 - Other classes in `cssclasses` are left alone.
 - If a note lists more than one note style class, Portfolio wins over Technical, and Technical over Editorial.
@@ -80,7 +87,7 @@ Note styles belong to notes, not to the vault, so two notes open side by side ea
 ![Two notes side by side: a Technical runbook on the left and a Portfolio travel journal on the right](../media/guide/split-technical-portfolio.jpg)
 *Technical (left) and Portfolio (right) in a split, Reading View, light.*
 
-An embedded note (`![[Note]]`) takes the note style of the note that embeds it, so one page keeps one rhythm. A hover preview shows the linked note in its own style.
+An embedded note (`![[Note]]`) takes the note style of the note that embeds it, so one page keeps one rhythm: a Technical note embedded in an Everyday note is shown as Everyday, and a note without a class embedded in a Technical note is shown as Technical. A hover preview shows the linked note in its own style.
 
 ## Width
 
@@ -109,7 +116,7 @@ cssclasses:
 ![The same runbook filling the pane from its left margin](../media/guide/width-full.jpg)
 *Technical with `composure-full`, Reading View, light, same window.*
 
-- A note without a width class uses its note style's default width: Wider for Technical, so code, tables and diagrams have room, and Standard for Editorial and Portfolio. A note without a note style class uses the default note style's width. Each note style's default can be changed in [Settings](settings.md).
+- A note without a width class uses its note style's default width: Wider for Technical, so code, tables and diagrams have room, and Standard for Everyday, Editorial and Portfolio. Each note style's default can be changed in [Settings](settings.md).
 - If a note lists several width classes, Full wins over Wider, and Wider over Standard.
 - Embedded notes follow the note that embeds them.
 - Width classes apply while Obsidian's **Readable line length** setting is on. With it off, every note fills the pane in every note style, as it does without Composure.

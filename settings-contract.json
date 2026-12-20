@@ -8,23 +8,23 @@
       "title": "Note style",
       "settings": [
         {
-          "id": "composure-default",
-          "title": "Default note style",
+          "id": "composure-width-everyday",
+          "title": "Everyday width",
           "kind": "choice",
-          "description": "For notes without a style class in cssclasses.",
-          "default": "composure-default-editorial",
+          "description": "For Everyday notes without a width class, while Readable line length is on.",
+          "default": "composure-width-everyday-standard",
           "options": [
             {
-              "label": "Editorial",
-              "value": "composure-default-editorial"
+              "label": "Standard",
+              "value": "composure-width-everyday-standard"
             },
             {
-              "label": "Technical",
-              "value": "composure-default-technical"
+              "label": "Wider",
+              "value": "composure-width-everyday-wide"
             },
             {
-              "label": "Portfolio",
-              "value": "composure-default-portfolio"
+              "label": "Full width",
+              "value": "composure-width-everyday-full"
             }
           ]
         },
@@ -122,7 +122,7 @@
           "id": "composure-heading-font",
           "title": "Heading font",
           "kind": "choice",
-          "description": "Headings and the page title. A text font set in Appearance takes precedence.",
+          "description": "Headings and the page title, except in Everyday notes. A text font set in Appearance wins.",
           "default": "composure-heading-font-public-sans",
           "options": [
             {

@@ -159,8 +159,10 @@ body.composure-font-public-sans {
    in Settings > Appearance (--font-text-override, the "??" placeholder
    when unset, so the stack falls through) still wins for headings too.
    Heading font "Same as text" in the settings follows the body font.
-   30-typography.css hands the token to Obsidian's --h1-font ... --h6-font
-   and --inline-title-font. */
+   Technical, Editorial and Portfolio use this token for their headings
+   (35-presets.css, --composure-note-heading-font); Everyday always uses the
+   text font. 30-typography.css hands the note's heading font to Obsidian's
+   --h1-font ... --h6-font and --inline-title-font. */
 body {
   --composure-heading-font: var(--font-text-override), "Composure Public Sans", var(--font-default);
 }
@@ -661,12 +663,14 @@ body.composure-chrome-dark-black.theme-dark :is(.popover, .suggestion-container)
 
 /* ---- 30-typography.css ---- */
 /*
- * Typography tokens. The heading scale is the same in every presentation and
- * is inherited from body. Tokens that differ between presentations (rhythm,
- * width, heading treatments) are in 35-presets.css. The note wrapper (the
- * element that carries `cssclasses`: .markdown-preview-view in Reading View,
- * .markdown-source-view in the editor) maps all of them onto Obsidian's
- * variables, so a preset class on that same element wins over body defaults.
+ * Typography tokens. The parts of the heading scale shared by every note
+ * style are inherited from body here; the tokens that differ between styles
+ * (rhythm, width, heading treatments, the heading font, and the size, weight
+ * and tracking of H1-H3, the H1 line height and the H4 size) are in
+ * 35-presets.css. The note wrapper (the element that carries `cssclasses`:
+ * .markdown-preview-view in Reading View, .markdown-source-view in the
+ * editor) maps all of them onto Obsidian's variables, so a preset class on
+ * that same element wins over body defaults.
  *
  * Sizes are relative to the body text size (16px by default), so Obsidian's
  * font-size setting scales the whole hierarchy.
@@ -694,36 +698,26 @@ body.composure-chrome-dark-black.theme-dark :is(.popover, .suggestion-container)
 }
 
 body {
-  /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body. H1 (and the
-     inline title), H2 and H3 scale with the width of the note, not the
-     window (container units; see 85-responsive.css): full size from a
-     column of about 720px, down to 30, 26 and 22px at about 300px. H3
-     scales too so H2 stays larger than H3 on a phone. `em` is the body
+  /* Shared heading scale: H5 and H6 sizes (17 and 16px at a 16px body),
+     line heights, H4-H6 weights and tracking. The display scale of
+     Technical, Editorial and Portfolio (40, 32, 26, 21px) scales H1 (and the
+     inline title), H2 and H3 with the width of the note, not the window
+     (container units; see 85-responsive.css): full size from a column of
+     about 720px, down to 30, 26 and 22px at about 300px. `em` is the body
      size (the heading's parent), so the font-size setting scales it all. */
-  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
-  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
-  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
-  --composure-h4-size: 1.3125em;
   --composure-h5-size: 1.0625em;
   --composure-h6-size: 1em;
 
-  --composure-h1-weight: 720;
-  --composure-h2-weight: 700;
-  --composure-h3-weight: 680;
   --composure-h4-weight: 700;
   --composure-h5-weight: 650;
   --composure-h6-weight: 700;
 
-  --composure-h1-line-height: 1.15;
   --composure-h2-line-height: 1.2;
   --composure-h3-line-height: 1.25;
   --composure-h4-line-height: 1.3;
   --composure-h5-line-height: 1.4;
   --composure-h6-line-height: 1.4;
 
-  --composure-h1-tracking: -0.02em;
-  --composure-h2-tracking: -0.015em;
-  --composure-h3-tracking: -0.01em;
   --composure-h4-tracking: -0.005em;
   --composure-h5-tracking: 0.06em;
   --composure-h6-tracking: 0;
@@ -763,12 +757,12 @@ body {
   --h5-weight: var(--composure-h5-weight);
   --h6-weight: var(--composure-h6-weight);
 
-  --h1-font: var(--composure-heading-font);
-  --h2-font: var(--composure-heading-font);
-  --h3-font: var(--composure-heading-font);
-  --h4-font: var(--composure-heading-font);
-  --h5-font: var(--composure-heading-font);
-  --h6-font: var(--composure-heading-font);
+  --h1-font: var(--composure-note-heading-font);
+  --h2-font: var(--composure-note-heading-font);
+  --h3-font: var(--composure-note-heading-font);
+  --h4-font: var(--composure-note-heading-font);
+  --h5-font: var(--composure-note-heading-font);
+  --h6-font: var(--composure-note-heading-font);
 
   --h1-line-height: var(--composure-h1-line-height);
   --h2-line-height: var(--composure-h2-line-height);
@@ -797,13 +791,13 @@ body {
 
   /* The inline filename title is set as a page title, like H1 without its
      rule, so a note with both does not show two ruled titles. */
-  --inline-title-font: var(--composure-heading-font);
+  --inline-title-font: var(--composure-note-heading-font);
   --inline-title-size: var(--composure-h1-size);
   --inline-title-weight: var(--composure-h1-weight);
   --inline-title-line-height: var(--composure-h1-line-height);
   --inline-title-letter-spacing: var(--composure-h1-tracking);
   --inline-title-color: var(--composure-ink);
-  --inline-title-margin-bottom: 0.5em;
+  --inline-title-margin-bottom: var(--composure-title-gap);
 }
 
 /* Page title (setting, COM-18). Title, the default and the look
@@ -832,25 +826,23 @@ body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view)
 
 /* ---- 35-presets.css ---- */
 /*
- * Presentations. A note chooses one with the native `cssclasses` property:
- * composure-technical, composure-editorial or composure-portfolio. Each block
- * sets the complete set of tokens that differ between presentations,
- * including its default width (a width class on the note overrides it: see
- * Widths, at the end); the mapping onto Obsidian's variables is in
- * 30-typography.css and the drawing of rules, fills and the Portfolio
- * canvas in the view adapters.
+ * Note styles (presentations). A note chooses one with the native
+ * `cssclasses` property: composure-technical, composure-editorial or
+ * composure-portfolio. A note that names none of them is Everyday, the plain
+ * default (COM-92), which has no class of its own. Each block sets the
+ * complete set of tokens that differ between styles, including the heading
+ * scale of H1-H4, the heading font and the default width (a width class on
+ * the note overrides it: see Widths, at the end); the mapping onto
+ * Obsidian's variables is in 30-typography.css and the drawing of rules,
+ * fills and the Portfolio canvas in the view adapters.
  *
  * Where the tokens live:
- * - `body` holds the vault default, only as inherited values: Editorial, or
- *   the presentation chosen in the settings, which adds
- *   composure-default-technical or composure-default-portfolio to body
- *   (95-settings.css). A note without a recognised class inherits it.
+ * - `body` holds Everyday, only as inherited values. A note without a
+ *   recognised class inherits it.
  * - A recognised class sets the tokens on the note wrapper itself
  *   (.markdown-preview-view or .markdown-source-view), so split panes never
- *   share them, and an explicit class always beats the vault default: the
- *   wrapper is closer to the content than body. Explicit
- *   composure-editorial re-asserts the Editorial values there. A default
- *   class never selects a wrapper (test/presets.test.mjs).
+ *   share them, and an explicit class always beats Everyday: the wrapper is
+ *   closer to the content than body.
  *
  * Conflicts: every wrapper selector has zero specificity, so source order
  * decides when a note lists several recognised classes: Portfolio beats
@@ -858,13 +850,80 @@ body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view)
  *
  * Embeds: a note wrapper nested inside another (a transcluded note) ignores
  * its own class and inherits the host note's tokens, so an embed reads as
- * part of the note that shows it. Hover previews and canvas cards are not
- * nested in a note and keep their own presentation (or the vault default).
+ * part of the note that shows it: an Everyday embed in a Technical note is
+ * Technical, a Technical embed in an Everyday note is Everyday. Hover
+ * previews and canvas cards are not nested in a note and keep their own
+ * style (Everyday without a class).
  */
 
-/* Editorial: the default, and explicit composure-editorial. */
-body,
-body.composure-default-editorial,
+/* Everyday: the default, for notes without a style class. Plain: a modest
+   bold title, small bold headings in the text font, tighter lines and
+   paragraph gaps, nothing ruled or shaded (COM-91). */
+body {
+  --composure-line-height: 1.55;
+  --composure-canvas-width: initial;       /* no wider canvas: the measure */
+  --composure-note-width: var(--composure-everyday-width);   /* Widths, below */
+  --composure-width-scaled: var(--composure-everyday-width-scaled);
+  --composure-p-gap: 0.6;          /* x body size */
+  --composure-section-gap: 1.35;   /* x heading size, above a heading */
+
+  /* Headings: the title (filename or H1) and every heading in the text font;
+     the Heading font setting does not apply. */
+  --composure-note-heading-font: var(--font-text);
+  --composure-h1-size: 1.625em;
+  --composure-h2-size: 1.25em;
+  --composure-h3-size: 1.0625em;
+  --composure-h4-size: 1em;
+  --composure-h1-weight: 720;
+  --composure-h2-weight: 700;
+  --composure-h3-weight: 700;
+  --composure-h1-tracking: -0.018em;
+  --composure-h2-tracking: -0.01em;
+  --composure-h3-tracking: 0;
+  --composure-h1-line-height: 1.2;
+  --composure-title-gap: 0.4em;            /* below the filename title */
+  --composure-heading-gap-below: 0.3em;    /* below H1-H3, Reading View */
+
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+
+  /* Elements: understated quotes, standard tables. */
+  --composure-quote-rule-color: var(--composure-rule-strong);
+  --composure-quote-pad-block: 14px;
+  --composure-quote-pad-inline: 16px;
+  --composure-quote-scale: 1;
+  --composure-quote-style: normal;
+  --composure-table-pad-block: 10px;
+  --composure-table-pad-inline: 12px;
+  --composure-table-scale: 1;
+  --composure-bullet-radius: 50%;
+  --composure-print-bullet: initial; /* the export's own round marker */
+
+  /* Callouts: a 3px rule, standard padding. */
+  --composure-callout-rule-width: 3px;
+  --composure-callout-pad-block: 14px;
+  --composure-callout-pad-inline: 18px;
+  --composure-callout-title-scale: 1;
+  --composure-callout-title-weight: 650;
+  --composure-callout-title-gap: 0.45em;
+
+  /* Images: balanced space around them, centred, modest gutters. */
+  --composure-image-space: 2em;
+  --composure-image-gutter: 8px;
+  --composure-image-align: center;
+  --composure-image-shift: 50%;
+}
+
+/* Editorial: essay rhythm, a 1px rule under H1, a ruled H3. */
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.65;
   --composure-canvas-width: initial;       /* no wider canvas: the measure */
@@ -872,6 +931,23 @@ body.composure-default-editorial,
   --composure-width-scaled: var(--composure-editorial-width-scaled);
   --composure-p-gap: 0.9;          /* x body size */
   --composure-section-gap: 1.7;    /* x heading size, above a heading */
+
+  /* Headings: the heading font (a setting), the display scale. H1-H3 scale
+     with the width of the note (container units; see 30-typography.css). */
+  --composure-note-heading-font: var(--composure-heading-font);
+  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
+  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
+  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
+  --composure-h4-size: 1.3125em;
+  --composure-h1-weight: 720;
+  --composure-h2-weight: 700;
+  --composure-h3-weight: 680;
+  --composure-h1-tracking: -0.02em;
+  --composure-h2-tracking: -0.015em;
+  --composure-h3-tracking: -0.01em;
+  --composure-h1-line-height: 1.15;
+  --composure-title-gap: 0.5em;
+  --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
   --composure-h1-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-rule-gap: 0.28em;
@@ -913,7 +989,6 @@ body.composure-default-editorial,
 }
 
 /* Technical: denser rhythm, strong H1 rule, shaded H2 band. */
-body.composure-default-technical,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.5;
   --composure-canvas-width: initial;
@@ -921,6 +996,22 @@ body.composure-default-technical,
   --composure-width-scaled: var(--composure-technical-width-scaled);
   --composure-p-gap: 0.65;
   --composure-section-gap: 1.4;
+
+  /* Headings: the heading font and display scale, as Editorial. */
+  --composure-note-heading-font: var(--composure-heading-font);
+  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
+  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
+  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
+  --composure-h4-size: 1.3125em;
+  --composure-h1-weight: 720;
+  --composure-h2-weight: 700;
+  --composure-h3-weight: 680;
+  --composure-h1-tracking: -0.02em;
+  --composure-h2-tracking: -0.015em;
+  --composure-h3-tracking: -0.01em;
+  --composure-h1-line-height: 1.15;
+  --composure-title-gap: 0.5em;
+  --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
   --composure-h1-rule: 3px solid var(--composure-ink);
   --composure-h1-rule-gap: 0.25em;
@@ -963,7 +1054,6 @@ body.composure-default-technical,
 
 /* Portfolio: airy rhythm, plain headings and a wider canvas that images
    may use. */
-body.composure-default-portfolio,
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.7;
   --composure-canvas-width: 1100px;         /* images may break out to this */
@@ -971,6 +1061,22 @@ body.composure-default-portfolio,
   --composure-width-scaled: var(--composure-portfolio-width-scaled);
   --composure-p-gap: 1;
   --composure-section-gap: 2;
+
+  /* Headings: the heading font and display scale, as Editorial. */
+  --composure-note-heading-font: var(--composure-heading-font);
+  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
+  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
+  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
+  --composure-h4-size: 1.3125em;
+  --composure-h1-weight: 720;
+  --composure-h2-weight: 700;
+  --composure-h3-weight: 680;
+  --composure-h1-tracking: -0.02em;
+  --composure-h2-tracking: -0.015em;
+  --composure-h3-tracking: -0.01em;
+  --composure-h1-line-height: 1.15;
+  --composure-title-gap: 0.5em;
+  --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
@@ -1020,14 +1126,14 @@ body.composure-default-portfolio,
  * note wrappers follow the host note; zero specificity, so Full beats Wider
  * beats Standard when a note lists several.
  *
- * A note with no width class takes its presentation's default width: each
- * presentation block above sets --composure-note-width from its own token
- * (--composure-technical-width and so on), so a note with no presentation
- * class takes the default presentation's width with the rest of its
- * tokens. Technical defaults to Wider, for code, tables and diagrams;
- * Editorial and Portfolio to Standard. A setting changes a presentation's
- * default with a body class, composure-width-<presentation>-<width>, that
- * only redefines that inherited token on body and never selects a wrapper.
+ * A note with no width class takes its style's default width: each style
+ * block above sets --composure-note-width from its own token
+ * (--composure-technical-width and so on; Everyday's is
+ * --composure-everyday-width). Technical defaults to Wider, for code,
+ * tables and diagrams; Everyday, Editorial and Portfolio to Standard. A
+ * setting changes a style's default with a body class,
+ * composure-width-<style>-<width>, that only redefines that inherited token
+ * on body and never selects a wrapper.
  *
  * - Standard: about 72 characters, at most 760px (COM-56).
  * - Wider: a centred column of at most 1050px.
@@ -1048,7 +1154,23 @@ body {
   --composure-width-full: calc(100cqi - 2 * clamp(16px, 6cqi, 32px));
 }
 
-/* Each presentation's default width: plain body is the shipped default. */
+/* Each style's default width: plain body is the shipped default. */
+body,
+body.composure-width-everyday-standard {
+  --composure-everyday-width: var(--composure-width-standard);
+  --composure-everyday-width-scaled: 1;
+}
+
+body.composure-width-everyday-wide {
+  --composure-everyday-width: var(--composure-width-wide);
+  --composure-everyday-width-scaled: 1;
+}
+
+body.composure-width-everyday-full {
+  --composure-everyday-width: var(--composure-width-full);
+  --composure-everyday-width-scaled: 0;
+}
+
 body,
 body.composure-width-editorial-standard {
   --composure-editorial-width: var(--composure-width-standard);
@@ -1183,10 +1305,12 @@ body.composure-width-portfolio-full {
   --composure-heading-pull: 1;
 }
 
-/* A large heading keeps a little more room beneath it than a paragraph gap;
-   in Live Preview the conventional blank line after a heading does this. */
+/* The room beneath a large heading is the note style's: a little more than
+   a paragraph gap in Technical, Editorial and Portfolio, tighter in
+   Everyday (--composure-heading-gap-below, 35-presets.css). In Live
+   Preview the conventional blank line after a heading does this. */
 .markdown-rendered :is(h1, h2, h3) {
-  margin-block-end: max(var(--p-spacing), 0.55em);
+  margin-block-end: var(--composure-heading-gap-below);
 }
 
 /* The note is an inline-size container, so 100cqi is the pane's content
@@ -3308,11 +3432,12 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  * A choice or toggle adds a class to body; a variable setting writes a
  * custom property on body, only once it has been changed. The CSS that acts
  * on them sits with the feature it changes:
- * - Default presentation and each presentation's default width:
- *   body.composure-default-* and body.composure-width-* in 35-presets.css.
- *   Only inherited values; a note with a recognised class keeps its own.
+ * - Each note style's default width: body.composure-width-* in
+ *   35-presets.css. Only inherited values; a width class on a note wins.
  * - Font and heading font: body.composure-font-* and
  *   body.composure-heading-font-* in 10-fonts.css (Appearance still wins).
+ *   Everyday sets its headings in the text font, so the heading font
+ *   reaches Technical, Editorial and Portfolio only.
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
  * - Light palette and dark palette: body.composure-palette-light-* and

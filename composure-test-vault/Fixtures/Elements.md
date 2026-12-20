@@ -1,3 +1,7 @@
+---
+cssclasses:
+  - composure-editorial
+---
 A paragraph with **bold**, *italic*, ==highlighted text==, ~~struck-through text~~, `inline code` and a keyboard shortcut <kbd>Ctrl</kbd> + <kbd>K</kbd>. Links: an internal link to [[Headings]], a link with an alias to [[Technical runbook|the runbook]], an unresolved link to [[A note that does not exist]], an external link to [Obsidian](https://obsidian.md), and a bare URL https://example.com. Footnotes follow here[^1] and here[^long]. Tags inline: #design-test and #composure/elements.
 
 ## Quotations

@@ -1,4 +1,6 @@
 ---
+cssclasses:
+  - composure-editorial
 patchwork: false
 ---
 # Images

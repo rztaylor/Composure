@@ -24,24 +24,24 @@ Public Sans is the proposed default, Inter the equally valid alternative. Offer 
 Use strong ink for technical title rules, quiet borders for decorative separators. Audit WCAG AA text contrast (4.5:1 normal, 3:1 large), focus and meaningful non-text indicators (3:1); dark decorative rules may need strengthening if they convey meaning. Links underlined; preserve native accent configuration where reasonable. Colour remains functional for warnings, syntax, links, and images. No filters on user photography. Light and dark modes share the same metrics and treatments. No pure black/white requirement.
 
 ## Three per-note presentations
-They share identity, not three independent themes. Editorial default. Technical: runbooks, specifications, meeting/reference notes; Editorial: essays, journals, general knowledge; Portfolio: travel/photo journals, galleries, visual notes. No preset may change note content, image order, semantics or automatically insert a hero. Existing images are styled in place; Patchwork can supply collages and richer layouts.
+They share identity, not three independent themes. A note with none of the three classes is Everyday, a plain default with no class of its own and no setting to change it (COM-91, COM-92): a modest bold title (about 26px), H2 about 20px and H3 about 17px, all bold and in the text font, line height 1.55, paragraph gap 0.6em, section gap 1.35em, no rules or fills on any heading, the Standard width. Editorial is a chosen style, not the default. Technical: runbooks, specifications, meeting/reference notes; Editorial: essays, journals, general knowledge; Portfolio: travel/photo journals, galleries, visual notes. No preset may change note content, image order, semantics or automatically insert a hero. Existing images are styled in place; Patchwork can supply collages and richer layouts.
 
-| Metric | Technical | Editorial | Portfolio |
-|---|---|---|---|
-| Body size | 16px | 16px | 16px |
-| Line height | 1.5 | 1.65 | 1.7 |
-| Default width (COM-88) | Wider, 1050px | Standard, ~72ch up to 760px | Standard; images may use a 1100px canvas |
-| Paragraph gap | .65em | .9em | 1em |
-| Major section gap | 1.4em | 1.7em | 2em |
-| H1 | 40px, strong rule | 40px, thin rule | 40px, no rule |
-| H2 | 32px, square shaded band | 32px, plain | 32px, plain |
-| H3 | 26px, thin rule | 26px, subtle rule | 26px, plain |
-| H4 | 21px, bold | same | same |
-| H5 | 17px, small caps, tracked | same | same |
-| H6 | 16px, bold italic | same | same |
-| Tables | compact | standard | standard |
-| Image margins | compact | balanced | generous |
-| Quotes | structured | understated | editorial |
+| Metric | Everyday (no class) | Technical | Editorial | Portfolio |
+|---|---|---|---|---|
+| Body size | 16px | 16px | 16px | 16px |
+| Line height | 1.55 | 1.5 | 1.65 | 1.7 |
+| Default width (COM-88, COM-92) | Standard | Wider, 1050px | Standard, ~72ch up to 760px | Standard; images may use a 1100px canvas |
+| Paragraph gap | .6em | .65em | .9em | 1em |
+| Major section gap | 1.35em | 1.4em | 1.7em | 2em |
+| H1 and title | 26px, 720, text font, no rule | 40px, strong rule | 40px, thin rule | 40px, no rule |
+| H2 | 20px, 700, text font, plain | 32px, square shaded band | 32px, plain | 32px, plain |
+| H3 | 17px, 700, text font, plain | 26px, thin rule | 26px, subtle rule | 26px, plain |
+| H4 | 16px, bold | 21px, bold | same | same |
+| H5 | 17px, small caps, tracked | 17px, small caps, tracked | same | same |
+| H6 | 16px, bold italic | same | same | same |
+| Tables | standard | compact | standard | standard |
+| Image margins | balanced | compact | balanced | generous |
+| Quotes | understated | structured | understated | editorial |
 
 H1 and inline filename title should feel like page titles. Do not automatically suppress a Markdown H1 or duplicate content; user can toggle inline title using Obsidian. H2 shaded treatment includes modest horizontal/vertical padding, never stretches beyond pane. H3 rule thin; H4–H6 distinguish by weight, caps and italic, not just font size. H5 use font-variant-caps or fallback tracking; preserve text casing in source. H6 must remain legible. Keep headings attached to following content in print if possible. On mobile scale large titles fluidly and avoid overflow. In portfolio, wide imagery and tables can use canvas width while prose stays comfortable, but respect native readable-line-length toggle and embedded/plugin layouts; wide prose behaviour is a prototype decision to validate.
 
@@ -57,4 +57,4 @@ H1 and inline filename title should feel like page titles. Do not automatically 
 - Print/PDF: light paper/ink, no app chrome, preserve legible headings and images, avoid clipping and unnecessary page breaks, test native export; optional print rules after core parity.
 
 ## Settings and scope
-MVP: both modes, all six levels, three native per-note classes, Reading View and Live Preview parity, responsive layout. Optional settings, changed in the companion plugin, for default preset, font family, body size/line-height, width, restrained accent, independently configurable heading treatments (plain/top or bottom rule/shading/left border/caps); defer advanced controls until defaults polished. Section numbering is a later opt-in visual experiment, not Markdown renumbering. Do not require any plugin to render; every default stays in the theme's CSS. Keep defaults coherent and minimise settings overload. Theme contains no JavaScript, network requests, telemetry or data writes. Optional companion plugin for convenient selection and for the theme's settings (decision 2026-12-17, COM-82). Do not bundle the plugin with the theme as a requirement.
+MVP: both modes, all six levels, three native per-note classes, Reading View and Live Preview parity, responsive layout. Optional settings, changed in the companion plugin, for each style's default width, font family, body size/line-height, width, restrained accent, independently configurable heading treatments (plain/top or bottom rule/shading/left border/caps); defer advanced controls until defaults polished. Section numbering is a later opt-in visual experiment, not Markdown renumbering. Do not require any plugin to render; every default stays in the theme's CSS. Keep defaults coherent and minimise settings overload. Theme contains no JavaScript, network requests, telemetry or data writes. Optional companion plugin for convenient selection and for the theme's settings (decision 2026-12-17, COM-82). Do not bundle the plugin with the theme as a requirement.

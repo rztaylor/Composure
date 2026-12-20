@@ -14,7 +14,7 @@ Shown here in the host's Technical presentation.
 
 ## Embedded section of a note without a class
 
-![[Editorial essay#Structure and rhythm]]
+![[Embed source#Field notes]]
 
 ## Embedded Technical section
 

@@ -13,7 +13,7 @@ Photographs are shown whole: never cropped, filtered or rounded, never wider tha
 In Technical and Editorial an image is at most as wide as the text. In Portfolio it may be wider, up to 1100px (or the text width, if that is wider), centred on the text.
 
 ![A landscape photograph as wide as the text](../media/guide/image-landscape-editorial.jpg)
-*Editorial (no class), Reading View, light, in a 1400px window.*
+*Editorial, Reading View, light, in a 1400px window.*
 
 ![The same photograph in Portfolio, wider than the text above it](../media/guide/image-landscape-portfolio.jpg)
 *Portfolio, Reading View, light, same window.*
@@ -28,7 +28,7 @@ Obsidian's size syntax is kept as it is: a width, or a width and height, after t
 ```
 
 ![Photographs at explicit sizes, smaller than the text width](../media/guide/image-sizes.jpg)
-*Editorial (no class), Reading View, light.*
+*Editorial, Reading View, light.*
 
 ## Stacked and side by side
 

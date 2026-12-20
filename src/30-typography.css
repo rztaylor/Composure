@@ -1,10 +1,12 @@
 /*
- * Typography tokens. The heading scale is the same in every presentation and
- * is inherited from body. Tokens that differ between presentations (rhythm,
- * width, heading treatments) are in 35-presets.css. The note wrapper (the
- * element that carries `cssclasses`: .markdown-preview-view in Reading View,
- * .markdown-source-view in the editor) maps all of them onto Obsidian's
- * variables, so a preset class on that same element wins over body defaults.
+ * Typography tokens. The parts of the heading scale shared by every note
+ * style are inherited from body here; the tokens that differ between styles
+ * (rhythm, width, heading treatments, the heading font, and the size, weight
+ * and tracking of H1-H3, the H1 line height and the H4 size) are in
+ * 35-presets.css. The note wrapper (the element that carries `cssclasses`:
+ * .markdown-preview-view in Reading View, .markdown-source-view in the
+ * editor) maps all of them onto Obsidian's variables, so a preset class on
+ * that same element wins over body defaults.
  *
  * Sizes are relative to the body text size (16px by default), so Obsidian's
  * font-size setting scales the whole hierarchy.
@@ -32,36 +34,26 @@
 }
 
 body {
-  /* Heading scale: 40, 32, 26, 21, 17, 16 px at a 16px body. H1 (and the
-     inline title), H2 and H3 scale with the width of the note, not the
-     window (container units; see 85-responsive.css): full size from a
-     column of about 720px, down to 30, 26 and 22px at about 300px. H3
-     scales too so H2 stays larger than H3 on a phone. `em` is the body
+  /* Shared heading scale: H5 and H6 sizes (17 and 16px at a 16px body),
+     line heights, H4-H6 weights and tracking. The display scale of
+     Technical, Editorial and Portfolio (40, 32, 26, 21px) scales H1 (and the
+     inline title), H2 and H3 with the width of the note, not the window
+     (container units; see 85-responsive.css): full size from a column of
+     about 720px, down to 30, 26 and 22px at about 300px. `em` is the body
      size (the heading's parent), so the font-size setting scales it all. */
-  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
-  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
-  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
-  --composure-h4-size: 1.3125em;
   --composure-h5-size: 1.0625em;
   --composure-h6-size: 1em;
 
-  --composure-h1-weight: 720;
-  --composure-h2-weight: 700;
-  --composure-h3-weight: 680;
   --composure-h4-weight: 700;
   --composure-h5-weight: 650;
   --composure-h6-weight: 700;
 
-  --composure-h1-line-height: 1.15;
   --composure-h2-line-height: 1.2;
   --composure-h3-line-height: 1.25;
   --composure-h4-line-height: 1.3;
   --composure-h5-line-height: 1.4;
   --composure-h6-line-height: 1.4;
 
-  --composure-h1-tracking: -0.02em;
-  --composure-h2-tracking: -0.015em;
-  --composure-h3-tracking: -0.01em;
   --composure-h4-tracking: -0.005em;
   --composure-h5-tracking: 0.06em;
   --composure-h6-tracking: 0;
@@ -101,12 +93,12 @@ body {
   --h5-weight: var(--composure-h5-weight);
   --h6-weight: var(--composure-h6-weight);
 
-  --h1-font: var(--composure-heading-font);
-  --h2-font: var(--composure-heading-font);
-  --h3-font: var(--composure-heading-font);
-  --h4-font: var(--composure-heading-font);
-  --h5-font: var(--composure-heading-font);
-  --h6-font: var(--composure-heading-font);
+  --h1-font: var(--composure-note-heading-font);
+  --h2-font: var(--composure-note-heading-font);
+  --h3-font: var(--composure-note-heading-font);
+  --h4-font: var(--composure-note-heading-font);
+  --h5-font: var(--composure-note-heading-font);
+  --h6-font: var(--composure-note-heading-font);
 
   --h1-line-height: var(--composure-h1-line-height);
   --h2-line-height: var(--composure-h2-line-height);
@@ -135,13 +127,13 @@ body {
 
   /* The inline filename title is set as a page title, like H1 without its
      rule, so a note with both does not show two ruled titles. */
-  --inline-title-font: var(--composure-heading-font);
+  --inline-title-font: var(--composure-note-heading-font);
   --inline-title-size: var(--composure-h1-size);
   --inline-title-weight: var(--composure-h1-weight);
   --inline-title-line-height: var(--composure-h1-line-height);
   --inline-title-letter-spacing: var(--composure-h1-tracking);
   --inline-title-color: var(--composure-ink);
-  --inline-title-margin-bottom: 0.5em;
+  --inline-title-margin-bottom: var(--composure-title-gap);
 }
 
 /* Page title (setting, COM-18). Title, the default and the look

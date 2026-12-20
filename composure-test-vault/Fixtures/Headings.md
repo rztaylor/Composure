@@ -1,3 +1,7 @@
+---
+cssclasses:
+  - composure-editorial
+---
 # The considered page: a first-level heading
 
 Good typography is quiet. It provides a clear path through information and creates a sense of order without calling attention to itself. This paragraph has **bold text**, *italic text*, ***both at once***, an [external link](https://example.com/), an internal [[Editorial sample]] link, an unresolved [[Missing note]] and `inline code`.

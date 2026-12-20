@@ -20,7 +20,7 @@ Record actual version, OS/device, mode, preset and screenshot for each test. Do 
 
 ## Companion plugin
 - [ ] Choose each style from a Markdown view and confirm only owned cssclasses changed; unrelated classes/properties survive.
-- [ ] Explicit Editorial overrides Technical global default; Use default removes owned classes only.
+- [ ] Use default removes owned classes only, so the note becomes Everyday (there is no global default note style since COM-92).
 - [ ] No-op/reselect, missing or empty properties, legacy scalar, unknown classes, multiple recognised classes, malformed YAML or unsupported types handled safely.
 - [ ] Note switch while menu open, concurrent panes, rename/delete, externally changed metadata, sync arrival, failed write, unload/reload. Never write wrong file; no duplicate actions.
 - [ ] Keyboard/menu and mobile command access, accessible labels and feedback, theme not installed/active handled gracefully. No writes at startup or when opening a note.
