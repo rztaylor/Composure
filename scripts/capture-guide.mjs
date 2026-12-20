@@ -137,12 +137,11 @@ const save = (name, png, size) => {
   console.log(`Captured ${name}`);
 };
 // The window's picture, through run.mjs's screenshot (a fresh frame, up to three tries), at two
-// pixels per point on any display, then scaled to the size saved; phone shots, under mobile
-// emulation, take the display's own pixels.
-let scale = 2;
-const grab = (name, size) => {
+// pixels per point on any display, then scaled to the size saved. Phone shots (`phone`), under
+// mobile emulation, take the display's own pixels: emulation sets its own device metrics.
+const grab = (name, size, { phone = false } = {}) => {
   const png = join(tmp, `${name}.png`);
-  screenshot(png, { label: name, scale });
+  screenshot(png, { label: name, scale: phone ? undefined : 2 });
   save(name, png, size);
 };
 const reading = `(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } document.activeElement?.blur(); return 'ok'; })()`;
@@ -151,7 +150,7 @@ const swapClasses = (remove, add) =>
   ev(`(() => { for (const el of ${leafView}.containerEl.querySelectorAll('.markdown-preview-view, .markdown-source-view')) { ${remove ? `el.classList.remove('${remove}');` : ""} ${add ? `el.classList.add('${add}');` : ""} } return 'ok'; })()`);
 
 async function shot(name, target, opts = {}) {
-  const { live = false, dark = false, props = false, w = 1100, h = 760, sidebar = false, setup, cls, at, sel } = opts;
+  const { live = false, dark = false, props = false, w = 1100, h = 760, sidebar = false, setup, cls, at, sel, phone = false } = opts;
   const [path, heading] = target.split("#");
   await base({ w, h, dark, sidebar });
   try {
@@ -192,7 +191,7 @@ async function shot(name, target, opts = {}) {
     await sleep(300);
     const mode = ev(`${leafView}.getMode()`);
     if (mode.includes("preview") === live) throw new Error(`${name}: wrong view (${mode})`);
-    grab(name, Math.max(w, h));
+    grab(name, Math.max(w, h), { phone });
   } finally {
     // Undo what the shot set, even when it failed: Obsidian reuses these elements for the next note.
     if (setup) ev(clearSettingsJs());
@@ -311,14 +310,13 @@ try {
   }
   if (wanted(phone).length) {
     current = "mobile emulation";
-    scale = undefined;
     ob("dev:mobile", "on");
     await sleep(4000);
     companion(false); // mobile emulation reloads the app and its plugins
     await sleep(1500);
     for (const [name, target, opts] of wanted(phone)) {
       current = name;
-      await shot(name, target, { ...opts, w: 430, h: 900 });
+      await shot(name, target, { ...opts, w: 430, h: 900, phone: true });
     }
   }
 } finally {

@@ -161,13 +161,17 @@ async function split(dark) {
   ob("open", "path=Showcase/Release checklist.md");
   await sleep(700);
   ev(`(async () => { const leaf = app.workspace.getLeaf('split', 'vertical'); await leaf.openFile(app.vault.getAbstractFileByPath('Showcase/Havana in colour.md')); return 'ok'; })()`);
-  await sleep(900);
-  readingView();
-  await sleep(1500);
-  ev(`(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { l.view.previewMode.applyScroll(0); l.view.containerEl.querySelectorAll('.metadata-container').forEach(c => c.classList.add('is-collapsed')); } document.activeElement?.blur(); return 'ok'; })()`);
-  await sleep(1200);
-  grab(name, [0, 0, SW, SH], 78);
-  ev(`(() => { const ls = app.workspace.getLeavesOfType('markdown'); ls.slice(1).forEach(l => l.detach()); return 'ok'; })()`);
+  try {
+    await sleep(900);
+    readingView();
+    await sleep(1500);
+    ev(`(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { l.view.previewMode.applyScroll(0); l.view.containerEl.querySelectorAll('.metadata-container').forEach(c => c.classList.add('is-collapsed')); } document.activeElement?.blur(); return 'ok'; })()`);
+    await sleep(1200);
+    grab(name, [0, 0, SW, SH], 78);
+  } finally {
+    // Close the second pane even when the shot failed, as the guide script does.
+    ev(`(() => { const ls = app.workspace.getLeavesOfType('markdown'); ls.slice(1).forEach(l => l.detach()); return 'ok'; })()`);
+  }
   await sleep(500);
 }
 
