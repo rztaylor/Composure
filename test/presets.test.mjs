@@ -17,6 +17,8 @@ const rules = (css) =>
     body: m[2],
   }));
 const value = (body, token) => body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1].trim();
+// A source partial, without comments.
+const partial = (file) => stripComments(readFileSync(join(root, file), 'utf8'));
 const tokens = (body) => [...body.matchAll(/(--composure-[\w-]+)\s*:/g)].map((m) => m[1]).sort();
 
 const presetCss = readFileSync(join(root, 'src/35-presets.css'), 'utf8');
@@ -304,16 +306,31 @@ test('Rule above draws 2px of ink over H1 and H2 and the decorative 1px rule ove
 // moves it into every block (Everyday and every preset set the same set).
 test('heading tokens are set by every note style or read with a fallback, never neither', () => {
   // Tokens worked out from the style's on the view (30-typography.css) count as set.
-  const typography = rules(readFileSync(join(root, 'src/30-typography.css'), 'utf8'));
+  const typography = rules(partial('src/30-typography.css'));
   const derived = typography.filter((r) => r.selector === ':where(.markdown-preview-view, .markdown-source-view)').flatMap((r) => tokens(r.body));
   const styleTokens = new Set([...tokens(everydayRule.body), ...derived]);
   const adapters = ['src/40-reading-view.css', 'src/50-editor.css']
-    .map((f) => stripComments(readFileSync(join(root, f), 'utf8'))).join('\n');
+    .map(partial).join('\n');
   const reads = [...adapters.matchAll(/var\((--composure-h[1-3]-[\w-]+)\s*(,)?/g)];
   assert.ok(reads.length > 20, 'the adapters read heading tokens');
   for (const [, token, comma] of reads) {
     if (comma) assert.ok(!styleTokens.has(token), `${token} is set by every note style but read with a fallback`);
     else assert.ok(styleTokens.has(token), `${token} is read without a fallback but not set by the note styles`);
+  }
+});
+
+// Both views draw the same heading look (Reading View and Live Preview
+// parity): every alignment and case token the note styles set is read by
+// both adapters (italics reach both views through Obsidian's --hN-style,
+// 30-typography.css).
+test('Reading View and Live Preview both draw each heading alignment and case token', () => {
+  const read = (f) => new Set([...partial(f).matchAll(/var\((--composure-h[1-3]-(?:align|transform))\)/g)].map((m) => m[1]));
+  const [reading, live] = ['src/40-reading-view.css', 'src/50-editor.css'].map(read);
+  const set = tokens(everydayRule.body).filter((t) => /^--composure-h[1-3]-(align|transform)$/.test(t));
+  assert.ok(set.length >= 5, 'the note styles set heading alignment and case');
+  for (const token of set) {
+    assert.ok(reading.has(token), `${token}: Reading View`);
+    assert.ok(live.has(token), `${token}: Live Preview`);
   }
 });
 
@@ -334,7 +351,7 @@ test('tables sit at the start in Technical and centred elsewhere', () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     assert.equal(value(body, '--composure-table-margin'), selector.includes('.composure-technical') ? '0' : 'auto', selector);
   }
-  const css = stripComments(readFileSync(join(root, 'src/62-tables.css'), 'utf8'));
+  const css = partial('src/62-tables.css');
   const margins = rules(css).filter((r) => /margin-inline\s*:/.test(r.body)).map((r) => [r.selector.split(',')[0].trim(), value(r.body, 'margin-inline')]);
   assert.deepEqual(margins.map(([, v]) => v), ['var(--composure-table-margin)', '0', 'auto'], 'default, Left setting, centred class, in that order');
   assert.match(margins[1][0], /^body\.composure-tables-start /);
@@ -368,7 +385,7 @@ test('only Editorial and Portfolio have a standfirst; every other token stays in
 
 test('the standfirst is read without fallbacks in both views and print, never inside an embed', () => {
   for (const f of ['src/40-reading-view.css', 'src/50-editor.css', 'src/90-print.css']) {
-    const css = stripComments(readFileSync(join(root, f), 'utf8'));
+    const css = partial(f);
     const standfirst = rules(css).filter((r) => r.body.includes('--composure-standfirst-'));
     assert.ok(standfirst.length > 0, `${f} styles the standfirst`);
     for (const { selector, body } of standfirst) {
@@ -450,9 +467,9 @@ test('the body font and size are mapped once on the view; interface-like blocks 
   // Nothing else sets the body font or Obsidian's sizes on a note.
   for (const token of ['--font-text', '--font-text-size', '--font-preferred-size']) assert.equal(defs(token).length, 1, token);
   for (const [f, needle] of [['src/62-tables.css', '.markdown-rendered table'], ['src/66-callouts.css', '.markdown-rendered .callout'], ['src/67-properties.css', '.metadata-container'], ['src/68-embeds.css', '.markdown-embed-title']]) {
-    const found = rules(stripComments(readFileSync(join(root, f), 'utf8'))).filter((r) => r.selector.includes(needle) && value(r.body, 'font-family') !== undefined);
+    const found = rules(partial(f)).filter((r) => r.selector.includes(needle) && value(r.body, 'font-family') !== undefined);
     assert.ok(found.length > 0, `${f}: ${needle} sets a font`);
     for (const r of found) assert.equal(value(r.body, 'font-family'), 'var(--composure-interface-text-font)', `${f}: ${r.selector}`);
   }
-  for (const f of ['src/67-properties.css', 'src/68-embeds.css']) assert.doesNotMatch(stripComments(readFileSync(join(root, f), 'utf8')), /var\(--font-text\)/, `${f} reads the body font`);
+  for (const f of ['src/67-properties.css', 'src/68-embeds.css']) assert.doesNotMatch(partial(f), /var\(--font-text\)/, `${f} reads the body font`);
 });
