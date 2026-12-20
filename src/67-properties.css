@@ -10,19 +10,24 @@
  * (.markdown-preview-sizer > .mod-header and .cm-sizer), so it lines up
  * with the text in every preset. Drawn from the --metadata-* and --pill-*
  * variables; tag pills take the --tag-* outline from 65-misc.css.
+ *
+ * Properties are data, not prose, so the whole block (labels, values, pills,
+ * the heading and the companion's controls in it) is in the text font even
+ * where the body text is the serif (Portfolio): --composure-interface-text-font,
+ * 10-fonts.css.
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
   --metadata-padding: 0 0 0.6em;
   --metadata-gap: 0;
-  --metadata-label-font: var(--font-text);
+  --metadata-label-font: var(--composure-interface-text-font);
   --metadata-label-font-size: 0.8125em;
   --metadata-label-text-color: var(--composure-muted);
   --metadata-label-text-color-hover: var(--composure-ink);
   /* Narrower on narrow panes (container units; 85-responsive.css) so values
      keep room on a phone. */
   --metadata-label-width: clamp(7em, 32cqi, 8.5em);
-  --metadata-input-font: var(--font-text);
+  --metadata-input-font: var(--composure-interface-text-font);
   --metadata-input-font-size: 0.875em;
   --metadata-input-text-color: var(--composure-ink);
   --metadata-input-height: calc(var(--font-text-size) * 1.6);
@@ -35,13 +40,17 @@
   --pill-radius: var(--tag-radius);
 }
 
+:where(.markdown-preview-view, .markdown-source-view) .metadata-container {
+  font-family: var(--composure-interface-text-font);
+}
+
 /* Heading: a small caps label, not a section title. */
 :where(.markdown-preview-view, .markdown-source-view) .metadata-properties-heading {
   margin-bottom: 0.25em;
 }
 
 :where(.markdown-preview-view, .markdown-source-view) .metadata-properties-title {
-  font-family: var(--font-text);
+  font-family: var(--composure-interface-text-font);
   font-size: 0.75em;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -101,7 +110,7 @@
 :where(.markdown-preview-view, .markdown-source-view) .metadata-container.is-collapsed:not([data-property-count="0"])::after {
   content: "\00B7\2002" attr(data-property-count);
   margin-inline-start: 0.5em;
-  font-family: var(--font-text);
+  font-family: var(--composure-interface-text-font);
   font-size: 0.75em;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;

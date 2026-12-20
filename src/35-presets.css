@@ -40,6 +40,8 @@ body {
   --composure-note-standard-width: var(--composure-width-standard);
   --composure-p-gap: 0.6;          /* x body size */
   --composure-section-gap: 1.35;   /* x heading size, above a heading */
+  --composure-note-text-font: var(--composure-interface-text-font);   /* body text */
+  --composure-text-scale: 1;       /* x Obsidian's font size */
 
   /* Headings: the title (filename or H1) and every heading in the text font;
      the Heading font setting does not apply. */
@@ -58,6 +60,11 @@ body {
   --composure-h1-align: start;
   --composure-h3-font: var(--composure-note-heading-font);
   --composure-h3-transform: none;
+  --composure-h1-style: normal;
+  --composure-h2-transform: none;
+  --composure-h2-align: start;
+  --composure-h3-align: start;
+  --composure-h3-style: normal;
   --composure-title-gap: 0.4em;            /* below the filename title */
   --composure-heading-gap-below: 0.3em;    /* below H1-H3, Reading View */
 
@@ -134,6 +141,8 @@ body {
   --composure-note-standard-width: var(--composure-width-standard-editorial);
   --composure-p-gap: 0.95;         /* x body size */
   --composure-section-gap: 2.2;    /* x heading size, above a heading */
+  --composure-note-text-font: var(--composure-interface-text-font);   /* body text */
+  --composure-text-scale: 1;       /* x Obsidian's font size */
 
   /* Headings: the serif (the Serif font setting; the Heading font setting
      does not apply), regular weight, except H3, a label in the text font.
@@ -154,6 +163,11 @@ body {
   --composure-h1-align: center;
   --composure-h3-font: var(--font-text);
   --composure-h3-transform: uppercase;
+  --composure-h1-style: normal;
+  --composure-h2-transform: none;
+  --composure-h2-align: start;
+  --composure-h3-align: start;
+  --composure-h3-style: normal;
   --composure-title-gap: 0.7em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
@@ -229,6 +243,8 @@ body {
   --composure-note-standard-width: var(--composure-width-standard);
   --composure-p-gap: 0.65;
   --composure-section-gap: 1.7;
+  --composure-note-text-font: var(--composure-interface-text-font);   /* body text */
+  --composure-text-scale: 1;       /* x Obsidian's font size */
 
   /* Headings: the heading font (a setting), a compact fixed scale. */
   --composure-note-heading-font: var(--composure-heading-font);
@@ -246,6 +262,11 @@ body {
   --composure-h1-align: start;
   --composure-h3-font: var(--composure-note-heading-font);
   --composure-h3-transform: none;
+  --composure-h1-style: normal;
+  --composure-h2-transform: none;
+  --composure-h2-align: start;
+  --composure-h3-align: start;
+  --composure-h3-style: normal;
   --composure-title-gap: 0.35em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
@@ -308,34 +329,49 @@ body {
   --composure-image-shift: 0%;
 }
 
-/* Portfolio: airy rhythm, plain headings and a wider canvas that images
-   may use. */
+/* Portfolio: "Photobook" (COM-91, COM-96), for image-rich notes: the text
+   pages of a photobook. The title (and every H1) centred in serif italics,
+   H2 centred in spaced serif capitals at about the body size, H3 centred in
+   serif italics, the body text in the serif, a little larger, in a narrow
+   column (Portfolio's Standard width, below) while images, galleries and
+   wide tables keep the wider canvas, centred on that column. The opening
+   paragraph is centred. Properties, tables and callouts stay in the text
+   font (--composure-interface-text-font, 10-fonts.css). No heading is
+   ruled. */
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.7;
   --composure-canvas-width: 1100px;         /* images may break out to this */
   --composure-note-width: var(--composure-portfolio-width);   /* Widths, below */
   --composure-width-scaled: var(--composure-portfolio-width-scaled);
-  --composure-note-standard-width: var(--composure-width-standard);
+  --composure-note-standard-width: var(--composure-width-standard-portfolio);
   --composure-p-gap: 1;
-  --composure-section-gap: 2;
+  --composure-section-gap: 3;
+  --composure-note-text-font: var(--composure-serif-font);   /* body text */
+  --composure-text-scale: 1.0625;  /* x Obsidian's font size: 17px at 16px */
 
-  /* Headings: the heading font and display scale, as Editorial. */
-  --composure-note-heading-font: var(--composure-heading-font);
-  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
-  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
-  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
-  --composure-h4-size: 1.3125em;
-  --composure-h1-weight: 720;
-  --composure-h2-weight: 700;
-  --composure-h3-weight: 680;
-  --composure-h1-tracking: -0.02em;
-  --composure-h2-tracking: -0.015em;
-  --composure-h3-tracking: -0.01em;
+  /* Headings: the serif (the Serif font setting; the Heading font setting
+     does not apply), regular weight, centred. */
+  --composure-note-heading-font: var(--composure-serif-font);
+  --composure-h1-size: 2.5em;
+  --composure-h2-size: 1.0625em;
+  --composure-h3-size: 1.125em;
+  --composure-h4-size: 1em;
+  --composure-h1-weight: 400;
+  --composure-h2-weight: 400;
+  --composure-h3-weight: 400;
+  --composure-h1-tracking: -0.01em;
+  --composure-h2-tracking: 0.14em;
+  --composure-h3-tracking: 0;
   --composure-h1-line-height: 1.15;
-  --composure-h1-align: start;
+  --composure-h1-align: center;
   --composure-h3-font: var(--composure-note-heading-font);
   --composure-h3-transform: none;
-  --composure-title-gap: 0.5em;
+  --composure-h1-style: italic;
+  --composure-h2-transform: uppercase;
+  --composure-h2-align: center;
+  --composure-h3-align: center;
+  --composure-h3-style: italic;
+  --composure-title-gap: 0.6em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
   --composure-h1-title-mark-width: 0px;   /* no short rule under the title */
@@ -355,14 +391,13 @@ body {
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* No standfirst: the opening paragraph is body text. initial makes each
-     standfirst declaration unset, so the paragraph inherits the note's
-     font, size, colour and alignment, as if there were no rule. */
+  /* The opening paragraph, centred and a little larger, in the note's own
+     serif and ink; the other standfirst tokens stay initial (unset). */
   --composure-standfirst-font: initial;
-  --composure-standfirst-size: initial;
+  --composure-standfirst-size: 1.125em;
   --composure-standfirst-line-height: initial;
   --composure-standfirst-color: initial;
-  --composure-standfirst-align: initial;
+  --composure-standfirst-align: center;
 
   /* A `---` break: a full-width rule in the rule colour. */
   --composure-hr-max-width: none;
@@ -416,7 +451,9 @@ body {
  * on body and never selects a wrapper.
  *
  * - Standard: about 72 characters, at most 760px (COM-56); in Editorial
- *   about 68 characters, at most 680px (COM-95), its narrower essay column.
+ *   about 68 characters, at most 680px (COM-95), its narrower essay column;
+ *   in Portfolio about 69 characters of its serif at 17px, at most 580px
+ *   (COM-96), the text column of a photobook (images keep the canvas).
  *   Each style block sets --composure-note-standard-width, which the
  *   composure-standard class reads, so the class gives a note its own
  *   style's Standard.
@@ -435,6 +472,7 @@ body {
 body {
   --composure-width-standard: min(72ch, 760px);
   --composure-width-standard-editorial: min(68ch, 680px);
+  --composure-width-standard-portfolio: min(69ch, 580px);
   --composure-width-wide: 1050px;
   --composure-width-full: calc(100cqi - 2 * clamp(16px, 6cqi, 32px));
 }
@@ -490,7 +528,7 @@ body.composure-width-technical-full {
 
 body,
 body.composure-width-portfolio-standard {
-  --composure-portfolio-width: var(--composure-width-standard);
+  --composure-portfolio-width: var(--composure-width-standard-portfolio);
   --composure-portfolio-width-scaled: 1;
 }
 

@@ -34,6 +34,7 @@ const parts = (selector) => {
   return out.map((p) => p.trim());
 };
 const isEditorial = (selector) => selector.includes('.composure-editorial');
+const isPortfolio = (selector) => selector.includes('.composure-portfolio');
 const wrapperParts = (selector) => parts(selector).filter((p) => !/^body\b/.test(p));
 const WIDTH_DEFAULT_PART = /^body\.composure-width-(everyday|editorial|technical|portfolio)-(standard|wide|full)$/;
 // Everyday (COM-92): the default for a note without a style class, the
@@ -92,10 +93,11 @@ test('Everyday headings are plain: no rule or fill on H1-H3, in the text font', 
 
 // The Heading font setting (--composure-heading-font) reaches headings only
 // through each style's --composure-note-heading-font, which Everyday sets to
-// the text font and Editorial to the serif (COM-95): one mechanism, no
-// per-element exceptions. H3 reads --composure-h3-font, the heading font in
-// every style but Editorial, whose H3 is a label in the text font.
-test('headings take the note style heading font; only Technical and Portfolio read the Heading font setting', () => {
+// the text font and Editorial and Portfolio to the serif (COM-95, COM-96):
+// one mechanism, no per-element exceptions. H3 reads --composure-h3-font,
+// the heading font in every style but Editorial, whose H3 is a label in the
+// text font.
+test('headings take the note style heading font; only Technical reads the Heading font setting', () => {
   const css = stripComments(build());
   for (const m of css.matchAll(/(--h[1-6]-font)\s*:\s*([^;]+);/g)) {
     assert.equal(m[2].trim(), m[1] === '--h3-font' ? 'var(--composure-h3-font)' : 'var(--composure-note-heading-font)', m[1]);
@@ -103,10 +105,10 @@ test('headings take the note style heading font; only Technical and Portfolio re
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     const editorial = isEditorial(selector);
     assert.equal(value(body, '--composure-h3-font'), editorial ? 'var(--font-text)' : 'var(--composure-note-heading-font)', selector);
-    if (editorial) assert.equal(value(body, '--composure-note-heading-font'), 'var(--composure-serif-font)');
+    if (editorial || isPortfolio(selector)) assert.equal(value(body, '--composure-note-heading-font'), 'var(--composure-serif-font)', selector);
   }
   const readers = rules(css).filter((r) => r.body.includes('var(--composure-heading-font)'));
-  assert.deepEqual(readers.map((r) => r.selector), presetRules.filter((r) => !isEditorial(r.selector)).map((r) => r.selector), 'blocks that read the Heading font');
+  assert.deepEqual(readers.map((r) => r.selector), presetRules.filter((r) => r.selector.includes('.composure-technical')).map((r) => r.selector), 'blocks that read the Heading font');
   for (const { body } of readers) {
     const uses = [...body.matchAll(/([\w-]+)\s*:[^;]*var\(--composure-heading-font\)/g)].map((m) => m[1]);
     assert.deepEqual(uses, ['--composure-note-heading-font']);
@@ -175,9 +177,10 @@ test('width classes reach note wrappers only, inside :where(), skipping embeds',
   }
 });
 
-// Standard differs by style (COM-95: Editorial's is narrower), so the
-// Standard class takes the style's own Standard, which every style sets.
-const STANDARD = { everyday: 'var(--composure-width-standard)', technical: 'var(--composure-width-standard)', portfolio: 'var(--composure-width-standard)', editorial: 'var(--composure-width-standard-editorial)' };
+// Standard differs by style (COM-95: Editorial's is narrower; COM-96:
+// Portfolio's narrower still), so the Standard class takes the style's own
+// Standard, which every style sets.
+const STANDARD = { everyday: 'var(--composure-width-standard)', technical: 'var(--composure-width-standard)', portfolio: 'var(--composure-width-standard-portfolio)', editorial: 'var(--composure-width-standard-editorial)' };
 const widthValue = (style, w) => (w === 'standard' ? STANDARD[style] : `var(--composure-width-${w})`);
 
 test('every width class sets the same tokens, from the width values', () => {
@@ -343,12 +346,18 @@ test('tables sit at the start in Technical and centred elsewhere', () => {
 const STANDFIRST = ['font', 'size', 'line-height', 'color', 'align'].map((k) => `--composure-standfirst-${k}`);
 const editorialRule = presetRules.find((r) => isEditorial(r.selector));
 
-test('only Editorial has a standfirst; every other style leaves its tokens initial', () => {
+// Portfolio's opening paragraph (COM-96) is only centred and a little
+// larger, through the same tokens: its font, line height and colour stay
+// initial, so it keeps the note's own serif and ink.
+const PORTFOLIO_STANDFIRST = { '--composure-standfirst-size': '1.125em', '--composure-standfirst-align': 'center' };
+
+test('only Editorial and Portfolio have a standfirst; every other token stays initial', () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     const editorial = isEditorial(selector);
     for (const token of STANDFIRST) {
       const v = value(body, token);
       if (editorial) assert.notEqual(v, 'initial', `${token} in Editorial`);
+      else if (isPortfolio(selector)) assert.equal(v, PORTFOLIO_STANDFIRST[token] ?? 'initial', `${token} in Portfolio`);
       else assert.equal(v, 'initial', `${token} in ${selector}`);
     }
   }
@@ -374,7 +383,7 @@ test('the standfirst is read without fallbacks in both views and print, never in
 test("Editorial's title and opening H1 are centred, H3 is a capital label and no heading is ruled; the short rule's room is worked out once", () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     const editorial = isEditorial(selector);
-    assert.equal(value(body, '--composure-h1-align'), editorial ? 'center' : 'start', selector);
+    assert.equal(value(body, '--composure-h1-align'), editorial || isPortfolio(selector) ? 'center' : 'start', selector);
     assert.equal(value(body, '--composure-h3-transform'), editorial ? 'uppercase' : 'none', selector);
   }
   for (const [k, v] of [['h1-weight', '400'], ['h2-weight', '400'], ['h3-weight', '700'], ['h2-size', '1.75em'], ['h3-size', '0.8125em'], ['h3-tracking', '0.09em']]) {
@@ -399,4 +408,51 @@ test("Editorial's break is a short centred rule; other styles keep Obsidian's", 
     assert.equal(value(body, '--composure-hr-color'), editorial ? 'var(--composure-ink)' : 'var(--composure-rule)', selector);
     assert.equal(value(body, '--composure-hr-space'), editorial ? '2.6em' : '2rem', selector);
   }
+});
+
+// Portfolio's Photobook (COM-96): a centred serif italic title and H1,
+// centred spaced serif capitals for H2, a centred italic H3, serif body text
+// a step larger in a narrow column; only Portfolio sets any of these.
+const portfolioRule = presetRules.find((r) => isPortfolio(r.selector));
+const PHOTOBOOK = {
+  '--composure-h1-size': '2.5em', '--composure-h1-weight': '400', '--composure-h1-style': 'italic',
+  '--composure-h2-size': '1.0625em', '--composure-h2-weight': '400', '--composure-h2-tracking': '0.14em', '--composure-h2-transform': 'uppercase', '--composure-h2-align': 'center',
+  '--composure-h3-size': '1.125em', '--composure-h3-weight': '400', '--composure-h3-style': 'italic', '--composure-h3-align': 'center',
+  '--composure-line-height': '1.7', '--composure-section-gap': '3', '--composure-text-scale': '1.0625', '--composure-note-text-font': 'var(--composure-serif-font)',
+};
+const PLAIN = { '--composure-h1-style': 'normal', '--composure-h2-transform': 'none', '--composure-h2-align': 'start', '--composure-h3-align': 'start', '--composure-h3-style': 'normal', '--composure-text-scale': '1', '--composure-note-text-font': 'var(--composure-interface-text-font)' };
+
+test("Portfolio is the Photobook: serif italic title, spaced capital H2, italic H3, serif body text a step larger; the others are plain", () => {
+  for (const [k, v] of Object.entries(PHOTOBOOK)) assert.equal(value(portfolioRule.body, k), v, `Portfolio ${k}`);
+  for (const level of LEVELS) assert.equal(value(portfolioRule.body, `--composure-h${level}-rule`), 'none', `Portfolio H${level} has no rule`);
+  assert.equal(value(portfolioRule.body, '--composure-h1-title-mark-width'), '0px', 'no short rule under the title');
+  for (const { selector, body } of [everydayRule, ...presetRules].filter((r) => !isPortfolio(r.selector))) {
+    for (const [k, v] of Object.entries(PLAIN)) assert.equal(value(body, k), v, `${k} in ${selector}`);
+  }
+  assert.match(presetCss, /--composure-width-standard-portfolio:\s*min\(69ch, 580px\);/);
+});
+
+// The body font and size reach Obsidian through one mapping on the view,
+// from body-level copies of Obsidian's own values (no wrapper refers to
+// itself), and Properties, tables, callouts and embed titles read the
+// interface text font, the text font as Obsidian resolves it on body.
+test('the body font and size are mapped once on the view; interface-like blocks read the interface text font', () => {
+  const css = stripComments(build());
+  const view = rules(css).filter((r) => r.selector === ':where(.markdown-preview-view, .markdown-source-view)' && r.body.includes('--font-text:'));
+  assert.equal(view.length, 1, 'one mapping');
+  assert.equal(value(view[0].body, '--font-text'), 'var(--composure-note-text-font)');
+  assert.equal(value(view[0].body, '--font-text-size'), 'calc(var(--composure-text-size-base) * var(--composure-text-scale))');
+  assert.equal(value(view[0].body, '--font-preferred-size'), 'calc(var(--composure-preferred-size-base) * var(--composure-text-scale))');
+  const defs = (token) => rules(css).filter((r) => value(r.body, token) !== undefined);
+  for (const [token, v] of [['--composure-interface-text-font', 'var(--font-text)'], ['--composure-text-size-base', 'var(--font-text-size)'], ['--composure-preferred-size-base', 'var(--font-preferred-size)']]) {
+    assert.deepEqual(defs(token).map((r) => [r.selector, value(r.body, token)]), [['body', v]], token);
+  }
+  // Nothing else sets the body font or Obsidian's sizes on a note.
+  for (const token of ['--font-text', '--font-text-size', '--font-preferred-size']) assert.equal(defs(token).length, 1, token);
+  for (const [f, needle] of [['src/62-tables.css', '.markdown-rendered table'], ['src/66-callouts.css', '.markdown-rendered .callout'], ['src/67-properties.css', '.metadata-container'], ['src/68-embeds.css', '.markdown-embed-title']]) {
+    const found = rules(stripComments(readFileSync(join(root, f), 'utf8'))).filter((r) => r.selector.includes(needle) && value(r.body, 'font-family') !== undefined);
+    assert.ok(found.length > 0, `${f}: ${needle} sets a font`);
+    for (const r of found) assert.equal(value(r.body, 'font-family'), 'var(--composure-interface-text-font)', `${f}: ${r.selector}`);
+  }
+  for (const f of ['src/67-properties.css', 'src/68-embeds.css']) assert.doesNotMatch(stripComments(readFileSync(join(root, f), 'utf8')), /var\(--font-text\)/, `${f} reads the body font`);
 });

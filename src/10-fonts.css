@@ -100,6 +100,17 @@ body.composure-heading-font-text {
   --composure-heading-font: var(--font-text);
 }
 
+/* The text font of the note's interface-like blocks (COM-96): Properties,
+   tables, callouts and embed titles, which are data and interface rather
+   than prose. It is the text font as Obsidian resolves it on body (a font
+   set in Settings > Appearance first, then the theme's Font setting), so
+   it equals the body text in every note style but Portfolio, whose body
+   text is the serif (--composure-note-text-font, 35-presets.css) while
+   these blocks stay in the text font. */
+body {
+  --composure-interface-text-font: var(--font-text);
+}
+
 /* The serif (COM-94), for the note styles that set titles or text in a
    serif: Source Serif 4, embedded as "Composure Serif". Like the heading
    font, it yields to a text font chosen in Settings > Appearance

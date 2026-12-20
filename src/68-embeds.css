@@ -23,7 +23,7 @@
 }
 
 .markdown-embed .markdown-embed-title {
-  font-family: var(--font-text);
+  font-family: var(--composure-interface-text-font);
   font-size: 0.8125em;
   font-weight: 650;
   letter-spacing: 0.04em;

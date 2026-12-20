@@ -57,6 +57,13 @@ body {
   --composure-h4-tracking: -0.005em;
   --composure-h5-tracking: 0.06em;
   --composure-h6-tracking: 0;
+
+  /* Obsidian's text sizes, read here on body (where Obsidian sets them,
+     from its Font size setting and, on phones, its text scale) so that a
+     note wrapper can scale them by its style's --composure-text-scale
+     without referring to itself (below). */
+  --composure-text-size-base: var(--font-text-size);
+  --composure-preferred-size-base: var(--font-preferred-size);
 }
 
 .theme-light,
@@ -70,6 +77,14 @@ body {
      relative, so each preset keeps its own character: a line spacing added
      to the preset's line height and a scale for its measure. Unset, they
      are 0 and 1 and the preset values pass through unchanged. */
+  /* The body font and size of the note style (COM-96): the text font in
+     every style but Portfolio, whose body text is the serif, a step larger
+     (35-presets.css). Obsidian resolves --font-text and its sizes on body,
+     so they are declared again here; the scale is a factor of Obsidian's
+     own size, so its Font size setting still scales the note. */
+  --font-text: var(--composure-note-text-font);
+  --font-text-size: calc(var(--composure-text-size-base) * var(--composure-text-scale));
+  --font-preferred-size: calc(var(--composure-preferred-size-base) * var(--composure-text-scale));
   --composure-leading: calc(var(--composure-line-height) + var(--composure-user-line-spacing, 0));
   --line-height-normal: var(--composure-leading);
   /* The note's width (35-presets.css, Widths), scaled by the optional Text
@@ -114,7 +129,10 @@ body {
   --h5-letter-spacing: var(--composure-h5-tracking);
   --h6-letter-spacing: var(--composure-h6-tracking);
 
-  /* Public Sans has no small-caps glyphs; Chromium synthesises them. */
+  /* Italic title, H1 and H3 (Portfolio); H6 is always italic. Public Sans
+     has no small-caps glyphs; Chromium synthesises them. */
+  --h1-style: var(--composure-h1-style);
+  --h3-style: var(--composure-h3-style);
   --h5-variant: small-caps;
   --h6-style: italic;
 
@@ -132,6 +150,7 @@ body {
   --inline-title-weight: var(--composure-h1-weight);
   --inline-title-line-height: var(--composure-h1-line-height);
   --inline-title-letter-spacing: var(--composure-h1-tracking);
+  --inline-title-style: var(--composure-h1-style);
   --inline-title-color: var(--composure-ink);
   --inline-title-margin-bottom: var(--composure-title-gap);
   /* Its alignment and the short rule under it (Editorial; COM-95), which
@@ -176,8 +195,10 @@ body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view)
 }
 
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
-  /* A label, so in the body font rather than the heading font. */
-  --inline-title-font: var(--font-text);
+  /* A label beside Properties, so in their font (the text font, also in
+     Portfolio, whose body is the serif) rather than the heading font. */
+  --inline-title-font: var(--composure-interface-text-font);
+  --inline-title-style: normal;
   --inline-title-size: 1.0625em;
   --inline-title-weight: 500;
   --inline-title-line-height: 1.4;
@@ -185,7 +206,7 @@ body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view)
   --inline-title-color: var(--composure-muted);
   --inline-title-margin-bottom: 0.75em;
   /* A label sits at the start, over Properties, with no rule of its own,
-     even where the note style centres its title (Editorial). */
+     even where the note style centres its title (Editorial, Portfolio). */
   --composure-title-align: start;
   --composure-title-mark-width: 0px;
   --composure-title-mark-gap: 0em;

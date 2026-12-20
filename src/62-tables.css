@@ -29,6 +29,12 @@
   --composure-cell-pad-inline: var(--composure-table-pad-inline);
 }
 
+.markdown-rendered table {
+  /* Tables are data: the text font, also where the note's body text is the
+     serif (Portfolio; --composure-interface-text-font, 10-fonts.css). */
+  font-family: var(--composure-interface-text-font);
+}
+
 .markdown-rendered :is(th, td) {
   border-inline-width: 0;
   padding: var(--composure-cell-pad-block) var(--composure-cell-pad-inline);
