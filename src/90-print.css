@@ -83,7 +83,7 @@
        screen; Quiet sets neither (30-typography.css). */
     text-align: var(--composure-title-align);
     --composure-mark-width: var(--composure-title-mark-width);
-    --composure-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
+    --composure-mark-room: var(--composure-title-mark-room);
     padding-bottom: var(--composure-mark-room);
   }
 
@@ -102,7 +102,7 @@
      standfirst. */
   .print > .markdown-preview-view > .mod-frontmatter + div > h1 {
     --composure-mark-width: var(--composure-h1-title-mark-width);
-    --composure-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+    --composure-mark-room: var(--composure-h1-title-mark-room);
   }
 
   .print > .markdown-preview-view > .mod-frontmatter + div > p:not(:has(.internal-embed, > br)),

@@ -949,10 +949,15 @@ body {
   --inline-title-color: var(--composure-ink);
   --inline-title-margin-bottom: var(--composure-title-gap);
   /* Its alignment and the short rule under it (Editorial; COM-95), which
-     the Quiet title turns off below. */
+     the Quiet title turns off below. The rule's room is its gap and its
+     1px, or nothing when it is 0px wide; worked out here once for the
+     title and once for an H1 that opens the note (40-reading-view.css,
+     50-editor.css, 90-print.css), so each reads one token. */
   --composure-title-align: var(--composure-h1-align);
   --composure-title-mark-width: var(--composure-h1-title-mark-width);
   --composure-title-mark-gap: var(--composure-h1-title-mark-gap);
+  --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
+  --composure-h1-title-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
 }
 
 /* The short rule under the title: a background stripe at the foot of the
@@ -961,7 +966,6 @@ body {
    Obsidian's. 0px wide (every style but Editorial) paints nothing and
    leaves no room. */
 :where(.markdown-preview-view, .markdown-source-view) .inline-title {
-  --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
   text-align: var(--composure-title-align);
   background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
   background-repeat: no-repeat;
@@ -1082,8 +1086,9 @@ body {
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* No standfirst: the opening paragraph is body text (initial: the
-     paragraph's own font, size, colour and alignment). */
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
   --composure-standfirst-font: initial;
   --composure-standfirst-size: initial;
   --composure-standfirst-line-height: initial;
@@ -1269,8 +1274,9 @@ body {
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* No standfirst: the opening paragraph is body text (initial: the
-     paragraph's own font, size, colour and alignment). */
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
   --composure-standfirst-font: initial;
   --composure-standfirst-size: initial;
   --composure-standfirst-line-height: initial;
@@ -1357,8 +1363,9 @@ body {
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* No standfirst: the opening paragraph is body text (initial: the
-     paragraph's own font, size, colour and alignment). */
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
   --composure-standfirst-font: initial;
   --composure-standfirst-size: initial;
   --composure-standfirst-line-height: initial;
@@ -1625,15 +1632,15 @@ body.composure-width-portfolio-full {
    An H1 that opens the note takes the title's short rule (Editorial; a
    0px rule elsewhere). The opening paragraph, the first block or the one
    straight after that H1, is the standfirst: the --composure-standfirst-*
-   tokens, which only Editorial sets (elsewhere they are initial, so these
-   inherited properties keep the paragraph's own values). A paragraph that
+   tokens, which only Editorial sets (elsewhere they are initial, so the
+   declarations are unset and the paragraph inherits the note's text). A paragraph that
    holds an embed (an image, a note) or a line break (a paragraph written
    across several source lines) is not one; nor is anything after a list,
    heading, image, callout, quote, code, table, math or break that opens
    the note. */
 :where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 > h1 {
   --composure-mark-width: var(--composure-h1-title-mark-width);
-  --composure-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+  --composure-mark-room: var(--composure-h1-title-mark-room);
 }
 
 :where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-p > p:not(:has(.internal-embed, > br)),
@@ -1825,27 +1832,34 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
    of its own, whose first line is not the note's opening. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1:where(.cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line)) {
   --composure-mark-width: var(--composure-h1-title-mark-width);
-  --composure-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+  --composure-mark-room: var(--composure-h1-title-mark-room);
   background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
   background-repeat: no-repeat;
   background-position: 50% 100%;
   background-size: var(--composure-mark-width) 1px;
 }
 
-/* The standfirst: a paragraph line that opens the note, or straight after
-   (or one blank line after) that H1. A paragraph line has no line class of
-   its own, so lines that carry one (headings, lists, quotes and callouts,
-   code, math, tables, footnotes: HyperMD-*; breaks: .hr), blank lines, and
-   lines that hold an embed, or show an embed's, an HTML block's or a
-   comment's source while the cursor is in it, are not; nor are block
-   widgets (callouts, tables, math, HTML, note embeds), which are not lines.
-   The line must end the paragraph (the next line is blank, another kind of
-   block, or there is none): a paragraph written across several source lines
-   is not a standfirst, as in Reading View, rather than one styled only on
-   its first line. The cursor in the line changes none of this. */
-.cm-s-obsidian:where(.is-live-preview) .cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line):where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> :is(.cm-hmd-html-begin, .cm-comment-start):first-child))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)),
-.cm-s-obsidian:where(.is-live-preview) .cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line:where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> :is(.cm-hmd-html-begin, .cm-comment-start):first-child))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)),
-.cm-s-obsidian:where(.is-live-preview) .cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line:has(> br:only-child) + .cm-line:where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> :is(.cm-hmd-html-begin, .cm-comment-start):first-child))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)) {
+/* The standfirst, as in Reading View. One rule, three conditions, each one
+   list in the selector, in this order:
+   - Where: the line that opens the note (as for the H1 above), or the line
+     straight after (or one blank line after) an H1 there.
+   - A paragraph line: a paragraph line has no line class of its own, so
+     lines that carry one (headings, lists, quotes and callouts, code, math,
+     tables, footnotes: HyperMD-*; breaks: .hr) are not, nor are blank
+     lines, lines that hold an embed or show an embed's source, and lines
+     that start with an HTML block's or a comment's source; block widgets
+     (callouts, tables, math, HTML, note embeds) are not lines at all.
+   - Ends its paragraph: the next line is blank, another kind of block, or
+     there is none. A paragraph written across several source lines is not
+     a standfirst, as in Reading View, rather than one styled on its first
+     line only.
+   Zero specificity beyond the line, like the H1 above. The cursor in the
+   line changes none of this. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line:where(.cm-contentContainer > .cm-content > :is(
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line),
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line,
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line:has(> br:only-child) + .cm-line
+  )):where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> :is(.cm-hmd-html-begin, .cm-comment-start):first-child))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)) {
   font-family: var(--composure-standfirst-font);
   font-size: var(--composure-standfirst-size);
   line-height: var(--composure-standfirst-line-height);
@@ -3737,7 +3751,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
        screen; Quiet sets neither (30-typography.css). */
     text-align: var(--composure-title-align);
     --composure-mark-width: var(--composure-title-mark-width);
-    --composure-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
+    --composure-mark-room: var(--composure-title-mark-room);
     padding-bottom: var(--composure-mark-room);
   }
 
@@ -3756,7 +3770,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
      standfirst. */
   .print > .markdown-preview-view > .mod-frontmatter + div > h1 {
     --composure-mark-width: var(--composure-h1-title-mark-width);
-    --composure-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+    --composure-mark-room: var(--composure-h1-title-mark-room);
   }
 
   .print > .markdown-preview-view > .mod-frontmatter + div > p:not(:has(.internal-embed, > br)),

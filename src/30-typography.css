@@ -135,10 +135,15 @@ body {
   --inline-title-color: var(--composure-ink);
   --inline-title-margin-bottom: var(--composure-title-gap);
   /* Its alignment and the short rule under it (Editorial; COM-95), which
-     the Quiet title turns off below. */
+     the Quiet title turns off below. The rule's room is its gap and its
+     1px, or nothing when it is 0px wide; worked out here once for the
+     title and once for an H1 that opens the note (40-reading-view.css,
+     50-editor.css, 90-print.css), so each reads one token. */
   --composure-title-align: var(--composure-h1-align);
   --composure-title-mark-width: var(--composure-h1-title-mark-width);
   --composure-title-mark-gap: var(--composure-h1-title-mark-gap);
+  --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
+  --composure-h1-title-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
 }
 
 /* The short rule under the title: a background stripe at the foot of the
@@ -147,7 +152,6 @@ body {
    Obsidian's. 0px wide (every style but Editorial) paints nothing and
    leaves no room. */
 :where(.markdown-preview-view, .markdown-source-view) .inline-title {
-  --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
   text-align: var(--composure-title-align);
   background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
   background-repeat: no-repeat;

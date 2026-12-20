@@ -101,15 +101,15 @@
    An H1 that opens the note takes the title's short rule (Editorial; a
    0px rule elsewhere). The opening paragraph, the first block or the one
    straight after that H1, is the standfirst: the --composure-standfirst-*
-   tokens, which only Editorial sets (elsewhere they are initial, so these
-   inherited properties keep the paragraph's own values). A paragraph that
+   tokens, which only Editorial sets (elsewhere they are initial, so the
+   declarations are unset and the paragraph inherits the note's text). A paragraph that
    holds an embed (an image, a note) or a line break (a paragraph written
    across several source lines) is not one; nor is anything after a list,
    heading, image, callout, quote, code, table, math or break that opens
    the note. */
 :where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 > h1 {
   --composure-mark-width: var(--composure-h1-title-mark-width);
-  --composure-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+  --composure-mark-room: var(--composure-h1-title-mark-room);
 }
 
 :where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-p > p:not(:has(.internal-embed, > br)),

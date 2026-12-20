@@ -21,7 +21,19 @@ const tokens = (body) => [...body.matchAll(/(--composure-[\w-]+)\s*:/g)].map((m)
 
 const presetCss = readFileSync(join(root, 'src/35-presets.css'), 'utf8');
 const presetRules = rules(presetCss).filter((r) => /\.composure-(editorial|technical|portfolio)\b/.test(r.selector));
-const parts = (selector) => selector.split(/,\s*(?![^(]*\))/).map((p) => p.trim());
+// Split a selector list at top-level commas only (selectors nest :is() in :where()).
+const parts = (selector) => {
+  const out = [''];
+  let depth = 0;
+  for (const ch of selector) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (ch === ',' && depth === 0) out.push('');
+    else out[out.length - 1] += ch;
+  }
+  return out.map((p) => p.trim());
+};
+const isEditorial = (selector) => selector.includes('.composure-editorial');
 const wrapperParts = (selector) => parts(selector).filter((p) => !/^body\b/.test(p));
 const WIDTH_DEFAULT_PART = /^body\.composure-width-(everyday|editorial|technical|portfolio)-(standard|wide|full)$/;
 // Everyday (COM-92): the default for a note without a style class, the
@@ -89,12 +101,12 @@ test('headings take the note style heading font; only Technical and Portfolio re
     assert.equal(m[2].trim(), m[1] === '--h3-font' ? 'var(--composure-h3-font)' : 'var(--composure-note-heading-font)', m[1]);
   }
   for (const { selector, body } of [everydayRule, ...presetRules]) {
-    const editorial = selector.includes('.composure-editorial');
+    const editorial = isEditorial(selector);
     assert.equal(value(body, '--composure-h3-font'), editorial ? 'var(--font-text)' : 'var(--composure-note-heading-font)', selector);
     if (editorial) assert.equal(value(body, '--composure-note-heading-font'), 'var(--composure-serif-font)');
   }
   const readers = rules(css).filter((r) => r.body.includes('var(--composure-heading-font)'));
-  assert.deepEqual(readers.map((r) => r.selector), presetRules.filter((r) => !r.selector.includes('.composure-editorial')).map((r) => r.selector), 'blocks that read the Heading font');
+  assert.deepEqual(readers.map((r) => r.selector), presetRules.filter((r) => !isEditorial(r.selector)).map((r) => r.selector), 'blocks that read the Heading font');
   for (const { body } of readers) {
     const uses = [...body.matchAll(/([\w-]+)\s*:[^;]*var\(--composure-heading-font\)/g)].map((m) => m[1]);
     assert.deepEqual(uses, ['--composure-note-heading-font']);
@@ -218,7 +230,7 @@ test('every block that sets the H1 rule gives the title a rule: its own short ru
     const title = { rule: value(body, '--composure-h1-title-rule'), gap: value(body, '--composure-h1-title-rule-gap') };
     const mark = value(body, '--composure-h1-title-mark-width');
     assert.ok(mark !== undefined, `no short rule token in ${selector}`);
-    const editorial = selector.includes('.composure-editorial');
+    const editorial = isEditorial(selector);
     assert.equal(mark, editorial ? '2.2em' : '0px', `short title rule in ${selector}`);
     assert.deepEqual(title, mark !== '0px' ? NO_TITLE_RULE : h1.rule === 'none' ? FALLBACK : h1, `title rule in ${selector}`);
   }
@@ -280,14 +292,18 @@ test('Rule above draws 2px of ink over H1 and H2 and the decorative 1px rule ove
   }
 });
 
-// A heading token that a note style uses is set in every style block and
-// read without a fallback; one only a treatment sets (the H1 and H3 rule
+// A heading token that a note style uses is set in every style block (or
+// worked out from those on the view, 30-typography.css) and read without a
+// fallback; one only a treatment sets (the H1 and H3 rule
 // above, fill and padding, every start rule) is set in no style block and
 // read with the note style's look as its fallback. Either way every view
 // reads a defined value, and a style that starts using a treatment token
 // moves it into every block (Everyday and every preset set the same set).
 test('heading tokens are set by every note style or read with a fallback, never neither', () => {
-  const styleTokens = new Set(tokens(everydayRule.body));
+  // Tokens worked out from the style's on the view (30-typography.css) count as set.
+  const typography = rules(readFileSync(join(root, 'src/30-typography.css'), 'utf8'));
+  const derived = typography.filter((r) => r.selector === ':where(.markdown-preview-view, .markdown-source-view)').flatMap((r) => tokens(r.body));
+  const styleTokens = new Set([...tokens(everydayRule.body), ...derived]);
   const adapters = ['src/40-reading-view.css', 'src/50-editor.css']
     .map((f) => stripComments(readFileSync(join(root, f), 'utf8'))).join('\n');
   const reads = [...adapters.matchAll(/var\((--composure-h[1-3]-[\w-]+)\s*(,)?/g)];
@@ -325,23 +341,11 @@ test('tables sit at the start in Technical and centred elsewhere', () => {
 // Editorial's Journal (COM-95): a standfirst, a centred serif title and
 // opening H1 with a short rule, H3 as a capital label, a short break.
 const STANDFIRST = ['font', 'size', 'line-height', 'color', 'align'].map((k) => `--composure-standfirst-${k}`);
-const editorialRule = presetRules.find((r) => r.selector.includes('.composure-editorial'));
-// Split a selector list at top-level commas only (selectors here nest :is() in :where()).
-const topParts = (selector) => {
-  const out = [''];
-  let depth = 0;
-  for (const ch of selector) {
-    if (ch === '(') depth++;
-    if (ch === ')') depth--;
-    if (ch === ',' && depth === 0) out.push('');
-    else out[out.length - 1] += ch;
-  }
-  return out.map((p) => p.trim());
-};
+const editorialRule = presetRules.find((r) => isEditorial(r.selector));
 
 test('only Editorial has a standfirst; every other style leaves its tokens initial', () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
-    const editorial = selector.includes('.composure-editorial');
+    const editorial = isEditorial(selector);
     for (const token of STANDFIRST) {
       const v = value(body, token);
       if (editorial) assert.notEqual(v, 'initial', `${token} in Editorial`);
@@ -360,36 +364,37 @@ test('the standfirst is read without fallbacks in both views and print, never in
     assert.ok(standfirst.length > 0, `${f} styles the standfirst`);
     for (const { selector, body } of standfirst) {
       for (const token of STANDFIRST) assert.ok(body.includes(`var(${token})`), `${f}: ${token} read without a fallback`);
-      if (f.includes('40-')) for (const p of topParts(selector)) assert.match(p, /:not\(\.markdown-embed \*\)/, `${p} skips embeds`);
-      if (f.includes('50-')) for (const p of topParts(selector)) assert.match(p, /^\.cm-s-obsidian:where\(\.is-live-preview\) \.cm-contentContainer > \.cm-content > /, `${p} reads the note's own lines, not a cell editor's`);
-      if (f.includes('90-')) for (const p of topParts(selector)) assert.match(p, /^\.print > \.markdown-preview-view > \.mod-frontmatter \+ div/, `${p} is the printed note's first block`);
+      if (f.includes('40-')) for (const p of parts(selector)) assert.match(p, /:not\(\.markdown-embed \*\)/, `${p} skips embeds`);
+      if (f.includes('50-')) for (const p of parts(selector)) assert.match(p, /^\.cm-s-obsidian:where\(\.is-live-preview\) \.cm-line:where\(\.cm-contentContainer > \.cm-content > /, `${p} reads the note's own lines, not a cell editor's`);
+      if (f.includes('90-')) for (const p of parts(selector)) assert.match(p, /^\.print > \.markdown-preview-view > \.mod-frontmatter \+ div/, `${p} is the printed note's first block`);
     }
   }
 });
 
-test("Editorial's title and opening H1 are centred serif with a short rule; other styles and treatments draw none", () => {
+test("Editorial's title and opening H1 are centred, H3 is a capital label and no heading is ruled; the short rule's room is worked out once", () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
-    const editorial = selector.includes('.composure-editorial');
+    const editorial = isEditorial(selector);
     assert.equal(value(body, '--composure-h1-align'), editorial ? 'center' : 'start', selector);
-    assert.equal(value(body, '--composure-h1-title-mark-width'), editorial ? '2.2em' : '0px', selector);
     assert.equal(value(body, '--composure-h3-transform'), editorial ? 'uppercase' : 'none', selector);
-    assert.equal(value(body, '--composure-h3-font'), editorial ? 'var(--font-text)' : 'var(--composure-note-heading-font)', selector);
   }
-  assert.equal(value(editorialRule.body, '--composure-note-heading-font'), 'var(--composure-serif-font)');
   for (const [k, v] of [['h1-weight', '400'], ['h2-weight', '400'], ['h3-weight', '700'], ['h2-size', '1.75em'], ['h3-size', '0.8125em'], ['h3-tracking', '0.09em']]) {
     assert.equal(value(editorialRule.body, `--composure-${k}`), v, `Editorial ${k}`);
   }
   for (const level of LEVELS) {
     assert.equal(value(editorialRule.body, `--composure-h${level}-rule`), 'none', `Editorial H${level} has no full-width rule`);
   }
-  for (const cls of treatmentsOf(1)) {
-    assert.equal(value(treatmentRule(cls).body, '--composure-h1-title-mark-width'), '0px', `${cls} removes the short rule`);
-  }
+  // The short rule's room (its gap and 1px, or nothing when 0px wide) is
+  // worked out once for the title and once for an opening H1, on the view;
+  // the views and print read those tokens. (The short rule's width in every
+  // style and treatment is checked with the title rule, above.)
+  const room = rules(build()).filter((r) => /min\(var\(--composure-[\w-]*mark-width\), 1px\)/.test(r.body));
+  assert.equal(room.length, 1, 'one rule works out the room');
+  assert.deepEqual(tokens(room[0].body).filter((t) => t.endsWith('-mark-room')), ['--composure-h1-title-mark-room', '--composure-title-mark-room']);
 });
 
 test("Editorial's break is a short centred rule; other styles keep Obsidian's", () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
-    const editorial = selector.includes('.composure-editorial');
+    const editorial = isEditorial(selector);
     assert.equal(value(body, '--composure-hr-max-width'), editorial ? '2.2em' : 'none', selector);
     assert.equal(value(body, '--composure-hr-color'), editorial ? 'var(--composure-ink)' : 'var(--composure-rule)', selector);
     assert.equal(value(body, '--composure-hr-space'), editorial ? '2.6em' : '2rem', selector);

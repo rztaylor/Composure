@@ -78,8 +78,9 @@ body {
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* No standfirst: the opening paragraph is body text (initial: the
-     paragraph's own font, size, colour and alignment). */
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
   --composure-standfirst-font: initial;
   --composure-standfirst-size: initial;
   --composure-standfirst-line-height: initial;
@@ -265,8 +266,9 @@ body {
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* No standfirst: the opening paragraph is body text (initial: the
-     paragraph's own font, size, colour and alignment). */
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
   --composure-standfirst-font: initial;
   --composure-standfirst-size: initial;
   --composure-standfirst-line-height: initial;
@@ -353,8 +355,9 @@ body {
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
-  /* No standfirst: the opening paragraph is body text (initial: the
-     paragraph's own font, size, colour and alignment). */
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
   --composure-standfirst-font: initial;
   --composure-standfirst-size: initial;
   --composure-standfirst-line-height: initial;
