@@ -99,7 +99,7 @@ cssclasses:
 ```
 
 ![A table of figures with numbered rows, alternate rows shaded and the numbers aligned](../media/guide/table-styles.jpg)
-*Editorial with `composure-table-numbers`, `composure-table-striped` and `composure-table-tabular`, Reading View, light.*
+*Editorial with `composure-table-numbers`, `composure-table-striped`, `composure-table-tabular` and `composure-wide`, Reading View, light.*
 
 A table narrower than the text sits centred, or at the left in Technical notes; the [Table alignment](settings.md#diagrams-and-tables) setting can put tables at the left in every note style. These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
 

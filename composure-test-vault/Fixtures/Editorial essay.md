@@ -7,7 +7,7 @@ tags:
 ---
 # The considered page
 
-Good typography is quiet. It provides a clear path through information and creates a sense of order without calling attention to itself. This note names `composure-editorial` in its `cssclasses`, so it shows the Editorial note style.
+Good typography is quiet. It provides a clear path through information and creates a sense of order without calling attention to itself. This note chooses the Editorial note style in its properties.
 
 ## Structure and rhythm
 
