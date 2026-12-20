@@ -48,13 +48,3 @@ test('each embedded font carries its full licence text', () => {
   }
   assert.doesNotMatch(css, /@licence-text/, 'every licence placeholder is replaced');
 });
-
-test('every embedded face has a renamed Composure family and inline data', () => {
-  const css = build();
-  const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1]);
-  assert.ok(faces.length >= 4);
-  for (const face of faces) {
-    assert.match(face, /font-family:\s*"Composure [^"]+"/, 'a family name that cannot shadow an installed copy');
-    assert.match(face, /src:\s*url\("data:font\/woff2;base64,/);
-  }
-});

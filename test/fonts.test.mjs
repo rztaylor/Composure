@@ -1,9 +1,12 @@
-// The serif family (COM-94): Source Serif 4, embedded as "Composure Serif",
-// reached through --composure-serif-font. These guard what the note styles
-// rely on: both faces cover the weights they use, the token falls back to a
-// system serif and then the generic serif, and a text font chosen in
-// Settings > Appearance (--font-text-override) comes first, as it does for
-// --composure-heading-font.
+// The embedded fonts (10-fonts.css). Every face is inline and renamed
+// "Composure <name>", so it never shadows an installed copy (and Source
+// Serif 4's subset avoids its Reserved Font Name). The serif (COM-94), Source
+// Serif 4 embedded as "Composure Serif", is reached through
+// --composure-serif-font: both faces cover the weights the note styles use,
+// the token falls back to a system serif and then the generic serif, and a
+// text font chosen in Settings > Appearance (--font-text-override) comes
+// first, as it does for --composure-heading-font. Each font's licence text is
+// checked in build.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { build } from '../scripts/build.mjs';
@@ -15,6 +18,14 @@ const declarations = (selector, prop) =>
     .filter((m) => m[1].split(',').map((s) => s.trim()).includes(selector))
     .map((m) => m[2].match(new RegExp(`${prop}\\s*:\\s*([^;]+);`))?.[1].replace(/\s+/g, ' ').trim())
     .filter(Boolean);
+
+test('every embedded face has a renamed Composure family and inline woff2 data', () => {
+  assert.equal(faces.length, 4, 'Public Sans and Composure Serif, upright and italic');
+  for (const face of faces) {
+    assert.match(face, /font-family:\s*"Composure [^"]+"/, 'a family name that cannot shadow an installed copy');
+    assert.match(face, /src:\s*url\("data:font\/woff2;base64,/);
+  }
+});
 
 test('Composure Serif has an upright and an italic face, weights 400 to 700', () => {
   const serif = faces.filter((f) => /font-family:\s*"Composure Serif"/.test(f));
