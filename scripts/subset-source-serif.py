@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Builds the embedded Source Serif 4 subsets in src/fonts/ (COM-94).
 
-Not part of the build or the tests: run it only to remake the two woff2
-files, for example from a newer upstream release. Needs fontTools and brotli,
-kept in a git-ignored virtual environment:
+A maintainer's tool, run by hand: not part of the build, the tests or CI,
+which need only Node. Run it only to remake the two woff2 files, for example
+from a newer upstream release, then rebuild theme.css. Needs Python 3 with
+fontTools and brotli, kept in a git-ignored virtual environment; the pinned
+versions are the ones that made the committed files, which this reproduces
+byte for byte:
 
     python3 -m venv .cache/venv
-    .cache/venv/bin/pip install fonttools brotli
-    curl -fL -o .cache/fonts/sourceserif4-4.005R/SourceSerif4Variable-Roman.ttf \\
-      https://raw.githubusercontent.com/adobe-fonts/source-serif/4.005R/VAR/SourceSerif4Variable-Roman.ttf
-    curl -fL -o .cache/fonts/sourceserif4-4.005R/SourceSerif4Variable-Italic.ttf \\
-      https://raw.githubusercontent.com/adobe-fonts/source-serif/4.005R/VAR/SourceSerif4Variable-Italic.ttf
-    .cache/venv/bin/python -I scripts/subset-source-serif.py .cache/fonts/sourceserif4-4.005R
+    .cache/venv/bin/pip install fonttools==4.69.1 brotli==1.2.1
+    base=https://raw.githubusercontent.com/adobe-fonts/source-serif/4.005R
+    dir=.cache/fonts/sourceserif4-4.005R
+    for f in VAR/SourceSerif4Variable-Roman.ttf VAR/SourceSerif4Variable-Italic.ttf LICENSE.md; do
+      curl -fL --create-dirs -o "$dir/${f#VAR/}" "$base/$f"
+    done
+    .cache/venv/bin/python -I scripts/subset-source-serif.py "$dir"
+
+LICENSE.md is src/fonts/SourceSerif4-OFL.txt; compare them after an upgrade.
 
 What it keeps (the reasons are in docs/dev/decisions.md, COM-94):
 - the weight axis from 400 to 700; the optical-size axis pinned at 20, the
@@ -34,10 +40,12 @@ from fontTools.varLib import instancer
 
 FAMILY = "Composure Serif"
 POSTSCRIPT = "ComposureSerif"
-FACES = {
-    "Roman": ("SourceSerif4Variable-Roman.ttf", "SourceSerif4-Latin.woff2", "Regular"),
-    "Italic": ("SourceSerif4Variable-Italic.ttf", "SourceSerif4-Italic-Latin.woff2", "Italic"),
-}
+FACES = [  # (upstream file, embedded file, style name)
+    ("SourceSerif4Variable-Roman.ttf", "SourceSerif4-Latin.woff2", "Regular"),
+    ("SourceSerif4Variable-Italic.ttf", "SourceSerif4-Italic-Latin.woff2", "Italic"),
+]
+RESERVED = "Source"
+NOTICE_IDS = (0, 7)  # copyright and trademark: they name the original, as they must
 LIMITS = {"wght": (400, 700), "opsz": 20}
 UNICODES = (
     "U+0000-00FF,U+0100-017F,U+02BB-02BC,U+02C6,U+02DA,U+02DC,"
@@ -65,6 +73,9 @@ def rename(font, style):
         elif rec.nameID > 255:  # named-instance PostScript names
             text = rec.toUnicode().replace("SourceSerif4Variable", POSTSCRIPT).replace("Source Serif 4", FAMILY)
             table.setName(text, rec.nameID, rec.platformID, rec.platEncID, rec.langID)
+    left = [r.nameID for r in table.names if r.nameID not in NOTICE_IDS and RESERVED in r.toUnicode()]
+    if left:
+        sys.exit(f"the Reserved Font Name is still in name records {sorted(set(left))}")
 
 
 def make(source, style):
@@ -93,7 +104,7 @@ def main():
         sys.exit("usage: subset-source-serif.py <folder with the upstream VAR .ttf files>")
     upstream = Path(sys.argv[1])
     out = Path(__file__).resolve().parent.parent / "src" / "fonts"
-    for source_name, out_name, style in FACES.values():
+    for source_name, out_name, style in FACES:
         target = out / out_name
         make(upstream / source_name, style).save(target)
         print(f"{target.relative_to(out.parent.parent)}: {target.stat().st_size} bytes")
