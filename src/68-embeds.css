@@ -22,8 +22,18 @@
   --embed-padding: 0 28px 0 var(--size-4-5);
 }
 
+/* A Bases view in a note (an embedded .base, or a base code block) is data,
+   like a table: the text font, also where the note's body text is the
+   serif (Portfolio; --composure-interface-text-font, 10-fonts.css).
+   Obsidian's Bases CSS sets no font of its own, so the view would inherit
+   the note's. .bases-embed is on both forms in both views (Obsidian
+   1.15.1; DOM notes, "Bases"). */
+:where(.markdown-preview-view, .markdown-source-view) .bases-embed {
+  font-family: var(--composure-interface-text-font);
+}
+
 .markdown-embed .markdown-embed-title {
-  font-family: var(--font-text);
+  font-family: var(--composure-interface-text-font);
   font-size: 0.8125em;
   font-weight: 650;
   letter-spacing: 0.04em;

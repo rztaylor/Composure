@@ -122,7 +122,7 @@
           "id": "composure-heading-font",
           "title": "Heading font",
           "kind": "choice",
-          "description": "Technical and Portfolio headings and title. A text font set in Appearance wins.",
+          "description": "Technical headings and title. A text font set in Appearance wins.",
           "default": "composure-heading-font-public-sans",
           "options": [
             {

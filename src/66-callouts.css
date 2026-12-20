@@ -58,6 +58,10 @@ body.composure-callouts-monochrome {
    wash), so nested callouts do not compound and the title contrast is the
    one the test checks. */
 .markdown-rendered .callout {
+  /* Title and body in the text font, also where the note's body text is
+     the serif (Portfolio; --composure-interface-text-font, 10-fonts.css):
+     a callout is an aside of the interface, not the prose. */
+  font-family: var(--composure-interface-text-font);
   border-inline-start: var(--composure-callout-rule-width) solid var(--callout-color);
   background-color: color-mix(in srgb, var(--callout-color) var(--composure-callout-tint), var(--composure-paper));
 }

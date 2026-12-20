@@ -31,8 +31,8 @@ A note without a style class is always Everyday; there is no setting for a defau
 | Setting | Choices (default first) | What it does |
 |---|---|---|
 | Font | Inter, Public Sans (built in), System font | The font of note text. Inter is the copy Obsidian ships, or an installed Inter; where neither exists, the built-in Public Sans is used. |
-| Heading font | Public Sans (built in), Same as text | The font of headings and the page title in Technical and Portfolio notes. Everyday notes always use the text font, and Editorial notes the serif (with third-level headings in the text font). |
-| Serif font | Source Serif 4 (built in), System serif | The serif of the note styles that set their titles or text in one: Editorial's title, headings and opening paragraph. Source Serif 4 is built into the theme; System serif uses the serif your system provides (on a Mac, Iowan Old Style). |
+| Heading font | Public Sans (built in), Same as text | The font of headings and the page title in Technical notes. Everyday notes always use the text font, and Editorial and Portfolio notes the serif (Editorial's third-level headings are in the text font). |
+| Serif font | Source Serif 4 (built in), System serif | The serif of the note styles that set their titles or text in one: Editorial's title, headings and opening paragraph, and Portfolio's title, headings and body text. Source Serif 4 is built into the theme; System serif uses the serif your system provides (on a Mac, Iowan Old Style). |
 | Line spacing | Note style default, Tighter (−0.1), Looser (+0.1), Loosest (+0.2) | Added to each note style's own line height (Everyday 1.55, Technical 1.5, Editorial 1.65, Portfolio 1.7). |
 | Text width | Note style default, Narrower (90%), Wider (115%), Widest (130%) | Scales the Standard and Wider widths. Full width always fills the pane. Applies while Readable line length is on. |
 | Link colour | `#0066BC` in light mode, `#82B6E8` in dark | The colour of links in notes. Keep at least 4.5:1 contrast with the page. Obsidian's Accent colour, in Appearance, still colours the interface. |

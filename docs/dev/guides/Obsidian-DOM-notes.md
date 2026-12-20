@@ -185,6 +185,10 @@ Observed with `Fixtures/Callouts and embeds*.md`, `Fixtures/Properties.md` and `
 - `--embed-border-start`, `--embed-border-end`, `--embed-border-top`, `--embed-border-bottom`, `--embed-padding`, `--embed-background`, `--embed-max-height` (4000px) apply to note embeds. Default start border: 2px in the accent colour.
 - `.markdown-embed-link` (open-link button) is absolutely positioned top end (4px) over the content; without end padding, the last word of a block embed runs under it.
 
+### Bases
+
+Checked in 1.15.1 (COM-96), in both views. Every Bases view in a note carries `.bases-embed`. An embedded `.base` (`![[x.base#View]]`) is `span.internal-embed.bases-embed` inside a paragraph in Reading View and `div.internal-embed.bases-embed` directly in `.cm-content` in Live Preview. A ```` ```base ```` code block is `div.block-language-base.bases-embed`: in `div.el-pre` in Reading View, and in `div.cm-preview-code-block.cm-embed-block.markdown-rendered.cm-lang-base` in Live Preview. Inside are `.bases-header`, `.bases-search-row`, `.bases-error` and `.bases-view` (tables: `.bases-td`, `.bases-table-header-label`; cards: `.bases-cards-line`, `.bases-cards-label`). Obsidian's Bases CSS sets sizes (`--bases-table-font-size`, `--font-ui-*`) but no font-family, so the view inherits the note's font unless a theme sets one.
+
 ### Rich content
 
 - Mermaid in 1.15.1 renders through `div.mermaid` with its own `--pele-*` variables, fed from documented-looking `--mermaid-*` variables (`--mermaid-background`, `-text-color`, `-muted-color`, `-line-color`, `-surface`, `-surface-alt`, `-border-color`, `-accent`, `-radius`, `--mermaid-color-1…8`). Edge labels are filled with `--mermaid-background`.

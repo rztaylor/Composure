@@ -78,6 +78,7 @@
     font-weight: var(--inline-title-weight);
     line-height: var(--inline-title-line-height);
     letter-spacing: var(--inline-title-letter-spacing);
+    font-style: var(--inline-title-style);
     color: var(--inline-title-color);
     /* Aligned, and with the short rule (Editorial), as the title on
        screen; Quiet sets neither (30-typography.css). */

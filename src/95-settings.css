@@ -14,8 +14,8 @@
  * - Font, heading font and serif font: body.composure-font-*,
  *   body.composure-heading-font-* and body.composure-serif-font-* in
  *   10-fonts.css (Appearance still wins).
- *   Everyday sets its headings in the text font and Editorial in the
- *   serif, so the heading font reaches Technical and Portfolio only.
+ *   Everyday sets its headings in the text font, and Editorial and
+ *   Portfolio in the serif, so the heading font reaches Technical only.
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
  * - Light palette and dark palette: body.composure-palette-light-* and

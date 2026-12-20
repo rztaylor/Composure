@@ -70,6 +70,8 @@
   --composure-pad-y: var(--composure-h2-pad-block);
   padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-pad-y));
   --composure-pad-x: var(--composure-h2-pad-inline);
+  text-transform: var(--composure-h2-transform);
+  text-align: var(--composure-h2-align);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
@@ -84,6 +86,7 @@
   padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-pad-y));
   --composure-pad-x: var(--composure-h3-pad-inline, 0em);
   text-transform: var(--composure-h3-transform);
+  text-align: var(--composure-h3-align);
 }
 
 /* How far the band and start rule reach out of the line into the margin
