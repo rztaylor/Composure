@@ -66,6 +66,10 @@ body {
   --composure-h2-fill: transparent;
   --composure-h2-pad-block: 0em;
   --composure-h2-pad-inline: 0em;
+  --composure-h2-rule-above-width: 0px;
+  --composure-h2-rule-above-style: none;
+  --composure-h2-rule-above-color: currentcolor;
+  --composure-h2-rule-above-gap: 0em;
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
@@ -78,6 +82,7 @@ body {
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
+  --composure-table-margin: auto;        /* centred; 0 at the start */
   --composure-bullet-radius: 50%;
   --composure-print-bullet: initial; /* the export's own round marker */
 
@@ -131,6 +136,10 @@ body {
   --composure-h2-fill: transparent;
   --composure-h2-pad-block: 0em;
   --composure-h2-pad-inline: 0em;
+  --composure-h2-rule-above-width: 0px;
+  --composure-h2-rule-above-style: none;
+  --composure-h2-rule-above-color: currentcolor;
+  --composure-h2-rule-above-gap: 0em;
   --composure-h3-rule: 1px solid var(--composure-rule);
   --composure-h3-rule-gap: 0.3em;
 
@@ -143,6 +152,7 @@ body {
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
+  --composure-table-margin: auto;        /* centred; 0 at the start */
   --composure-bullet-radius: 50%;
   --composure-print-bullet: initial; /* the export's own round marker */
 
@@ -161,44 +171,51 @@ body {
   --composure-image-shift: 50%;
 }
 
-/* Technical: denser rhythm, strong H1 rule, shaded H2 band. */
+/* Technical: "Ruled sections" (COM-91, COM-93). A compact title with no
+   rule, a 2px ink rule above each H2 so every section visibly starts (the
+   Rule above heading treatment, 95-settings.css), a plain bold H3, and
+   tables at the start with the text. */
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.5;
   --composure-canvas-width: initial;
   --composure-note-width: var(--composure-technical-width);   /* Widths, below */
   --composure-width-scaled: var(--composure-technical-width-scaled);
   --composure-p-gap: 0.65;
-  --composure-section-gap: 1.4;
+  --composure-section-gap: 1.7;
 
-  /* Headings: the heading font and display scale, as Editorial. */
+  /* Headings: the heading font (a setting), a compact fixed scale. */
   --composure-note-heading-font: var(--composure-heading-font);
-  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
-  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
-  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
-  --composure-h4-size: 1.3125em;
-  --composure-h1-weight: 720;
-  --composure-h2-weight: 700;
-  --composure-h3-weight: 680;
-  --composure-h1-tracking: -0.02em;
-  --composure-h2-tracking: -0.015em;
-  --composure-h3-tracking: -0.01em;
+  --composure-h1-size: 1.875em;
+  --composure-h2-size: 1.375em;
+  --composure-h3-size: 1.125em;
+  --composure-h4-size: 1em;
+  --composure-h1-weight: 760;
+  --composure-h2-weight: 740;
+  --composure-h3-weight: 720;
+  --composure-h1-tracking: -0.022em;
+  --composure-h2-tracking: -0.012em;
+  --composure-h3-tracking: -0.005em;
   --composure-h1-line-height: 1.15;
-  --composure-title-gap: 0.5em;
+  --composure-title-gap: 0.35em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
-  --composure-h1-rule: 3px solid var(--composure-ink);
-  --composure-h1-rule-gap: 0.25em;
-  --composure-h1-title-rule: 3px solid var(--composure-ink);
-  --composure-h1-title-rule-gap: 0.25em;
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: var(--composure-section-fill);
-  --composure-h2-pad-block: 0.22em;
-  --composure-h2-pad-inline: 0.4em;
-  --composure-h3-rule: 1px solid var(--composure-rule-strong);
-  --composure-h3-rule-gap: 0.25em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h2-rule-above-width: 2px;
+  --composure-h2-rule-above-style: solid;
+  --composure-h2-rule-above-color: var(--composure-ink);
+  --composure-h2-rule-above-gap: 0.4em;
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
 
-  /* Elements: structured quotes, compact tables. */
+  /* Elements: structured quotes, compact tables at the start. */
   --composure-quote-rule-color: var(--composure-muted);
   --composure-quote-pad-block: 12px;
   --composure-quote-pad-inline: 16px;
@@ -207,6 +224,7 @@ body {
   --composure-table-pad-block: 6px;
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
+  --composure-table-margin: 0;
   --composure-bullet-radius: 50%;
   --composure-print-bullet: initial; /* the export's own round marker */
 
@@ -260,6 +278,10 @@ body {
   --composure-h2-fill: transparent;
   --composure-h2-pad-block: 0em;
   --composure-h2-pad-inline: 0em;
+  --composure-h2-rule-above-width: 0px;
+  --composure-h2-rule-above-style: none;
+  --composure-h2-rule-above-color: currentcolor;
+  --composure-h2-rule-above-gap: 0em;
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
 
@@ -272,6 +294,7 @@ body {
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
+  --composure-table-margin: auto;        /* centred; 0 at the start */
   --composure-bullet-radius: 50%;
   --composure-print-bullet: initial; /* the export's own round marker */
 

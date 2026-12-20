@@ -211,3 +211,65 @@ test('Ruled title draws the title rule tokens, on screen and in the PDF export',
     assert.equal(value(body, 'padding-bottom'), 'var(--composure-h1-title-rule-gap)');
   }
 });
+
+// Heading treatments replace a level's complete token set (COM-9), so each
+// treatment of a level sets the same tokens. Rule above (COM-93) is the
+// fifth: a rule over the heading, between the section gap and its text,
+// drawn by the same rules in both views as Technical's own H2. Every other
+// treatment removes it, so a Technical H2 set to Shaded band has no rule.
+const TREATMENTS = ['plain', 'rule-above', 'bottom-rule', 'band', 'left-border'];
+const treatmentRule = (level, name) =>
+  rules(build()).find((r) => r.selector === `body.composure-h${level}-${name} :where(.markdown-preview-view, .markdown-source-view)`);
+const ABOVE = ['width', 'style', 'color', 'gap'].map((k) => `rule-above-${k}`);
+const above = (body, level) => Object.fromEntries(ABOVE.map((k) => [k, value(body, `--composure-h${level}-${k}`)]));
+const NO_RULE_ABOVE = { 'rule-above-width': '0px', 'rule-above-style': 'none', 'rule-above-color': 'currentcolor', 'rule-above-gap': '0em' };
+const ruleAbove = (width, color) => ({ 'rule-above-width': width, 'rule-above-style': 'solid', 'rule-above-color': color, 'rule-above-gap': '0.4em' });
+const RULE_ABOVE = { 1: ruleAbove('2px', 'var(--composure-ink)'), 2: ruleAbove('2px', 'var(--composure-ink)'), 3: ruleAbove('1px', 'var(--composure-rule)') };
+
+test('every treatment of a level sets the same complete set of tokens', () => {
+  for (const level of [1, 2, 3]) {
+    const sets = TREATMENTS.map((name) => {
+      const rule = treatmentRule(level, name);
+      assert.ok(rule, `no treatment ${name} for H${level}`);
+      return tokens(rule.body).filter((t) => t !== `--composure-h${level}-edge-color`);
+    });
+    for (const set of sets) assert.deepEqual(set, sets[0], `H${level} treatments differ in which tokens they set`);
+    for (const k of ABOVE) assert.ok(sets[0].includes(`--composure-h${level}-${k}`), `H${level} treatments leave ${k}`);
+  }
+});
+
+test('Rule above draws 2px of ink over H1 and H2 and the decorative 1px rule over H3; the others remove it', () => {
+  for (const level of [1, 2, 3]) {
+    for (const name of TREATMENTS) {
+      const got = above(treatmentRule(level, name).body, level);
+      assert.deepEqual(got, name === 'rule-above' ? RULE_ABOVE[level] : NO_RULE_ABOVE, `H${level} ${name}`);
+    }
+    const body = treatmentRule(level, 'rule-above').body;
+    assert.equal(value(body, `--composure-h${level}-rule`), 'none', `H${level} Rule above has no rule below`);
+    assert.equal(value(body, `--composure-h${level}-fill`), 'transparent');
+  }
+});
+
+test("Technical's H2 is the Rule above treatment; no other style rules or shades a heading", () => {
+  for (const { selector, body } of [everydayRule, ...presetRules]) {
+    const technical = selector.includes('.composure-technical');
+    assert.deepEqual(above(body, 2), technical ? RULE_ABOVE[2] : NO_RULE_ABOVE, `H2 rule above in ${selector}`);
+    assert.equal(value(body, '--composure-h2-fill'), 'transparent', `H2 band in ${selector}`);
+  }
+  const technical = presetRules.find((r) => r.selector.includes('.composure-technical')).body;
+  for (const level of [1, 2, 3]) assert.equal(value(technical, `--composure-h${level}-rule`), 'none', `Technical H${level} rule below`);
+});
+
+// Tables (COM-93): centred in every style but Technical, whose tables sit
+// at the start with the text, through a style token; the Table alignment
+// setting (Left) and composure-table-center still follow it in that order.
+test('tables sit at the start in Technical and centred elsewhere', () => {
+  for (const { selector, body } of [everydayRule, ...presetRules]) {
+    assert.equal(value(body, '--composure-table-margin'), selector.includes('.composure-technical') ? '0' : 'auto', selector);
+  }
+  const css = stripComments(readFileSync(join(root, 'src/62-tables.css'), 'utf8'));
+  const margins = rules(css).filter((r) => /margin-inline\s*:/.test(r.body)).map((r) => [r.selector.split(',')[0].trim(), value(r.body, 'margin-inline')]);
+  assert.deepEqual(margins.map(([, v]) => v), ['var(--composure-table-margin)', '0', 'auto'], 'default, Left setting, centred class, in that order');
+  assert.match(margins[1][0], /^body\.composure-tables-start /);
+  assert.match(margins[2][0], /^\.composure-table-center:is/);
+});

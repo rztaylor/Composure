@@ -269,6 +269,10 @@
               "value": "composure-h1-plain"
             },
             {
+              "label": "Rule above",
+              "value": "composure-h1-rule-above"
+            },
+            {
               "label": "Rule below",
               "value": "composure-h1-bottom-rule"
             },
@@ -297,6 +301,10 @@
               "value": "composure-h2-plain"
             },
             {
+              "label": "Rule above",
+              "value": "composure-h2-rule-above"
+            },
+            {
               "label": "Rule below",
               "value": "composure-h2-bottom-rule"
             },
@@ -323,6 +331,10 @@
             {
               "label": "Plain",
               "value": "composure-h3-plain"
+            },
+            {
+              "label": "Rule above",
+              "value": "composure-h3-rule-above"
             },
             {
               "label": "Rule below",
@@ -491,11 +503,11 @@
           "id": "composure-table-align",
           "title": "Table alignment",
           "kind": "choice",
-          "description": "Where a table narrower than the text sits. composure-table-center keeps a note's centred.",
+          "description": "Where a table narrower than the text sits: centred by default, at the left in Technical.",
           "default": "composure-tables-center",
           "options": [
             {
-              "label": "Centred",
+              "label": "Note style default",
               "value": "composure-tables-center"
             },
             {

@@ -5,11 +5,12 @@
  * 30-typography.css; only the rules and fills are drawn here.
  */
 
-/* H1-H3 treatments. A preset sets a bottom rule and, for the Technical H2,
-   a band: a fill with modest padding inside the heading box. The fill,
+/* H1-H3 treatments. A note style sets a bottom rule and, for the Technical
+   H2, a rule above: a border over the heading's box, below its section gap
+   (the margin), with a gap of its own to the text. The rule above, fill,
    padding and start rule of H1 and H3, and the start rule of H2, are only
-   set by a vault-wide heading treatment (95-settings.css); the
-   fallbacks are the preset look.
+   set by a vault-wide heading treatment (95-settings.css); the fallbacks
+   are the note style's look.
 
    A heading of the note itself (not one in an embed, callout or list) is
    pulled out into the side margin by its start rule and padding
@@ -27,6 +28,9 @@
   --composure-edge-x: var(--composure-h1-edge-width, 0px);
   padding: var(--composure-h1-pad-block, 0em) var(--composure-pad-x);
   padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
+  border-top: var(--composure-h1-rule-above-width, 0px) var(--composure-h1-rule-above-style, none) var(--composure-h1-rule-above-color, currentcolor);
+  --composure-above-gap: var(--composure-h1-rule-above-gap, 0em);
+  padding-top: calc(var(--composure-above-gap) + var(--composure-h1-pad-block, 0em));
   background-color: var(--composure-h1-fill, transparent);
 }
 
@@ -37,6 +41,9 @@
   --composure-edge-x: var(--composure-h2-edge-width, 0px);
   padding: var(--composure-h2-pad-block) var(--composure-pad-x);
   padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
+  border-top: var(--composure-h2-rule-above-width) var(--composure-h2-rule-above-style) var(--composure-h2-rule-above-color);
+  --composure-above-gap: var(--composure-h2-rule-above-gap);
+  padding-top: calc(var(--composure-above-gap) + var(--composure-h2-pad-block));
   background-color: var(--composure-h2-fill);
 }
 
@@ -47,6 +54,9 @@
   --composure-edge-x: var(--composure-h3-edge-width, 0px);
   padding: var(--composure-h3-pad-block, 0em) var(--composure-pad-x);
   padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
+  border-top: var(--composure-h3-rule-above-width, 0px) var(--composure-h3-rule-above-style, none) var(--composure-h3-rule-above-color, currentcolor);
+  --composure-above-gap: var(--composure-h3-rule-above-gap, 0em);
+  padding-top: calc(var(--composure-above-gap) + var(--composure-h3-pad-block, 0em));
   background-color: var(--composure-h3-fill, transparent);
 }
 
@@ -65,6 +75,14 @@
    own sizer and are left alone. */
 :where(.markdown-preview-sizer, .print .markdown-preview-view) > div > :where(h1, h2, h3):not(:where(.markdown-embed *)) {
   --composure-heading-pull: 1;
+}
+
+/* A heading straight after a `---` break keeps the break as its only rule:
+   no rule above it as well (on screen, .el-hr + div; in the print DOM the
+   hr is a direct child of the note). */
+.markdown-rendered :is(.el-hr, hr) + div > :is(h1, h2, h3) {
+  border-top: none;
+  --composure-above-gap: 0em;
 }
 
 /* The room beneath a large heading is the note style's: a little more than
