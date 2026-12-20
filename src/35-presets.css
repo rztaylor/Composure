@@ -335,9 +335,9 @@ body {
    serif italics, the body text in the serif, a little larger, in a narrow
    column (Portfolio's Standard width, below) while images, galleries and
    wide tables keep the wider canvas, centred on that column. The opening
-   paragraph is centred. Properties, tables and callouts stay in the text
-   font (--composure-interface-text-font, 10-fonts.css). No heading is
-   ruled. */
+   paragraph is centred. Properties, tables, callouts and Bases views stay
+   in the text font (--composure-interface-text-font, 10-fonts.css). No
+   heading is ruled. The body size is scaled in 30-typography.css. */
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.7;
   --composure-canvas-width: 1100px;         /* images may break out to this */

@@ -43,7 +43,7 @@ Like the text pages of a photobook. The title, and every first-level heading, is
 
 The opening paragraph is centred and a little larger, by the same rules as Editorial's standfirst: the first thing in the note when that is a plain paragraph, or the paragraph straight after a first-level heading that opens the note. It keeps the serif and the colour of the text.
 
-Properties, tables and callouts stay in the text font, because they are information rather than prose; code stays monospaced. Captions under raw HTML figures follow the text, so they are in the serif. A text font set in Obsidian's Appearance settings replaces the serif and the text font alike.
+Properties, tables, callouts and Bases views stay in the text font, because they are information rather than prose; code stays monospaced. Captions under raw HTML figures follow the text, so they are in the serif. A text font set in Obsidian's Appearance settings replaces the serif and the text font alike.
 
 ![A travel journal: a centred serif italic title, a centred opening paragraph, spaced capital and italic headings in serif text, and a photograph wider than the text](../media/guide/portfolio-reading-light.jpg)
 *Portfolio, Reading View, light.*

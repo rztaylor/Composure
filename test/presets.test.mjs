@@ -453,8 +453,8 @@ test("Portfolio is the Photobook: serif italic title, spaced capital H2, italic 
 // size only on the wrapper of a style whose text scale is not 1
 // (Portfolio), from body-level copies of Obsidian's own values (no wrapper
 // refers to itself), so every other style keeps Obsidian's px values for
-// plugins that parse them. Properties, tables, callouts and embed titles
-// read the interface text font, the text font as Obsidian resolves it on body.
+// plugins that parse them. Properties, tables, callouts, embed titles and
+// Bases views read the interface text font, the text font as Obsidian resolves it on body.
 test('the body font is mapped once on the view, the size only where the style scales it; interface-like blocks read the interface text font', () => {
   const css = stripComments(build());
   const view = rules(css).filter((r) => r.selector === ':where(.markdown-preview-view, .markdown-source-view)' && r.body.includes('--font-text:'));
@@ -474,7 +474,7 @@ test('the body font is mapped once on the view, the size only where the style sc
   }
   // Nothing else sets the body font or Obsidian's sizes on a note.
   for (const token of ['--font-text', ...SIZES]) assert.equal(defs(token).length, 1, token);
-  for (const [f, needle] of [['src/62-tables.css', '.markdown-rendered table'], ['src/66-callouts.css', '.markdown-rendered .callout'], ['src/67-properties.css', '.metadata-container'], ['src/68-embeds.css', '.markdown-embed-title']]) {
+  for (const [f, needle] of [['src/62-tables.css', '.markdown-rendered table'], ['src/66-callouts.css', '.markdown-rendered .callout'], ['src/67-properties.css', '.metadata-container'], ['src/68-embeds.css', '.markdown-embed-title'], ['src/68-embeds.css', '.bases-embed']]) {
     const found = rules(partial(f)).filter((r) => r.selector.includes(needle) && value(r.body, 'font-family') !== undefined);
     assert.ok(found.length > 0, `${f}: ${needle} sets a font`);
     for (const r of found) assert.equal(value(r.body, 'font-family'), 'var(--composure-interface-text-font)', `${f}: ${r.selector}`);

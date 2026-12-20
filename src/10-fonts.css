@@ -101,7 +101,7 @@ body.composure-heading-font-text {
 }
 
 /* The text font of the note's interface-like blocks (COM-96): Properties,
-   tables, callouts and embed titles, which are data and interface rather
+   tables, callouts, embed titles and Bases views, which are data and interface rather
    than prose. It is the text font as Obsidian resolves it on body (a font
    set in Settings > Appearance first, then the theme's Font setting), so
    it equals the body text in every note style but Portfolio, whose body
