@@ -38,10 +38,10 @@ They share identity, not three independent themes. A note with none of the three
 | H3 | 17px, 700, text font, plain | 26px, thin rule | 26px, subtle rule | 26px, plain |
 | H4 | 16px, bold | 21px, bold | same | same |
 | H5 | 17px, small caps, tracked | 17px, small caps, tracked | same | same |
-| H6 | 16px, bold italic | same | same |
-| Tables | compact | standard | standard |
-| Image margins | compact | balanced | generous |
-| Quotes | structured | understated | editorial |
+| H6 | 16px, bold italic | same | same | same |
+| Tables | standard | compact | standard | standard |
+| Image margins | balanced | compact | balanced | generous |
+| Quotes | understated | structured | understated | editorial |
 
 H1 and inline filename title should feel like page titles. Do not automatically suppress a Markdown H1 or duplicate content; user can toggle inline title using Obsidian. H2 shaded treatment includes modest horizontal/vertical padding, never stretches beyond pane. H3 rule thin; H4–H6 distinguish by weight, caps and italic, not just font size. H5 use font-variant-caps or fallback tracking; preserve text casing in source. H6 must remain legible. Keep headings attached to following content in print if possible. On mobile scale large titles fluidly and avoid overflow. In portfolio, wide imagery and tables can use canvas width while prose stays comfortable, but respect native readable-line-length toggle and embedded/plugin layouts; wide prose behaviour is a prototype decision to validate.
 

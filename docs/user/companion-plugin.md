@@ -44,7 +44,7 @@ A value the plugin cannot read safely (a number, or text with a comma, in `csscl
 
 ## Theme settings
 
-**Settings → Composure Companion** also holds every Composure setting: the default note style and width, fonts, line spacing, text width, link colour, headings, palettes, background contrast, callouts, embedded notes, and diagram and table alignment. They are described on the [Settings](settings.md) page. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing.
+**Settings → Composure Companion** also holds every Composure setting: each note style's default width, fonts, line spacing, text width, link colour, headings, palettes, background contrast, callouts, embedded notes, and diagram and table alignment. They are described on the [Settings](settings.md) page. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing.
 
 ## Properties display
 

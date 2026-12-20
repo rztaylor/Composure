@@ -6,7 +6,7 @@ Ordinary Markdown is all you need. This page shows how each element looks and th
 
 ## Headings and the page title
 
-Six heading levels are told apart by size, weight and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans; body text is Inter.
+Six heading levels are told apart by size, weight and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans, except in Everyday notes, which use the text font; body text is Inter.
 
 ![Six heading levels with a paragraph under each, from a large first level with a rule to a small sixth level](../media/guide/headings-reading-light.jpg)
 *Editorial, Reading View, light.*
