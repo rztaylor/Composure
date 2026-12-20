@@ -84,6 +84,14 @@
   --composure-pad-x: var(--composure-h3-pad-inline, 0em);
 }
 
+/* How far the band and start rule reach out of the line into the margin
+   (the pull, as in Reading View): padding and start rule, capped at the
+   note's side margin. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) {
+  --composure-pull-start: min(var(--composure-pad-x) + var(--composure-edge-width), var(--composure-margin-x));
+  --composure-pull-end: min(var(--composure-pad-x), var(--composure-margin-x));
+}
+
 /* Room above the text of H1-H3: the space above, the rule above and its
    gap, and the band's padding. The second selector beats Obsidian's rule
    that removes the padding of a heading after another heading (above), so
@@ -103,12 +111,10 @@
    shadows, each the line's box moved out by the pull and shrunk by the
    space above (--composure-gap-above, g): a shadow with spread -g/2 moved
    down by g/2 covers exactly the shaded rows. H2 is always painted, as
-   every note style sets its tokens; H1 and H3 only with a treatment. */
-.cm-s-obsidian:where(.is-live-preview) .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) {
-  --composure-pull-start: min(var(--composure-pad-x) + var(--composure-edge-width), var(--composure-margin-x));
-  --composure-pull-end: min(var(--composure-pad-x), var(--composure-margin-x));
-}
-
+   every note style sets its tokens; H1 and H3 only with a treatment. A
+   note style that gives H1 or H3 a rule above or a band of its own sets
+   that level's tokens in every style block (35-presets.css), drops the
+   fallbacks, and paints the level here without a body class, as H2. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
 body.composure-h1-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
 body.composure-h1-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
