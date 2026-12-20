@@ -39,6 +39,12 @@ The two views match in structure, but not in every measurement.
 - An embedded note always takes the note style of the note that embeds it; it cannot keep its own. An embedded note never has an opening paragraph set apart (Editorial's standfirst, Portfolio's centred opening) or the short rule under its title, and nor does a hover preview.
 - A hover preview shows the linked note in its own style with full-size headings, which are large for a small pop-up.
 
+## Properties
+
+- In the strip, `cssclasses` is not shown, even with Composure Companion's **Show all** on. Edit it in the list, in Source mode or with the plugin's menus.
+- The strip sizes each name and value to its text with a feature of newer browser engines (`field-sizing`). Where the engine lacks it (possibly older iPhone and iPad versions; untested), names and values keep their usual widths, so the strip has gaps and wraps sooner, but everything still works.
+- A list value that fills its line, such as many tags on a phone, can put its field for a new item on a line of its own.
+
 ## PDF export
 
 Most of these are Obsidian's:
