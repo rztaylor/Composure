@@ -449,23 +449,31 @@ test("Portfolio is the Photobook: serif italic title, spaced capital H2, italic 
   assert.match(presetCss, /--composure-width-standard-portfolio:\s*min\(69ch, 580px\);/);
 });
 
-// The body font and size reach Obsidian through one mapping on the view,
-// from body-level copies of Obsidian's own values (no wrapper refers to
-// itself), and Properties, tables, callouts and embed titles read the
-// interface text font, the text font as Obsidian resolves it on body.
-test('the body font and size are mapped once on the view; interface-like blocks read the interface text font', () => {
+// The body font reaches Obsidian through one mapping on the view; the body
+// size only on the wrapper of a style whose text scale is not 1
+// (Portfolio), from body-level copies of Obsidian's own values (no wrapper
+// refers to itself), so every other style keeps Obsidian's px values for
+// plugins that parse them. Properties, tables, callouts and embed titles
+// read the interface text font, the text font as Obsidian resolves it on body.
+test('the body font is mapped once on the view, the size only where the style scales it; interface-like blocks read the interface text font', () => {
   const css = stripComments(build());
   const view = rules(css).filter((r) => r.selector === ':where(.markdown-preview-view, .markdown-source-view)' && r.body.includes('--font-text:'));
-  assert.equal(view.length, 1, 'one mapping');
+  assert.equal(view.length, 1, 'one font mapping');
   assert.equal(value(view[0].body, '--font-text'), 'var(--composure-note-text-font)');
-  assert.equal(value(view[0].body, '--font-text-size'), 'calc(var(--composure-text-size-base) * var(--composure-text-scale))');
-  assert.equal(value(view[0].body, '--font-preferred-size'), 'calc(var(--composure-preferred-size-base) * var(--composure-text-scale))');
+  const SIZES = ['--font-text-size', '--font-preferred-size'];
+  const sized = rules(css).filter((r) => SIZES.some((t) => value(r.body, t) !== undefined));
+  assert.equal(sized.length, 1, 'one size mapping');
+  assert.equal(value(sized[0].body, '--font-text-size'), 'calc(var(--composure-text-size-base) * var(--composure-text-scale))');
+  assert.equal(value(sized[0].body, '--font-preferred-size'), 'calc(var(--composure-preferred-size-base) * var(--composure-text-scale))');
+  // Its selector is exactly the wrapper of the styles that scale their text.
+  const scaled = [everydayRule, ...presetRules].filter((r) => value(r.body, '--composure-text-scale') !== '1');
+  assert.deepEqual(scaled.map((r) => r.selector), [sized[0].selector], 'sizes are redefined exactly where the scale is not 1');
   const defs = (token) => rules(css).filter((r) => value(r.body, token) !== undefined);
   for (const [token, v] of [['--composure-interface-text-font', 'var(--font-text)'], ['--composure-text-size-base', 'var(--font-text-size)'], ['--composure-preferred-size-base', 'var(--font-preferred-size)']]) {
     assert.deepEqual(defs(token).map((r) => [r.selector, value(r.body, token)]), [['body', v]], token);
   }
   // Nothing else sets the body font or Obsidian's sizes on a note.
-  for (const token of ['--font-text', '--font-text-size', '--font-preferred-size']) assert.equal(defs(token).length, 1, token);
+  for (const token of ['--font-text', ...SIZES]) assert.equal(defs(token).length, 1, token);
   for (const [f, needle] of [['src/62-tables.css', '.markdown-rendered table'], ['src/66-callouts.css', '.markdown-rendered .callout'], ['src/67-properties.css', '.metadata-container'], ['src/68-embeds.css', '.markdown-embed-title']]) {
     const found = rules(partial(f)).filter((r) => r.selector.includes(needle) && value(r.body, 'font-family') !== undefined);
     assert.ok(found.length > 0, `${f}: ${needle} sets a font`);

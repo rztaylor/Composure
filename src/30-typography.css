@@ -60,8 +60,8 @@ body {
 
   /* Obsidian's text sizes, read here on body (where Obsidian sets them,
      from its Font size setting and, on phones, its text scale) so that a
-     note wrapper can scale them by its style's --composure-text-scale
-     without referring to itself (below). */
+     Portfolio note wrapper can scale them by its style's
+     --composure-text-scale without referring to itself (below). */
   --composure-text-size-base: var(--font-text-size);
   --composure-preferred-size-base: var(--font-preferred-size);
 }
@@ -73,21 +73,11 @@ body {
 }
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  /* The body font and size of the note style (COM-96): the text font in
-     every style but Portfolio, whose body text is the serif, a step larger
-     (35-presets.css). Obsidian resolves --font-text and its sizes on body,
-     so they are declared again here; the scale is a factor of Obsidian's
-     own size (the body-level copies above), so its Font size setting still
-     scales the note and an embedded note's view does not scale it twice.
-     The variables are scaled, rather than the view's font-size, because
-     Obsidian and the theme read them directly (the views' font-size,
-     tables, the Properties row height, quotations, paragraph and image
-     spacing), so all of these follow the style's size together. On a note,
-     their computed text is the unresolved calc(), e.g. calc(16px * 1),
-     which computes the same as Obsidian's px value. */
+  /* The body font of the note style (COM-96): the text font in every
+     style but Portfolio, whose body text is the serif (35-presets.css).
+     Obsidian resolves --font-text on body, so it is declared again here.
+     Its size: below, in Portfolio only. */
   --font-text: var(--composure-note-text-font);
-  --font-text-size: calc(var(--composure-text-size-base) * var(--composure-text-scale));
-  --font-preferred-size: calc(var(--composure-preferred-size-base) * var(--composure-text-scale));
   /* The optional settings adjustments (95-settings.css) are
      relative, so each preset keeps its own character: a line spacing added
      to the preset's line height and a scale for its measure. Unset, they
@@ -170,6 +160,24 @@ body {
   --composure-title-mark-gap: var(--composure-h1-title-mark-gap);
   --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
   --composure-h1-title-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+}
+
+/* The body size of a note style whose --composure-text-scale is not 1
+   (COM-96): Portfolio, a step larger (35-presets.css). Obsidian's own size
+   variables are scaled, rather than the view's font-size, because Obsidian
+   and the theme read them directly (the views' font-size, tables, the
+   Properties row height, quotations, paragraph and image spacing), so all
+   of these follow the style's size together. The scale is a factor of the
+   body-level copies of Obsidian's sizes (above), so its Font size setting
+   still scales the note, and the rule skips embedded views (like the
+   presets), so an embed inherits the host's size and is not scaled twice.
+   Only on the Portfolio wrapper: inside it the variables' computed text is
+   an unresolved calc(), which a plugin parsing a px value would misread,
+   so every other note style keeps Obsidian's values untouched. A style
+   that sets another scale joins this selector. */
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --font-text-size: calc(var(--composure-text-size-base) * var(--composure-text-scale));
+  --font-preferred-size: calc(var(--composure-preferred-size-base) * var(--composure-text-scale));
 }
 
 /* The short rule under the title: a background stripe at the foot of the
