@@ -111,3 +111,10 @@ test('the per-note classes and the setting are in the user guide', () => {
   const settingsGuide = readFileSync(join(root, 'docs/user/settings.md'), 'utf8');
   assert.ok(settingsGuide.includes('composure-properties-display-strip'), 'the setting is not in docs/user/settings.md');
 });
+
+test('the fold arrow and the PROPERTIES label share one size, so their line boxes match (COM-109)', () => {
+  const size = (target) => rules.find((r) => !r.scope.includes('composure-properties') && r.target === target)?.body.match(/font-size:\s*([^;]+);/)?.[1].trim();
+  assert.match(rules.find((r) => r.target === '.metadata-properties-heading').body, /--composure-properties-title-size:/);
+  assert.equal(size('.metadata-properties-title'), 'var(--composure-properties-title-size)');
+  assert.equal(size('.metadata-properties-heading .collapse-indicator'), 'var(--composure-properties-title-size)');
+});
