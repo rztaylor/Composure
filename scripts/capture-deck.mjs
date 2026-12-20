@@ -5,7 +5,8 @@
 //
 // Sections: one showcase note, Showcase/Four days to Machu Picchu.md, in a narrow 470 px window
 // (so the text stays readable when three captures sit side by side on a slide), in each
-// presentation, light and dark, cut from the section's heading down. The note has no cssclasses;
+// presentation, light and dark, cut from the section's heading down (the top of the note also in
+// Everyday, with no class). The note has no cssclasses;
 // the presentation class is put on the rendered note for the shot, never in the file.
 // Palettes: the top of the same note in Graphite and Flexoki (set on body for the shot, as
 // Composure Companion would, and cleared afterwards; the script refuses to run if a setting is
@@ -13,7 +14,7 @@
 // Split: two notes side by side in one window, light and dark.
 // Windows: the three showcase notes from the top, and one with the file explorer open.
 // The slides also use the phone and PDF pictures in docs/media/guide/.
-import { obsidian, run, showWindow } from "./run.mjs";
+import { obsidian, run, screenshot, showWindow } from "./run.mjs";
 import { settingJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -54,12 +55,13 @@ const scrollbar = (hide) => ev(`(() => { document.getElementById('composure-deck
 
 const theme = (dark) => ev(`app.changeTheme('${dark ? "obsidian" : "moonstone"}'); 'ok'`);
 const readingView = () => ev(`(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } return 'ok'; })()`);
-const setClass = (p) => ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) { el.classList.remove('composure-technical', 'composure-editorial', 'composure-portfolio'); ${p ? `el.classList.add('composure-${p}');` : ""} } return 'ok'; })()`);
+const setClass = (p) => ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) { el.classList.remove('composure-technical', 'composure-editorial', 'composure-portfolio'); ${p && p !== "everyday" ? `el.classList.add('composure-${p}');` : ""} } return 'ok'; })()`);
 
 // Screenshot the window and keep the rectangle (css px) x, y, w, h.
 function grab(name, rect, quality = 80) {
   const png = join(tmp, `${name}.png`);
-  ob("dev:screenshot", `path=${png}`);
+  // Two pixels per point on any display: the crop below and the slides expect it.
+  screenshot(png, { label: name, scale: 2 });
   const [x, y, w, h] = rect.map((n) => Math.round(n * 2));
   run("sips", ["-c", String(h), String(w), "--cropOffset", String(y), String(x), "-s", "format", "jpeg", "-s", "formatOptions", String(quality), png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
@@ -185,7 +187,8 @@ try {
   await sleep(1500);
   scrollbar(true);
   for (const [key, heading] of sections) {
-    for (const p of presentations) for (const dark of [false, true]) await section(key, heading, p, dark);
+    // The opening of the note also in Everyday (no class), for the typography slide.
+    for (const p of key === "text" ? ["everyday", ...presentations] : presentations) for (const dark of [false, true]) await section(key, heading, p, dark);
   }
   for (const [pal, l, d] of palettes) for (const dark of [false, true]) await palette(pal, l, d, dark);
   setClass(null);
