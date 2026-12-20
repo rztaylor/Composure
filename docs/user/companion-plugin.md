@@ -42,7 +42,7 @@ After a choice, a short notice says what happened, for example "Style: Technical
 
 ## Block options
 
-In Live Preview a button appears on a callout or an image while the pointer is over it (always on phones). It turns the theme's block options on or off for that block: **Printed manual** for a callout (`> [!tip|bare]`), **Featured quote** for a quote callout (`> [!quote|feature]`) and **Hero image** for an image (`![[harbour.jpg|hero]]`). The same options are in the editor's right-click menu with the cursor in the block, and in the command "Style this block…". Only that one word is added or removed, as one undo step.
+In Live Preview a button appears on a top-level callout or an image while the pointer is over it (always on phones); **Show a style button on callouts and images**, in the plugin's settings, turns these buttons off. It turns the theme's block options on or off for that block: **Printed manual** for a callout (`> [!tip|bare]`), **Featured quote** for a quote callout (`> [!quote|feature]`) and **Hero image** for an image (`![[harbour.jpg|hero]]`). The same options are in the editor's right-click menu with the cursor in the block, and in the command "Style this block…". Only that one word is added or removed, as one undo step.
 
 ## What it writes
 
@@ -50,7 +50,7 @@ The plugin edits only the Composure classes in the `cssclasses` of the note you 
 
 Obsidian rewrites a note's whole properties block when any plugin changes a property. On the first write to a note it may tidy the YAML: comments in the properties are removed, unneeded quotes are dropped, and `[a, b]` lists become one item per line. If the exact formatting of a note's properties matters to you, edit `cssclasses` by hand in that note.
 
-A value the plugin cannot read safely (a number, or text with a comma, in `cssclasses`) is refused with a notice and the note is left unchanged.
+A `cssclasses` value the plugin cannot read safely (a number, true or false, a map, a list holding something other than text, or text with a comma) is refused with a notice and the note is left unchanged.
 
 ## Theme settings
 
@@ -58,7 +58,7 @@ A value the plugin cannot read safely (a number, or text with a comma, in `csscl
 
 ## Properties display
 
-Under **Settings → Composure Companion → Folding and hiding properties**. These options change only what is shown; nothing is written to a note.
+Under **Settings → Composure Companion → Folding and hiding properties** and **Rules for single properties**. These options change only what is shown; nothing is written to a note.
 
 - **Fold properties when a note opens** (on by default).
 - **A rule per property**: Always shown, Shown if not empty, or Never shown, plus a rule for every other property. By default `cssclasses` is Never shown, so the class you chose stays out of sight.
