@@ -41,6 +41,7 @@
 }
 
 :where(.markdown-preview-view, .markdown-source-view) .metadata-container {
+  /* The whole block, so values and the folded count inherit it. */
   font-family: var(--composure-interface-text-font);
 }
 
@@ -50,6 +51,7 @@
 }
 
 :where(.markdown-preview-view, .markdown-source-view) .metadata-properties-title {
+  /* Its own font too: Obsidian sets the interface font on it. */
   font-family: var(--composure-interface-text-font);
   font-size: 0.75em;
   font-weight: 650;
@@ -110,7 +112,6 @@
 :where(.markdown-preview-view, .markdown-source-view) .metadata-container.is-collapsed:not([data-property-count="0"])::after {
   content: "\00B7\2002" attr(data-property-count);
   margin-inline-start: 0.5em;
-  font-family: var(--composure-interface-text-font);
   font-size: 0.75em;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
