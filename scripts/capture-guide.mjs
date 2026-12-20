@@ -75,12 +75,12 @@ const shots = [
   ["quotes-editorial", F + "Quotes editorial.md"],
   ["quotes-portfolio", F + "Quotes portfolio.md"],
   ["quotes-featured", F + "Quotes editorial.md", { at: "[!quote|feature]" }],
-  ["lists-editorial", F + "Elements.md#Lists"],
+  ["lists-editorial", F + "Elements.md", { at: "## Lists" }],
   ["lists-technical", F + "Elements technical.md#Lists"],
   ["tables-editorial", F + "Elements.md#Tables"],
   ["table-styles", F + "Table styles editorial.md#A numeric table", { cls: { add: "composure-wide" } }],
   ["code-technical-light", F + "Elements technical.md#Code"],
-  ["code-editorial-dark", F + "Elements.md#Code", { dark: true }],
+  ["code-editorial-dark", F + "Elements.md", { at: "## Code", dark: true }],
   ["links-tags", F + "Elements.md#Rules, footnotes and tags"],
   ["callouts-light", F + "Callouts and embeds.md#Callout types"],
   ["callouts-dark", F + "Callouts and embeds.md#Callout types", { dark: true }],
@@ -97,7 +97,7 @@ const shots = [
   ["image-consecutive", F + "Images portfolio.md#Consecutive images", { w: 1400, h: 900 }],
   ["image-sizes", F + "Images.md#Explicit sizes are kept"],
   ["image-caption", F + "Images portfolio.md#A real caption", { w: 1400, h: 900 }],
-  ["image-hero", F + "Images portfolio.md", { at: "## A hero, by choice" }],
+  ["image-hero", F + "Images portfolio.md", { at: "`![[photo.jpg|hero]]` runs" }],
   ["patchwork-gallery", F + "Patchwork portfolio.md#A justified gallery", { w: 1400, h: 900 }],
   ["patchwork-collage", F + "Patchwork portfolio.md#A template collage", { w: 1400, h: 900 }],
 
@@ -121,7 +121,7 @@ const shots = [
 // Phone-width shots, in Obsidian's mobile emulation.
 const phone = [
   ["phone-technical-light", F + "Technical runbook.md"],
-  ["phone-portfolio-light", F + "Portfolio travel journal.md#Havana"],
+  ["phone-portfolio-light", F + "Portfolio travel journal.md", { at: "## Havana" }],
   ["phone-editorial-dark", F + "Editorial essay.md", { dark: true }],
 ];
 
