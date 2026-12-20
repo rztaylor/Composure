@@ -67,10 +67,12 @@
   --composure-heading-pull: 1;
 }
 
-/* A large heading keeps a little more room beneath it than a paragraph gap;
-   in Live Preview the conventional blank line after a heading does this. */
+/* The room beneath a large heading is the note style's: a little more than
+   a paragraph gap in Technical, Editorial and Portfolio, a tight 0.3em in
+   Everyday (35-presets.css). In Live Preview the conventional blank line
+   after a heading does this. */
 .markdown-rendered :is(h1, h2, h3) {
-  margin-block-end: max(var(--p-spacing), 0.55em);
+  margin-block-end: var(--composure-heading-gap-below);
 }
 
 /* The note is an inline-size container, so 100cqi is the pane's content

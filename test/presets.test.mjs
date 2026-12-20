@@ -16,14 +16,17 @@ const rules = (css) =>
     selector: m[1].trim(),
     body: m[2],
   }));
+const value = (body, token) => body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1].trim();
 const tokens = (body) => [...body.matchAll(/(--composure-[\w-]+)\s*:/g)].map((m) => m[1]).sort();
 
 const presetCss = readFileSync(join(root, 'src/35-presets.css'), 'utf8');
 const presetRules = rules(presetCss).filter((r) => /\.composure-(editorial|technical|portfolio)\b/.test(r.selector));
 const parts = (selector) => selector.split(/,\s*(?![^(]*\))/).map((p) => p.trim());
 const wrapperParts = (selector) => parts(selector).filter((p) => !/^body\b/.test(p));
-const DEFAULT_PART = /^body\.composure-default-(editorial|technical|portfolio)$/;
-const WIDTH_DEFAULT_PART = /^body\.composure-width-(editorial|technical|portfolio)-(standard|wide|full)$/;
+const WIDTH_DEFAULT_PART = /^body\.composure-width-(everyday|editorial|technical|portfolio)-(standard|wide|full)$/;
+// Everyday (COM-92): the default for a note without a style class, the
+// token block on plain body. It has no class of its own.
+const everydayRule = rules(presetCss).find((r) => r.selector === 'body' && tokens(r.body).includes('--composure-line-height'));
 
 test('theme.css names all three preset classes', () => {
   const css = build();
@@ -56,10 +59,23 @@ test('preset wrapper selectors carry the class only inside :where(), so source o
   }
 });
 
-test('every preset sets the same complete set of tokens', () => {
-  const [first, ...rest] = presetRules.map((r) => tokens(r.body));
+test('Everyday is one block on plain body, before the presets', () => {
+  assert.ok(everydayRule, 'no Everyday block on body');
+  assert.equal(rules(presetCss).filter((r) => r.selector === 'body' && tokens(r.body).includes('--composure-line-height')).length, 1);
+  assert.ok(presetCss.indexOf(everydayRule.body) < presetCss.indexOf(presetRules[0].selector), 'Everyday comes first');
+});
+
+test('Everyday and every preset set the same complete set of tokens', () => {
+  const [first, ...rest] = [everydayRule, ...presetRules].map((r) => tokens(r.body));
   assert.ok(first.length > 5, 'presets set tokens');
   for (const set of rest) assert.deepEqual(set, first, 'presets differ in which tokens they set');
+});
+
+test('Everyday headings are plain: no rule or fill on H1-H3, in the text font', () => {
+  const v = (t) => value(everydayRule.body, t);
+  for (const t of ['--composure-h1-rule', '--composure-h2-rule', '--composure-h3-rule']) assert.equal(v(t), 'none', t);
+  assert.equal(v('--composure-h2-fill'), 'transparent');
+  assert.equal(v('--composure-note-heading-font'), 'var(--font-text)');
 });
 
 test('preset tokens on the wrapper skip nested (embedded) note wrappers', () => {
@@ -70,23 +86,18 @@ test('preset tokens on the wrapper skip nested (embedded) note wrappers', () => 
   }
 });
 
-// The vault-wide default (a setting) may only change what an unclassed
-// note inherits: a default class sits on body alone, never in a selector
-// that reaches a note wrapper, so a wrapper's explicit class always wins.
-// Each default shares its block with the explicit class of the same preset.
-test('a vault default class only sets inherited values on body, in its own preset block', () => {
+// No vault default note style (removed in COM-92). Composure Companion may
+// still put an old composure-default-* class on body from its stored data;
+// no rule may match it. A default width class sits on body alone, never in a
+// selector that reaches a note wrapper, so a wrapper's explicit class wins.
+test('no rule names a default note style class, and width defaults stay on body', () => {
   for (const { selector } of rules(build())) {
+    assert.doesNotMatch(selector, /composure-default-/, `default note style class: ${selector}`);
     for (const part of parts(selector)) {
       if (part.includes('composure-width-')) assert.match(part, WIDTH_DEFAULT_PART, `default width class beyond body: ${part}`);
-      if (part.includes('composure-default-')) assert.match(part, DEFAULT_PART, `default class beyond body: ${part}`);
     }
   }
-  for (const { selector } of presetRules) {
-    const explicit = PRESETS.filter((p) => wrapperParts(selector).some((w) => w.includes(`.composure-${p}`)));
-    const defaults = parts(selector).filter((p) => DEFAULT_PART.test(p)).map((p) => p.match(DEFAULT_PART)[1]);
-    assert.deepEqual(defaults, explicit, `default and explicit class differ: ${selector}`);
-  }
-  assert.ok(parts(presetRules[0].selector).includes('body'), 'Editorial is the default without a setting');
+  for (const { selector } of presetRules) assert.ok(!parts(selector).includes('body'), `a preset block selects body: ${selector}`);
 });
 
 // Heading treatments (settings) apply to every presentation, so they
@@ -108,9 +119,8 @@ test('heading treatment classes set only their own heading tokens on note wrappe
 // every presentation sets the width from its own token, which body sets
 // (Technical Wider, the others Standard) and a setting class redefines on
 // body alone, one class per presentation and width.
-const value = (body, token) => body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1].trim();
 const WIDTHS = ['standard', 'wide', 'full'];
-const DEFAULT_WIDTHS = { editorial: 'standard', technical: 'wide', portfolio: 'standard' };
+const DEFAULT_WIDTHS = { everyday: 'standard', editorial: 'standard', technical: 'wide', portfolio: 'standard' };
 const widthRules = rules(presetCss).filter((r) => /\.composure-(standard|wide|full)\b/.test(r.selector));
 
 test('each width is one block, in priority order Standard < Wider < Full, after the presentations', () => {
@@ -139,8 +149,8 @@ test('every width class sets the same tokens, from the width values', () => {
 });
 
 test('every presentation sets its width from its own default token', () => {
-  for (const { selector, body } of presetRules) {
-    const p = PRESETS.find((name) => selector.includes(`.composure-${name})`));
+  for (const { selector, body } of [everydayRule, ...presetRules]) {
+    const p = PRESETS.find((name) => selector.includes(`.composure-${name})`)) ?? 'everyday';
     assert.equal(value(body, '--composure-note-width'), `var(--composure-${p}-width)`);
     assert.equal(value(body, '--composure-width-scaled'), `var(--composure-${p}-width-scaled)`);
   }
@@ -148,7 +158,7 @@ test('every presentation sets its width from its own default token', () => {
 
 test('each presentation has a default width class for every width; plain body has the shipped default', () => {
   const defaults = rules(presetCss).filter((r) => /body\.composure-width-/.test(r.selector));
-  for (const p of PRESETS) {
+  for (const p of Object.keys(DEFAULT_WIDTHS)) {
     for (const w of WIDTHS) {
       const rule = defaults.find((r) => parts(r.selector).includes(`body.composure-width-${p}-${w}`));
       assert.ok(rule, `no class for ${p} ${w}`);
@@ -169,7 +179,7 @@ const FALLBACK = { rule: '1px solid var(--composure-rule-strong)', gap: '0.28em'
 
 test('every block that sets the H1 rule gives the title a rule, the H1 rule or the 1px fallback', () => {
   const blocks = rules(build()).filter((r) => value(r.body, '--composure-h1-rule') !== undefined);
-  assert.ok(blocks.length >= 7, 'three presets and four H1 treatments');
+  assert.ok(blocks.length >= 8, 'Everyday, three presets and four H1 treatments');
   for (const { selector, body } of blocks) {
     const h1 = { rule: value(body, '--composure-h1-rule'), gap: value(body, '--composure-h1-rule-gap') };
     const title = { rule: value(body, '--composure-h1-title-rule'), gap: value(body, '--composure-h1-title-rule-gap') };

@@ -53,8 +53,10 @@ body.composure-font-public-sans {
    in Settings > Appearance (--font-text-override, the "??" placeholder
    when unset, so the stack falls through) still wins for headings too.
    Heading font "Same as text" in the settings follows the body font.
-   30-typography.css hands the token to Obsidian's --h1-font ... --h6-font
-   and --inline-title-font. */
+   Technical, Editorial and Portfolio use this token for their headings
+   (35-presets.css, --composure-note-heading-font); Everyday always uses the
+   text font. 30-typography.css hands the note's heading font to Obsidian's
+   --h1-font ... --h6-font and --inline-title-font. */
 body {
   --composure-heading-font: var(--font-text-override), "Composure Public Sans", var(--font-default);
 }
