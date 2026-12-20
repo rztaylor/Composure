@@ -7,7 +7,7 @@ Composure is a theme for [Obsidian](https://obsidian.md) that makes notes read l
 
 ## Pages
 
-1. [Note styles and width](presentations.md): the three note styles, when to use each, how a note chooses one, and how wide it is.
+1. [Note styles and width](presentations.md): Everyday and the three note styles, when to use each, how a note chooses one, and how wide it is.
 2. [Writing](writing.md): headings, quotations, lists, tables, code, callouts, properties, embedded notes and diagrams.
 3. [Images](images.md): sizes, stacking, side by side, hero images, captions and Patchwork galleries.
 4. [PDF export, narrow panes and phones](export-and-mobile.md).

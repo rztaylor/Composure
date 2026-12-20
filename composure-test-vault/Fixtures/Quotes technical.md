@@ -28,7 +28,7 @@ A paragraph of body text before the quotes, so the quote mark and the text edge 
 Body text after the quotes.
 
 > [!quote|feature]
-> A featured quote works in every presentation, used sparingly.
+> A featured quote works in every note style, used sparingly.
 > - Someone
 
 Body text after the featured quote.

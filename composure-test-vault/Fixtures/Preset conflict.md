@@ -11,8 +11,8 @@ This note lists all three recognised classes. Composure resolves the conflict de
 
 ## Second-level heading
 
-With Portfolio winning, this heading is plain (no band), the H1 above has no rule and the line height is 1.7.
+With Portfolio winning, this heading is set in centred, spaced serif capitals with no rule or band, the H1 above is a centred serif italic title and the text is serif at a line height of 1.7.
 
 ### Third-level heading
 
-Plain, without a rule.
+Centred serif italics, without a rule.

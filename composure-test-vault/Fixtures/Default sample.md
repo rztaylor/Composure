@@ -6,7 +6,7 @@ tags:
 ---
 # Composure default sample
 
-A deliberately identical fixture for comparing presentation styles. **Bold**, *italic*, [external link](https://marxi.co/), [[Missing note]], and `inline code`.
+A deliberately identical fixture for comparing note styles. **Bold**, *italic*, [external link](https://marxi.co/), [[Missing note]], and `inline code`.
 
 ## Section heading
 

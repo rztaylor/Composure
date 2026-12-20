@@ -14,4 +14,4 @@ Plain heading, Everyday rhythm.
 
 ### Third-level heading
 
-Subtle rule.
+Small and bold, without a rule.

@@ -16,9 +16,9 @@ patchwork: false
 > 2. Switch Obsidian between light and dark (Settings → Appearance, or the command *Toggle light/dark mode*). Every page is designed for both.
 > 3. Open the **Properties** of any demo and change `composure-editorial` to `composure-technical` or `composure-portfolio`. The note changes shape; its content does not.
 
-## Three note styles
+## Everyday and three note styles
 
-Each note picks its style with one class in the native `cssclasses` property. No plugin, no special syntax: if you remove the theme, the note is still a clean Markdown file. A note without a style class is **Everyday**: a modest bold title, small bold headings, tight lines, nothing ruled or shaded, for lists, reminders and quick notes.
+A note without a style class is **Everyday**: a modest bold title, small bold headings in the text font, tight lines, nothing ruled or shaded, for lists, reminders and quick notes. Any note can choose one of three note styles instead, with one class in the native `cssclasses` property. No plugin, no special syntax: if you remove the theme, the note is still a clean Markdown file.
 
 ```yaml
 ---
@@ -27,15 +27,19 @@ cssclasses:
 ---
 ```
 
-| | Technical | Editorial | Portfolio |
-| --- | --- | --- | --- |
-| **For** | Runbooks, specifications, plans, reference | Essays, journals, general notes | Travel and photo journals, galleries |
-| **Rhythm** | Dense and ruled | Calm, a book-like measure | Airy, generous space around images |
-| **Headings** | A compact title, a rule above each H2, plain bold H3 | A centred serif title over a short rule, serif H2, small capital H3 | Plain, light and large |
-| **Images** | Within the text column | Within the text column | May run wider than the text |
-| **Class** | `composure-technical` | `composure-editorial` | `composure-portfolio` |
+| | Everyday | Technical | Editorial | Portfolio |
+| --- | --- | --- | --- | --- |
+| **For** | Lists, reminders, household and quick notes | Runbooks, specifications, plans, reference | Essays, journals, long reads | Travel and photo journals, galleries |
+| **Rhythm** | Tight and plain | Dense and ruled | Calm, a journal's narrower column | Airy serif text in a narrow column |
+| **Headings** | A modest bold title, small bold headings, no rules | A compact title, a rule above each H2, plain bold H3 | A centred serif title over a short rule, serif H2, small capital H3 | A centred serif italic title, spaced serif capitals for H2, centred italic H3 |
+| **Images** | Within the text column | Within the text column | Within the text column | May run wider than the text |
+| **Class** | none | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 
 ![[south-africa-penguin.jpg]] ![[peru-silencio.jpg]] ![[china-moon-gate.jpg]]
+
+### Everyday
+
+The plain default. Nothing to choose: a shopping list, the bin days or a page of weekend jobs stays a list, with bold headings in the text font and nothing ruled or shaded. See [[Shopping]], [[Bin days]] and [[Weekend jobs]].
 
 ### Technical
 
@@ -47,11 +51,11 @@ A journal's page: a centred serif title and opening paragraph, serif headings, a
 
 ### Portfolio
 
-For notes where the pictures are the point. Photographs may run wider than the text; headings step back; a `hero` image can fill the pane from edge to edge, like the one at the top of this page. See [[Water and stone]].
+For notes where the pictures are the point, set like the text pages of a photobook: a centred serif italic title, centred headings and serif text in a narrow column. Photographs may run wider than the text; a `hero` image can fill the pane from edge to edge, like the one at the top of this page. See [[Water and stone]].
 
 ## The demos
 
-Realistic documents, each written for its note style, built from the same photographs.
+Realistic documents, each written for its note style; the longer ones share the same photographs.
 
 | Demo | Note style | Shows off |
 | --- | --- | --- |
@@ -59,6 +63,8 @@ Realistic documents, each written for its note style, built from the same photog
 | [[Water and stone]] | Portfolio | Photo journal with **Patchwork**: hero, wide canvas, a two-picture gallery, a floated moon gate, a centred captioned picture, a justified contact-sheet gallery |
 | [[Cape field plan]] | Technical | A trip plan as an engineer would write it, with **Patchwork** for the shot list: itinerary table, Gantt chart, a captioned collage and gallery, kit weights, a backup script, a flowchart, exposure maths, a checklist |
 | [[Operating Kubernetes with k9s]] | Technical, Wider | An on-call runbook: seven procedures, keyboard keys, decision tables, warnings and dangers, a triage flowchart, terminal screenshots in light and dark skins |
+| [[Shopping]] | Everyday | A quick list with ticked items and a line of reminders |
+| [[Bin days]] | Everyday | A few lines of household notes, nothing to choose |
 
 Two demos use [Patchwork](https://github.com/rztaylor/Patchwork), a separate plugin for galleries and collages that is enabled in this vault; each says so at the top. The others use Composure alone. Composure never needs Patchwork, and the two are built to work together.
 
@@ -98,8 +104,10 @@ Each page below isolates one part of the theme. Most come in three versions, one
 
 Width is a second, independent choice. Add one of these alongside the note style:
 
-- `composure-standard` — about 78 characters (the default).
+- `composure-standard` — a reading column: about 72 characters in Everyday and Technical, narrower in Editorial (about 68) and Portfolio (at most 580px).
 - `composure-wide` — a wider column, for tables and screenshots. The [[Operating Kubernetes with k9s|k9s runbook]] uses it.
+
+A note without a width class takes its note style's default: Wider for Technical, Standard for the others.
 - `composure-full` — the whole pane; you set the measure by sizing the window.
 
 ## Images
@@ -121,7 +129,7 @@ Write `hero` after the pipe (`![[harbour.jpg|hero]]`) to let one image run the f
 
 ## Settings, if you want them
 
-Composure needs no plugin. The optional **Composure Companion** plugin (enabled in this vault) offers the vault-wide choices under **Settings → Composure Companion**: each note style's default width, fonts, line spacing, text width, link colour, how the page title is shown, a treatment for each of H1 to H3, palettes and background contrast, callout and embed styles, and diagram and table alignment. A class on a note always wins over a default.
+Composure needs no plugin. The optional **Composure Companion** plugin (enabled in this vault) offers the vault-wide choices under **Settings → Composure Companion**: each note style's default width, fonts, line spacing, text width, link colour, how the page title is shown, a treatment for each of H1 to H3, palettes and background contrast, callout and embed styles, Properties as a list or a strip, and diagram and table alignment. A class on a note always wins over a default.
 
 The plugin also adds Style and Width buttons to each note's header, so you can pick a note style or width without typing a class name.
 
