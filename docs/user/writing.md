@@ -6,7 +6,7 @@ Ordinary Markdown is all you need. This page shows how each element looks and th
 
 ## Headings and the page title
 
-Six heading levels are told apart by size, weight, case and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans in Technical and Portfolio notes, in the text font in Everyday notes, and in a serif (Source Serif 4) in Editorial notes, whose third-level headings are small capital labels in the text font; body text is Inter.
+Six heading levels are told apart by size, weight, case and rules, never by colour, so the hierarchy still reads in greyscale and in print. Headings and the page title are set in Public Sans in Technical notes, in the text font in Everyday notes, and in a serif (Source Serif 4) in Editorial and Portfolio notes; Editorial's third-level headings are small capital labels in the text font, and Portfolio's title, first- and third-level headings are italic. Body text is Inter, except in Portfolio, whose body text is the serif; there Properties, tables and callouts stay in Inter.
 
 ![Six heading levels with a paragraph under each: a centred serif first level with a short rule, a centred opening paragraph, a serif second level and a small capital third level, down to a small sixth level](../media/guide/headings-reading-light.jpg)
 *Editorial, Reading View, light.*
@@ -18,7 +18,7 @@ The file name above the note is Obsidian's inline title. [Settings](settings.md#
 
 ## Quotations
 
-A quotation sits on a light fill with a rule on its left. Portfolio sets it a little larger, in italic. A quote inside a quote keeps a plain rule.
+A quotation sits on a light fill with a rule on its left. Portfolio sets it a little larger, in the serif's italic. A quote inside a quote keeps a plain rule.
 
 ![Quotations on a light fill with a rule on the left, two of them with a small attribution underneath](../media/guide/quotes-editorial.jpg)
 *Editorial, Reading View, light.*

@@ -11,8 +11,8 @@ A note style is a complete look for one note: its rhythm, its heading treatments
 | Good for | Lists, reminders, household and quick notes | Runbooks, specifications, meeting and reference notes | Essays, journals, long reads | Travel and photo journals, galleries, visual notes |
 | Class | none | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 | Line height | 1.55 | 1.5 | 1.65 | 1.7 |
-| Headings | A modest bold title, small bold headings in the text font, no rules or fills | A compact bold title with no rule, a rule above each H2, plain bold H3 | A centred serif title with a short rule beneath it, serif H2, H3 as a small capital label | Plain headings throughout |
-| Details | Tight paragraph gaps, understated quotations | Compact tables at the left, compact callouts | A centred serif opening paragraph, a short centred `---` break, a narrower column, understated quotations | Larger italic quotations, more room around images, images may be wider than the text |
+| Headings | A modest bold title, small bold headings in the text font, no rules or fills | A compact bold title with no rule, a rule above each H2, plain bold H3 | A centred serif title with a short rule beneath it, serif H2, H3 as a small capital label | A centred serif italic title, H2 in centred spaced serif capitals, a centred italic H3, no rules |
+| Details | Tight paragraph gaps, understated quotations | Compact tables at the left, compact callouts | A centred serif opening paragraph, a short centred `---` break, a narrower column, understated quotations | Serif body text a little larger, in a narrow column, a centred opening paragraph, larger italic quotations, more room around images, images may be wider than the text |
 
 ### Everyday
 
@@ -39,9 +39,13 @@ The note's opening paragraph is set as a standfirst: centred, in the serif, a li
 
 ### Portfolio
 
-Text stays at a comfortable reading width while photographs may run wider. Headings carry no rules, so the pictures lead the page.
+Like the text pages of a photobook. The title, and every first-level heading, is centred in serif italics; second-level headings are centred in spaced serif capitals at about the size of the text, and third-level headings are centred in serif italics. No heading carries a rule, so the pictures lead the page. The text is in the serif too, a little larger (17px at Obsidian's default font size), in a narrow column (at most 580px), while photographs, Patchwork galleries and wide tables may run wider, centred on the text.
 
-![A travel journal: a title, plain headings, an italic opening paragraph and a photograph wider than the text](../media/guide/portfolio-reading-light.jpg)
+The opening paragraph is centred and a little larger, by the same rules as Editorial's standfirst: the first thing in the note when that is a plain paragraph, or the paragraph straight after a first-level heading that opens the note. It keeps the serif and the colour of the text.
+
+Properties, tables and callouts stay in the text font, because they are information rather than prose; code stays monospaced. Captions under raw HTML figures follow the text, so they are in the serif. A text font set in Obsidian's Appearance settings replaces the serif and the text font alike.
+
+![A travel journal: a centred serif italic title, a centred opening paragraph, spaced capital and italic headings in serif text, and a photograph wider than the text](../media/guide/portfolio-reading-light.jpg)
 *Portfolio, Reading View, light.*
 
 ### In dark mode
@@ -97,7 +101,7 @@ Width is a separate choice, made the same way: add one width class to `cssclasse
 
 | Class | Width |
 |---|---|
-| `composure-standard` | About 72 characters, at most 760px, centred (the default); in Editorial about 68 characters, at most 680px |
+| `composure-standard` | About 72 characters, at most 760px, centred (the default); in Editorial about 68 characters, at most 680px; in Portfolio at most 580px |
 | `composure-wide` | A wider centred column, at most 1050px |
 | `composure-full` | Fills the pane from its left margin, with no maximum; you set the line length by sizing the window or pane |
 
@@ -118,7 +122,7 @@ cssclasses:
 ![The same runbook filling the pane from its left margin](../media/guide/width-full.jpg)
 *Technical with `composure-full`, Reading View, light, same window.*
 
-- A note without a width class uses its note style's default width: Wider for Technical, so code, tables and diagrams have room, and Standard for Everyday, Editorial and Portfolio. Editorial's Standard is its own narrower essay column. Each note style's default can be changed in [Settings](settings.md).
+- A note without a width class uses its note style's default width: Wider for Technical, so code, tables and diagrams have room, and Standard for Everyday, Editorial and Portfolio. Editorial's Standard is its own narrower essay column, and Portfolio's narrower still, the text column of a photobook. Each note style's default can be changed in [Settings](settings.md).
 - If a note lists several width classes, Full wins over Wider, and Wider over Standard.
 - Embedded notes follow the note that embeds them.
 - Width classes apply while Obsidian's **Readable line length** setting is on. With it off, every note fills the pane in every note style, as it does without Composure.
