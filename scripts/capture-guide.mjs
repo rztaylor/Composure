@@ -89,7 +89,7 @@ const shots = [
   ["set-chrome-low", F + "Editorial essay.md", { sidebar: true, w: 1300, setup: set("composure-chrome-light", "composure-chrome-light-low") }],
   ["set-chrome-raised", F + "Editorial essay.md", { sidebar: true, w: 1300, setup: set("composure-chrome-light", "composure-chrome-light-raised") }],
   ["set-chrome-true-black", F + "Editorial essay.md", { sidebar: true, w: 1300, dark: true, setup: set("composure-chrome-dark", "composure-chrome-dark-black") }],
-  ["set-title-ruled", F + "Editorial sample.md", { setup: set("composure-title", "composure-title-ruled") }],
+  ["set-title-ruled", F + "Technical sample.md", { setup: set("composure-title", "composure-title-ruled") }],
   ["set-title-quiet", F + "Editorial sample.md", { setup: set("composure-title", "composure-title-quiet") }],
   ["set-headings-border", F + "Editorial essay.md", { setup: sets([["composure-h1-treatment", "composure-h1-left-border"], ["composure-h2-treatment", "composure-h2-left-border"], ["composure-h3-treatment", "composure-h3-left-border"]]) }],
   ["set-headings-band", F + "Editorial essay.md", { setup: sets([["composure-h2-treatment", "composure-h2-band"]]) }],
