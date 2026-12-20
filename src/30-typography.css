@@ -95,7 +95,7 @@ body {
 
   --h1-font: var(--composure-note-heading-font);
   --h2-font: var(--composure-note-heading-font);
-  --h3-font: var(--composure-note-heading-font);
+  --h3-font: var(--composure-h3-font);       /* the heading font, or Editorial's text-font label */
   --h4-font: var(--composure-note-heading-font);
   --h5-font: var(--composure-note-heading-font);
   --h6-font: var(--composure-note-heading-font);
@@ -134,19 +134,41 @@ body {
   --inline-title-letter-spacing: var(--composure-h1-tracking);
   --inline-title-color: var(--composure-ink);
   --inline-title-margin-bottom: var(--composure-title-gap);
+  /* Its alignment and the short rule under it (Editorial; COM-95), which
+     the Quiet title turns off below. */
+  --composure-title-align: var(--composure-h1-align);
+  --composure-title-mark-width: var(--composure-h1-title-mark-width);
+  --composure-title-mark-gap: var(--composure-h1-title-mark-gap);
+}
+
+/* The short rule under the title: a background stripe at the foot of the
+   title's box, centred, below a gap of its own, so the editable title has
+   no pseudo-element or extra node and its caret and selection stay
+   Obsidian's. 0px wide (every style but Editorial) paints nothing and
+   leaves no room. */
+:where(.markdown-preview-view, .markdown-source-view) .inline-title {
+  --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
+  text-align: var(--composure-title-align);
+  background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: var(--composure-title-mark-width) 1px;
+  padding-bottom: var(--composure-title-mark-room);
 }
 
 /* Page title (setting, COM-18). Title, the default and the look
    with no setting, is the block above: H1 type, no rule. Ruled title
-   adds the H1 rule, or Editorial's 1px strong rule where the H1 has none
-   (Portfolio, and the Plain, Shaded band and Left border treatments), so it
-   always shows a rule (COM-86; the presets and treatments set the tokens). Quiet sets the title as a label about the
+   adds the H1 rule, or a 1px strong rule where the H1 has none
+   (Everyday, Technical, Portfolio, and the Plain, Shaded band and Left
+   border treatments), so it always shows a rule (COM-86; the presets and
+   treatments set the tokens). Editorial's title already has its own short
+   rule, so there Ruled title adds nothing (COM-95). Quiet sets the title as a label about the
    body size in the muted ink, so a note's own first H1 reads as its title;
    it stays Obsidian's editable title. The PDF export follows in
    90-print.css. */
 body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view) .inline-title {
   border-bottom: var(--composure-h1-title-rule);
-  padding-bottom: var(--composure-h1-title-rule-gap);
+  padding-bottom: calc(var(--composure-h1-title-rule-gap) + var(--composure-title-mark-room));
 }
 
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
@@ -158,4 +180,9 @@ body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view)
   --inline-title-letter-spacing: 0;
   --inline-title-color: var(--composure-muted);
   --inline-title-margin-bottom: 0.75em;
+  /* A label sits at the start, over Properties, with no rule of its own,
+     even where the note style centres its title (Editorial). */
+  --composure-title-align: start;
+  --composure-title-mark-width: 0px;
+  --composure-title-mark-gap: 0em;
 }

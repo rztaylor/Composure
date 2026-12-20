@@ -79,6 +79,12 @@
     line-height: var(--inline-title-line-height);
     letter-spacing: var(--inline-title-letter-spacing);
     color: var(--inline-title-color);
+    /* Aligned, and with the short rule (Editorial), as the title on
+       screen; Quiet sets neither (30-typography.css). */
+    text-align: var(--composure-title-align);
+    --composure-mark-width: var(--composure-title-mark-width);
+    --composure-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
+    padding-bottom: var(--composure-mark-room);
   }
 
   /* The Page title setting follows into the export (the export copies the
@@ -86,7 +92,34 @@
      --inline-title-* values above. */
   body.composure-title-ruled .print .markdown-preview-view > h1:first-child {
     border-bottom: var(--composure-h1-title-rule);
-    padding-bottom: var(--composure-h1-title-rule-gap);
+    padding-bottom: calc(var(--composure-h1-title-rule-gap) + var(--composure-mark-room));
+  }
+
+  /* The opening of the note, as on screen (40-reading-view.css): the first
+     block after the hidden front matter, in the printed note only (not in
+     an embedded one). An H1 there takes the title's short rule; the
+     opening paragraph, or the one straight after that H1, is the
+     standfirst. */
+  .print > .markdown-preview-view > .mod-frontmatter + div > h1 {
+    --composure-mark-width: var(--composure-h1-title-mark-width);
+    --composure-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+  }
+
+  .print > .markdown-preview-view > .mod-frontmatter + div > p:not(:has(.internal-embed, > br)),
+  .print > .markdown-preview-view > .mod-frontmatter + div:has(> h1) + div > p:not(:has(.internal-embed, > br)) {
+    font-family: var(--composure-standfirst-font);
+    font-size: var(--composure-standfirst-size);
+    line-height: var(--composure-standfirst-line-height);
+    color: var(--composure-standfirst-color);
+    text-align: var(--composure-standfirst-align);
+  }
+
+  /* A `---` break, as on screen (65-misc.css); the export does not wrap it. */
+  .print .markdown-preview-view > hr {
+    --hr-color: var(--composure-hr-color);
+    max-width: var(--composure-hr-max-width);
+    margin-inline: auto;
+    margin-block: var(--composure-hr-space);
   }
 
   /* ---- Text -------------------------------------------------------------- */

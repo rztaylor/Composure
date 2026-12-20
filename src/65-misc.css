@@ -23,6 +23,25 @@
   --tag-padding-y: 0.05em;
 }
 
+/* A `---` break in the note: as long, as dark and as roomy as the note style
+   says (--composure-hr-*, 35-presets.css): a full-width rule in the rule
+   colour, or Editorial's short centred rule in the ink (COM-95). Reading
+   View's own 2rem margin becomes the style's space; Live Preview's break is
+   spaced by its line and the blank lines around it, so it keeps no margin
+   (nor does a note embedded there).
+   The divider above footnotes is not a break and is left alone. Print:
+   90-print.css. */
+:where(.markdown-preview-view, .markdown-source-view) :is(.el-hr, .cm-line.hr) > hr {
+  --hr-color: var(--composure-hr-color);
+  max-width: var(--composure-hr-max-width);
+  margin-inline: auto;
+}
+
+/* Not in a note embedded in Live Preview, whose rules Obsidian sets flush. */
+.markdown-rendered .el-hr > hr:not(:where(.markdown-source-view *)) {
+  margin-block: var(--composure-hr-space);
+}
+
 :where(.markdown-preview-view, .markdown-source-view) kbd {
   border: 1px solid var(--composure-rule-strong);
   border-radius: 2px;
