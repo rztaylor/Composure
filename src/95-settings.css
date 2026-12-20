@@ -36,7 +36,9 @@
  *   (the same class works on one note, in cssclasses).
  * - Diagram alignment and table alignment: body.composure-diagrams-start in
  *   69-rich-content.css and body.composure-tables-start in 62-tables.css.
- *   Centred, the default, is the theme's own and its classes do nothing.
+ *   The defaults (diagrams centred; tables as the note style sets them,
+ *   --composure-table-margin) are the theme's own and their classes do
+ *   nothing.
  */
 
 /* ---- Heading treatments ------------------------------------------------ */
@@ -44,7 +46,12 @@
 /* A treatment replaces the heading tokens of every presentation for its
    level, on every note wrapper (0,1,1 beats the presets' zero-specificity
    wrapper rules). Each sets the complete set, so nothing of the preset's
-   own treatment is left over. */
+   own treatment is left over: a Technical H2 set to Shaded band has a band
+   and no rule above it.
+
+   Plain; Rule above (COM-93: 2px of ink over H1 and H2, as Technical's own
+   H2, and the decorative 1px rule over H3, as Rule below distinguishes the
+   levels); Rule below; Shaded band; Left border. */
 
 body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule: none;
@@ -56,6 +63,24 @@ body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-pad-inline: 0em;
   --composure-h1-edge-width: 0px;
   --composure-h1-edge-style: none;
+  --composure-h1-rule-above-width: 0px;
+  --composure-h1-rule-above-color: currentcolor;
+  --composure-h1-rule-above-gap: 0em;
+}
+
+body.composure-h1-rule-above :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
+  --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-fill: transparent;
+  --composure-h1-pad-block: 0em;
+  --composure-h1-pad-inline: 0em;
+  --composure-h1-edge-width: 0px;
+  --composure-h1-edge-style: none;
+  --composure-h1-rule-above-width: 2px;
+  --composure-h1-rule-above-color: var(--composure-ink);
+  --composure-h1-rule-above-gap: 0.4em;
 }
 
 body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
@@ -68,6 +93,9 @@ body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-vi
   --composure-h1-pad-inline: 0em;
   --composure-h1-edge-width: 0px;
   --composure-h1-edge-style: none;
+  --composure-h1-rule-above-width: 0px;
+  --composure-h1-rule-above-color: currentcolor;
+  --composure-h1-rule-above-gap: 0em;
 }
 
 body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
@@ -80,6 +108,9 @@ body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-pad-inline: 0.4em;
   --composure-h1-edge-width: 0px;
   --composure-h1-edge-style: none;
+  --composure-h1-rule-above-width: 0px;
+  --composure-h1-rule-above-color: currentcolor;
+  --composure-h1-rule-above-gap: 0em;
 }
 
 body.composure-h1-left-border :where(.markdown-preview-view, .markdown-source-view) {
@@ -92,6 +123,9 @@ body.composure-h1-left-border :where(.markdown-preview-view, .markdown-source-vi
   --composure-h1-pad-inline: 0.45em;
   --composure-h1-edge-width: 5px;
   --composure-h1-edge-style: solid;
+  --composure-h1-rule-above-width: 0px;
+  --composure-h1-rule-above-color: currentcolor;
+  --composure-h1-rule-above-gap: 0em;
   --composure-h1-edge-color: var(--composure-ink);
 }
 
@@ -103,6 +137,22 @@ body.composure-h2-plain :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h2-pad-inline: 0em;
   --composure-h2-edge-width: 0px;
   --composure-h2-edge-style: none;
+  --composure-h2-rule-above-width: 0px;
+  --composure-h2-rule-above-color: currentcolor;
+  --composure-h2-rule-above-gap: 0em;
+}
+
+body.composure-h2-rule-above :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h2-rule: none;
+  --composure-h2-rule-gap: 0em;
+  --composure-h2-fill: transparent;
+  --composure-h2-pad-block: 0em;
+  --composure-h2-pad-inline: 0em;
+  --composure-h2-edge-width: 0px;
+  --composure-h2-edge-style: none;
+  --composure-h2-rule-above-width: 2px;
+  --composure-h2-rule-above-color: var(--composure-ink);
+  --composure-h2-rule-above-gap: 0.4em;
 }
 
 body.composure-h2-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
@@ -113,6 +163,9 @@ body.composure-h2-bottom-rule :where(.markdown-preview-view, .markdown-source-vi
   --composure-h2-pad-inline: 0em;
   --composure-h2-edge-width: 0px;
   --composure-h2-edge-style: none;
+  --composure-h2-rule-above-width: 0px;
+  --composure-h2-rule-above-color: currentcolor;
+  --composure-h2-rule-above-gap: 0em;
 }
 
 body.composure-h2-band :where(.markdown-preview-view, .markdown-source-view) {
@@ -123,6 +176,9 @@ body.composure-h2-band :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h2-pad-inline: 0.4em;
   --composure-h2-edge-width: 0px;
   --composure-h2-edge-style: none;
+  --composure-h2-rule-above-width: 0px;
+  --composure-h2-rule-above-color: currentcolor;
+  --composure-h2-rule-above-gap: 0em;
 }
 
 body.composure-h2-left-border :where(.markdown-preview-view, .markdown-source-view) {
@@ -133,6 +189,9 @@ body.composure-h2-left-border :where(.markdown-preview-view, .markdown-source-vi
   --composure-h2-pad-inline: 0.45em;
   --composure-h2-edge-width: 4px;
   --composure-h2-edge-style: solid;
+  --composure-h2-rule-above-width: 0px;
+  --composure-h2-rule-above-color: currentcolor;
+  --composure-h2-rule-above-gap: 0em;
   --composure-h2-edge-color: var(--composure-ink);
 }
 
@@ -144,6 +203,22 @@ body.composure-h3-plain :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h3-pad-inline: 0em;
   --composure-h3-edge-width: 0px;
   --composure-h3-edge-style: none;
+  --composure-h3-rule-above-width: 0px;
+  --composure-h3-rule-above-color: currentcolor;
+  --composure-h3-rule-above-gap: 0em;
+}
+
+body.composure-h3-rule-above :where(.markdown-preview-view, .markdown-source-view) {
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+  --composure-h3-fill: transparent;
+  --composure-h3-pad-block: 0em;
+  --composure-h3-pad-inline: 0em;
+  --composure-h3-edge-width: 0px;
+  --composure-h3-edge-style: none;
+  --composure-h3-rule-above-width: 1px;
+  --composure-h3-rule-above-color: var(--composure-rule);
+  --composure-h3-rule-above-gap: 0.4em;
 }
 
 body.composure-h3-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
@@ -154,6 +229,9 @@ body.composure-h3-bottom-rule :where(.markdown-preview-view, .markdown-source-vi
   --composure-h3-pad-inline: 0em;
   --composure-h3-edge-width: 0px;
   --composure-h3-edge-style: none;
+  --composure-h3-rule-above-width: 0px;
+  --composure-h3-rule-above-color: currentcolor;
+  --composure-h3-rule-above-gap: 0em;
 }
 
 body.composure-h3-band :where(.markdown-preview-view, .markdown-source-view) {
@@ -164,6 +242,9 @@ body.composure-h3-band :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h3-pad-inline: 0.4em;
   --composure-h3-edge-width: 0px;
   --composure-h3-edge-style: none;
+  --composure-h3-rule-above-width: 0px;
+  --composure-h3-rule-above-color: currentcolor;
+  --composure-h3-rule-above-gap: 0em;
 }
 
 body.composure-h3-left-border :where(.markdown-preview-view, .markdown-source-view) {
@@ -174,5 +255,8 @@ body.composure-h3-left-border :where(.markdown-preview-view, .markdown-source-vi
   --composure-h3-pad-inline: 0.45em;
   --composure-h3-edge-width: 3px;
   --composure-h3-edge-style: solid;
+  --composure-h3-rule-above-width: 0px;
+  --composure-h3-rule-above-color: currentcolor;
+  --composure-h3-rule-above-gap: 0em;
   --composure-h3-edge-color: var(--composure-ink);
 }

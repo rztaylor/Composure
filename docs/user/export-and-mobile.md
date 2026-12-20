@@ -6,7 +6,7 @@
 
 Use Obsidian's **Export to PDF** (command palette, or the note's More options menu). The PDF keeps the note's style and is always light, on white paper with the theme's ink, even when Obsidian is in dark mode.
 
-![A PDF page of a runbook with ruled and banded headings, a numbered list and a code block, on white](../media/guide/pdf-technical.jpg)
+![A PDF page of a runbook with a rule above each section heading, a numbered list and a code block, on white](../media/guide/pdf-technical.jpg)
 *Technical, PDF export (A4, page 1), exported from light mode.*
 
 ![A PDF page of an essay on white paper, exported while Obsidian was in dark mode](../media/guide/pdf-editorial.jpg)

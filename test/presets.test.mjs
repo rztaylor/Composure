@@ -211,3 +211,91 @@ test('Ruled title draws the title rule tokens, on screen and in the PDF export',
     assert.equal(value(body, 'padding-bottom'), 'var(--composure-h1-title-rule-gap)');
   }
 });
+
+// Heading treatments replace a level's complete token set (COM-9), so each
+// treatment of a level sets the same tokens. The treatments are the options
+// of each level's setting in the contract (all but Note style default), so
+// a new one is checked without listing it here. Rule above (COM-93): a rule
+// over the heading, between the section gap and its text, drawn by the same
+// rules in both views as Technical's own H2. Every other treatment removes
+// it, so a Technical H2 set to Shaded band has no rule.
+const contract = JSON.parse(readFileSync(join(root, 'settings-contract.json'), 'utf8'));
+const LEVELS = [1, 2, 3];
+const treatmentsOf = (level) =>
+  contract.sections.flatMap((s) => s.settings).find((s) => s.id === `composure-h${level}-treatment`)
+    .options.map((o) => o.value).filter((v) => v !== `composure-h${level}-preset`);
+const treatmentRule = (cls) =>
+  rules(build()).find((r) => r.selector === `body.${cls} :where(.markdown-preview-view, .markdown-source-view)`);
+const ABOVE = ['width', 'color', 'gap'].map((k) => `rule-above-${k}`);
+const above = (body, level) => Object.fromEntries(ABOVE.map((k) => [k, value(body, `--composure-h${level}-${k}`)]));
+const NO_RULE_ABOVE = { 'rule-above-width': '0px', 'rule-above-color': 'currentcolor', 'rule-above-gap': '0em' };
+const ruleAbove = (width, color) => ({ 'rule-above-width': width, 'rule-above-color': color, 'rule-above-gap': '0.4em' });
+const RULE_ABOVE = { 1: ruleAbove('2px', 'var(--composure-ink)'), 2: ruleAbove('2px', 'var(--composure-ink)'), 3: ruleAbove('1px', 'var(--composure-rule)') };
+
+test('every treatment of a level sets the same complete set of tokens', () => {
+  for (const level of LEVELS) {
+    const names = treatmentsOf(level);
+    assert.ok(names.includes(`composure-h${level}-rule-above`), `H${level} has Rule above`);
+    const sets = names.map((cls) => {
+      const rule = treatmentRule(cls);
+      assert.ok(rule, `no token set for ${cls}`);
+      return tokens(rule.body).filter((t) => t !== `--composure-h${level}-edge-color`);
+    });
+    for (const [i, set] of sets.entries()) assert.deepEqual(set, sets[0], `${names[i]} sets other tokens than ${names[0]}`);
+    for (const k of ABOVE) assert.ok(sets[0].includes(`--composure-h${level}-${k}`), `H${level} treatments leave ${k}`);
+  }
+});
+
+test('Rule above draws 2px of ink over H1 and H2 and the decorative 1px rule over H3; the others remove it', () => {
+  for (const level of LEVELS) {
+    for (const cls of treatmentsOf(level)) {
+      const got = above(treatmentRule(cls).body, level);
+      assert.deepEqual(got, cls.endsWith('-rule-above') ? RULE_ABOVE[level] : NO_RULE_ABOVE, cls);
+    }
+    const body = treatmentRule(`composure-h${level}-rule-above`).body;
+    assert.equal(value(body, `--composure-h${level}-rule`), 'none', `H${level} Rule above has no rule below`);
+    assert.equal(value(body, `--composure-h${level}-fill`), 'transparent');
+  }
+});
+
+// A heading token that a note style uses is set in every style block and
+// read without a fallback; one only a treatment sets (the H1 and H3 rule
+// above, fill and padding, every start rule) is set in no style block and
+// read with the note style's look as its fallback. Either way every view
+// reads a defined value, and a style that starts using a treatment token
+// moves it into every block (Everyday and every preset set the same set).
+test('heading tokens are set by every note style or read with a fallback, never neither', () => {
+  const styleTokens = new Set(tokens(everydayRule.body));
+  const adapters = ['src/40-reading-view.css', 'src/50-editor.css']
+    .map((f) => stripComments(readFileSync(join(root, f), 'utf8'))).join('\n');
+  const reads = [...adapters.matchAll(/var\((--composure-h[1-3]-[\w-]+)\s*(,)?/g)];
+  assert.ok(reads.length > 20, 'the adapters read heading tokens');
+  for (const [, token, comma] of reads) {
+    if (comma) assert.ok(!styleTokens.has(token), `${token} is set by every note style but read with a fallback`);
+    else assert.ok(styleTokens.has(token), `${token} is read without a fallback but not set by the note styles`);
+  }
+});
+
+test("Technical's H2 is the Rule above treatment; no other style rules or shades a heading", () => {
+  for (const { selector, body } of [everydayRule, ...presetRules]) {
+    const technical = selector.includes('.composure-technical');
+    assert.deepEqual(above(body, 2), technical ? RULE_ABOVE[2] : NO_RULE_ABOVE, `H2 rule above in ${selector}`);
+    assert.equal(value(body, '--composure-h2-fill'), 'transparent', `H2 band in ${selector}`);
+  }
+  const technical = presetRules.find((r) => r.selector.includes('.composure-technical')).body;
+  for (const level of LEVELS) assert.equal(value(technical, `--composure-h${level}-rule`), 'none', `Technical H${level} rule below`);
+});
+
+// Tables (COM-93): centred in every style but Technical, whose tables sit
+// at the start with the text, through a style token; the Table alignment
+// setting (Left) and composure-table-center still follow it in that order.
+test('tables sit at the start in Technical and centred elsewhere', () => {
+  for (const { selector, body } of [everydayRule, ...presetRules]) {
+    assert.equal(value(body, '--composure-table-margin'), selector.includes('.composure-technical') ? '0' : 'auto', selector);
+  }
+  const css = stripComments(readFileSync(join(root, 'src/62-tables.css'), 'utf8'));
+  const margins = rules(css).filter((r) => /margin-inline\s*:/.test(r.body)).map((r) => [r.selector.split(',')[0].trim(), value(r.body, 'margin-inline')]);
+  assert.deepEqual(margins.map(([, v]) => v), ['var(--composure-table-margin)', '0', 'auto'], 'default, Left setting, centred class, in that order');
+  assert.match(margins[1][0], /^body\.composure-tables-start /);
+  assert.match(margins[2][0], /^\.composure-table-center:is/);
+});

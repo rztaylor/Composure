@@ -31,7 +31,7 @@ cssclasses:
 | --- | --- | --- | --- |
 | **For** | Runbooks, specifications, plans, reference | Essays, journals, general notes | Travel and photo journals, galleries |
 | **Rhythm** | Dense and ruled | Calm, a book-like measure | Airy, generous space around images |
-| **Headings** | Strong rule under H1, shaded band behind H2 | Thin rule under H1, plain H2, fine rule under H3 | Plain, light and large |
+| **Headings** | A compact title, a rule above each H2, plain bold H3 | Thin rule under H1, plain H2, fine rule under H3 | Plain, light and large |
 | **Images** | Within the text column | Within the text column | May run wider than the text |
 | **Class** | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 
@@ -39,7 +39,7 @@ cssclasses:
 
 ### Technical
 
-Hierarchy you can scan in an incident. Shaded section bands, compact tables, code that wraps rather than scrolls, callouts that separate a warning from a tip at a glance. See the [[Cape field plan]] and the [[Operating Kubernetes with k9s|k9s runbook]].
+Hierarchy you can scan in an incident. A rule above every section, compact tables at the left, code that wraps rather than scrolls, callouts that separate a warning from a tip at a glance. See the [[Cape field plan]] and the [[Operating Kubernetes with k9s|k9s runbook]].
 
 ### Editorial
 

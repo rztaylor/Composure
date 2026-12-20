@@ -43,7 +43,7 @@ The group also carries a note, **Text size**, pointing to Obsidian's Font size s
 
 ### Page title
 
-The file name above the note. **Title** is the default; **Ruled title** draws a rule under it: the first-level heading's rule, or a thin rule where that heading has none, as in Portfolio or with Heading 1 set to Plain, Shaded band or Left border; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings. The page title is also printed when **Include file name as title** is on in the PDF export.
+The file name above the note. **Title** is the default; **Ruled title** draws a rule under it: the first-level heading's rule, or a thin rule where that heading has none, as in Technical and Portfolio or with Heading 1 set to Plain, Rule above, Shaded band or Left border; **Quiet** sets it as a small muted label, so the note's own first heading reads as its title. To hide it altogether, turn off **Show inline title** in Obsidian's Appearance settings. The page title is also printed when **Include file name as title** is on in the PDF export.
 
 ![A page title with a rule beneath it](../media/guide/set-title-ruled.jpg)
 *Editorial, Page title set to Ruled title, Reading View, light.*
@@ -53,7 +53,7 @@ The file name above the note. **Title** is the default; **Ruled title** draws a 
 
 ### Heading treatments
 
-**Heading 1**, **Heading 2** and **Heading 3** each offer: Note style default, Plain, Rule below, Shaded band, Left border. A choice other than Note style default applies to that level in every note style.
+**Heading 1**, **Heading 2** and **Heading 3** each offer: Note style default, Plain, Rule above, Rule below, Shaded band, Left border. A choice other than Note style default applies to that level in every note style and replaces the style's own look for it: Technical's second-level headings set to Shaded band, for example, have a band and no rule above. **Rule above** is Technical's section rule: a dark rule over Heading 1 and Heading 2, and a thin, lighter rule over Heading 3. A heading straight after a `---` break shows only the break.
 
 ![An essay whose first three heading levels each have a border on the left](../media/guide/set-headings-border.jpg)
 *Editorial, Heading 1 to 3 set to Left border, Reading View, light.*
@@ -134,7 +134,7 @@ By default the sidebars, tabs and status bar sit on a surface slightly apart fro
 | Setting | Choices (default first) | What it does |
 |---|---|---|
 | Diagram alignment | Centred, Left | Where a Mermaid diagram narrower than the text sits. Wide diagrams always fit the text. |
-| Table alignment | Centred, Left | Where a table narrower than the text sits. A note with `composure-table-center` in its `cssclasses` keeps its tables centred; see [Writing](writing.md#tables). |
+| Table alignment | Note style default, Left | Where a table narrower than the text sits. **Note style default** centres it, except in Technical, which keeps tables at the left with the text; **Left** puts tables at the left in every note style. A note with `composure-table-center` in its `cssclasses` keeps its tables centred either way; see [Writing](writing.md#tables). |
 
 ## Setting ids
 
