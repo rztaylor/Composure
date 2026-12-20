@@ -208,7 +208,7 @@ const specials = {
     save("companion-settings", png, 1000);
     companion(false);
   },
-  // The companion plugin's header menu and folded Properties. Needs the plugin installed in the
+  // The companion plugin's Style menu and folded Properties. Needs the plugin installed in the
   // test vault.
   "plugin-menu": async () => {
     await base();
@@ -221,7 +221,8 @@ const specials = {
     // Obsidian's own menu can be photographed; the macOS native one cannot. Put the setting back after.
     const native = ev(`(() => { const was = app.vault.getConfig('nativeMenus'); app.vault.setConfig('nativeMenus', false); return JSON.stringify(was ?? null); })()`);
     const restoreMenus = () => ev(`(() => { app.vault.setConfig('nativeMenus', ${native}); return 'ok'; })()`);
-    const opened = ev(`(() => { const b = app.workspace.getMostRecentLeaf().view.containerEl.querySelector('.view-action[aria-label="Presentation"]'); if (!b) return 'no button'; b.click(); return document.querySelector('.menu') ? 'ok' : 'no menu'; })()`);
+    // The Style button's label follows the note, so it is found by the class the companion gives it.
+    const opened = ev(`(() => { const b = app.workspace.getMostRecentLeaf().view.containerEl.querySelector('.view-action.composure-companion-action-style'); if (!b) return 'no button'; b.click(); return document.querySelector('.menu') ? 'ok' : 'no menu'; })()`);
     if (opened !== "ok") { restoreMenus(); throw new Error(`plugin-menu: ${opened}`); }
     await sleep(600);
     grab("plugin-menu", 1100);
