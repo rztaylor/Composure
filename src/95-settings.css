@@ -34,6 +34,9 @@
  *   66-callouts.css.
  * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
  *   (the same class works on one note, in cssclasses).
+ * - Properties display: body.composure-properties-display-strip in
+ *   67-properties.css; List, the default, has no class. A note's own
+ *   composure-properties-strip or composure-properties-list wins.
  * - Diagram alignment and table alignment: body.composure-diagrams-start in
  *   69-rich-content.css and body.composure-tables-start in 62-tables.css.
  *   The defaults (diagrams centred; tables as the note style sets them,

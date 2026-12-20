@@ -154,6 +154,26 @@ Properties read as a quiet block of metadata under a small capitals label, close
 ![A note's properties of many types listed under a small PROPERTIES label](../media/guide/properties.jpg)
 *Editorial, Reading View, light.*
 
+### Properties as a strip
+
+Properties can also be laid out as a strip: one line under the title that wraps, with each property's name in small capitals and its value beside it, like the status line of a specification. Choose it for the whole vault with **Properties display** in [Settings](settings.md#properties), or for one note with a class in its `cssclasses`:
+
+| Class | Properties of this note |
+|---|---|
+| `composure-properties-strip` | As a strip, whatever the setting. |
+| `composure-properties-list` | As a list, one per row, whatever the setting. |
+
+A note's class beats the setting, and the setting beats the default, List. An embedded note follows the note that shows it, though Obsidian does not show an embed's Properties anyway.
+
+The strip changes only the unfolded properties. The folded line, with its count, and folding itself are the same as in the list. Everything else still works: click a value to edit it, click the icon before a name for the property's menu (type, cut, copy, paste, remove), click a name to rename it, and use **Add property** at the end of the strip. A long value wraps within its own place, and a name always stays beside its value. On a phone most properties take a line each.
+
+`cssclasses` itself is left out of the strip, because it is the note's setup rather than its data. Edit it in the list (add `composure-properties-list` for a moment, or choose List in Settings), in Source mode, or with the Composure Companion's menus.
+
+![Properties as one wrapping line of small capital names and values under a Technical note's title](../media/guide/properties-strip.jpg)
+*Technical, Properties as a strip, Live Preview, light.*
+
+Properties are not part of a PDF export, as a list or as a strip.
+
 ## Embedded notes
 
 An embedded note, section or block (`![[Note]]`, `![[Note#Heading]]`, `![[Note#^block]]`) is set apart by a thin rule on its left, with the note's name as a small label. It takes the note style of the note that embeds it.

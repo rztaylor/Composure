@@ -10,7 +10,7 @@ What Composure does not do, where the two views differ, and what has not been te
 - **Windows, Linux, iOS and Android are untested.** Phone-width layouts were checked in Obsidian's mobile emulation on a desktop, never on a real device.
 - **Minimum Obsidian version: 1.4.5.** This comes from research into the features the theme uses, not from running older versions.
 - **Older installers.** Obsidian's browser engine comes with its installer, not with in-app updates. Some of Composure's colours need an engine from an installer of about version 1.2.7 or later (confirmed for 1.4.5); on an older one those colours fall back. If you have updated Obsidian for years without reinstalling, download a fresh installer.
-- **iOS 16.4 or later** is needed for everything the theme uses, although Obsidian itself runs on iOS 15.
+- **iOS 16.4 or later** is needed for everything the theme uses, although Obsidian itself runs on iOS 15. Properties as a strip needs iOS 16.5, and an installer as recent as the colours do; on an older one Properties stay a list.
 - Right-to-left notes and screen readers have not been tested.
 
 ## Reading View and Live Preview
@@ -38,6 +38,12 @@ The two views match in structure, but not in every measurement.
 
 - An embedded note always takes the note style of the note that embeds it; it cannot keep its own. An embedded note never has an opening paragraph set apart (Editorial's standfirst, Portfolio's centred opening) or the short rule under its title, and nor does a hover preview.
 - A hover preview shows the linked note in its own style with full-size headings, which are large for a small pop-up.
+
+## Properties
+
+- In the strip, `cssclasses` is not shown, even with Composure Companion's **Show all** on. Edit it in the list, in Source mode or with the plugin's menus.
+- The strip sizes each name and value to its text with a feature of newer browser engines (`field-sizing`). Where the engine lacks it (possibly older iPhone and iPad versions; untested), names and values keep their usual widths, so the strip has gaps and wraps sooner, but everything still works.
+- A list value that fills its line, such as many tags on a phone, can put its field for a new item on a line of its own.
 
 ## PDF export
 

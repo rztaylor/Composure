@@ -4,7 +4,7 @@
 
 Composure needs no settings. The vault-wide choices on this page are made in the optional **[Composure Companion](companion-plugin.md)** plugin. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
 
-Open them with **Settings → Composure Companion**. The theme's settings come first, in seven groups under Obsidian's own section headings, followed by the plugin's own settings. A change applies at once. The settings apply only while Composure is the active theme; choose another theme, or turn the plugin off, and they are all removed.
+Open them with **Settings → Composure Companion**. The theme's settings come first, in eight groups under Obsidian's own section headings, followed by the plugin's own settings. A change applies at once. The settings apply only while Composure is the active theme; choose another theme, or turn the plugin off, and they are all removed.
 
 ![The Composure Companion settings page with the theme's Note style and Text groups](../media/guide/companion-settings.jpg)
 *The top of Settings → Composure Companion, Obsidian 1.15.1, light.*
@@ -129,6 +129,12 @@ By default the sidebars, tabs and status bar sit on a surface slightly apart fro
 |---|---|---|
 | Seamless embedded notes | Off | Embedded notes, sections and blocks read as part of the page, with no rule, indent or label. For one note only, add `composure-embed-seamless` to its `cssclasses`; see [Writing](writing.md#seamless-embeds). |
 
+## Properties
+
+| Setting | Choices (default first) | What it does |
+|---|---|---|
+| Properties display | List, Strip | How a note's Properties are laid out when unfolded: one property per row, or the properties flowing as one wrapping line of small capital names and their values. The folded line and folding stay the same. For one note, add `composure-properties-strip` or `composure-properties-list` to its `cssclasses`; see [Writing](writing.md#properties-as-a-strip). |
+
 ## Diagrams and tables
 
 | Setting | Choices (default first) | What it does |
@@ -156,8 +162,9 @@ The names in the theme's settings contract, which Composure Companion saves your
 | Monochrome callouts | `composure-callouts-monochrome` |
 | Printed-manual callouts | `composure-callouts-manual` |
 | Seamless embedded notes | `composure-embed-seamless` |
+| Properties display | `composure-properties-display` |
 | Diagram alignment, Table alignment | `composure-diagram-align`, `composure-table-align` |
 
-A choice is applied as a class on the app's `body`, for example `composure-palette-light-graphite` or `composure-palette-dark-flexoki`, and a snippet may use those classes too. Line spacing, Text width and Link colour are CSS variables (`--composure-user-line-spacing`, `--composure-user-width-scale`, `--composure-user-link`), so without the plugin a [CSS snippet](https://help.obsidian.md/snippets) can set them on `body`; the other settings need the plugin.
+A choice is applied as a class on the app's `body`, for example `composure-palette-light-graphite`, `composure-palette-dark-flexoki` or `composure-properties-display-strip`, and a snippet may use those classes too. Line spacing, Text width and Link colour are CSS variables (`--composure-user-line-spacing`, `--composure-user-width-scale`, `--composure-user-link`), so without the plugin a [CSS snippet](https://help.obsidian.md/snippets) can set them on `body`; the other settings need the plugin.
 
 Next: [Companion plugin](companion-plugin.md)

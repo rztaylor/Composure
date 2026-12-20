@@ -479,6 +479,29 @@
       ]
     },
     {
+      "id": "composure-section-properties",
+      "title": "Properties",
+      "settings": [
+        {
+          "id": "composure-properties-display",
+          "title": "Properties display",
+          "kind": "choice",
+          "description": "Unfolded Properties as rows or as one wrapping line. A note's cssclasses can override it.",
+          "default": "composure-properties-display-list",
+          "options": [
+            {
+              "label": "List",
+              "value": "composure-properties-display-list"
+            },
+            {
+              "label": "Strip",
+              "value": "composure-properties-display-strip"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "composure-section-figures",
       "title": "Diagrams and tables",
       "settings": [

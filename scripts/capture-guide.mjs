@@ -31,10 +31,11 @@ const set = settingJs;
 const sets = settingsJs;
 
 const F = "Fixtures/";
-// name, note (path, or path#Heading), then options: live (Live Preview), dark, props (leave
-// Properties open), w/h (window), setup (JavaScript run in Obsidian before the shot; anything it
-// sets on body is cleared afterwards), at (scroll to the first source line containing
-// this text), cls (a width class borrowed for the shot), sidebar (file explorer open).
+// name, note (path, or path#Heading), then options: live (Live Preview), dark, props (Properties
+// unfolded, without saving the fold; otherwise folded), w/h (window), setup (JavaScript run in
+// Obsidian before the shot; anything it sets on body is cleared afterwards), at (scroll to the
+// first source line containing this text), cls (a note class, such as a width, borrowed for
+// the shot), sidebar (file explorer open).
 const shots = [
   // Presentations
   ["technical-reading-light", F + "Technical runbook.md"],
@@ -66,6 +67,7 @@ const shots = [
   ["callouts-dark", F + "Callouts and embeds.md#Callout types", { dark: true }],
   ["callouts-bare", F + "Callouts manual editorial.md"],
   ["properties", F + "Properties.md", { props: true }],
+  ["properties-strip", "Demo/Operating Kubernetes with k9s.md", { props: true, live: true, cls: { add: "composure-properties-strip" } }],
   ["embeds", F + "Callouts and embeds.md#Embeds"],
   ["embeds-seamless", F + "Embeds seamless editorial.md"],
   ["mermaid", F + "Callouts and embeds.md", { at: "## Mermaid", sel: ".mermaid" }],
@@ -121,7 +123,10 @@ async function shot(name, target, opts = {}) {
     // A width class for this shot only: on the rendered note, never in the file.
     ev(`(() => { for (const el of ${leafView}.containerEl.querySelectorAll('.markdown-preview-view, .markdown-source-view')) { ${cls.remove ? `el.classList.remove('${cls.remove}');` : ""} ${cls.add ? `el.classList.add('${cls.add}');` : ""} } return 'ok'; })()`);
   }
-  if (!props) {
+  if (props) {
+    // Open even where the note was left folded (without saving the fold).
+    ev(`(() => { ${leafView}.metadataEditor?.setCollapse?.(false, false); return 'ok'; })()`);
+  } else {
     ev(`(() => { ${leafView}.metadataEditor?.setCollapse?.(true, false); document.querySelectorAll('.workspace-leaf.mod-active .metadata-container').forEach(c => c.classList.add('is-collapsed')); return 'ok'; })()`);
   }
   if (at) {
