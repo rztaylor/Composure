@@ -86,7 +86,7 @@ A note can change how all of its tables look by adding any of these classes to `
 | `composure-table-tabular` | Figures of equal width, so columns of numbers line up |
 | `composure-table-small` | Smaller text and tighter cells, to fit more columns |
 | `composure-table-nowrap` | Cells never wrap; a table too wide for the note scrolls sideways |
-| `composure-table-center` | A table narrower than the text stays centred even when **Table alignment** is set to Left in [Settings](settings.md#diagrams-and-tables) |
+| `composure-table-center` | A table narrower than the text stays centred, even in a Technical note or when **Table alignment** is set to Left in [Settings](settings.md#diagrams-and-tables) |
 
 ```yaml
 ---
@@ -101,7 +101,7 @@ cssclasses:
 ![A table of figures with numbered rows, alternate rows shaded and the numbers aligned](../media/guide/table-styles.jpg)
 *Editorial with `composure-table-numbers`, `composure-table-striped` and `composure-table-tabular`, Reading View, light.*
 
-A table narrower than the text sits centred; the [Table alignment](settings.md#diagrams-and-tables) setting can put tables at the left instead. These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
+A table narrower than the text sits centred, or at the left in Technical notes; the [Table alignment](settings.md#diagrams-and-tables) setting can put tables at the left in every note style. These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
 
 - A table from a Dataview `TABLE` query looks like the note's Markdown tables and takes every class except `composure-table-center`, because it always fills the width of the text.
 - Bases table views take the stripes, gridlines, aligned figures and small text. Row numbers, no-wrap and centring do not apply to them.

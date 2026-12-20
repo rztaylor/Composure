@@ -11,8 +11,8 @@ A note style is a complete look for one note: its rhythm, its heading treatments
 | Good for | Lists, reminders, household and quick notes | Runbooks, specifications, meeting and reference notes | Essays, journals, long reads | Travel and photo journals, galleries, visual notes |
 | Class | none | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 | Line height | 1.55 | 1.5 | 1.65 | 1.7 |
-| Headings | A modest bold title, small bold headings in the text font, no rules or fills | Strong rule under H1, shaded band behind H2, rule under H3 | Thin rule under H1, plain H2, subtle rule under H3 | Plain headings throughout |
-| Details | Tight paragraph gaps, understated quotations | Compact tables and callouts | Understated quotations | Larger italic quotations, more room around images, images may be wider than the text |
+| Headings | A modest bold title, small bold headings in the text font, no rules or fills | A compact bold title with no rule, a rule above each H2, plain bold H3 | Thin rule under H1, plain H2, subtle rule under H3 | Plain headings throughout |
+| Details | Tight paragraph gaps, understated quotations | Compact tables at the left, compact callouts | Understated quotations | Larger italic quotations, more room around images, images may be wider than the text |
 
 ### Everyday
 
@@ -23,9 +23,9 @@ The plain default, used by every note that names no note style. The title and he
 
 ### Technical
 
-Dense and easy to scan. The shaded band behind each second-level heading makes sections easy to find when you scroll a long runbook.
+Dense and easy to scan. A rule above each second-level heading marks where every section starts, so sections are easy to find when you scroll a long runbook. The title is compact and unruled, third-level headings are plain bold, and tables sit at the left with the text.
 
-![A runbook: a title, a first-level heading with a strong rule, second-level headings on shaded bands, a numbered list and a code block](../media/guide/technical-reading-light.jpg)
+![A runbook: a compact title and first-level heading with no rule, a second-level heading with a dark rule above it, a numbered list and a code block](../media/guide/technical-reading-light.jpg)
 *Technical, Reading View, light.*
 
 ### Editorial
@@ -59,7 +59,7 @@ Dark mode changes colours only. Sizes, spacing and structure are the same.
 
 Live Preview shows the same note style as Reading View, so a note does not change shape when you start typing. A few details differ; they are listed under [Known limits](limits.md#reading-view-and-live-preview).
 
-![The runbook in Live Preview, with the same rules and bands as in Reading View](../media/guide/technical-live-light.jpg)
+![The runbook in Live Preview, with the same rules above its sections as in Reading View](../media/guide/technical-live-light.jpg)
 *Technical, Live Preview, light.*
 
 ## Choosing a note's style

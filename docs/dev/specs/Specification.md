@@ -32,18 +32,18 @@ They share identity, not three independent themes. A note with none of the three
 | Line height | 1.55 | 1.5 | 1.65 | 1.7 |
 | Default width (COM-88, COM-92) | Standard | Wider, 1050px | Standard, ~72ch up to 760px | Standard; images may use a 1100px canvas |
 | Paragraph gap | .6em | .65em | .9em | 1em |
-| Major section gap | 1.35em | 1.4em | 1.7em | 2em |
-| H1 and title | 26px, 720, text font, no rule | 40px, strong rule | 40px, thin rule | 40px, no rule |
-| H2 | 20px, 700, text font, plain | 32px, square shaded band | 32px, plain | 32px, plain |
-| H3 | 17px, 700, text font, plain | 26px, thin rule | 26px, subtle rule | 26px, plain |
-| H4 | 16px, bold | 21px, bold | same | same |
+| Major section gap | 1.35em | 1.7em | 1.7em | 2em |
+| H1 and title | 26px, 720, text font, no rule | 30px, 760, no rule | 40px, thin rule | 40px, no rule |
+| H2 | 20px, 700, text font, plain | 22px, 740, 2px ink rule above | 32px, plain | 32px, plain |
+| H3 | 17px, 700, text font, plain | 18px, 720, plain | 26px, subtle rule | 26px, plain |
+| H4 | 16px, bold | 16px, bold | 21px, bold | same |
 | H5 | 17px, small caps, tracked | 17px, small caps, tracked | same | same |
 | H6 | 16px, bold italic | same | same | same |
-| Tables | standard | compact | standard | standard |
+| Tables | standard, centred | compact, at the left | standard, centred | standard, centred |
 | Image margins | balanced | compact | balanced | generous |
 | Quotes | understated | structured | understated | editorial |
 
-H1 and inline filename title should feel like page titles. Do not automatically suppress a Markdown H1 or duplicate content; user can toggle inline title using Obsidian. H2 shaded treatment includes modest horizontal/vertical padding, never stretches beyond pane. H3 rule thin; H4–H6 distinguish by weight, caps and italic, not just font size. H5 use font-variant-caps or fallback tracking; preserve text casing in source. H6 must remain legible. Keep headings attached to following content in print if possible. On mobile scale large titles fluidly and avoid overflow. In portfolio, wide imagery and tables can use canvas width while prose stays comfortable, but respect native readable-line-length toggle and embedded/plugin layouts; wide prose behaviour is a prototype decision to validate.
+H1 and inline filename title should feel like page titles. Do not automatically suppress a Markdown H1 or duplicate content; user can toggle inline title using Obsidian. Technical's H2 rule above (COM-91, COM-93: "Ruled sections") sits between the section gap and the heading text, as wide as the text column, in both views and print, and is not repeated under a `---` break. A shaded band (a heading setting) includes modest horizontal/vertical padding, never stretches beyond pane. H3 rule thin; H4–H6 distinguish by weight, caps and italic, not just font size. H5 use font-variant-caps or fallback tracking; preserve text casing in source. H6 must remain legible. Keep headings attached to following content in print if possible. On mobile scale large titles fluidly and avoid overflow. In portfolio, wide imagery and tables can use canvas width while prose stays comfortable, but respect native readable-line-length toggle and embedded/plugin layouts; wide prose behaviour is a prototype decision to validate.
 
 ## Elements
 - Paragraphs and lists: consistent vertical rhythm, nested lists clearly indented, task checkboxes and completed states legible; do not add fake Markdown markers.

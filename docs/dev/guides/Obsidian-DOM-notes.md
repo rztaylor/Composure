@@ -104,6 +104,7 @@ The setting (`app.vault.getConfig('readableLineLength')`) adds `is-readable-line
 - An image embed is `div.cm-line > img.cm-widgetBuffer + div.internal-embed.media-embed.image-embed + img.cm-widgetBuffer` (`display: inline-flex`). A table is `div.cm-embed-block.cm-table-widget`, a direct child of `.cm-content`, about 32px wider than the content because of its edit handles.
 - `.cm-scroller` is `display: flex`, `position: relative`, padded by the file margins (32px observed); its children are `.cm-sizer` and the cursor and selection layers (absolutely positioned). Making it an inline-size container (`container-type: inline-size`) left caret, selection and click mapping working in testing.
 - CodeMirror's height map matched the DOM height of a padded, wrapped H2 line exactly (150px), and `posAtCoords` inside the band returned the heading line.
+- Obsidian's `app.css` (1.15.1) pads every heading line with `padding-top: var(--p-spacing)` (`.cm-s-obsidian .cm-line.HyperMD-header`) and removes it from a heading that follows another heading across one blank line: `.cm-s-obsidian .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header):has(> br:only-child) + .cm-line.HyperMD-header { padding-top: 0 }` (0,8,1), more specific than a theme's per-level heading rules. A blank line is `div.cm-line > br`; a `---` break is `div.hr.cm-line[contenteditable=false] > br + hr` while the cursor is elsewhere (COM-93).
 
 ## Elements (COM-4)
 
@@ -270,7 +271,7 @@ body.theme-light (plus the app's other body classes)
       hr                                   horizontal rules are not wrapped
 ```
 
-- **The note's `cssclasses` are on the wrapper**, so presets apply in print exactly as in Reading View (measured: Technical prints its H2 band and 3px H1 rule, Portfolio its italic quotes and plain headings).
+- **The note's `cssclasses` are on the wrapper**, so presets apply in print exactly as in Reading View (measured before COM-93: Technical printed its former H2 band and 3px H1 rule, Portfolio its italic quotes and plain headings).
 - No `.markdown-preview-sizer`, no `.el-*` wrappers, no `.is-readable-line-width`, no `.mod-header` / inline title, no `.workspace-leaf-content`. Consequences: Obsidian's heading spacing (keyed on `.el-*`) is missing; the page is the measure; every rule gated on readable line length (Portfolio canvas, wide tables, hero images) does not apply; container units (`cqi`) fall back to the small viewport, which is the page.
 - **Properties are never printed:** the export renders the Markdown body only (no `.metadata-container`), and `app.css` hides `.metadata-container` in print as well. The front matter `pre` is present but hidden.
 - Lists have no `span.list-bullet`: bullets are native markers (`ul` and `li` compute `list-style-type: disc` at every level, the marker in `--list-marker-color`), task items `list-style-type: none`. Variables such as `--list-bullet-radius` do not reach them (COM-16).
