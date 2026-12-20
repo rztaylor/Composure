@@ -24,8 +24,27 @@ const out = resolve(import.meta.dirname, "..", "docs", "media", "guide");
 const tmp = mkdtempSync(join(tmpdir(), "composure-guide-"));
 const only = process.argv[2];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const ob = (...args) => obsidian(args);
-const ev = (code) => ob("eval", `code=${code}`).replace(/^=> /, "");
+// The shot being taken, so a retry or a failure says which one.
+let current = "setup";
+const ob = (...args) => obsidian(args, { label: current });
+// An eval that throws answers "Error: ..." and exits 0; stop there rather than take a wrong picture.
+const ev = (code) => {
+  // Enough of the code to tell the calls of one shot apart.
+  const gist = code.replace(/^\((async )?\(\) => \{ /, "").replaceAll("app.workspace.getMostRecentLeaf().view", "view").slice(0, 80);
+  const answer = obsidian(["eval", `code=${code}`], { label: `${current} (eval ${gist})` });
+  if (/^Error\b/.test(answer)) throw new Error(`${current}: ${answer}\n  in: ${gist}`);
+  return answer.replace(/^=> /, "");
+};
+// Wait in the app until a JavaScript condition holds (polled; settles within the CLI's limit).
+const waitFor = (cond, what, ms = 10000) => {
+  const r = ev(`(async () => { const end = Date.now() + ${ms}; while (!(${cond})) { if (Date.now() > end) return 'timed out'; await new Promise(r => setTimeout(r, 100)); } return 'ok'; })()`);
+  if (r !== "ok") throw new Error(`${current}: ${what} not within ${ms / 1000} s`);
+};
+// Open a note in the active pane and wait until it is the active file.
+const openNote = (path) => {
+  ob("open", `path=${path}`);
+  waitFor(`app.workspace.getActiveFile()?.path === ${JSON.stringify(path)}`, `${path} open`);
+};
 
 const set = settingJs;
 const sets = settingsJs;
@@ -35,7 +54,7 @@ const F = "Fixtures/";
 // unfolded, without saving the fold; otherwise folded), w/h (window), setup (JavaScript run in
 // Obsidian before the shot; anything it sets on body is cleared afterwards), at (scroll to the
 // first source line containing this text), cls (a note class, such as a width, borrowed for
-// the shot), sidebar (file explorer open).
+// the shot), sel (a selector scrolled to the middle once rendered), sidebar (file explorer open).
 const shots = [
   // Presentations
   ["technical-reading-light", F + "Technical runbook.md"],
@@ -108,88 +127,99 @@ const phone = [
 
 const leafView = `app.workspace.getMostRecentLeaf().view`;
 
-async function shot(name, target, opts = {}) {
-  const { live = false, dark = false, props = false, w = 1100, h = 760, sidebar = false, setup, cls, at, sel } = opts;
-  const [path, heading] = target.split("#");
+// Window size, sidebars and light or dark, as every shot starts.
+const base = async ({ w = 1100, h = 760, dark = false, sidebar = false } = {}) => {
   ev(`electronWindow.setBounds({x: 14, y: 39, width: ${w}, height: ${h}})`);
-  ev(`app.workspace.leftSplit.${sidebar ? "expand" : "collapse"}(); app.workspace.rightSplit.collapse(); 'ok'`);
-  ev(`app.changeTheme('${dark ? "obsidian" : "moonstone"}'); 'ok'`);
-  if (setup) ev(setup);
-  ob("open", `path=${path}`);
-  await sleep(500);
-  ev(`(() => { const v = ${leafView}; v.setState({...v.getState(), mode: '${live ? "source" : "preview"}', source: false}, {history: false}); return 'ok'; })()`);
-  await sleep(900);
-  if (cls) {
-    // A width class for this shot only: on the rendered note, never in the file.
-    ev(`(() => { for (const el of ${leafView}.containerEl.querySelectorAll('.markdown-preview-view, .markdown-source-view')) { ${cls.remove ? `el.classList.remove('${cls.remove}');` : ""} ${cls.add ? `el.classList.add('${cls.add}');` : ""} } return 'ok'; })()`);
-  }
-  if (props) {
-    // Open even where the note was left folded (without saving the fold).
-    ev(`(() => { ${leafView}.metadataEditor?.setCollapse?.(false, false); return 'ok'; })()`);
-  } else {
-    ev(`(() => { ${leafView}.metadataEditor?.setCollapse?.(true, false); document.querySelectorAll('.workspace-leaf.mod-active .metadata-container').forEach(c => c.classList.add('is-collapsed')); return 'ok'; })()`);
-  }
-  if (at) {
-    const go = `(() => { const v = ${leafView}; const line = v.data.split('\\n').findIndex(l => l.includes(${JSON.stringify(at)})); v.currentMode.applyScroll(Math.max(0, line - 1)); return line; })()`;
-    // Twice: pictures above the line load after the first scroll and push it down.
-    ev(go);
-    await sleep(900);
-    ev(go);
-  } else if (heading) {
-    ev(`app.workspace.openLinkText(${JSON.stringify(target.replace(/\.md#/, "#"))}, '', false).then(() => 'ok')`);
-  } else {
-    ev(`(() => { const v = ${leafView}; v.getMode() === 'preview' ? v.previewMode.applyScroll(0) : v.editor.scrollTo(0, 0); return 'ok'; })()`);
-  }
-  await sleep(1400);
-  if (sel) {
-    // Reading View renders sections as they come near; bring a late one into the middle.
-    ev(`(() => { ${leafView}.containerEl.querySelector(${JSON.stringify(sel)})?.scrollIntoView({block: 'center'}); return 'ok'; })()`);
-    await sleep(900);
-  }
-  // Obsidian flashes the heading a link lands on; the shot should not show that.
-  ev(`(() => { document.querySelectorAll('.is-flashing').forEach(el => el.classList.remove('is-flashing')); document.activeElement?.blur(); return 'ok'; })()`);
-  await sleep(300);
-  const mode = ev(`${leafView}.getMode()`);
-  if (mode.includes("preview") === live) throw new Error(`${name}: wrong view (${mode})`);
-  const png = join(tmp, `${name}.png`);
-  ob("dev:screenshot", `path=${png}`);
-  run("sips", ["-Z", String(Math.max(w, h)), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
-  if (setup) ev(clearSettingsJs());
-  if (cls) {
-    // Put the classes back: Obsidian reuses these elements for the next note.
-    ev(`(() => { for (const el of ${leafView}.containerEl.querySelectorAll('.markdown-preview-view, .markdown-source-view')) { ${cls.add ? `el.classList.remove('${cls.add}');` : ""} ${cls.remove ? `el.classList.add('${cls.remove}');` : ""} } return 'ok'; })()`);
-  }
-  console.log(`Captured ${name}`);
-}
-
+  ev(`app.workspace.leftSplit.${sidebar ? "expand" : "collapse"}(); app.workspace.rightSplit.collapse(); app.changeTheme('${dark ? "obsidian" : "moonstone"}'); 'ok'`);
+};
 const save = (name, png, size) => {
   run("sips", ["-Z", String(size), "-s", "format", "jpeg", "-s", "formatOptions", "72", png, "--out", join(out, `${name}.jpg`)], { stdio: "ignore" });
   console.log(`Captured ${name}`);
 };
-const base = async ({ w = 1100, h = 760, dark = false } = {}) => {
-  ev(`electronWindow.setBounds({x: 14, y: 39, width: ${w}, height: ${h}})`);
-  ev(`app.workspace.leftSplit.collapse(); app.workspace.rightSplit.collapse(); app.changeTheme('${dark ? "obsidian" : "moonstone"}'); 'ok'`);
-};
-const reading = `(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } document.activeElement?.blur(); return 'ok'; })()`;
+// The window's picture, as dev:screenshot takes it (webContents.capturePage), but asking for a
+// fresh frame first: capturePage waits for one, and dev:screenshot sometimes got none for 30 s
+// (three retries in a full run, COM-103). Up to three tries of 7 s, within the CLI's limit.
 const grab = (name, size) => {
   const png = join(tmp, `${name}.png`);
-  ob("dev:screenshot", `path=${png}`);
+  const r = ev(`(async () => { const wc = electronWindow.webContents; for (let i = 1; i <= 3; i++) { wc.invalidate(); const img = await Promise.race([wc.capturePage(), new Promise(r => setTimeout(r, 7000))]); if (img) { require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return String(i); } } return 'timed out'; })()`);
+  if (r === "timed out") throw new Error(`${name}: no picture of the window within 21 s`);
+  if (r !== "1") console.log(`${name}: picture on try ${r}`);
   save(name, png, size);
 };
+const reading = `(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { const v = l.view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); v.metadataEditor?.setCollapse?.(true, false); } document.activeElement?.blur(); return 'ok'; })()`;
+// Swap classes on the open note's rendered views (never in the file).
+const swapClasses = (remove, add) =>
+  ev(`(() => { for (const el of ${leafView}.containerEl.querySelectorAll('.markdown-preview-view, .markdown-source-view')) { ${remove ? `el.classList.remove('${remove}');` : ""} ${add ? `el.classList.add('${add}');` : ""} } return 'ok'; })()`);
 
-// Shots that need more than opening a note.
+async function shot(name, target, opts = {}) {
+  const { live = false, dark = false, props = false, w = 1100, h = 760, sidebar = false, setup, cls, at, sel } = opts;
+  const [path, heading] = target.split("#");
+  await base({ w, h, dark, sidebar });
+  try {
+    if (setup) ev(setup);
+    openNote(path);
+    ev(`(() => { const v = ${leafView}; v.setState({...v.getState(), mode: '${live ? "source" : "preview"}', source: false}, {history: false}); return 'ok'; })()`);
+    waitFor(`${leafView}.getMode() === '${live ? "source" : "preview"}'`, `${live ? "Live Preview" : "Reading View"}`);
+    await sleep(900);
+    // A class for this shot only, such as a width.
+    if (cls) swapClasses(cls.remove, cls.add);
+    if (props) {
+      // Open even where the note was left folded (without saving the fold).
+      ev(`(() => { ${leafView}.metadataEditor?.setCollapse?.(false, false); return 'ok'; })()`);
+    } else {
+      ev(`(() => { ${leafView}.metadataEditor?.setCollapse?.(true, false); document.querySelectorAll('.workspace-leaf.mod-active .metadata-container').forEach(c => c.classList.add('is-collapsed')); return 'ok'; })()`);
+    }
+    if (at) {
+      const go = `(() => { const v = ${leafView}; const line = v.data.split('\\n').findIndex(l => l.includes(${JSON.stringify(at)})); v.currentMode.applyScroll(Math.max(0, line - 1)); return line; })()`;
+      // Twice: pictures above the line load after the first scroll and push it down.
+      if (ev(go) === "-1") throw new Error(`${name}: no line containing ${JSON.stringify(at)} in ${path}`);
+      await sleep(900);
+      ev(go);
+    } else if (heading) {
+      // Awaited (the scroll settles differently otherwise), but never longer than 15 s: an eval
+      // must not return a promise that may never settle.
+      ev(`Promise.race([app.workspace.openLinkText(${JSON.stringify(target.replace(/\.md#/, "#"))}, '', false).then(() => 'ok'), new Promise(r => setTimeout(() => r('timed out'), 15000))])`);
+    } else {
+      ev(`(() => { const v = ${leafView}; v.getMode() === 'preview' ? v.previewMode.applyScroll(0) : v.editor.scrollTo(0, 0); return 'ok'; })()`);
+    }
+    await sleep(1400);
+    if (sel) {
+      // Reading View renders sections as they come near; bring a late one into the middle.
+      ev(`(() => { ${leafView}.containerEl.querySelector(${JSON.stringify(sel)})?.scrollIntoView({block: 'center'}); return 'ok'; })()`);
+      await sleep(900);
+    }
+    // Obsidian flashes the heading a link lands on; the shot should not show that.
+    ev(`(() => { document.querySelectorAll('.is-flashing').forEach(el => el.classList.remove('is-flashing')); document.activeElement?.blur(); return 'ok'; })()`);
+    await sleep(300);
+    const mode = ev(`${leafView}.getMode()`);
+    if (mode.includes("preview") === live) throw new Error(`${name}: wrong view (${mode})`);
+    grab(name, Math.max(w, h));
+  } finally {
+    // Undo what the shot set, even when it failed: Obsidian reuses these elements for the next note.
+    if (setup) ev(clearSettingsJs());
+    if (cls) swapClasses(cls.add, cls.remove);
+  }
+}
+
+// Shots that need more than opening a note. Each puts back what it changes, even when it fails.
+const SPLIT = "window.composureCaptureSplit";
 const specials = {
   // Two notes side by side, each with its own presentation.
   "split-technical-portfolio": async () => {
     await base({ w: 1500, h: 820 });
-    ob("open", `path=${F}Technical runbook.md`);
-    await sleep(500);
-    ev(`app.workspace.getLeaf('split', 'vertical').openFile(app.vault.getAbstractFileByPath('${F}Portfolio travel journal.md')).then(() => 'ok')`);
-    await sleep(900);
-    ev(reading);
-    await sleep(1500);
-    grab("split-technical-portfolio", 1500);
-    ev(`app.workspace.getMostRecentLeaf().detach(); 'ok'`);
+    openNote(`${F}Technical runbook.md`);
+    try {
+      const second = `${F}Portfolio travel journal.md`;
+      ev(`(() => { ${SPLIT} = app.workspace.getLeaf('split', 'vertical'); ${SPLIT}.openFile(app.vault.getAbstractFileByPath(${JSON.stringify(second)})); return 'ok'; })()`);
+      waitFor(`${SPLIT}.view?.file?.path === ${JSON.stringify(second)}`, "the second pane");
+      await sleep(900);
+      ev(reading);
+      await sleep(1500);
+      grab("split-technical-portfolio", 1500);
+    } finally {
+      // Close the pane this shot opened, by reference: a split left open spoils every later shot.
+      ev(`(() => { ${SPLIT}?.detach(); delete ${SPLIT}; return 'ok'; })()`);
+    }
   },
   // Obsidian's own PDF export, without the dialog (see .agents/facts/testing.md); page 1 at 110 dpi.
   "pdf-technical": () => pdf("pdf-technical", F + "Technical runbook.md", false),
@@ -199,48 +229,57 @@ const specials = {
   "companion-settings": async () => {
     await base();
     companion(true);
-    await sleep(1500);
-    ev(`(() => { app.setting.open(); app.setting.openTabById('composure-companion'); return 'ok'; })()`);
-    await sleep(1500);
-    const png = join(tmp, "companion-settings.png");
-    ev(`(async () => { const w = app.setting.win?.electronWindow; if (!w) return 'no window'; w.setSize(1000, 760); await new Promise(r => setTimeout(r, 800)); app.setting.win.document.activeElement?.blur(); const img = await w.webContents.capturePage(); require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return 'ok'; })()`);
-    ev(`(() => { app.setting.close(); return 'ok'; })()`);
-    save("companion-settings", png, 1000);
-    companion(false);
+    try {
+      ev(`(() => { app.setting.open(); app.setting.openTabById('composure-companion'); return 'ok'; })()`);
+      waitFor(`app.setting.win?.electronWindow && app.setting.activeTab?.id === 'composure-companion'`, "the companion's settings page");
+      await sleep(1500);
+      const png = join(tmp, "companion-settings.png");
+      const done = ev(`(async () => { const w = app.setting.win.electronWindow; w.setSize(1000, 760); await new Promise(r => setTimeout(r, 800)); app.setting.win.document.activeElement?.blur(); const img = await Promise.race([w.webContents.capturePage(), new Promise(r => setTimeout(r, 15000))]); if (!img) return 'timed out'; require('fs').writeFileSync(${JSON.stringify(png)}, img.toPNG()); return 'ok'; })()`);
+      if (done !== "ok") throw new Error(`companion-settings: capture ${done}`);
+      save("companion-settings", png, 1000);
+    } finally {
+      ev(`(() => { app.setting.close(); return 'ok'; })()`);
+      companion(false);
+    }
   },
-  // The companion plugin's header menu and folded Properties. Needs the plugin installed in the
+  // The companion plugin's Style menu and folded Properties. Needs the plugin installed in the
   // test vault.
   "plugin-menu": async () => {
     await base();
     companion(true);
-    await sleep(1500);
-    ob("open", `path=${F}Editorial sample.md`);
-    await sleep(900);
-    ev(reading);
-    await sleep(900);
     // Obsidian's own menu can be photographed; the macOS native one cannot. Put the setting back after.
     const native = ev(`(() => { const was = app.vault.getConfig('nativeMenus'); app.vault.setConfig('nativeMenus', false); return JSON.stringify(was ?? null); })()`);
-    const restoreMenus = () => ev(`(() => { app.vault.setConfig('nativeMenus', ${native}); return 'ok'; })()`);
-    const opened = ev(`(() => { const b = app.workspace.getMostRecentLeaf().view.containerEl.querySelector('.view-action[aria-label="Presentation"]'); if (!b) return 'no button'; b.click(); return document.querySelector('.menu') ? 'ok' : 'no menu'; })()`);
-    if (opened !== "ok") { restoreMenus(); throw new Error(`plugin-menu: ${opened}`); }
-    await sleep(600);
-    grab("plugin-menu", 1100);
-    ev(`(() => { document.querySelectorAll('.menu').forEach(m => m.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}))); document.body.click(); return 'ok'; })()`);
-    restoreMenus();
-    await sleep(400);
-    grab("plugin-properties", 1100);
-    companion(false);
+    try {
+      openNote(`${F}Editorial sample.md`);
+      ev(reading);
+      // The Style button's label follows the note, so it is found by the class the companion gives it.
+      const button = `${leafView}.containerEl.querySelector('.view-action.composure-companion-action-style')`;
+      waitFor(button, "the companion's Style button");
+      await sleep(900);
+      ev(`(() => { ${button}.click(); return 'ok'; })()`);
+      waitFor(`document.querySelector('.menu')`, "the Style menu");
+      await sleep(600);
+      grab("plugin-menu", 1100);
+      ev(`(() => { document.querySelectorAll('.menu').forEach(m => m.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}))); document.body.click(); return 'ok'; })()`);
+      waitFor(`!document.querySelector('.menu')`, "the Style menu to close");
+      await sleep(400);
+      grab("plugin-properties", 1100);
+    } finally {
+      ev(`(() => { document.querySelectorAll('.menu').forEach(m => m.remove()); app.vault.setConfig('nativeMenus', ${native}); return 'ok'; })()`);
+      companion(false);
+    }
   },
 };
 
 async function pdf(name, path, dark) {
   await base({ dark });
-  ob("open", `path=${path}`);
-  await sleep(900);
+  openNote(path);
   ev(reading);
   await sleep(900);
   const file = join(tmp, `${name}.pdf`);
-  ev(`(async () => { const v = app.workspace.getMostRecentLeaf().view; let modal; Object.defineProperty(Object.prototype, 'ctaEl', {configurable: true, set(x) { modal = this; delete Object.prototype.ctaEl; this.ctaEl = x; }}); v.printToPdf(); delete Object.prototype.ctaEl; modal.close(); await modal.printToPdf({includeName: true, pageSize: 'A4', landscape: false, marginsType: 0, scale: 1, open: false, filepath: ${JSON.stringify(file)}}); return 'ok'; })()`);
+  // The setter that catches the modal is removed even if the export throws.
+  const done = ev(`(async () => { const v = app.workspace.getMostRecentLeaf().view; let modal; Object.defineProperty(Object.prototype, 'ctaEl', {configurable: true, set(x) { modal = this; delete Object.prototype.ctaEl; this.ctaEl = x; }}); try { v.printToPdf(); } finally { delete Object.prototype.ctaEl; } if (!modal) return 'no export modal'; modal.close(); return Promise.race([modal.printToPdf({includeName: true, pageSize: 'A4', landscape: false, marginsType: 0, scale: 1, open: false, filepath: ${JSON.stringify(file)}}).then(() => 'ok'), new Promise(r => setTimeout(() => r('timed out'), 20000))]); })()`);
+  if (done !== "ok") throw new Error(`${name}: PDF export ${done}`);
   await sleep(2500);
   run("pdftoppm", ["-r", "110", "-png", "-f", "1", "-l", "1", "-singlefile", file, join(tmp, name)]);
   save(name, join(tmp, `${name}.png`), 1287);
@@ -262,16 +301,28 @@ try {
   // With the companion off, nothing should be left on body; something that still is (another
   // plugin or a snippet) would show in every shot.
   if (ev(settingsPresentJs()) !== "0") throw new Error("Composure setting classes or variables are on body with the companion off; remove their source first.");
-  for (const [name, target, opts] of wanted(shots)) await shot(name, target, opts);
-  for (const [name, take] of Object.entries(specials)) if (!only || name.includes(only)) await take();
+  for (const [name, target, opts] of wanted(shots)) {
+    current = name;
+    await shot(name, target, opts);
+  }
+  for (const [name, take] of Object.entries(specials)) {
+    if (only && !name.includes(only)) continue;
+    current = name;
+    await take();
+  }
   if (wanted(phone).length) {
+    current = "mobile emulation";
     ob("dev:mobile", "on");
     await sleep(4000);
     companion(false); // mobile emulation reloads the app and its plugins
     await sleep(1500);
-    for (const [name, target, opts] of wanted(phone)) await shot(name, target, { ...opts, w: 430, h: 900 });
+    for (const [name, target, opts] of wanted(phone)) {
+      current = name;
+      await shot(name, target, { ...opts, w: 430, h: 900 });
+    }
   }
 } finally {
+  current = "restore";
   if (ev(`app.isMobile`) === "true") {
     ob("dev:mobile", "off");
     await sleep(4000);
