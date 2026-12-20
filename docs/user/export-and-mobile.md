@@ -9,7 +9,7 @@ Use Obsidian's **Export to PDF** (command palette, or the note's More options me
 ![A PDF page of a runbook with a rule above each section heading, a numbered list and a code block, on white](../media/guide/pdf-technical.jpg)
 *Technical, PDF export (A4, page 1), exported from light mode.*
 
-![A PDF page of an essay on white paper, exported while Obsidian was in dark mode](../media/guide/pdf-editorial.jpg)
+![A PDF page of an essay on white paper, with a centred serif title and first-level heading, each over a short rule, and a centred opening paragraph, exported while Obsidian was in dark mode](../media/guide/pdf-editorial.jpg)
 *Editorial, PDF export (A4, page 1), exported from dark mode.*
 
 - Headings stay with the text that follows them where the page allows.

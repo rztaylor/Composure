@@ -14,8 +14,8 @@
  * - Font, heading font and serif font: body.composure-font-*,
  *   body.composure-heading-font-* and body.composure-serif-font-* in
  *   10-fonts.css (Appearance still wins).
- *   Everyday sets its headings in the text font, so the heading font
- *   reaches Technical, Editorial and Portfolio only.
+ *   Everyday sets its headings in the text font and Editorial in the
+ *   serif, so the heading font reaches Technical and Portfolio only.
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
  * - Light palette and dark palette: body.composure-palette-light-* and
@@ -47,7 +47,8 @@
    level, on every note wrapper (0,1,1 beats the presets' zero-specificity
    wrapper rules). Each sets the complete set, so nothing of the preset's
    own treatment is left over: a Technical H2 set to Shaded band has a band
-   and no rule above it.
+   and no rule above it, and an Editorial note with any Heading 1 treatment
+   loses the short rule under its title and opening H1 (COM-95).
 
    Plain; Rule above (COM-93: 2px of ink over H1 and H2, as Technical's own
    H2, and the decorative 1px rule over H3, as Rule below distinguishes the
@@ -58,6 +59,8 @@ body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0em;
@@ -73,6 +76,8 @@ body.composure-h1-rule-above :where(.markdown-preview-view, .markdown-source-vie
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0em;
@@ -88,6 +93,8 @@ body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-vi
   --composure-h1-rule-gap: 0.28em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0em;
@@ -103,6 +110,8 @@ body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: var(--composure-section-fill);
   --composure-h1-pad-block: 0.22em;
   --composure-h1-pad-inline: 0.4em;
@@ -118,6 +127,8 @@ body.composure-h1-left-border :where(.markdown-preview-view, .markdown-source-vi
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0.45em;

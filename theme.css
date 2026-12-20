@@ -909,7 +909,7 @@ body {
 
   --h1-font: var(--composure-note-heading-font);
   --h2-font: var(--composure-note-heading-font);
-  --h3-font: var(--composure-note-heading-font);
+  --h3-font: var(--composure-h3-font);       /* the heading font, or Editorial's text-font label */
   --h4-font: var(--composure-note-heading-font);
   --h5-font: var(--composure-note-heading-font);
   --h6-font: var(--composure-note-heading-font);
@@ -948,19 +948,45 @@ body {
   --inline-title-letter-spacing: var(--composure-h1-tracking);
   --inline-title-color: var(--composure-ink);
   --inline-title-margin-bottom: var(--composure-title-gap);
+  /* Its alignment and the short rule under it (Editorial; COM-95), which
+     the Quiet title turns off below. The rule's room is its gap and its
+     1px, or nothing when it is 0px wide; worked out here once for the
+     title and once for an H1 that opens the note (40-reading-view.css,
+     50-editor.css, 90-print.css), so each reads one token. */
+  --composure-title-align: var(--composure-h1-align);
+  --composure-title-mark-width: var(--composure-h1-title-mark-width);
+  --composure-title-mark-gap: var(--composure-h1-title-mark-gap);
+  --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
+  --composure-h1-title-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+}
+
+/* The short rule under the title: a background stripe at the foot of the
+   title's box, centred, below a gap of its own, so the editable title has
+   no pseudo-element or extra node and its caret and selection stay
+   Obsidian's. 0px wide (every style but Editorial) paints nothing and
+   leaves no room. */
+:where(.markdown-preview-view, .markdown-source-view) .inline-title {
+  text-align: var(--composure-title-align);
+  background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: var(--composure-title-mark-width) 1px;
+  padding-bottom: var(--composure-title-mark-room);
 }
 
 /* Page title (setting, COM-18). Title, the default and the look
    with no setting, is the block above: H1 type, no rule. Ruled title
-   adds the H1 rule, or Editorial's 1px strong rule where the H1 has none
-   (Portfolio, and the Plain, Shaded band and Left border treatments), so it
-   always shows a rule (COM-86; the presets and treatments set the tokens). Quiet sets the title as a label about the
+   adds the H1 rule, or a 1px strong rule where the H1 has none
+   (Everyday, Technical, Portfolio, and the Plain, Shaded band and Left
+   border treatments), so it always shows a rule (COM-86; the presets and
+   treatments set the tokens). Editorial's title already has its own short
+   rule, so there Ruled title adds nothing (COM-95). Quiet sets the title as a label about the
    body size in the muted ink, so a note's own first H1 reads as its title;
    it stays Obsidian's editable title. The PDF export follows in
    90-print.css. */
 body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view) .inline-title {
   border-bottom: var(--composure-h1-title-rule);
-  padding-bottom: var(--composure-h1-title-rule-gap);
+  padding-bottom: calc(var(--composure-h1-title-rule-gap) + var(--composure-title-mark-room));
 }
 
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
@@ -972,6 +998,11 @@ body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view)
   --inline-title-letter-spacing: 0;
   --inline-title-color: var(--composure-muted);
   --inline-title-margin-bottom: 0.75em;
+  /* A label sits at the start, over Properties, with no rule of its own,
+     even where the note style centres its title (Editorial). */
+  --composure-title-align: start;
+  --composure-title-mark-width: 0px;
+  --composure-title-mark-gap: 0em;
 }
 
 /* ---- 35-presets.css ---- */
@@ -1014,6 +1045,7 @@ body {
   --composure-canvas-width: initial;       /* no wider canvas: the measure */
   --composure-note-width: var(--composure-everyday-width);   /* Widths, below */
   --composure-width-scaled: var(--composure-everyday-width-scaled);
+  --composure-note-standard-width: var(--composure-width-standard);
   --composure-p-gap: 0.6;          /* x body size */
   --composure-section-gap: 1.35;   /* x heading size, above a heading */
 
@@ -1031,9 +1063,14 @@ body {
   --composure-h2-tracking: -0.01em;
   --composure-h3-tracking: 0;
   --composure-h1-line-height: 1.2;
+  --composure-h1-align: start;
+  --composure-h3-font: var(--composure-note-heading-font);
+  --composure-h3-transform: none;
   --composure-title-gap: 0.4em;            /* below the filename title */
   --composure-heading-gap-below: 0.3em;    /* below H1-H3, Reading View */
 
+  --composure-h1-title-mark-width: 0px;   /* no short rule under the title */
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
@@ -1048,6 +1085,20 @@ body {
   --composure-h2-rule-above-gap: 0em;
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
+
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
+  --composure-standfirst-font: initial;
+  --composure-standfirst-size: initial;
+  --composure-standfirst-line-height: initial;
+  --composure-standfirst-color: initial;
+  --composure-standfirst-align: initial;
+
+  /* A `---` break: a full-width rule in the rule colour. */
+  --composure-hr-max-width: none;
+  --composure-hr-color: var(--composure-rule);
+  --composure-hr-space: 2rem;
 
   /* Elements: understated quotes, standard tables. */
   --composure-quote-rule-color: var(--composure-rule-strong);
@@ -1077,36 +1128,51 @@ body {
   --composure-image-shift: 50%;
 }
 
-/* Editorial: essay rhythm, a 1px rule under H1, a ruled H3. */
+/* Editorial: "Journal" (COM-91, COM-95), for essays and journals. The
+   title, H1 and H2 in a light serif, the title (and an H1 that opens the
+   note) centred over a short rule, the opening paragraph centred in the
+   serif as a standfirst, H3 a small capital label in the text font, a `---`
+   break a short centred rule, the body in the text font in a narrower
+   column (Editorial's Standard width, below). No heading is ruled. */
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.65;
   --composure-canvas-width: initial;       /* no wider canvas: the measure */
   --composure-note-width: var(--composure-editorial-width);   /* Widths, below */
   --composure-width-scaled: var(--composure-editorial-width-scaled);
-  --composure-p-gap: 0.9;          /* x body size */
-  --composure-section-gap: 1.7;    /* x heading size, above a heading */
+  --composure-note-standard-width: var(--composure-width-standard-editorial);
+  --composure-p-gap: 0.95;         /* x body size */
+  --composure-section-gap: 2.2;    /* x heading size, above a heading */
 
-  /* Headings: the heading font (a setting), the display scale. H1-H3 scale
-     with the width of the note (container units; see 30-typography.css). */
-  --composure-note-heading-font: var(--composure-heading-font);
-  --composure-h1-size: clamp(1.875em, 1.43em + 2.38cqi, 2.5em);
-  --composure-h2-size: clamp(1.625em, 1.357em + 1.43cqi, 2em);
-  --composure-h3-size: clamp(1.375em, 1.196em + 0.95cqi, 1.625em);
+  /* Headings: the serif (the Serif font setting; the Heading font setting
+     does not apply), regular weight, except H3, a label in the text font.
+     The title and H1 scale with the width of the note (container units;
+     see 30-typography.css), up to 48px. */
+  --composure-note-heading-font: var(--composure-serif-font);
+  --composure-h1-size: clamp(2.25em, 1.6em + 3.5cqi, 3em);
+  --composure-h2-size: 1.75em;
+  --composure-h3-size: 0.8125em;
   --composure-h4-size: 1.3125em;
-  --composure-h1-weight: 720;
-  --composure-h2-weight: 700;
-  --composure-h3-weight: 680;
-  --composure-h1-tracking: -0.02em;
-  --composure-h2-tracking: -0.015em;
-  --composure-h3-tracking: -0.01em;
-  --composure-h1-line-height: 1.15;
-  --composure-title-gap: 0.5em;
+  --composure-h1-weight: 400;
+  --composure-h2-weight: 400;
+  --composure-h3-weight: 700;
+  --composure-h1-tracking: -0.015em;
+  --composure-h2-tracking: -0.008em;
+  --composure-h3-tracking: 0.09em;
+  --composure-h1-line-height: 1.1;
+  --composure-h1-align: center;
+  --composure-h3-font: var(--font-text);
+  --composure-h3-transform: uppercase;
+  --composure-title-gap: 0.7em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
-  --composure-h1-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-rule-gap: 0.28em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
+  /* The short rule under the title, and under an H1 that opens the note,
+     is the title's rule, so Ruled title adds none. */
+  --composure-h1-title-mark-width: 2.2em;
+  --composure-h1-title-mark-gap: 0.45em;
+  --composure-h1-rule: none;
+  --composure-h1-rule-gap: 0em;
+  --composure-h1-title-rule: none;
+  --composure-h1-title-rule-gap: 0em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -1115,8 +1181,21 @@ body {
   --composure-h2-rule-above-width: 0px;
   --composure-h2-rule-above-color: currentcolor;
   --composure-h2-rule-above-gap: 0em;
-  --composure-h3-rule: 1px solid var(--composure-rule);
-  --composure-h3-rule-gap: 0.3em;
+  --composure-h3-rule: none;
+  --composure-h3-rule-gap: 0em;
+
+  /* The opening paragraph, a standfirst: centred, in the serif, a little
+     larger, in the muted ink. */
+  --composure-standfirst-font: var(--composure-serif-font);
+  --composure-standfirst-size: 1.25em;
+  --composure-standfirst-line-height: 1.5;
+  --composure-standfirst-color: var(--composure-muted);
+  --composure-standfirst-align: center;
+
+  /* A `---` break: a short centred rule in the ink, more room around it. */
+  --composure-hr-max-width: 2.2em;
+  --composure-hr-color: var(--composure-ink);
+  --composure-hr-space: 2.6em;
 
   /* Elements: understated quotes, standard tables. */
   --composure-quote-rule-color: var(--composure-rule-strong);
@@ -1155,6 +1234,7 @@ body {
   --composure-canvas-width: initial;
   --composure-note-width: var(--composure-technical-width);   /* Widths, below */
   --composure-width-scaled: var(--composure-technical-width-scaled);
+  --composure-note-standard-width: var(--composure-width-standard);
   --composure-p-gap: 0.65;
   --composure-section-gap: 1.7;
 
@@ -1171,9 +1251,14 @@ body {
   --composure-h2-tracking: -0.012em;
   --composure-h3-tracking: -0.005em;
   --composure-h1-line-height: 1.15;
+  --composure-h1-align: start;
+  --composure-h3-font: var(--composure-note-heading-font);
+  --composure-h3-transform: none;
   --composure-title-gap: 0.35em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
+  --composure-h1-title-mark-width: 0px;   /* no short rule under the title */
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
@@ -1188,6 +1273,20 @@ body {
   --composure-h2-rule-above-gap: 0.4em;
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
+
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
+  --composure-standfirst-font: initial;
+  --composure-standfirst-size: initial;
+  --composure-standfirst-line-height: initial;
+  --composure-standfirst-color: initial;
+  --composure-standfirst-align: initial;
+
+  /* A `---` break: a full-width rule in the rule colour. */
+  --composure-hr-max-width: none;
+  --composure-hr-color: var(--composure-rule);
+  --composure-hr-space: 2rem;
 
   /* Elements: structured quotes, compact tables at the start. */
   --composure-quote-rule-color: var(--composure-muted);
@@ -1224,6 +1323,7 @@ body {
   --composure-canvas-width: 1100px;         /* images may break out to this */
   --composure-note-width: var(--composure-portfolio-width);   /* Widths, below */
   --composure-width-scaled: var(--composure-portfolio-width-scaled);
+  --composure-note-standard-width: var(--composure-width-standard);
   --composure-p-gap: 1;
   --composure-section-gap: 2;
 
@@ -1240,9 +1340,14 @@ body {
   --composure-h2-tracking: -0.015em;
   --composure-h3-tracking: -0.01em;
   --composure-h1-line-height: 1.15;
+  --composure-h1-align: start;
+  --composure-h3-font: var(--composure-note-heading-font);
+  --composure-h3-transform: none;
   --composure-title-gap: 0.5em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
+  --composure-h1-title-mark-width: 0px;   /* no short rule under the title */
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
@@ -1257,6 +1362,20 @@ body {
   --composure-h2-rule-above-gap: 0em;
   --composure-h3-rule: none;
   --composure-h3-rule-gap: 0em;
+
+  /* No standfirst: the opening paragraph is body text. initial makes each
+     standfirst declaration unset, so the paragraph inherits the note's
+     font, size, colour and alignment, as if there were no rule. */
+  --composure-standfirst-font: initial;
+  --composure-standfirst-size: initial;
+  --composure-standfirst-line-height: initial;
+  --composure-standfirst-color: initial;
+  --composure-standfirst-align: initial;
+
+  /* A `---` break: a full-width rule in the rule colour. */
+  --composure-hr-max-width: none;
+  --composure-hr-color: var(--composure-rule);
+  --composure-hr-space: 2rem;
 
   /* Elements: editorial quotes (a little larger, italic), standard tables. */
   --composure-quote-rule-color: var(--composure-rule-strong);
@@ -1304,7 +1423,11 @@ body {
  * composure-width-<style>-<width>, that only redefines that inherited token
  * on body and never selects a wrapper.
  *
- * - Standard: about 72 characters, at most 760px (COM-56).
+ * - Standard: about 72 characters, at most 760px (COM-56); in Editorial
+ *   about 68 characters, at most 680px (COM-95), its narrower essay column.
+ *   Each style block sets --composure-note-standard-width, which the
+ *   composure-standard class reads, so the class gives a note its own
+ *   style's Standard.
  * - Wider: a centred column of at most 1050px.
  * - Full: the note fills the pane less its side margin (--composure-margin-x
  *   in 85-responsive.css: 32px, less on narrow panes), from the start edge,
@@ -1319,6 +1442,7 @@ body {
  */
 body {
   --composure-width-standard: min(72ch, 760px);
+  --composure-width-standard-editorial: min(68ch, 680px);
   --composure-width-wide: 1050px;
   --composure-width-full: calc(100cqi - 2 * clamp(16px, 6cqi, 32px));
 }
@@ -1342,7 +1466,7 @@ body.composure-width-everyday-full {
 
 body,
 body.composure-width-editorial-standard {
-  --composure-editorial-width: var(--composure-width-standard);
+  --composure-editorial-width: var(--composure-width-standard-editorial);
   --composure-editorial-width-scaled: 1;
 }
 
@@ -1390,7 +1514,7 @@ body.composure-width-portfolio-full {
 
 /* A width class on the note: after the presentations, so it wins. */
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-standard):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
-  --composure-note-width: var(--composure-width-standard);
+  --composure-note-width: var(--composure-note-standard-width);
   --composure-width-scaled: 1;
 }
 
@@ -1435,11 +1559,17 @@ body.composure-width-portfolio-full {
   --composure-pad-x: var(--composure-h1-pad-inline, 0em);
   --composure-edge-x: var(--composure-h1-edge-width, 0px);
   padding: var(--composure-h1-pad-block, 0em) var(--composure-pad-x);
-  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em) + var(--composure-mark-room, 0px));
   border-top: var(--composure-h1-rule-above-width, 0px) solid var(--composure-h1-rule-above-color, currentcolor);
   --composure-above-gap: var(--composure-h1-rule-above-gap, 0em);
   padding-top: calc(var(--composure-above-gap) + var(--composure-h1-pad-block, 0em));
   background-color: var(--composure-h1-fill, transparent);
+  text-align: var(--composure-h1-align);
+  /* The title's short rule, on an H1 that opens the note only (below). */
+  background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: var(--composure-mark-width, 0px) 1px;
 }
 
 .markdown-rendered h2 {
@@ -1466,6 +1596,7 @@ body.composure-width-portfolio-full {
   --composure-above-gap: var(--composure-h3-rule-above-gap, 0em);
   padding-top: calc(var(--composure-above-gap) + var(--composure-h3-pad-block, 0em));
   background-color: var(--composure-h3-fill, transparent);
+  text-transform: var(--composure-h3-transform);
 }
 
 /* The pull. --composure-pull-start is how far the box reaches out at the
@@ -1491,6 +1622,34 @@ body.composure-width-portfolio-full {
 .markdown-rendered :is(.el-hr, hr) + div > :is(h1, h2, h3) {
   border-top: none;
   --composure-above-gap: 0em;
+}
+
+/* The opening of the note (COM-95). The note's first block, after the
+   title and Properties (.mod-header) and the hidden front matter, is its
+   opening; an H1 there acts as the note's title. Embedded notes and hover
+   previews (.markdown-embed) have openings of their own and are left alone.
+
+   An H1 that opens the note takes the title's short rule (Editorial; a
+   0px rule elsewhere). The opening paragraph, the first block or the one
+   straight after that H1, is the standfirst: the --composure-standfirst-*
+   tokens, which only Editorial sets (elsewhere they are initial, so the
+   declarations are unset and the paragraph inherits the note's text). A paragraph that
+   holds an embed (an image, a note) or a line break (a paragraph written
+   across several source lines) is not one; nor is anything after a list,
+   heading, image, callout, quote, code, table, math or break that opens
+   the note. */
+:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 > h1 {
+  --composure-mark-width: var(--composure-h1-title-mark-width);
+  --composure-mark-room: var(--composure-h1-title-mark-room);
+}
+
+:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-p > p:not(:has(.internal-embed, > br)),
+:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 + .el-p > p:not(:has(.internal-embed, > br)) {
+  font-family: var(--composure-standfirst-font);
+  font-size: var(--composure-standfirst-size);
+  line-height: var(--composure-standfirst-line-height);
+  color: var(--composure-standfirst-color);
+  text-align: var(--composure-standfirst-align);
 }
 
 /* The room beneath a large heading is the note style's: a little more than
@@ -1575,8 +1734,9 @@ body.composure-width-portfolio-full {
   --composure-above-color: var(--composure-h1-rule-above-color, currentcolor);
   --composure-above-gap: var(--composure-h1-rule-above-gap, 0em);
   --composure-pad-y: var(--composure-h1-pad-block, 0em);
-  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-pad-y));
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-pad-y) + var(--composure-mark-room, 0px));
   --composure-pad-x: var(--composure-h1-pad-inline, 0em);
+  text-align: var(--composure-h1-align);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
@@ -1603,6 +1763,7 @@ body.composure-width-portfolio-full {
   --composure-pad-y: var(--composure-h3-pad-block, 0em);
   padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-pad-y));
   --composure-pad-x: var(--composure-h3-pad-inline, 0em);
+  text-transform: var(--composure-h3-transform);
 }
 
 /* How far the band and start rule reach out of the line into the margin
@@ -1657,6 +1818,53 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
 .cm-s-obsidian:where(.is-live-preview) :is(.cm-line.hr, .cm-line.hr + .cm-line:has(> br:only-child)) + .cm-line.HyperMD-header {
   --composure-above-width: 0px;
   --composure-above-gap: 0em;
+}
+
+/* The opening of the note (COM-95), as in Reading View (40-reading-view.css):
+   its first block, after the hidden front matter (CodeMirror's bare,
+   zero-height widget; see above) and at most one blank line. An H1 there
+   takes the title's short rule, painted as a background stripe at the
+   foot of the line, like the rule above (no pseudo-element, so caret,
+   selection and the height map stay CodeMirror's). The rule has zero
+   specificity beyond the line, so a heading treatment's own paint (above,
+   which sets the short rule to 0px) wins. Only the note's own editor
+   (.cm-contentContainer): a table cell being edited is a CodeMirror editor
+   of its own, whose first line is not the note's opening. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1:where(.cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line)) {
+  --composure-mark-width: var(--composure-h1-title-mark-width);
+  --composure-mark-room: var(--composure-h1-title-mark-room);
+  background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: var(--composure-mark-width) 1px;
+}
+
+/* The standfirst, as in Reading View. One rule, three conditions, each one
+   list in the selector, in this order:
+   - Where: the line that opens the note (as for the H1 above), or the line
+     straight after (or one blank line after) an H1 there.
+   - A paragraph line: a paragraph line has no line class of its own, so
+     lines that carry one (headings, lists, quotes and callouts, code, math,
+     tables, footnotes: HyperMD-*; breaks: .hr) are not, nor are blank
+     lines, lines that hold an embed or show an embed's source, and lines
+     that start with an HTML block's or a comment's source; block widgets
+     (callouts, tables, math, HTML, note embeds) are not lines at all.
+   - Ends its paragraph: the next line is blank, another kind of block, or
+     there is none. A paragraph written across several source lines is not
+     a standfirst, as in Reading View, rather than one styled on its first
+     line only.
+   Zero specificity beyond the line, like the H1 above. The cursor in the
+   line changes none of this. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line:where(.cm-contentContainer > .cm-content > :is(
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line),
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line,
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line:has(> br:only-child) + .cm-line
+  )):where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> :is(.cm-hmd-html-begin, .cm-comment-start):first-child))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)) {
+  font-family: var(--composure-standfirst-font);
+  font-size: var(--composure-standfirst-size);
+  line-height: var(--composure-standfirst-line-height);
+  color: var(--composure-standfirst-color);
+  text-align: var(--composure-standfirst-align);
 }
 
 /* The start rule is a border image reaching out of the line by the pull:
@@ -2316,6 +2524,25 @@ body.composure-tables-start :where(.markdown-source-view.mod-cm6) .cm-table-widg
   --tag-radius: 2px;
   --tag-padding-x: 0.4em;
   --tag-padding-y: 0.05em;
+}
+
+/* A `---` break in the note: as long, as dark and as roomy as the note style
+   says (--composure-hr-*, 35-presets.css): a full-width rule in the rule
+   colour, or Editorial's short centred rule in the ink (COM-95). Reading
+   View's own 2rem margin becomes the style's space; Live Preview's break is
+   spaced by its line and the blank lines around it, so it keeps no margin
+   (nor does a note embedded there).
+   The divider above footnotes is not a break and is left alone. Print:
+   90-print.css. */
+:where(.markdown-preview-view, .markdown-source-view) :is(.el-hr, .cm-line.hr) > hr {
+  --hr-color: var(--composure-hr-color);
+  max-width: var(--composure-hr-max-width);
+  margin-inline: auto;
+}
+
+/* Not in a note embedded in Live Preview, whose rules Obsidian sets flush. */
+.markdown-rendered .el-hr > hr:not(:where(.markdown-source-view *)) {
+  margin-block: var(--composure-hr-space);
 }
 
 :where(.markdown-preview-view, .markdown-source-view) kbd {
@@ -3520,6 +3747,12 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
     line-height: var(--inline-title-line-height);
     letter-spacing: var(--inline-title-letter-spacing);
     color: var(--inline-title-color);
+    /* Aligned, and with the short rule (Editorial), as the title on
+       screen; Quiet sets neither (30-typography.css). */
+    text-align: var(--composure-title-align);
+    --composure-mark-width: var(--composure-title-mark-width);
+    --composure-mark-room: var(--composure-title-mark-room);
+    padding-bottom: var(--composure-mark-room);
   }
 
   /* The Page title setting follows into the export (the export copies the
@@ -3527,7 +3760,34 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
      --inline-title-* values above. */
   body.composure-title-ruled .print .markdown-preview-view > h1:first-child {
     border-bottom: var(--composure-h1-title-rule);
-    padding-bottom: var(--composure-h1-title-rule-gap);
+    padding-bottom: calc(var(--composure-h1-title-rule-gap) + var(--composure-mark-room));
+  }
+
+  /* The opening of the note, as on screen (40-reading-view.css): the first
+     block after the hidden front matter, in the printed note only (not in
+     an embedded one). An H1 there takes the title's short rule; the
+     opening paragraph, or the one straight after that H1, is the
+     standfirst. */
+  .print > .markdown-preview-view > .mod-frontmatter + div > h1 {
+    --composure-mark-width: var(--composure-h1-title-mark-width);
+    --composure-mark-room: var(--composure-h1-title-mark-room);
+  }
+
+  .print > .markdown-preview-view > .mod-frontmatter + div > p:not(:has(.internal-embed, > br)),
+  .print > .markdown-preview-view > .mod-frontmatter + div:has(> h1) + div > p:not(:has(.internal-embed, > br)) {
+    font-family: var(--composure-standfirst-font);
+    font-size: var(--composure-standfirst-size);
+    line-height: var(--composure-standfirst-line-height);
+    color: var(--composure-standfirst-color);
+    text-align: var(--composure-standfirst-align);
+  }
+
+  /* A `---` break, as on screen (65-misc.css); the export does not wrap it. */
+  .print .markdown-preview-view > hr {
+    --hr-color: var(--composure-hr-color);
+    max-width: var(--composure-hr-max-width);
+    margin-inline: auto;
+    margin-block: var(--composure-hr-space);
   }
 
   /* ---- Text -------------------------------------------------------------- */
@@ -3673,8 +3933,8 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  * - Font, heading font and serif font: body.composure-font-*,
  *   body.composure-heading-font-* and body.composure-serif-font-* in
  *   10-fonts.css (Appearance still wins).
- *   Everyday sets its headings in the text font, so the heading font
- *   reaches Technical, Editorial and Portfolio only.
+ *   Everyday sets its headings in the text font and Editorial in the
+ *   serif, so the heading font reaches Technical and Portfolio only.
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
  * - Light palette and dark palette: body.composure-palette-light-* and
@@ -3706,7 +3966,8 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
    level, on every note wrapper (0,1,1 beats the presets' zero-specificity
    wrapper rules). Each sets the complete set, so nothing of the preset's
    own treatment is left over: a Technical H2 set to Shaded band has a band
-   and no rule above it.
+   and no rule above it, and an Editorial note with any Heading 1 treatment
+   loses the short rule under its title and opening H1 (COM-95).
 
    Plain; Rule above (COM-93: 2px of ink over H1 and H2, as Technical's own
    H2, and the decorative 1px rule over H3, as Rule below distinguishes the
@@ -3717,6 +3978,8 @@ body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0em;
@@ -3732,6 +3995,8 @@ body.composure-h1-rule-above :where(.markdown-preview-view, .markdown-source-vie
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0em;
@@ -3747,6 +4012,8 @@ body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-vi
   --composure-h1-rule-gap: 0.28em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0em;
@@ -3762,6 +4029,8 @@ body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: var(--composure-section-fill);
   --composure-h1-pad-block: 0.22em;
   --composure-h1-pad-inline: 0.4em;
@@ -3777,6 +4046,8 @@ body.composure-h1-left-border :where(.markdown-preview-view, .markdown-source-vi
   --composure-h1-rule-gap: 0em;
   --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
   --composure-h1-title-rule-gap: 0.28em;
+  --composure-h1-title-mark-width: 0px;
+  --composure-h1-title-mark-gap: 0em;
   --composure-h1-fill: transparent;
   --composure-h1-pad-block: 0em;
   --composure-h1-pad-inline: 0.45em;

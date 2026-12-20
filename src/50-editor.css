@@ -54,8 +54,9 @@
   --composure-above-color: var(--composure-h1-rule-above-color, currentcolor);
   --composure-above-gap: var(--composure-h1-rule-above-gap, 0em);
   --composure-pad-y: var(--composure-h1-pad-block, 0em);
-  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-pad-y));
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-pad-y) + var(--composure-mark-room, 0px));
   --composure-pad-x: var(--composure-h1-pad-inline, 0em);
+  text-align: var(--composure-h1-align);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
@@ -82,6 +83,7 @@
   --composure-pad-y: var(--composure-h3-pad-block, 0em);
   padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-pad-y));
   --composure-pad-x: var(--composure-h3-pad-inline, 0em);
+  text-transform: var(--composure-h3-transform);
 }
 
 /* How far the band and start rule reach out of the line into the margin
@@ -136,6 +138,53 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
 .cm-s-obsidian:where(.is-live-preview) :is(.cm-line.hr, .cm-line.hr + .cm-line:has(> br:only-child)) + .cm-line.HyperMD-header {
   --composure-above-width: 0px;
   --composure-above-gap: 0em;
+}
+
+/* The opening of the note (COM-95), as in Reading View (40-reading-view.css):
+   its first block, after the hidden front matter (CodeMirror's bare,
+   zero-height widget; see above) and at most one blank line. An H1 there
+   takes the title's short rule, painted as a background stripe at the
+   foot of the line, like the rule above (no pseudo-element, so caret,
+   selection and the height map stay CodeMirror's). The rule has zero
+   specificity beyond the line, so a heading treatment's own paint (above,
+   which sets the short rule to 0px) wins. Only the note's own editor
+   (.cm-contentContainer): a table cell being edited is a CodeMirror editor
+   of its own, whose first line is not the note's opening. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1:where(.cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line)) {
+  --composure-mark-width: var(--composure-h1-title-mark-width);
+  --composure-mark-room: var(--composure-h1-title-mark-room);
+  background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: var(--composure-mark-width) 1px;
+}
+
+/* The standfirst, as in Reading View. One rule, three conditions, each one
+   list in the selector, in this order:
+   - Where: the line that opens the note (as for the H1 above), or the line
+     straight after (or one blank line after) an H1 there.
+   - A paragraph line: a paragraph line has no line class of its own, so
+     lines that carry one (headings, lists, quotes and callouts, code, math,
+     tables, footnotes: HyperMD-*; breaks: .hr) are not, nor are blank
+     lines, lines that hold an embed or show an embed's source, and lines
+     that start with an HTML block's or a comment's source; block widgets
+     (callouts, tables, math, HTML, note embeds) are not lines at all.
+   - Ends its paragraph: the next line is blank, another kind of block, or
+     there is none. A paragraph written across several source lines is not
+     a standfirst, as in Reading View, rather than one styled on its first
+     line only.
+   Zero specificity beyond the line, like the H1 above. The cursor in the
+   line changes none of this. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line:where(.cm-contentContainer > .cm-content > :is(
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line),
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line,
+    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line:has(> br:only-child) + .cm-line
+  )):where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> :is(.cm-hmd-html-begin, .cm-comment-start):first-child))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)) {
+  font-family: var(--composure-standfirst-font);
+  font-size: var(--composure-standfirst-size);
+  line-height: var(--composure-standfirst-line-height);
+  color: var(--composure-standfirst-color);
+  text-align: var(--composure-standfirst-align);
 }
 
 /* The start rule is a border image reaching out of the line by the pull:

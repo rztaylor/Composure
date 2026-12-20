@@ -31,7 +31,7 @@ cssclasses:
 | --- | --- | --- | --- |
 | **For** | Runbooks, specifications, plans, reference | Essays, journals, general notes | Travel and photo journals, galleries |
 | **Rhythm** | Dense and ruled | Calm, a book-like measure | Airy, generous space around images |
-| **Headings** | A compact title, a rule above each H2, plain bold H3 | Thin rule under H1, plain H2, fine rule under H3 | Plain, light and large |
+| **Headings** | A compact title, a rule above each H2, plain bold H3 | A centred serif title over a short rule, serif H2, small capital H3 | Plain, light and large |
 | **Images** | Within the text column | Within the text column | May run wider than the text |
 | **Class** | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 
@@ -43,7 +43,7 @@ Hierarchy you can scan in an incident. A rule above every section, compact table
 
 ### Editorial
 
-A comfortable line length, a quiet heading scale and quotations that sit back from the text. Made for reading in one sitting: [[The long way to Machu Picchu]].
+A journal's page: a centred serif title and opening paragraph, serif headings, a comfortable line length and quotations that sit back from the text. Made for reading in one sitting: [[The long way to Machu Picchu]].
 
 ### Portfolio
 

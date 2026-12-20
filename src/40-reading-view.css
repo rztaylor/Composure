@@ -28,11 +28,17 @@
   --composure-pad-x: var(--composure-h1-pad-inline, 0em);
   --composure-edge-x: var(--composure-h1-edge-width, 0px);
   padding: var(--composure-h1-pad-block, 0em) var(--composure-pad-x);
-  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em));
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em) + var(--composure-mark-room, 0px));
   border-top: var(--composure-h1-rule-above-width, 0px) solid var(--composure-h1-rule-above-color, currentcolor);
   --composure-above-gap: var(--composure-h1-rule-above-gap, 0em);
   padding-top: calc(var(--composure-above-gap) + var(--composure-h1-pad-block, 0em));
   background-color: var(--composure-h1-fill, transparent);
+  text-align: var(--composure-h1-align);
+  /* The title's short rule, on an H1 that opens the note only (below). */
+  background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: var(--composure-mark-width, 0px) 1px;
 }
 
 .markdown-rendered h2 {
@@ -59,6 +65,7 @@
   --composure-above-gap: var(--composure-h3-rule-above-gap, 0em);
   padding-top: calc(var(--composure-above-gap) + var(--composure-h3-pad-block, 0em));
   background-color: var(--composure-h3-fill, transparent);
+  text-transform: var(--composure-h3-transform);
 }
 
 /* The pull. --composure-pull-start is how far the box reaches out at the
@@ -84,6 +91,34 @@
 .markdown-rendered :is(.el-hr, hr) + div > :is(h1, h2, h3) {
   border-top: none;
   --composure-above-gap: 0em;
+}
+
+/* The opening of the note (COM-95). The note's first block, after the
+   title and Properties (.mod-header) and the hidden front matter, is its
+   opening; an H1 there acts as the note's title. Embedded notes and hover
+   previews (.markdown-embed) have openings of their own and are left alone.
+
+   An H1 that opens the note takes the title's short rule (Editorial; a
+   0px rule elsewhere). The opening paragraph, the first block or the one
+   straight after that H1, is the standfirst: the --composure-standfirst-*
+   tokens, which only Editorial sets (elsewhere they are initial, so the
+   declarations are unset and the paragraph inherits the note's text). A paragraph that
+   holds an embed (an image, a note) or a line break (a paragraph written
+   across several source lines) is not one; nor is anything after a list,
+   heading, image, callout, quote, code, table, math or break that opens
+   the note. */
+:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 > h1 {
+  --composure-mark-width: var(--composure-h1-title-mark-width);
+  --composure-mark-room: var(--composure-h1-title-mark-room);
+}
+
+:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-p > p:not(:has(.internal-embed, > br)),
+:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 + .el-p > p:not(:has(.internal-embed, > br)) {
+  font-family: var(--composure-standfirst-font);
+  font-size: var(--composure-standfirst-size);
+  line-height: var(--composure-standfirst-line-height);
+  color: var(--composure-standfirst-color);
+  text-align: var(--composure-standfirst-align);
 }
 
 /* The room beneath a large heading is the note style's: a little more than
