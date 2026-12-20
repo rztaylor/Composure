@@ -54,7 +54,8 @@ Most of these are Obsidian's:
 ## Settings
 
 - The settings need the Composure Companion plugin. Without it, the defaults apply and each note's `cssclasses` still work; a CSS snippet can set only Line spacing, Text width and Link colour.
-- A text font chosen in Obsidian's Appearance settings overrides Composure's Font and Heading font choices.
+- A text font chosen in Obsidian's Appearance settings overrides Composure's Font, Heading font and Serif font choices.
+- System serif is tested only on macOS, where Obsidian uses Iowan Old Style. On Windows, Linux, iPhone, iPad and Android it should take the system's serif (Cambria, Georgia or Noto Serif, or New York on Apple's mobile devices), but that is not checked.
 - There is no text size setting; use Obsidian's Font size.
 - Width classes and the Everyday, Technical, Editorial and Portfolio width settings and the Text width setting do nothing while Obsidian's Readable line length is off.
 

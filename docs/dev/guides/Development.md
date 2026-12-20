@@ -19,6 +19,12 @@ Open `composure-test-vault/` as a vault in Obsidian and pick Composure under Set
 
 To try the theme in another vault, copy `theme.css` and `manifest.json` into `<vault>/.obsidian/themes/Composure/`.
 
+## Embedded fonts
+
+The fonts in `src/fonts/` are inlined into `theme.css` by the build. Each has a `/*! */` notice in `src/10-fonts.css` with a ` * @licence-text fonts/<file>` line, which the build replaces with that licence's full text, and a decision entry recording its source, version, licence and subset.
+
+Source Serif 4's two subsets are made by `scripts/subset-source-serif.py` (fontTools; not part of the build or tests). Its header lists the commands: a virtual environment in `.cache/venv` with `fonttools` and `brotli`, the upstream variable TTFs downloaded into `.cache/fonts/` (both git-ignored), then `.cache/venv/bin/python -I scripts/subset-source-serif.py <folder>`. The output is byte-for-byte the same on each run. Rebuild `theme.css` afterwards.
+
 ## Screenshots
 
 Screenshots in the documentation are actual Obsidian, never the design prototype. Two scripts drive the running app through the Obsidian CLI, in the test vault only (macOS):
