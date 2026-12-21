@@ -1,0 +1,11 @@
+name: Suggest an idea
+description: Something you would like Composure to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and what for?
+      description: Describe the note you are writing and what gets in the way today. A picture or an example from elsewhere helps.
+    validations:
+      required: true

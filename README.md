@@ -159,7 +159,7 @@ The pictures on this page are built from screenshots of Obsidian 1.15.1 on macOS
 
 ## Problems and ideas
 
-Please [open an issue](https://github.com/rztaylor/Composure/issues). Say which Obsidian version and operating system you use, the note's `cssclasses`, the view (Reading View or Live Preview) and the mode (light or dark), and add a screenshot if you can.
+Please [open an issue](https://github.com/rztaylor/Composure/issues/new/choose): there is a short form for something that looks wrong and one for ideas. Problems with the companion plugin's menus or settings page go to [its own repository](https://github.com/rztaylor/composure-companion/issues).
 
 ## Development
 
