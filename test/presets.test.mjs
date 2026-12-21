@@ -297,6 +297,33 @@ test('Rule above draws 2px of ink over H1 and H2 and the decorative 1px rule ove
   }
 });
 
+// Live Preview paints H1 and H3 only for the treatments its rules name
+// (50-editor.css; H2 is always painted), so a new treatment left out there
+// would show in Reading View alone (COM-102). A treatment paints a band or
+// a rule above when its own tokens say so, and a start rule when it has an
+// edge width.
+test('Live Preview names every H1 and H3 treatment that paints', () => {
+  const editor = rules(partial('src/50-editor.css'));
+  const named = (match) => editor.filter((r) => match(r.body)).flatMap((r) => parts(r.selector));
+  const paint = named((body) => body.includes('var(--composure-above-color)') && body.includes('background-image'));
+  const edge = named((body) => body.includes('border-image-source') && body.includes('var(--composure-edge-color)'));
+  assert.ok(paint.length > 0 && edge.length > 0, 'both rules found');
+  for (const level of [1, 3]) {
+    const has = (list, cls) => list.includes(`body.${cls} .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-${level}`);
+    let painted = 0;
+    for (const cls of treatmentsOf(level)) {
+      const { body } = treatmentRule(cls);
+      const v = (k) => value(body, `--composure-h${level}-${k}`);
+      const paints = v('fill') !== 'transparent' || v('rule-above-width') !== '0px';
+      const edged = !/^0(px)?$/.test(v('edge-width'));
+      assert.equal(has(paint, cls), paints, `${cls} in the paint rule`);
+      assert.equal(has(edge, cls), edged, `${cls} in the start rule`);
+      painted += paints + edged;
+    }
+    assert.ok(painted >= 3, `H${level} has band, rule above and left border`);
+  }
+});
+
 // A heading token that a note style uses is set in every style block (or
 // worked out from those on the view, 30-typography.css) and read without a
 // fallback; one only a treatment sets (the H1 and H3 rule
