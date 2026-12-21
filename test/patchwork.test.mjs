@@ -5,14 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { build } from '../scripts/build.mjs';
-
-const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
-const rules = (css) =>
-  [...stripComments(css).matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map((m, index) => ({
-    selector: m[1].trim().replace(/\s+/g, ' '),
-    body: m[2],
-    index,
-  }));
+import { rules, parts } from './css.mjs';
 
 const GENERAL = '.markdown-rendered img:not([width])';
 const OVERRIDE = '.markdown-rendered :is(.patchwork-gallery, .patchwork-collage) img:not([width])';
@@ -34,7 +27,7 @@ const greater = (a, b) => a[1] > b[1] || (a[1] === b[1] && a[2] > b[2]);
 
 test('Patchwork pictures fill their cells: the override sets width and height to 100%', () => {
   const all = rules(build());
-  const override = all.find((r) => r.selector.split(/,\s*(?![^(]*\))/).includes(OVERRIDE));
+  const override = all.find((r) => parts(r.selector).includes(OVERRIDE));
   assert.ok(override, `missing rule: ${OVERRIDE}`);
   assert.match(override.body, /(^|;|\s)width:\s*100%/);
   assert.match(override.body, /(^|;|\s)height:\s*100%/);
@@ -43,8 +36,8 @@ test('Patchwork pictures fill their cells: the override sets width and height to
 
 test('the Patchwork override outranks the general image rule', () => {
   const all = rules(build());
-  const general = all.find((r) => r.selector.split(/,\s*(?![^(]*\))/).includes(GENERAL));
-  const override = all.find((r) => r.selector.split(/,\s*(?![^(]*\))/).includes(OVERRIDE));
+  const general = all.find((r) => parts(r.selector).includes(GENERAL));
+  const override = all.find((r) => parts(r.selector).includes(OVERRIDE));
   assert.ok(general && override);
   assert.match(general.body, /height:\s*auto/);
   assert.ok(greater(specificity(OVERRIDE), specificity(GENERAL)), 'override must be more specific');

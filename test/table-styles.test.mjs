@@ -6,10 +6,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { build } from '../scripts/build.mjs';
-import { root } from '../scripts/contrast.mjs';
+import { root, builtCss } from './css.mjs';
 
-const css = build().replace(/\/\*[\s\S]*?\*\//g, '');
+const css = builtCss();
 const guide = readFileSync(join(root, 'docs/user/writing.md'), 'utf8');
 const CLASSES = ['numbers', 'striped', 'grid', 'tabular', 'small', 'nowrap', 'center'].map((n) => `composure-table-${n}`);
 

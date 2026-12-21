@@ -3,38 +3,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { build } from '../scripts/build.mjs';
+import { root, stripComments, partial, rules, parts, value, tokens } from './css.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PRESETS = ['editorial', 'technical', 'portfolio']; // priority order, lowest first
-
-const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
-const rules = (css) =>
-  [...stripComments(css).matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map((m) => ({
-    selector: m[1].trim(),
-    body: m[2],
-  }));
-const value = (body, token) => body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`))?.[1].trim();
-// A source partial, without comments.
-const partial = (file) => stripComments(readFileSync(join(root, file), 'utf8'));
-const tokens = (body) => [...body.matchAll(/(--composure-[\w-]+)\s*:/g)].map((m) => m[1]).sort();
 
 const presetCss = readFileSync(join(root, 'src/35-presets.css'), 'utf8');
 const presetRules = rules(presetCss).filter((r) => /\.composure-(editorial|technical|portfolio)\b/.test(r.selector));
-// Split a selector list at top-level commas only (selectors nest :is() in :where()).
-const parts = (selector) => {
-  const out = [''];
-  let depth = 0;
-  for (const ch of selector) {
-    if (ch === '(') depth++;
-    if (ch === ')') depth--;
-    if (ch === ',' && depth === 0) out.push('');
-    else out[out.length - 1] += ch;
-  }
-  return out.map((p) => p.trim());
-};
 const isEditorial = (selector) => selector.includes('.composure-editorial');
 const isPortfolio = (selector) => selector.includes('.composure-portfolio');
 const wrapperParts = (selector) => parts(selector).filter((p) => !/^body\b/.test(p));

@@ -5,6 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readSource, readPalette, readAccent, readPercent, paletteSources, PALETTES, mix, contrast } from '../scripts/contrast.mjs';
+import { stripComments } from './css.mjs';
 
 const css = readSource('22-surfaces.css');
 const block = css.slice(css.indexOf('body.composure-chrome-dark-black.theme-dark {'));
@@ -107,7 +108,7 @@ for (const pal of PALETTES) {
 }
 
 test('the options set only custom properties, and Low and Raised leave text colours alone', () => {
-  const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const body = stripComments(css);
   for (const decl of body.matchAll(/^\s+([a-z-]+):/gm)) assert.ok(decl[1].startsWith('--'), `ordinary property ${decl[1]}`);
   assert.ok(!/--composure-(ink|muted|link|code-ink)\s*:/.test(body), 'a text colour is set');
 });

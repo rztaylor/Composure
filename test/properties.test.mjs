@@ -5,57 +5,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { root } from '../scripts/contrast.mjs';
+import { root, partial, parts, balanced, scopedRules } from './css.mjs';
 
-const css = readFileSync(join(root, 'src/67-properties.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const css = partial('src/67-properties.css');
 const contract = JSON.parse(readFileSync(join(root, 'settings-contract.json'), 'utf8'));
 const settings = contract.sections.flatMap((s) => s.settings);
 
-// The partial's style rules, one level of CSS nesting resolved: each rule is
-// its scope (the parent rule's selector, or a leading :where() group) and its
-// own target, so the checks hold however the scope is written.
-function balanced(s, from) {
-  let depth = 0;
-  for (let i = from; i < s.length; i++) {
-    if (s[i] === '(') depth++;
-    else if (s[i] === ')' && --depth === 0) return i + 1;
-  }
-  throw new Error(`unbalanced: ${s}`);
-}
-function parse(text, parent = null) {
-  const out = [];
-  let i = 0;
-  while (i < text.length) {
-    const open = text.indexOf('{', i);
-    if (open < 0) break;
-    const selector = text.slice(i, open).replace(/^[^]*;/, '').trim();
-    let depth = 1, j = open + 1;
-    for (; depth; j++) depth += text[j] === '{' ? 1 : text[j] === '}' ? -1 : 0;
-    const inner = text.slice(open + 1, j - 1);
-    if (/\{/.test(inner)) out.push(...parse(inner, selector));
-    else if (parent) out.push({ scope: parent, target: selector.replace(/^&\s*/, ''), body: inner });
-    else {
-      const end = selector.startsWith(':where(') ? balanced(selector, 6) : 0;
-      out.push({ scope: selector.slice(0, end), target: selector.slice(end).trim(), body: inner });
-    }
-    i = j;
-  }
-  return out;
-}
-const rules = parse(css);
+const rules = scopedRules(css);
 const strip = rules.filter((r) => /composure-properties-(strip|display-strip)/.test(r.scope));
 // The branches of a :where() scope, split at its top-level commas.
-const branches = (scope) => {
-  const out = [''];
-  let depth = 0;
-  for (const ch of scope.slice(7, -1)) {
-    if (ch === '(') depth++;
-    if (ch === ')') depth--;
-    if (ch === ',' && depth === 0) out.push('');
-    else out[out.length - 1] += ch;
-  }
-  return out.map((b) => b.trim());
-};
+const branches = (scope) => parts(scope.slice(7, -1));
 const NOT_NESTED = ':where(.markdown-preview-view *, .markdown-source-view *)';
 
 test('the setting is a choice of List (default, no class) or Strip', () => {
