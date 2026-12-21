@@ -153,7 +153,7 @@ The [user guide](docs/user/README.md) covers everything else, with screenshots a
 - **Installer:** some colours need the browser engine of an Obsidian installer from about 1.2.7 or later (confirmed with 1.4.5). The engine comes with the installer, not with in-app updates, so if you have updated for years without reinstalling, download a fresh installer.
 - **Desktop:** tested on macOS. Windows and Linux are untested.
 - **Mobile:** phone-width layouts are checked in Obsidian's mobile emulation only; real phones and tablets are untested. iOS needs 16.4 or later for everything the theme uses.
-- **Plugins:** the theme works without any. Composure Companion is the easy way to choose styles, widths and settings. Patchwork (1.1.1 or later) and Dataview tables are styled to match.
+- **Plugins:** the theme works without any. Composure Companion is the easy way to choose styles, widths and settings. Patchwork (1.1.2 or later) and Dataview tables are styled to match.
 
 The pictures on this page are built from screenshots of Obsidian 1.15.1 on macOS; the headings and notes around them are added. The full list of limits is in the [user guide](docs/user/limits.md).
 

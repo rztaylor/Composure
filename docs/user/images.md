@@ -73,7 +73,7 @@ Alt text is never shown as a caption. A caption comes from real caption markup, 
 
 ## Patchwork galleries and collages
 
-[Patchwork](https://github.com/rztaylor/Patchwork) is a separate plugin for galleries and collages. Composure does not need it, and styles its blocks to match when it is installed: in Portfolio, galleries and collages may use the same wide canvas as images, and their captions are small and muted. Use Patchwork 1.1.1 or later, which keeps short gallery rows barely cropped at that width. Patchwork's own layouts are otherwise unchanged.
+[Patchwork](https://github.com/rztaylor/Patchwork) is a separate plugin for galleries and collages. Composure does not need it, and styles its blocks to match when it is installed: in Portfolio, galleries and collages may use the same wide canvas as images, and their captions are small and muted. Use Patchwork 1.1.2 or later, which keeps short gallery rows barely cropped at that width and always shows a gallery when its note opens. Patchwork's own layouts are otherwise unchanged.
 
 ![A gallery of photographs in justified rows with small captions](../media/guide/patchwork-gallery.jpg)
 *Portfolio with a Patchwork gallery, Reading View, light.*
