@@ -23,10 +23,9 @@ To try the theme in another vault, copy `theme.css` and `manifest.json` into `<v
 
 The fonts in `src/fonts/` are inlined into `theme.css` by the build. Each has a `/*! */` notice in `src/10-fonts.css` with a ` * @licence-text fonts/<file>` line, which the build replaces with that licence's full text, and a decision entry recording its source, version, licence and subset.
 
-The subsets are made by hand with Python's fontTools, never by the build, the tests or CI, which need only Node:
+`scripts/subset-fonts.py source-serif <folder>` and `scripts/subset-fonts.py public-sans <folder>` make the subsets with Python's fontTools. A maintainer runs it by hand; the build, the tests and CI need only Node.
 
-- Source Serif 4: `scripts/subset-source-serif.py`. Its header lists the commands: a virtual environment in `.cache/venv` with the pinned `fonttools` and `brotli`, the upstream variable TTFs and licence downloaded into `.cache/fonts/` (both git-ignored), then `.cache/venv/bin/python -I scripts/subset-source-serif.py <folder>`. It reproduces the committed files byte for byte, and stops if a name record other than the copyright and trademark notices still says "Source". Rebuild `theme.css` afterwards.
-- Public Sans: subset with fontTools before that script existed, and the command was not recorded; its decision entry ("Public Sans embedded as a renamed Latin subset") gives the source, ranges and weight axis. Remaking it means writing the equivalent script.
+Its header lists the commands: a virtual environment in `.cache/venv` with the pinned `fonttools` and `brotli`, the upstream variable fonts and licence downloaded into `.cache/` (git-ignored), then the script with that folder. It reproduces the committed files byte for byte, and stops if a Source Serif 4 name record other than the copyright and trademark notices still says "Source". Rebuild `theme.css` afterwards. `test/fonts.test.mjs` reads the name records of every font in `src/fonts/` and fails if one does not carry its Composure family name.
 
 ## Screenshots
 
