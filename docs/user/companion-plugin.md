@@ -42,7 +42,7 @@ After a choice, a short notice says what happened, for example "Style: Technical
 
 ## Block options
 
-In Live Preview a button appears on a top-level callout or an image while the pointer is over it (always on phones); **Show a style button on callouts and images**, in the plugin's settings, turns these buttons off. It turns the theme's block options on or off for that block: **Bare callout** for a callout (`> [!tip|bare]`), **Featured quote** for a quote callout (`> [!quote|feature]`) and **Hero image** for an image (`![[harbour.jpg|hero]]`). The same options are in the editor's right-click menu with the cursor in the block, and in the command "Style this block…". Only that one word is added or removed, as one undo step.
+In Live Preview a button appears on a top-level callout or an image while the pointer is over it (always on phones). It turns the theme's block options on or off for that block: **Bare callout** and **Boxed callout** for a callout (`> [!tip|bare]`, `> [!tip|boxed]`; choosing one removes the other), **Featured quote** for a quote callout (`> [!quote|feature]`) and **Hero image** for an image (`![[harbour.jpg|hero]]`). The same options are in the editor's right-click menu with the cursor in the block, and in the command "Style this block…". Only that one word is added or removed, as one undo step.
 
 ## What it writes
 
@@ -54,14 +54,16 @@ A `cssclasses` value the plugin cannot read safely (a number, true or false, a m
 
 ## Theme settings
 
-**Settings → Composure Companion** also holds every Composure setting: the page title, Properties display, palettes, monochrome callouts, seamless embedded notes, diagram alignment, the sans-serif and serif fonts, text width, line spacing, background contrast and link colour. They are described on the [Settings](settings.md) page. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing. There is no default note style setting: a note without a style class is Everyday.
+**Settings → Composure Companion** also holds every Composure setting: the page title, Properties display, palettes, monochrome callouts, seamless embedded notes, diagram alignment, the sans-serif and serif fonts, text width, line spacing, background contrast and link colour. They are described on the [Settings](settings.md) page. The page has five groups: Essentials, open when the page opens, then the plugin's own Properties settings, Page elements, Fonts and text, and Colours, which start folded. A folded group names what it holds and any setting changed in it; each menu marks its default, and a changed setting has a button that restores it. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing. There is no default note style setting: a note without a style class is Everyday.
 
 ## Properties display
 
-Under **Settings → Composure Companion → Folding and hiding properties** and **Rules for single properties**. These options change only what is shown; nothing is written to a note.
+Under **Settings → Composure Companion → Properties**. These options change only what is shown; nothing is written to a note.
 
-- **Fold properties when a note opens** (on by default).
-- **A rule per property**: Always shown, Shown if not empty, or Never shown, plus a rule for every other property. By default `cssclasses` is Never shown, so the class you chose stays out of sight.
+- **Folded on open** (on by default).
+- **Visibility rules**: Always shown, Shown if not empty, or Never shown, for a property or a family of them, and **Default visibility** for every property no rule matches. By default `cssclasses` is Never shown, so the class you chose stays out of sight.
+  - `*` stands for any characters: `Wibble *` matches Wibble size, Wibble colour and Wibble date. Use it once, or at both ends (`*draft*`).
+  - The first rule that matches decides, so put a specific rule above a broader one with **Move up** and **Move down**: `Wibble date: Always shown` above `Wibble *: Never shown` keeps the date in sight and hides the rest.
 - **Show all**, at the end of the Properties heading line (or the command "Show or hide hidden properties"), shows every property until you switch it back. In the Strip layout it does not bring back `cssclasses`, which the theme leaves out of the strip; use the List layout or Source mode to see it.
 
 ![The Properties heading of a note folded to one line](../media/guide/plugin-properties.jpg)

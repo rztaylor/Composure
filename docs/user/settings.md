@@ -6,8 +6,8 @@ Composure needs no settings. The vault-wide choices on this page are made in the
 
 Open them with **Settings → Composure Companion**. The theme's settings come first, in four groups: Essentials, Page elements, Fonts and text, and Colours. The plugin adds its own Properties group after Essentials. A change applies at once. The settings apply only while Composure is the active theme; choose another theme, or turn the plugin off, and they are all removed.
 
-![The top of the Composure Companion settings page](../media/guide/companion-settings.jpg)
-*The top of Settings → Composure Companion, Obsidian 1.15.1, light.*
+![The Composure Companion settings page: Essentials open, then the Properties, Page elements, Fonts and text, and Colours groups folded](../media/guide/companion-settings.jpg)
+*Settings → Composure Companion as it opens: Essentials open, the other groups folded. Obsidian 1.15.1, light.*
 
 Four things to know first:
 
