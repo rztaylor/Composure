@@ -467,19 +467,27 @@ test('the body font is mapped once on the view, the size only where the style sc
   assert.equal(view.length, 1, 'one font mapping');
   assert.equal(value(view[0].body, '--font-text'), 'var(--composure-note-text-font)');
   const SIZES = ['--font-text-size', '--font-preferred-size'];
-  const sized = rules(css).filter((r) => SIZES.some((t) => value(r.body, t) !== undefined));
+  const everySize = rules(css).filter((r) => SIZES.some((t) => value(r.body, t) !== undefined));
+  // In a hover preview the same wrapper takes the preview's own size (COM-105).
+  const [preview, ...others] = everySize.filter((r) => r.selector.startsWith(':where(.hover-popover) '));
+  assert.equal(others.length, 0, 'one preview size mapping');
+  for (const t of SIZES) assert.equal(value(preview.body, t), 'var(--popover-font-size)', `${t} in a preview`);
+  const sized = everySize.filter((r) => r !== preview);
   assert.equal(sized.length, 1, 'one size mapping');
   assert.equal(value(sized[0].body, '--font-text-size'), 'calc(var(--composure-text-size-base) * var(--composure-text-scale))');
   assert.equal(value(sized[0].body, '--font-preferred-size'), 'calc(var(--composure-preferred-size-base) * var(--composure-text-scale))');
   // Its selector is exactly the wrapper of the styles that scale their text.
   const scaled = [everydayRule, ...presetRules].filter((r) => value(r.body, '--composure-text-scale') !== '1');
   assert.deepEqual(scaled.map((r) => r.selector), [sized[0].selector], 'sizes are redefined exactly where the scale is not 1');
+  assert.equal(preview.selector, `:where(.hover-popover) ${sized[0].selector}`, 'the preview rule covers the same note styles');
+  assert.ok(everySize.indexOf(preview) > everySize.indexOf(sized[0]), 'and comes after the scaled sizes, at the same specificity');
   const defs = (token) => rules(css).filter((r) => value(r.body, token) !== undefined);
   for (const [token, v] of [['--composure-interface-text-font', 'var(--font-text)'], ['--composure-text-size-base', 'var(--font-text-size)'], ['--composure-preferred-size-base', 'var(--font-preferred-size)']]) {
     assert.deepEqual(defs(token).map((r) => [r.selector, value(r.body, token)]), [['body', v]], token);
   }
   // Nothing else sets the body font or Obsidian's sizes on a note.
-  for (const token of ['--font-text', ...SIZES]) assert.equal(defs(token).length, 1, token);
+  assert.equal(defs('--font-text').length, 1, '--font-text');
+  for (const token of SIZES) assert.equal(defs(token).length, 2, `${token}: the note and its preview`);
   for (const [f, needle] of [['src/62-tables.css', '.markdown-rendered table'], ['src/66-callouts.css', '.markdown-rendered .callout'], ['src/67-properties.css', '.metadata-container'], ['src/68-embeds.css', '.markdown-embed-title'], ['src/68-embeds.css', '.bases-embed']]) {
     const found = rules(partial(f)).filter((r) => r.selector.includes(needle) && value(r.body, 'font-family') !== undefined);
     assert.ok(found.length > 0, `${f}: ${needle} sets a font`);

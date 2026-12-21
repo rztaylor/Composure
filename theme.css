@@ -1006,6 +1006,14 @@ body {
   --font-preferred-size: calc(var(--composure-preferred-size-base) * var(--composure-text-scale));
 }
 
+/* In a hover preview Obsidian sizes the text from --popover-font-size, so
+   the scaled sizes above would reach only the tables and quotations. There
+   a scaled note style takes the preview's own size throughout (COM-105). */
+:where(.hover-popover) :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+  --font-text-size: var(--popover-font-size);
+  --font-preferred-size: var(--popover-font-size);
+}
+
 /* The short rule under the title: a background stripe at the foot of the
    title's box, centred, below a gap of its own, so the editable title has
    no pseudo-element or extra node and its caret and selection stay
