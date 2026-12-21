@@ -71,10 +71,24 @@ Checked against Obsidian's developer docs as published in `obsidianmd/obsidian-d
 | No suggestion of being a first-party Obsidian product | Pass |
 | Use CSS variables; low-specificity selectors | Pass: tokens on Obsidian's variables, custom rules inside `:where()`. Tokens are set at the note wrapper, not `body`, on purpose (per-note styles; see the decision log) |
 | Avoid `!important` | Recommendation, three uses, each overriding something Obsidian sets with `!important` or inline: the featured quote's `contain` in Live Preview (`60-quotes.css`), the hover preview image's inline `max-width` (`70-images.css`), hiding controls in print (`90-print.css`). A user snippet can still override them with its own `!important`. Kept. |
-| Avoid `:has()` unless necessary (performance, especially Canvas) | Recommendation, 35 uses in the source (images 24, quotes 6, print 5), all scoped to Markdown views or print. Not measured on a large Canvas: COM-77 |
+| Avoid `:has()` unless necessary (performance, especially Canvas) | Recommendation; used for images, quotations, the opening paragraph, editor headings and print, all scoped to Markdown views or print. Measured (COM-77, below): no noticeable cost |
 | No vertical margins on Live Preview editor lines | Pass: vertical margins only inside rendered widgets (callouts, figures, properties), never on `.cm-line` |
 | Name the minimum installer when using recent CSS | Fixed: the README's Compatibility now names the installer (about 1.2.7, confirmed 1.4.5) besides iOS 16.4 |
 | Automated scan | Not run: it needs the owner's directory account (**Run preview scan** on `main`) |
+
+### Performance check (COM-77, 2026-12-21)
+
+Obsidian 1.15.1, macOS, 1400 × 1000 window, theme as of COM-105. A 2,017-line Editorial note with 60 images in Live Preview, and a Canvas of 60 cards showing Fixtures notes, about 20 loaded at a time. Each was measured with the default theme, with Composure, and with Composure after deleting its 42 `:has()` rules from the loaded style sheet. Times are milliseconds. "Style" is the browser's own style recalculation time per step (DevTools `Performance.getMetrics`).
+
+| Step | Default theme | Composure | Composure without `:has()` |
+|---|---|---|---|
+| Type a character, middle of the note: median (style) | 2.7–3.0 (0.10–0.14) | 2.5 (0.12–0.13) | 2.5–2.6 (0.11) |
+| New line, middle of the note: median (style) | 2.9–3.1 (0.53–0.59) | 2.9–3.1 (0.81–0.87) | 2.9–3.0 (0.72–0.73) |
+| Scroll 250px: median frame (style) | 5.7–5.8 (0.36–0.37) | 5.8–5.9 (0.53–0.55) | 5.8 (0.42–0.43) |
+| Pan the Canvas: median frame (style) | 6.1 (1.2) | 6.1 (3.1) | 6.1 (2.6) |
+| Pan the Canvas: frames over 33 ms, of 90 | 2 (2–3) | 5 (4–5) | 4 (3–5) |
+
+Typing and scrolling are as quick as with the default theme. While panning a busy Canvas, Composure has a few more slow frames than the default theme, as new cards are drawn; they remain without `:has()`, so the selector is not their cause. `:has()` itself adds about 0.5 ms of style work to a Canvas step, nearly all from the Live Preview rules in `50-editor.css`; the image and quotation rules cost nothing measurable. Narrowing the broadest of those conditions (`:has(+ :not(.cm-line))`) gave no gain and was not kept. No rule was changed. Ranges are two rounds for the note and five for the Canvas, in changing order. Not measured: slower computers and phones.
 
 ### Rollback
 
