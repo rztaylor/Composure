@@ -28,7 +28,7 @@ Composure is a theme for [Obsidian](https://obsidian.md) that makes notes read l
    ```
 
    Use `composure-technical`, `composure-editorial` or `composure-portfolio`.
-3. Nothing else is needed. The [companion plugin](companion-plugin.md), which also holds the [settings](settings.md), is optional.
+3. Prefer menus to typing? The [companion plugin](companion-plugin.md) chooses styles and widths for you, and holds the [settings](settings.md). The theme also works without it.
 
 ## About the pictures
 
