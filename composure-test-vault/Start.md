@@ -39,7 +39,7 @@ cssclasses:
 
 ### Everyday
 
-The plain default. Nothing to choose: a shopping list, the bin days or a page of weekend jobs stays a list, with bold headings in the text font and nothing ruled or shaded. See [[Shopping]], [[Bin days]] and [[Weekend jobs]].
+The default style. Nothing to choose: a shopping list, the bin days or a page of weekend jobs stays a list, with bold headings in the text font and nothing ruled or shaded. See [[Shopping]], [[Bin days]] and [[Weekend jobs]].
 
 ### Technical
 
@@ -95,7 +95,7 @@ Each page below isolates one part of the theme. Most come in three versions, one
 | **Seamless embeds** | [[Embeds seamless editorial]] · [[Embeds seamless technical]] · [[Embeds seamless portfolio]] | With `composure-embed-seamless`, embedded text reads as part of the page |
 | **Properties** | [[Properties]] | Every property type: text, numbers, dates, checkboxes, lists, links |
 | **Note style rules** | [[Preset conflict]] · [[Preset unknown class]] | Several classes at once (Portfolio wins), unknown or miscased classes (Everyday) |
-| **Everyday** | [[Weekend jobs]] | A quick note with no style class: the plain default |
+| **Everyday** | [[Weekend jobs]] | A quick note in the default style, which needs no class |
 | **Same text, four ways** | [[Default sample]] · [[Editorial sample]] · [[Technical sample]] · [[Portfolio sample]] | Identical content in each note style (Default sample has no style class, so it is Everyday) |
 | **Print and PDF** | [[Print stress]] | Export it to PDF: white paper, no clipping, headings kept with their text |
 | **Patchwork** | [[Patchwork]] · [[Patchwork portfolio]] | Composure stays out of the way of the Patchwork gallery plugin |

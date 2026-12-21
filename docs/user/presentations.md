@@ -16,7 +16,7 @@ A note style is a complete look for one note: its rhythm, its heading treatments
 
 ### Everyday
 
-The plain default, used by every note that names no note style. The title and headings are bold and modest, in the same font as the text, with tighter lines and paragraph gaps and nothing ruled or shaded, so a shopping list or a page of reminders stays a list.
+The default style, used by every note that names no other. The title and headings are bold and modest, in the same font as the text, with tighter lines and paragraph gaps and nothing ruled or shaded, so a shopping list or a page of reminders stays a list.
 
 ![A short note of weekend jobs: a bold title, a task list, and two small bold headings with a bulleted list and a line of text](../media/guide/everyday-reading-light.jpg)
 *Everyday, Reading View, light.*
