@@ -12,4 +12,4 @@ Composure is a clean, calm theme rooted in time-tested typography: comfortable l
 
 ## Desktop pictures
 
-Five, at 1200 × 800, in this order, from `docs/media/listing/`: `01-four-styles.jpg`, `02-everyday.jpg`, `03-technical.jpg`, `04-editorial.jpg`, `05-portfolio.jpg`.
+Five, at 1200 × 800, in this order, from `docs/media/listing/`: `01-features.jpg`, `02-everyday.jpg`, `03-technical.jpg`, `04-editorial.jpg`, `05-portfolio.jpg`.
