@@ -43,8 +43,7 @@ body {
   --composure-note-text-font: var(--composure-interface-text-font);   /* body text */
   --composure-text-scale: 1;       /* x Obsidian's font size */
 
-  /* Headings: the title (filename or H1) and every heading in the text font;
-     the Heading font setting does not apply. */
+  /* Headings: the title (filename or H1) and every heading in the text font. */
   --composure-note-heading-font: var(--font-text);
   --composure-h1-size: 1.625em;
   --composure-h2-size: 1.25em;
@@ -72,8 +71,6 @@ body {
   --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -144,8 +141,7 @@ body {
   --composure-note-text-font: var(--composure-interface-text-font);   /* body text */
   --composure-text-scale: 1;       /* x Obsidian's font size */
 
-  /* Headings: the serif (the Serif font setting; the Heading font setting
-     does not apply), regular weight, except H3, a label in the text font.
+  /* Headings: the serif (the Serif setting), regular weight, except H3, a label in the text font.
      The title and H1 scale with the width of the note (container units;
      see 30-typography.css), up to 48px. */
   --composure-note-heading-font: var(--composure-serif-font);
@@ -171,14 +167,11 @@ body {
   --composure-title-gap: 0.7em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
-  /* The short rule under the title, and under an H1 that opens the note,
-     is the title's rule, so Ruled title adds none. */
+  /* The short rule under the title, and under an H1 that opens the note. */
   --composure-h1-title-mark-width: 2.2em;
   --composure-h1-title-mark-gap: 0.45em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: none;
-  --composure-h1-title-rule-gap: 0em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -232,8 +225,8 @@ body {
 }
 
 /* Technical: "Ruled sections" (COM-91, COM-93). A compact title with no
-   rule, a 2px ink rule above each H2 so every section visibly starts (the
-   Rule above heading treatment, 95-settings.css), a plain bold H3, and
+   rule, a 2px ink rule above each H2 so every section visibly starts, a
+   plain bold H3, and
    tables at the start with the text. */
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.5;
@@ -274,8 +267,6 @@ body {
   --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -349,8 +340,7 @@ body {
   --composure-note-text-font: var(--composure-serif-font);   /* body text */
   --composure-text-scale: 1.0625;  /* x Obsidian's font size: 17px at 16px */
 
-  /* Headings: the serif (the Serif font setting; the Heading font setting
-     does not apply), regular weight, centred. */
+  /* Headings: the serif (the Serif setting), regular weight, centred. */
   --composure-note-heading-font: var(--composure-serif-font);
   --composure-h1-size: 2.5em;
   --composure-h2-size: 1.0625em;
@@ -378,8 +368,6 @@ body {
   --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -477,69 +465,17 @@ body {
   --composure-width-full: calc(100cqi - 2 * clamp(16px, 6cqi, 32px));
 }
 
-/* Each style's default width: plain body is the shipped default. */
-body,
-body.composure-width-everyday-standard {
+/* Each style's own width (COM-113: fixed, no setting): Wider in Technical,
+   Standard in the others. A width class on the note overrides it. */
+body {
   --composure-everyday-width: var(--composure-width-standard);
   --composure-everyday-width-scaled: 1;
-}
-
-body.composure-width-everyday-wide {
-  --composure-everyday-width: var(--composure-width-wide);
-  --composure-everyday-width-scaled: 1;
-}
-
-body.composure-width-everyday-full {
-  --composure-everyday-width: var(--composure-width-full);
-  --composure-everyday-width-scaled: 0;
-}
-
-body,
-body.composure-width-editorial-standard {
   --composure-editorial-width: var(--composure-width-standard-editorial);
   --composure-editorial-width-scaled: 1;
-}
-
-body.composure-width-editorial-wide {
-  --composure-editorial-width: var(--composure-width-wide);
-  --composure-editorial-width-scaled: 1;
-}
-
-body.composure-width-editorial-full {
-  --composure-editorial-width: var(--composure-width-full);
-  --composure-editorial-width-scaled: 0;
-}
-
-body.composure-width-technical-standard {
-  --composure-technical-width: var(--composure-width-standard);
-  --composure-technical-width-scaled: 1;
-}
-
-body,
-body.composure-width-technical-wide {
   --composure-technical-width: var(--composure-width-wide);
   --composure-technical-width-scaled: 1;
-}
-
-body.composure-width-technical-full {
-  --composure-technical-width: var(--composure-width-full);
-  --composure-technical-width-scaled: 0;
-}
-
-body,
-body.composure-width-portfolio-standard {
   --composure-portfolio-width: var(--composure-width-standard-portfolio);
   --composure-portfolio-width-scaled: 1;
-}
-
-body.composure-width-portfolio-wide {
-  --composure-portfolio-width: var(--composure-width-wide);
-  --composure-portfolio-width-scaled: 1;
-}
-
-body.composure-width-portfolio-full {
-  --composure-portfolio-width: var(--composure-width-full);
-  --composure-portfolio-width-scaled: 0;
 }
 
 /* A width class on the note: after the presentations, so it wins. */

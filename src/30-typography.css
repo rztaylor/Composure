@@ -203,20 +203,11 @@ body {
 }
 
 /* Page title (setting, COM-18). Title, the default and the look
-   with no setting, is the block above: H1 type, no rule. Ruled title
-   adds the H1 rule, or a 1px strong rule where the H1 has none
-   (Everyday, Technical, Portfolio, and the Plain, Shaded band and Left
-   border treatments), so it always shows a rule (COM-86; the presets and
-   treatments set the tokens). Editorial's title already has its own short
-   rule, so there Ruled title adds nothing (COM-95). Quiet sets the title as a label about the
+   with no setting, is the block above: H1 type, as the note style sets
+   it. Quiet sets the title as a label about the
    body size in the muted ink, so a note's own first H1 reads as its title;
    it stays Obsidian's editable title. The PDF export follows in
    90-print.css. */
-body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view) .inline-title {
-  border-bottom: var(--composure-h1-title-rule);
-  padding-bottom: calc(var(--composure-h1-title-rule-gap) + var(--composure-title-mark-room));
-}
-
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
   /* A label beside Properties, so in their font (the text font, also in
      Portfolio, whose body is the serif) rather than the heading font. */

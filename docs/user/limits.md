@@ -62,11 +62,11 @@ Most of these are Obsidian's:
 ## Settings
 
 - The settings need the Composure Companion plugin. Without it, the defaults apply and each note's `cssclasses` still work; a CSS snippet can set only Line spacing, Text width and Link colour.
-- A text font chosen in Obsidian's Appearance settings overrides Composure's Font, Heading font and Serif font choices, including the serif of Editorial's title, headings and opening paragraph and of Portfolio's title, headings and text.
-- Heading font reaches Technical notes only. Everyday headings are in the text font, and Editorial and Portfolio headings in the serif (Editorial's third-level headings in the text font).
+- A text font chosen in Obsidian's Appearance settings overrides Composure's Sans-serif and Serif choices and Technical's Public Sans headings, including the serif of Editorial's title, headings and opening paragraph and of Portfolio's title, headings and text.
 - System serif is tested only on macOS, where Obsidian uses Iowan Old Style. On Windows, Linux, iPhone, iPad and Android it should take the system's serif (Cambria, Georgia or Noto Serif, or New York on Apple's mobile devices), but that is not checked.
 - There is no text size setting; use Obsidian's Font size.
-- Width classes and the Everyday, Technical, Editorial and Portfolio width settings and the Text width setting do nothing while Obsidian's Readable line length is off.
+- Width classes and the Text width setting do nothing while Obsidian's Readable line length is off.
+- No setting changes a note style's own width, headings, callout layout or table alignment. A note can choose its own width and centre its tables with `cssclasses`, and one callout can be `boxed` or `bare`.
 
 ## Accessibility
 

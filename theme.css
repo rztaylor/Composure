@@ -285,17 +285,12 @@ body.composure-font-system {
    suit display sizes, while Inter suits running text. A text font chosen
    in Settings > Appearance (--font-text-override, the "??" placeholder
    when unset, so the stack falls through) still wins for headings too.
-   Heading font "Same as text" in the settings follows the body font.
    Only Technical uses this token for its headings (35-presets.css,
    --composure-note-heading-font); Everyday uses the text font, Editorial
    and Portfolio the serif. 30-typography.css hands the note's heading font to Obsidian's
    --h1-font ... --h6-font and --inline-title-font. */
 body {
   --composure-heading-font: var(--font-text-override), "Composure Public Sans", var(--font-default);
-}
-
-body.composure-heading-font-text {
-  --composure-heading-font: var(--font-text);
 }
 
 /* The text font of the note's interface-like blocks (COM-96): Properties,
@@ -1029,20 +1024,11 @@ body {
 }
 
 /* Page title (setting, COM-18). Title, the default and the look
-   with no setting, is the block above: H1 type, no rule. Ruled title
-   adds the H1 rule, or a 1px strong rule where the H1 has none
-   (Everyday, Technical, Portfolio, and the Plain, Shaded band and Left
-   border treatments), so it always shows a rule (COM-86; the presets and
-   treatments set the tokens). Editorial's title already has its own short
-   rule, so there Ruled title adds nothing (COM-95). Quiet sets the title as a label about the
+   with no setting, is the block above: H1 type, as the note style sets
+   it. Quiet sets the title as a label about the
    body size in the muted ink, so a note's own first H1 reads as its title;
    it stays Obsidian's editable title. The PDF export follows in
    90-print.css. */
-body.composure-title-ruled :where(.markdown-preview-view, .markdown-source-view) .inline-title {
-  border-bottom: var(--composure-h1-title-rule);
-  padding-bottom: calc(var(--composure-h1-title-rule-gap) + var(--composure-title-mark-room));
-}
-
 body.composure-title-quiet :where(.markdown-preview-view, .markdown-source-view) {
   /* A label beside Properties, so in their font (the text font, also in
      Portfolio, whose body is the serif) rather than the heading font. */
@@ -1107,8 +1093,7 @@ body {
   --composure-note-text-font: var(--composure-interface-text-font);   /* body text */
   --composure-text-scale: 1;       /* x Obsidian's font size */
 
-  /* Headings: the title (filename or H1) and every heading in the text font;
-     the Heading font setting does not apply. */
+  /* Headings: the title (filename or H1) and every heading in the text font. */
   --composure-note-heading-font: var(--font-text);
   --composure-h1-size: 1.625em;
   --composure-h2-size: 1.25em;
@@ -1136,8 +1121,6 @@ body {
   --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -1208,8 +1191,7 @@ body {
   --composure-note-text-font: var(--composure-interface-text-font);   /* body text */
   --composure-text-scale: 1;       /* x Obsidian's font size */
 
-  /* Headings: the serif (the Serif font setting; the Heading font setting
-     does not apply), regular weight, except H3, a label in the text font.
+  /* Headings: the serif (the Serif setting), regular weight, except H3, a label in the text font.
      The title and H1 scale with the width of the note (container units;
      see 30-typography.css), up to 48px. */
   --composure-note-heading-font: var(--composure-serif-font);
@@ -1235,14 +1217,11 @@ body {
   --composure-title-gap: 0.7em;
   --composure-heading-gap-below: max(var(--p-spacing), 0.55em);
 
-  /* The short rule under the title, and under an H1 that opens the note,
-     is the title's rule, so Ruled title adds none. */
+  /* The short rule under the title, and under an H1 that opens the note. */
   --composure-h1-title-mark-width: 2.2em;
   --composure-h1-title-mark-gap: 0.45em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: none;
-  --composure-h1-title-rule-gap: 0em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -1296,8 +1275,8 @@ body {
 }
 
 /* Technical: "Ruled sections" (COM-91, COM-93). A compact title with no
-   rule, a 2px ink rule above each H2 so every section visibly starts (the
-   Rule above heading treatment, 95-settings.css), a plain bold H3, and
+   rule, a 2px ink rule above each H2 so every section visibly starts, a
+   plain bold H3, and
    tables at the start with the text. */
 :where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.5;
@@ -1338,8 +1317,6 @@ body {
   --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -1413,8 +1390,7 @@ body {
   --composure-note-text-font: var(--composure-serif-font);   /* body text */
   --composure-text-scale: 1.0625;  /* x Obsidian's font size: 17px at 16px */
 
-  /* Headings: the serif (the Serif font setting; the Heading font setting
-     does not apply), regular weight, centred. */
+  /* Headings: the serif (the Serif setting), regular weight, centred. */
   --composure-note-heading-font: var(--composure-serif-font);
   --composure-h1-size: 2.5em;
   --composure-h2-size: 1.0625em;
@@ -1442,8 +1418,6 @@ body {
   --composure-h1-title-mark-gap: 0em;
   --composure-h1-rule: none;
   --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
   --composure-h2-fill: transparent;
@@ -1541,69 +1515,17 @@ body {
   --composure-width-full: calc(100cqi - 2 * clamp(16px, 6cqi, 32px));
 }
 
-/* Each style's default width: plain body is the shipped default. */
-body,
-body.composure-width-everyday-standard {
+/* Each style's own width (COM-113: fixed, no setting): Wider in Technical,
+   Standard in the others. A width class on the note overrides it. */
+body {
   --composure-everyday-width: var(--composure-width-standard);
   --composure-everyday-width-scaled: 1;
-}
-
-body.composure-width-everyday-wide {
-  --composure-everyday-width: var(--composure-width-wide);
-  --composure-everyday-width-scaled: 1;
-}
-
-body.composure-width-everyday-full {
-  --composure-everyday-width: var(--composure-width-full);
-  --composure-everyday-width-scaled: 0;
-}
-
-body,
-body.composure-width-editorial-standard {
   --composure-editorial-width: var(--composure-width-standard-editorial);
   --composure-editorial-width-scaled: 1;
-}
-
-body.composure-width-editorial-wide {
-  --composure-editorial-width: var(--composure-width-wide);
-  --composure-editorial-width-scaled: 1;
-}
-
-body.composure-width-editorial-full {
-  --composure-editorial-width: var(--composure-width-full);
-  --composure-editorial-width-scaled: 0;
-}
-
-body.composure-width-technical-standard {
-  --composure-technical-width: var(--composure-width-standard);
-  --composure-technical-width-scaled: 1;
-}
-
-body,
-body.composure-width-technical-wide {
   --composure-technical-width: var(--composure-width-wide);
   --composure-technical-width-scaled: 1;
-}
-
-body.composure-width-technical-full {
-  --composure-technical-width: var(--composure-width-full);
-  --composure-technical-width-scaled: 0;
-}
-
-body,
-body.composure-width-portfolio-standard {
   --composure-portfolio-width: var(--composure-width-standard-portfolio);
   --composure-portfolio-width-scaled: 1;
-}
-
-body.composure-width-portfolio-wide {
-  --composure-portfolio-width: var(--composure-width-wide);
-  --composure-portfolio-width-scaled: 1;
-}
-
-body.composure-width-portfolio-full {
-  --composure-portfolio-width: var(--composure-width-full);
-  --composure-portfolio-width-scaled: 0;
 }
 
 /* A width class on the note: after the presentations, so it wins. */
@@ -1634,9 +1556,9 @@ body.composure-width-portfolio-full {
    H2, a rule above: a border over the heading's box, below its section gap
    (the margin), with a gap of its own to the text. It is always solid, as
    Live Preview paints it as a stripe (50-editor.css). The rule above, fill,
-   padding and start rule of H1 and H3, and the start rule of H2, are only
-   set by a vault-wide heading treatment (95-settings.css); the fallbacks
-   are the note style's look.
+   padding and start rule of H1 and H3, and the start rule of H2, are
+   tokens no note style sets today (the vault-wide heading treatments were
+   removed in COM-113); the fallbacks are the note style's look.
 
    A heading of the note itself (not one in an embed, callout or list) is
    pulled out into the side margin by its start rule and padding
@@ -1810,12 +1732,11 @@ body.composure-width-portfolio-full {
 
 /* H1-H3 treatments: a bottom rule is a border on the line; vertical padding
    sits inside the line box, so the fold arrow and `#` markers stay in the
-   line's normal flow. A rule above (the Technical H2, or Rule above chosen
-   for any level) is painted below the space above the heading and the
-   padding makes room for it and its gap. As in Reading View, only a
-   vault-wide heading treatment (95-settings.css) sets the H1 and H3 rule
-   above, fill and padding and any start rule; the fallbacks are the note
-   style's look.
+   line's normal flow. A rule above (the Technical H2) is painted below the
+   space above the heading and the padding makes room for it and its gap.
+   As in Reading View, no note style sets the H1 and H3 rule above, fill
+   and padding or any start rule today; the fallbacks are the note style's
+   look.
 
    The heading text starts at the line's own edge, like body text, and the
    band and start rule are painted outside the line, out into the side
@@ -1892,16 +1813,12 @@ body.composure-width-portfolio-full {
    The band is the second; the parts of it out in the margin are two box
    shadows, each the line's box moved out by the pull and shrunk by the
    space above (--composure-gap-above, g): a shadow with spread -g/2 moved
-   down by g/2 covers exactly the shaded rows. H2 is always painted, as
-   every note style sets its tokens; H1 and H3 only with a treatment. A
-   note style that gives H1 or H3 a rule above or a band of its own sets
-   that level's tokens in every style block (35-presets.css), drops the
-   fallbacks, and paints the level here without a body class, as H2. */
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
-body.composure-h1-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
-body.composure-h1-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
-body.composure-h3-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3,
-body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+   down by g/2 covers exactly the shaded rows. Only H2 is painted, as only
+   H2 has a rule above (Technical's). A note style that gives H1 or H3 a
+   rule above or a band of its own sets that level's tokens in every style
+   block (35-presets.css), drops the fallbacks, and paints the level here
+   as H2. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
   background-image:
     linear-gradient(var(--composure-above-color), var(--composure-above-color)),
     linear-gradient(var(--composure-band-fill), var(--composure-band-fill));
@@ -1926,8 +1843,7 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
    takes the title's short rule, painted as a background stripe at the
    foot of the line, like the rule above (no pseudo-element, so caret,
    selection and the height map stay CodeMirror's). The rule has zero
-   specificity beyond the line, so a heading treatment's own paint (above,
-   which sets the short rule to 0px) wins. Only the note's own editor
+   specificity beyond the line. Only the note's own editor
    (.cm-contentContainer): a table cell being edited is a CodeMirror editor
    of its own, whose first line is not the note's opening. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1:where(.cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line)) {
@@ -1978,21 +1894,6 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
 .cm-s-obsidian:where(.is-live-preview) .cm-line:where(:not([class*="HyperMD-"])) > .cm-comment {
   font-family: var(--font-text);
   font-size: var(--font-text-size);
-}
-
-/* The start rule is a border image reaching out of the line by the pull:
-   only its start edge is drawn, as wide as the rule, from below the space
-   above the heading. */
-body.composure-h1-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
-body.composure-h2-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
-body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
-  background-image: none;
-  box-shadow: none;
-  border-image-source: linear-gradient(transparent var(--composure-gap-above), var(--composure-edge-color) var(--composure-gap-above));
-  border-image-slice: 0 0 0 100%;
-  border-image-width: 0 0 0 var(--composure-edge-width);
-  border-image-outset: 0 0 0 var(--composure-pull-start);
-  border-image-repeat: stretch;
 }
 
 /* The scroller is the inline-size container in the editor (see
@@ -2340,8 +2241,7 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
    composure-table-small     smaller text and tighter cells
    composure-table-nowrap    cells never wrap; the table scrolls sideways
    composure-table-center    a table narrower than the text sits centred, even
-                             in Technical or with the Table alignment setting
-                             Left
+                             in Technical
 
    Row lines only (no vertical borders) is Composure's default table, so it
    has no class. */
@@ -2430,18 +2330,11 @@ body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.Hy
    style's --composure-table-margin (auto or 0, 35-presets.css). Only a
    table narrower than its wrapper has room to move. In Live Preview the
    table sits in .table-wrapper, which is as wide as the table and carries
-   the row and column buttons, so that is what moves. The Table alignment
-   setting Left (body.composure-tables-start) keeps tables at the start of
-   the line in every style; a note with composure-table-center stays
-   centred (its rule is the more specific). */
+   the row and column buttons, so that is what moves. A note with
+   composure-table-center centres its tables in every style. */
 :where(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
 :where(.markdown-source-view.mod-cm6) .cm-table-widget > .table-wrapper {
   margin-inline: var(--composure-table-margin);
-}
-
-body.composure-tables-start :where(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
-body.composure-tables-start :where(.markdown-source-view.mod-cm6) .cm-table-widget > .table-wrapper {
-  margin-inline: 0;
 }
 
 .composure-table-center:is(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
@@ -2795,12 +2688,12 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
  * callout's colour, then the text; no tint and no outer rule. A callout is
  * bare when any of these holds:
  *   - it has the option `bare` (`> [!tip|bare]`), which also drops the title;
- *   - the setting is Bare (body.composure-callouts-bare), in every note style;
- *   - the note is Editorial, unless the setting is Boxed
- *     (body.composure-callouts-boxed). An embedded note follows the note that
- *     shows it, and Technical and Portfolio win over Editorial, as in
- *     35-presets.css.
- * The last two keep the title, in bold beside the icon. Obsidian writes a
+ *   - the note is Editorial, unless the callout has the option `boxed`
+ *     (`> [!tip|boxed]`, COM-113), which keeps it in the ordinary box. An
+ *     embedded note follows the note that shows it, and Technical and
+ *     Portfolio win over Editorial, as in 35-presets.css. With both
+ *     options, `bare` wins.
+ * The second keeps the title, in bold beside the icon. Obsidian writes a
  * title even when none was typed ("Note"), and the two cannot be told apart
  * in CSS, so only `bare` removes it; a folding callout keeps its title, which
  * holds the fold arrow. Patchwork collages and top-level featured quotes keep
@@ -2813,8 +2706,7 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
  */
 .markdown-rendered .callout:is(
   [data-callout-metadata~="bare" i],
-  body.composure-callouts-bare *,
-  :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial:not(.composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *, body.composure-callouts-boxed *)) *
+  :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial:not(.composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *)) *:not([data-callout-metadata~="boxed" i])
 ):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) {
   --composure-bare-icon: clamp(1.25em, 5cqi, 1.75em);
   --composure-bare-gap: clamp(0.5em, 2cqi, 0.875em);
@@ -4041,12 +3933,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   }
 
   /* The Page title setting follows into the export (the export copies the
-     body classes): Ruled title adds the title rule; Quiet comes through the
-     --inline-title-* values above. */
-  body.composure-title-ruled .print .markdown-preview-view > h1:first-child {
-    border-bottom: var(--composure-h1-title-rule);
-    padding-bottom: calc(var(--composure-h1-title-rule-gap) + var(--composure-mark-room));
-  }
+     body classes): Quiet comes through the --inline-title-* values above. */
 
   /* The opening of the note, as on screen (40-reading-view.css): the first
      block after the hidden front matter, in the printed note only (not in
@@ -4213,13 +4100,8 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  * A choice or toggle adds a class to body; a variable setting writes a
  * custom property on body, only once it has been changed. The CSS that acts
  * on them sits with the feature it changes:
- * - Each note style's default width: body.composure-width-* in
- *   35-presets.css. Only inherited values; a width class on a note wins.
- * - Font, heading font and serif font: body.composure-font-*,
- *   body.composure-heading-font-* and body.composure-serif-font-* in
- *   10-fonts.css (Appearance still wins).
- *   Everyday sets its headings in the text font, and Editorial and
- *   Portfolio in the serif, so the heading font reaches Technical only.
+ * - Sans-serif and serif: body.composure-font-* and
+ *   body.composure-serif-font-* in 10-fonts.css (Appearance still wins).
  * - Line spacing and text width: --composure-user-line-spacing and
  *   --composure-user-width-scale, used in 30-typography.css.
  * - Light palette and dark palette: body.composure-palette-light-* and
@@ -4229,254 +4111,18 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  * - Link colour: --composure-user-link, used in 20-palette.css.
  * - Page title: body.composure-title-* in 30-typography.css (and print in
  *   90-print.css).
- * - Heading treatments: the token sets below (vault-wide, every
- *   presentation), drawn by 40-reading-view.css and 50-editor.css. They
- *   stay last so they follow the presets.
  * - Monochrome callouts: body.composure-callouts-monochrome in
  *   66-callouts.css.
- * - Callout layout: body.composure-callouts-boxed and
- *   body.composure-callouts-bare in 66-callouts.css. The default follows the
- *   note style (bare in Editorial, boxed in the others) and its class does
- *   nothing.
  * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
  *   (the same class works on one note, in cssclasses).
  * - Properties display: body.composure-properties-display-strip in
  *   67-properties.css; List, the default, has no class. A note's own
  *   composure-properties-strip or composure-properties-list wins.
- * - Diagram alignment and table alignment: body.composure-diagrams-start in
- *   69-rich-content.css and body.composure-tables-start in 62-tables.css.
- *   The defaults (diagrams centred; tables as the note style sets them,
- *   --composure-table-margin) are the theme's own and their classes do
- *   nothing.
+ * - Diagram alignment: body.composure-diagrams-start in
+ *   69-rich-content.css. Centred, the default, has no class.
+ *
+ * Each note style keeps its own width, headings, callout layout, table
+ * alignment and heading font: no setting overrides them (COM-113). A note
+ * can still choose a width class, composure-table-center, or bare or boxed
+ * on one callout.
  */
-
-/* ---- Heading treatments ------------------------------------------------ */
-
-/* A treatment replaces the heading tokens of every presentation for its
-   level, on every note wrapper (0,1,1 beats the presets' zero-specificity
-   wrapper rules). Each sets the complete set, so nothing of the preset's
-   own treatment is left over: a Technical H2 set to Shaded band has a band
-   and no rule above it, and an Editorial note with any Heading 1 treatment
-   loses the short rule under its title and opening H1 (COM-95).
-
-   Plain; Rule above (COM-93: 2px of ink over H1 and H2, as Technical's own
-   H2, and the decorative 1px rule over H3, as Rule below distinguishes the
-   levels); Rule below; Shaded band; Left border. */
-
-body.composure-h1-plain :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h1-rule: none;
-  --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
-  --composure-h1-title-mark-width: 0px;
-  --composure-h1-title-mark-gap: 0em;
-  --composure-h1-fill: transparent;
-  --composure-h1-pad-block: 0em;
-  --composure-h1-pad-inline: 0em;
-  --composure-h1-edge-width: 0px;
-  --composure-h1-edge-style: none;
-  --composure-h1-rule-above-width: 0px;
-  --composure-h1-rule-above-color: currentcolor;
-  --composure-h1-rule-above-gap: 0em;
-}
-
-body.composure-h1-rule-above :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h1-rule: none;
-  --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
-  --composure-h1-title-mark-width: 0px;
-  --composure-h1-title-mark-gap: 0em;
-  --composure-h1-fill: transparent;
-  --composure-h1-pad-block: 0em;
-  --composure-h1-pad-inline: 0em;
-  --composure-h1-edge-width: 0px;
-  --composure-h1-edge-style: none;
-  --composure-h1-rule-above-width: 2px;
-  --composure-h1-rule-above-color: var(--composure-ink);
-  --composure-h1-rule-above-gap: 0.4em;
-}
-
-body.composure-h1-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h1-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-rule-gap: 0.28em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
-  --composure-h1-title-mark-width: 0px;
-  --composure-h1-title-mark-gap: 0em;
-  --composure-h1-fill: transparent;
-  --composure-h1-pad-block: 0em;
-  --composure-h1-pad-inline: 0em;
-  --composure-h1-edge-width: 0px;
-  --composure-h1-edge-style: none;
-  --composure-h1-rule-above-width: 0px;
-  --composure-h1-rule-above-color: currentcolor;
-  --composure-h1-rule-above-gap: 0em;
-}
-
-body.composure-h1-band :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h1-rule: none;
-  --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
-  --composure-h1-title-mark-width: 0px;
-  --composure-h1-title-mark-gap: 0em;
-  --composure-h1-fill: var(--composure-section-fill);
-  --composure-h1-pad-block: 0.22em;
-  --composure-h1-pad-inline: 0.4em;
-  --composure-h1-edge-width: 0px;
-  --composure-h1-edge-style: none;
-  --composure-h1-rule-above-width: 0px;
-  --composure-h1-rule-above-color: currentcolor;
-  --composure-h1-rule-above-gap: 0em;
-}
-
-body.composure-h1-left-border :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h1-rule: none;
-  --composure-h1-rule-gap: 0em;
-  --composure-h1-title-rule: 1px solid var(--composure-rule-strong);
-  --composure-h1-title-rule-gap: 0.28em;
-  --composure-h1-title-mark-width: 0px;
-  --composure-h1-title-mark-gap: 0em;
-  --composure-h1-fill: transparent;
-  --composure-h1-pad-block: 0em;
-  --composure-h1-pad-inline: 0.45em;
-  --composure-h1-edge-width: 5px;
-  --composure-h1-edge-style: solid;
-  --composure-h1-rule-above-width: 0px;
-  --composure-h1-rule-above-color: currentcolor;
-  --composure-h1-rule-above-gap: 0em;
-  --composure-h1-edge-color: var(--composure-ink);
-}
-
-body.composure-h2-plain :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h2-rule: none;
-  --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: transparent;
-  --composure-h2-pad-block: 0em;
-  --composure-h2-pad-inline: 0em;
-  --composure-h2-edge-width: 0px;
-  --composure-h2-edge-style: none;
-  --composure-h2-rule-above-width: 0px;
-  --composure-h2-rule-above-color: currentcolor;
-  --composure-h2-rule-above-gap: 0em;
-}
-
-body.composure-h2-rule-above :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h2-rule: none;
-  --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: transparent;
-  --composure-h2-pad-block: 0em;
-  --composure-h2-pad-inline: 0em;
-  --composure-h2-edge-width: 0px;
-  --composure-h2-edge-style: none;
-  --composure-h2-rule-above-width: 2px;
-  --composure-h2-rule-above-color: var(--composure-ink);
-  --composure-h2-rule-above-gap: 0.4em;
-}
-
-body.composure-h2-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h2-rule: 1px solid var(--composure-rule-strong);
-  --composure-h2-rule-gap: 0.25em;
-  --composure-h2-fill: transparent;
-  --composure-h2-pad-block: 0em;
-  --composure-h2-pad-inline: 0em;
-  --composure-h2-edge-width: 0px;
-  --composure-h2-edge-style: none;
-  --composure-h2-rule-above-width: 0px;
-  --composure-h2-rule-above-color: currentcolor;
-  --composure-h2-rule-above-gap: 0em;
-}
-
-body.composure-h2-band :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h2-rule: none;
-  --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: var(--composure-section-fill);
-  --composure-h2-pad-block: 0.22em;
-  --composure-h2-pad-inline: 0.4em;
-  --composure-h2-edge-width: 0px;
-  --composure-h2-edge-style: none;
-  --composure-h2-rule-above-width: 0px;
-  --composure-h2-rule-above-color: currentcolor;
-  --composure-h2-rule-above-gap: 0em;
-}
-
-body.composure-h2-left-border :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h2-rule: none;
-  --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: transparent;
-  --composure-h2-pad-block: 0em;
-  --composure-h2-pad-inline: 0.45em;
-  --composure-h2-edge-width: 4px;
-  --composure-h2-edge-style: solid;
-  --composure-h2-rule-above-width: 0px;
-  --composure-h2-rule-above-color: currentcolor;
-  --composure-h2-rule-above-gap: 0em;
-  --composure-h2-edge-color: var(--composure-ink);
-}
-
-body.composure-h3-plain :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h3-rule: none;
-  --composure-h3-rule-gap: 0em;
-  --composure-h3-fill: transparent;
-  --composure-h3-pad-block: 0em;
-  --composure-h3-pad-inline: 0em;
-  --composure-h3-edge-width: 0px;
-  --composure-h3-edge-style: none;
-  --composure-h3-rule-above-width: 0px;
-  --composure-h3-rule-above-color: currentcolor;
-  --composure-h3-rule-above-gap: 0em;
-}
-
-body.composure-h3-rule-above :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h3-rule: none;
-  --composure-h3-rule-gap: 0em;
-  --composure-h3-fill: transparent;
-  --composure-h3-pad-block: 0em;
-  --composure-h3-pad-inline: 0em;
-  --composure-h3-edge-width: 0px;
-  --composure-h3-edge-style: none;
-  --composure-h3-rule-above-width: 1px;
-  --composure-h3-rule-above-color: var(--composure-rule);
-  --composure-h3-rule-above-gap: 0.4em;
-}
-
-body.composure-h3-bottom-rule :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h3-rule: 1px solid var(--composure-rule);
-  --composure-h3-rule-gap: 0.3em;
-  --composure-h3-fill: transparent;
-  --composure-h3-pad-block: 0em;
-  --composure-h3-pad-inline: 0em;
-  --composure-h3-edge-width: 0px;
-  --composure-h3-edge-style: none;
-  --composure-h3-rule-above-width: 0px;
-  --composure-h3-rule-above-color: currentcolor;
-  --composure-h3-rule-above-gap: 0em;
-}
-
-body.composure-h3-band :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h3-rule: none;
-  --composure-h3-rule-gap: 0em;
-  --composure-h3-fill: var(--composure-section-fill);
-  --composure-h3-pad-block: 0.22em;
-  --composure-h3-pad-inline: 0.4em;
-  --composure-h3-edge-width: 0px;
-  --composure-h3-edge-style: none;
-  --composure-h3-rule-above-width: 0px;
-  --composure-h3-rule-above-color: currentcolor;
-  --composure-h3-rule-above-gap: 0em;
-}
-
-body.composure-h3-left-border :where(.markdown-preview-view, .markdown-source-view) {
-  --composure-h3-rule: none;
-  --composure-h3-rule-gap: 0em;
-  --composure-h3-fill: transparent;
-  --composure-h3-pad-block: 0em;
-  --composure-h3-pad-inline: 0.45em;
-  --composure-h3-edge-width: 3px;
-  --composure-h3-edge-style: solid;
-  --composure-h3-rule-above-width: 0px;
-  --composure-h3-rule-above-color: currentcolor;
-  --composure-h3-rule-above-gap: 0em;
-  --composure-h3-edge-color: var(--composure-ink);
-}

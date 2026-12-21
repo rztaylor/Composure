@@ -14,7 +14,6 @@ const presetRules = rules(presetCss).filter((r) => /\.composure-(editorial|techn
 const isEditorial = (selector) => selector.includes('.composure-editorial');
 const isPortfolio = (selector) => selector.includes('.composure-portfolio');
 const wrapperParts = (selector) => parts(selector).filter((p) => !/^body\b/.test(p));
-const WIDTH_DEFAULT_PART = /^body\.composure-width-(everyday|editorial|technical|portfolio)-(standard|wide|full)$/;
 // Everyday (COM-92): the default for a note without a style class, the
 // token block on plain body. It has no class of its own.
 const everydayRules = rules(presetCss).filter((r) => r.selector === 'body' && tokens(r.body).includes('--composure-line-height'));
@@ -69,13 +68,14 @@ test('Everyday headings are plain: no rule or fill on H1-H3, in the text font', 
   assert.equal(v('--composure-note-heading-font'), 'var(--font-text)');
 });
 
-// The Heading font setting (--composure-heading-font) reaches headings only
+// The heading font (--composure-heading-font: Public Sans, or a text font
+// set in Appearance; no setting since COM-113) reaches headings only
 // through each style's --composure-note-heading-font, which Everyday sets to
 // the text font and Editorial and Portfolio to the serif (COM-95, COM-96):
 // one mechanism, no per-element exceptions. H3 reads --composure-h3-font,
 // the heading font in every style but Editorial, whose H3 is a label in the
 // text font.
-test('headings take the note style heading font; only Technical reads the Heading font setting', () => {
+test('headings take the note style heading font; only Technical reads the heading font', () => {
   const css = stripComments(build());
   for (const m of css.matchAll(/(--h[1-6]-font)\s*:\s*([^;]+);/g)) {
     assert.equal(m[2].trim(), m[1] === '--h3-font' ? 'var(--composure-h3-font)' : 'var(--composure-note-heading-font)', m[1]);
@@ -101,39 +101,23 @@ test('preset tokens on the wrapper skip nested (embedded) note wrappers', () => 
   }
 });
 
-// No vault default note style (removed in COM-92). Composure Companion may
-// still put an old composure-default-* class on body from its stored data;
-// no rule may match it. A default width class sits on body alone, never in a
-// selector that reaches a note wrapper, so a wrapper's explicit class wins.
-test('no rule names a default note style class, and width defaults stay on body', () => {
-  for (const { selector } of rules(build())) {
-    assert.doesNotMatch(selector, /composure-default-/, `default note style class: ${selector}`);
-    for (const part of parts(selector)) {
-      if (part.includes('composure-width-')) assert.match(part, WIDTH_DEFAULT_PART, `default width class beyond body: ${part}`);
-    }
-  }
+// No vault default note style (removed in COM-92), and no setting that
+// overrides a note style's own look (removed in COM-113): per-style widths,
+// heading treatments, callout layout, table alignment, heading font and
+// Ruled title. Composure Companion may still put an old class on body from
+// its stored data; no rule may match it.
+const REMOVED = /composure-(default-|width-(everyday|editorial|technical|portfolio)-|h[1-6]-(preset|plain|rule-above|bottom-rule|band|left-border)\b|callouts-(boxed|bare|preset)\b|tables-(start|preset)\b|heading-font-|title-ruled\b)/;
+test('no rule names a removed setting class', () => {
+  for (const { selector } of rules(build())) assert.doesNotMatch(selector, REMOVED, selector);
   for (const { selector } of presetRules) assert.ok(!parts(selector).includes('body'), `a preset block selects body: ${selector}`);
-});
-
-// Heading treatments (settings) apply to every presentation, so they
-// may reach note wrappers, but only with heading tokens of their own level.
-test('heading treatment classes set only their own heading tokens on note wrappers', () => {
-  const treatments = rules(build()).filter((r) => /body\.composure-h[1-6]-/.test(r.selector) && tokens(r.body).length > 0);
-  assert.ok(treatments.length >= 12, 'treatments for H1-H3');
-  for (const { selector, body } of treatments) {
-    const level = selector.match(/body\.composure-h([1-6])-/)[1];
-    assert.match(selector, /^body\.composure-h[1-3]-[\w-]+ :where\(\.markdown-preview-view, \.markdown-source-view\)$/);
-    for (const t of tokens(body)) assert.match(t, new RegExp(`^--composure-h${level}-`), `${selector} sets ${t}`);
-  }
 });
 
 // Widths (COM-21, COM-88): one class block per width in priority order
 // Standard < Wider < Full, after the presentations, the class only inside
 // :where() on wrappers that skip nested notes, the same tokens in every
-// block. A note without a width class takes its presentation's default:
-// every presentation sets the width from its own token, which body sets
-// (Technical Wider, the others Standard) and a setting class redefines on
-// body alone, one class per presentation and width.
+// block. A note without a width class takes its presentation's own width:
+// every presentation sets the width from its own token, which plain body
+// sets (Technical Wider, the others Standard; no setting, COM-113).
 const WIDTHS = ['standard', 'wide', 'full'];
 const DEFAULT_WIDTHS = { everyday: 'standard', editorial: 'standard', technical: 'wide', portfolio: 'standard' };
 const widthRules = rules(presetCss).filter((r) => /\.composure-(standard|wide|full)\b/.test(r.selector));
@@ -178,135 +162,39 @@ test('every presentation sets its width from its own default token, and its own 
   }
 });
 
-test('each presentation has a default width class for every width; plain body has the shipped default', () => {
-  const defaults = rules(presetCss).filter((r) => /body\.composure-width-/.test(r.selector));
-  for (const p of Object.keys(DEFAULT_WIDTHS)) {
-    for (const w of WIDTHS) {
-      const rule = defaults.find((r) => parts(r.selector).includes(`body.composure-width-${p}-${w}`));
-      assert.ok(rule, `no class for ${p} ${w}`);
-      assert.deepEqual(tokens(rule.body), [`--composure-${p}-width`, `--composure-${p}-width-scaled`].sort());
-      assert.equal(value(rule.body, `--composure-${p}-width`), widthValue(p, w));
-      assert.equal(value(rule.body, `--composure-${p}-width-scaled`), w === 'full' ? '0' : '1');
-      assert.equal(parts(rule.selector).includes('body'), w === DEFAULT_WIDTHS[p], `plain body and ${p} ${w}`);
-      assert.ok(parts(rule.selector).every((part) => /^body(\.composure-width-[\w-]+)?$/.test(part)), `beyond body: ${rule.selector}`);
-    }
+test("plain body sets each presentation's own width: Technical Wider, the others Standard", () => {
+  const defaults = rules(presetCss).filter((r) => r.selector === 'body' && tokens(r.body).includes('--composure-technical-width'));
+  assert.equal(defaults.length, 1, 'one block');
+  for (const [p, w] of Object.entries(DEFAULT_WIDTHS)) {
+    assert.equal(value(defaults[0].body, `--composure-${p}-width`), widthValue(p, w), p);
+    assert.equal(value(defaults[0].body, `--composure-${p}-width-scaled`), '1', p);
   }
 });
 
-// Ruled title (COM-86): the page title draws the H1 rule where the heading
-// has one, and a 1px strong rule where it has none (Everyday, Technical,
-// Portfolio, and the Plain, Shaded band and Left border treatments), so the
-// setting always shows a rule. Every block that sets the H1 rule sets the
-// title's. Editorial's title has a short rule of its own (COM-95), so it
-// sets no title rule and Ruled title adds nothing there; every Heading 1
-// treatment removes the short rule.
-const FALLBACK = { rule: '1px solid var(--composure-rule-strong)', gap: '0.28em' };
-const NO_TITLE_RULE = { rule: 'none', gap: '0em' };
-
-test('every block that sets the H1 rule gives the title a rule: its own short rule, the H1 rule or the 1px fallback', () => {
-  const blocks = rules(build()).filter((r) => value(r.body, '--composure-h1-rule') !== undefined);
-  assert.ok(blocks.length >= 8, 'Everyday, three presets and four H1 treatments');
-  for (const { selector, body } of blocks) {
-    const h1 = { rule: value(body, '--composure-h1-rule'), gap: value(body, '--composure-h1-rule-gap') };
-    const title = { rule: value(body, '--composure-h1-title-rule'), gap: value(body, '--composure-h1-title-rule-gap') };
-    const mark = value(body, '--composure-h1-title-mark-width');
-    assert.ok(mark !== undefined, `no short rule token in ${selector}`);
-    const editorial = isEditorial(selector);
-    assert.equal(mark, editorial ? '2.2em' : '0px', `short title rule in ${selector}`);
-    assert.deepEqual(title, mark !== '0px' ? NO_TITLE_RULE : h1.rule === 'none' ? FALLBACK : h1, `title rule in ${selector}`);
+// The title's short rule (COM-95) is Editorial's alone; the other styles
+// have none, and every style sets the token.
+test('only Editorial draws a short rule under the title', () => {
+  for (const { selector, body } of [everydayRule, ...presetRules]) {
+    assert.equal(value(body, '--composure-h1-title-mark-width'), isEditorial(selector) ? '2.2em' : '0px', selector);
   }
 });
 
-test('Ruled title draws the title rule tokens, on screen and in the PDF export, below any short rule', () => {
-  const ruled = rules(build()).filter((r) => r.selector.includes('body.composure-title-ruled'));
-  assert.equal(ruled.length, 2, 'one rule for the views, one for print');
-  const room = ['--composure-title-mark-room', '--composure-mark-room']; // the views' title, the printed title
-  for (const [i, { body }] of ruled.entries()) {
-    assert.equal(value(body, 'border-bottom'), 'var(--composure-h1-title-rule)');
-    assert.equal(value(body, 'padding-bottom'), `calc(var(--composure-h1-title-rule-gap) + var(${room[i]}))`);
-  }
-});
-
-// Heading treatments replace a level's complete token set (COM-9), so each
-// treatment of a level sets the same tokens. The treatments are the options
-// of each level's setting in the contract (all but Note style default), so
-// a new one is checked without listing it here. Rule above (COM-93): a rule
-// over the heading, between the section gap and its text, drawn by the same
-// rules in both views as Technical's own H2. Every other treatment removes
-// it, so a Technical H2 set to Shaded band has no rule.
-const contract = JSON.parse(readFileSync(join(root, 'settings-contract.json'), 'utf8'));
+// Technical's H2 has a rule above (COM-93), between the section gap and
+// its text; no other heading of any style has one.
 const LEVELS = [1, 2, 3];
-const treatmentsOf = (level) =>
-  contract.sections.flatMap((s) => s.settings).find((s) => s.id === `composure-h${level}-treatment`)
-    .options.map((o) => o.value).filter((v) => v !== `composure-h${level}-preset`);
-const treatmentRule = (cls) =>
-  rules(build()).find((r) => r.selector === `body.${cls} :where(.markdown-preview-view, .markdown-source-view)`);
 const ABOVE = ['width', 'color', 'gap'].map((k) => `rule-above-${k}`);
 const above = (body, level) => Object.fromEntries(ABOVE.map((k) => [k, value(body, `--composure-h${level}-${k}`)]));
 const NO_RULE_ABOVE = { 'rule-above-width': '0px', 'rule-above-color': 'currentcolor', 'rule-above-gap': '0em' };
 const ruleAbove = (width, color) => ({ 'rule-above-width': width, 'rule-above-color': color, 'rule-above-gap': '0.4em' });
 const RULE_ABOVE = { 1: ruleAbove('2px', 'var(--composure-ink)'), 2: ruleAbove('2px', 'var(--composure-ink)'), 3: ruleAbove('1px', 'var(--composure-rule)') };
 
-test('every treatment of a level sets the same complete set of tokens', () => {
-  for (const level of LEVELS) {
-    const names = treatmentsOf(level);
-    assert.ok(names.includes(`composure-h${level}-rule-above`), `H${level} has Rule above`);
-    const sets = names.map((cls) => {
-      const rule = treatmentRule(cls);
-      assert.ok(rule, `no token set for ${cls}`);
-      return tokens(rule.body).filter((t) => t !== `--composure-h${level}-edge-color`);
-    });
-    for (const [i, set] of sets.entries()) assert.deepEqual(set, sets[0], `${names[i]} sets other tokens than ${names[0]}`);
-    for (const k of ABOVE) assert.ok(sets[0].includes(`--composure-h${level}-${k}`), `H${level} treatments leave ${k}`);
-  }
-});
-
-test('Rule above draws 2px of ink over H1 and H2 and the decorative 1px rule over H3; the others remove it', () => {
-  for (const level of LEVELS) {
-    for (const cls of treatmentsOf(level)) {
-      const got = above(treatmentRule(cls).body, level);
-      assert.deepEqual(got, cls.endsWith('-rule-above') ? RULE_ABOVE[level] : NO_RULE_ABOVE, cls);
-    }
-    const body = treatmentRule(`composure-h${level}-rule-above`).body;
-    assert.equal(value(body, `--composure-h${level}-rule`), 'none', `H${level} Rule above has no rule below`);
-    assert.equal(value(body, `--composure-h${level}-fill`), 'transparent');
-  }
-});
-
-// Live Preview paints H1 and H3 only for the treatments its rules name
-// (50-editor.css; H2 is always painted), so a new treatment left out there
-// would show in Reading View alone (COM-102). A treatment paints a band or
-// a rule above when its own tokens say so, and a start rule when it has an
-// edge width.
-test('Live Preview names every H1 and H3 treatment that paints', () => {
-  const editor = rules(partial('src/50-editor.css'));
-  const named = (match) => editor.filter((r) => match(r.body)).flatMap((r) => parts(r.selector));
-  const paint = named((body) => body.includes('var(--composure-above-color)') && body.includes('background-image'));
-  const edge = named((body) => body.includes('border-image-source') && body.includes('var(--composure-edge-color)'));
-  assert.ok(paint.length > 0 && edge.length > 0, 'both rules found');
-  for (const level of [1, 3]) {
-    const has = (list, cls) => list.includes(`body.${cls} .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-${level}`);
-    let painted = 0;
-    for (const cls of treatmentsOf(level)) {
-      const { body } = treatmentRule(cls);
-      const v = (k) => value(body, `--composure-h${level}-${k}`);
-      const paints = v('fill') !== 'transparent' || v('rule-above-width') !== '0px';
-      const edged = !/^0(px)?$/.test(v('edge-width'));
-      assert.equal(has(paint, cls), paints, `${cls} in the paint rule`);
-      assert.equal(has(edge, cls), edged, `${cls} in the start rule`);
-      painted += paints + edged;
-    }
-    assert.ok(painted >= 3, `H${level} has band, rule above and left border`);
-  }
-});
-
 // A heading token that a note style uses is set in every style block (or
 // worked out from those on the view, 30-typography.css) and read without a
-// fallback; one only a treatment sets (the H1 and H3 rule
-// above, fill and padding, every start rule) is set in no style block and
-// read with the note style's look as its fallback. Either way every view
-// reads a defined value, and a style that starts using a treatment token
-// moves it into every block (Everyday and every preset set the same set).
+// fallback; one no style sets (the H1 and H3 rule above, fill and padding,
+// every start rule) is set in no style block and read with the note
+// style's look as its fallback. Either way every view reads a defined
+// value, and a style that starts using one of those tokens moves it into
+// every block (Everyday and every preset set the same set).
 test('heading tokens are set by every note style or read with a fallback, never neither', () => {
   // Tokens worked out from the style's on the view (30-typography.css) count as set.
   const typography = rules(partial('src/30-typography.css'));
@@ -337,7 +225,7 @@ test('Reading View and Live Preview both draw each heading alignment and case to
   }
 });
 
-test("Technical's H2 is the Rule above treatment; no other style rules or shades a heading", () => {
+test("Technical's H2 has a rule above; no other style rules or shades a heading", () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     const technical = selector.includes('.composure-technical');
     assert.deepEqual(above(body, 2), technical ? RULE_ABOVE[2] : NO_RULE_ABOVE, `H2 rule above in ${selector}`);
@@ -348,17 +236,16 @@ test("Technical's H2 is the Rule above treatment; no other style rules or shades
 });
 
 // Tables (COM-93): centred in every style but Technical, whose tables sit
-// at the start with the text, through a style token; the Table alignment
-// setting (Left) and composure-table-center still follow it in that order.
+// at the start with the text, through a style token; composure-table-center
+// on a note follows it, so it wins.
 test('tables sit at the start in Technical and centred elsewhere', () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     assert.equal(value(body, '--composure-table-margin'), selector.includes('.composure-technical') ? '0' : 'auto', selector);
   }
   const css = partial('src/62-tables.css');
   const margins = rules(css).filter((r) => /margin-inline\s*:/.test(r.body)).map((r) => [r.selector.split(',')[0].trim(), value(r.body, 'margin-inline')]);
-  assert.deepEqual(margins.map(([, v]) => v), ['var(--composure-table-margin)', '0', 'auto'], 'default, Left setting, centred class, in that order');
-  assert.match(margins[1][0], /^body\.composure-tables-start /);
-  assert.match(margins[2][0], /^\.composure-table-center:is/);
+  assert.deepEqual(margins.map(([, v]) => v), ['var(--composure-table-margin)', 'auto'], 'default, then the centred class');
+  assert.match(margins[1][0], /^\.composure-table-center:is/);
 });
 
 // Editorial's Journal (COM-95): a standfirst, a centred serif title and
@@ -421,7 +308,7 @@ test("Editorial's title and opening H1 are centred, H3 is a capital label and no
   // The short rule's room (its gap and 1px, or nothing when 0px wide) is
   // worked out once for the title and once for an opening H1, on the view;
   // the views and print read those tokens. (The short rule's width in every
-  // style and treatment is checked with the title rule, above.)
+  // style is checked above.)
   const room = rules(build()).filter((r) => /min\(var\(--composure-[\w-]*mark-width\), 1px\)/.test(r.body));
   assert.equal(room.length, 1, 'one rule works out the room');
   assert.deepEqual(tokens(room[0].body).filter((t) => t.endsWith('-mark-room')), ['--composure-h1-title-mark-room', '--composure-title-mark-room']);
@@ -497,4 +384,20 @@ test('the body font is mapped once on the view, the size only where the style sc
     for (const r of found) assert.equal(value(r.body, 'font-family'), 'var(--composure-interface-text-font)', `${f}: ${r.selector}`);
   }
   for (const f of ['src/67-properties.css', 'src/68-embeds.css']) assert.doesNotMatch(partial(f), /var\(--font-text\)/, `${f} reads the body font`);
+});
+
+// Callout layout (COM-113): Editorial's callouts are bare unless the callout
+// has the option boxed; bare on a callout makes it bare in every style and
+// wins over boxed. No body class takes part.
+test('Editorial callouts are bare unless boxed; bare wins in every style', () => {
+  const css = stripComments(partial('src/66-callouts.css'));
+  const selector = css.match(/\.markdown-rendered \.callout:is\([^{]*\{\s*--composure-bare-icon/)?.[0];
+  assert.ok(selector, 'the bare layout rule');
+  const inner = selector.match(/\.callout:is\(([\s\S]*)\):not\(\.patchwork/)[1];
+  const arms = inner.split(/,(?![^()]*\))/).map((a) => a.trim());
+  assert.equal(arms.length, 2, arms.join(' | '));
+  assert.equal(arms[0], '[data-callout-metadata~="bare" i]');
+  assert.match(arms[1], /\.composure-editorial:not\(\.composure-technical, \.composure-portfolio\)/);
+  assert.match(arms[1], /\*:not\(\[data-callout-metadata~="boxed" i\]\)$/);
+  assert.doesNotMatch(selector, /body\./);
 });

@@ -89,12 +89,7 @@
   }
 
   /* The Page title setting follows into the export (the export copies the
-     body classes): Ruled title adds the title rule; Quiet comes through the
-     --inline-title-* values above. */
-  body.composure-title-ruled .print .markdown-preview-view > h1:first-child {
-    border-bottom: var(--composure-h1-title-rule);
-    padding-bottom: calc(var(--composure-h1-title-rule-gap) + var(--composure-mark-room));
-  }
+     body classes): Quiet comes through the --inline-title-* values above. */
 
   /* The opening of the note, as on screen (40-reading-view.css): the first
      block after the hidden front matter, in the printed note only (not in

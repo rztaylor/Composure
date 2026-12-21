@@ -9,9 +9,9 @@
    H2, a rule above: a border over the heading's box, below its section gap
    (the margin), with a gap of its own to the text. It is always solid, as
    Live Preview paints it as a stripe (50-editor.css). The rule above, fill,
-   padding and start rule of H1 and H3, and the start rule of H2, are only
-   set by a vault-wide heading treatment (95-settings.css); the fallbacks
-   are the note style's look.
+   padding and start rule of H1 and H3, and the start rule of H2, are
+   tokens no note style sets today (the vault-wide heading treatments were
+   removed in COM-113); the fallbacks are the note style's look.
 
    A heading of the note itself (not one in an embed, callout or list) is
    pulled out into the side margin by its start rule and padding

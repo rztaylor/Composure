@@ -33,12 +33,11 @@
 
 /* H1-H3 treatments: a bottom rule is a border on the line; vertical padding
    sits inside the line box, so the fold arrow and `#` markers stay in the
-   line's normal flow. A rule above (the Technical H2, or Rule above chosen
-   for any level) is painted below the space above the heading and the
-   padding makes room for it and its gap. As in Reading View, only a
-   vault-wide heading treatment (95-settings.css) sets the H1 and H3 rule
-   above, fill and padding and any start rule; the fallbacks are the note
-   style's look.
+   line's normal flow. A rule above (the Technical H2) is painted below the
+   space above the heading and the padding makes room for it and its gap.
+   As in Reading View, no note style sets the H1 and H3 rule above, fill
+   and padding or any start rule today; the fallbacks are the note style's
+   look.
 
    The heading text starts at the line's own edge, like body text, and the
    band and start rule are painted outside the line, out into the side
@@ -115,16 +114,12 @@
    The band is the second; the parts of it out in the margin are two box
    shadows, each the line's box moved out by the pull and shrunk by the
    space above (--composure-gap-above, g): a shadow with spread -g/2 moved
-   down by g/2 covers exactly the shaded rows. H2 is always painted, as
-   every note style sets its tokens; H1 and H3 only with a treatment. A
-   note style that gives H1 or H3 a rule above or a band of its own sets
-   that level's tokens in every style block (35-presets.css), drops the
-   fallbacks, and paints the level here without a body class, as H2. */
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
-body.composure-h1-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
-body.composure-h1-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
-body.composure-h3-band .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3,
-body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
+   down by g/2 covers exactly the shaded rows. Only H2 is painted, as only
+   H2 has a rule above (Technical's). A note style that gives H1 or H3 a
+   rule above or a band of its own sets that level's tokens in every style
+   block (35-presets.css), drops the fallbacks, and paints the level here
+   as H2. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
   background-image:
     linear-gradient(var(--composure-above-color), var(--composure-above-color)),
     linear-gradient(var(--composure-band-fill), var(--composure-band-fill));
@@ -149,8 +144,7 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
    takes the title's short rule, painted as a background stripe at the
    foot of the line, like the rule above (no pseudo-element, so caret,
    selection and the height map stay CodeMirror's). The rule has zero
-   specificity beyond the line, so a heading treatment's own paint (above,
-   which sets the short rule to 0px) wins. Only the note's own editor
+   specificity beyond the line. Only the note's own editor
    (.cm-contentContainer): a table cell being edited is a CodeMirror editor
    of its own, whose first line is not the note's opening. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1:where(.cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line)) {
@@ -201,21 +195,6 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
 .cm-s-obsidian:where(.is-live-preview) .cm-line:where(:not([class*="HyperMD-"])) > .cm-comment {
   font-family: var(--font-text);
   font-size: var(--font-text-size);
-}
-
-/* The start rule is a border image reaching out of the line by the pull:
-   only its start edge is drawn, as wide as the rule, from below the space
-   above the heading. */
-body.composure-h1-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1,
-body.composure-h2-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
-body.composure-h3-left-border .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
-  background-image: none;
-  box-shadow: none;
-  border-image-source: linear-gradient(transparent var(--composure-gap-above), var(--composure-edge-color) var(--composure-gap-above));
-  border-image-slice: 0 0 0 100%;
-  border-image-width: 0 0 0 var(--composure-edge-width);
-  border-image-outset: 0 0 0 var(--composure-pull-start);
-  border-image-repeat: stretch;
 }
 
 /* The scroller is the inline-size container in the editor (see
