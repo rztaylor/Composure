@@ -1,0 +1,108 @@
+name: Something looks wrong
+description: Report a problem with how Composure looks or behaves in Obsidian.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Please check the [known limits](https://github.com/rztaylor/Composure/blob/main/docs/user/limits.md) first.
+
+        Issues are public, so leave private notes and names out of the text and screenshots.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: What you see, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: The steps, and a small piece of Markdown that shows the problem if you can. Include the note's `cssclasses`, if it has any.
+      placeholder: |
+        1. Open a note with this text: …
+        2. Switch to Reading View
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag a picture in here. It often shows the cause straight away.
+  - type: dropdown
+    id: style
+    attributes:
+      label: Note style
+      description: A note with no style chosen is Everyday, unless you changed that.
+      multiple: true
+      options:
+        - Everyday (no style chosen)
+        - Technical
+        - Editorial
+        - Portfolio
+        - Not about a note (sidebars, menus, settings)
+    validations:
+      required: true
+  - type: dropdown
+    id: view
+    attributes:
+      label: View
+      multiple: true
+      options:
+        - Reading View
+        - Live Preview
+        - Source mode
+        - PDF export
+        - Canvas
+        - Somewhere else
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Light or dark
+      options:
+        - Light
+        - Dark
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - iPhone or iPad
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: obsidian-version
+    attributes:
+      label: Obsidian version
+      description: In Settings, under General. On a computer, please give the installer version shown there too.
+      placeholder: "1.15.1 (installer 1.15.1)"
+    validations:
+      required: true
+  - type: input
+    id: theme-version
+    attributes:
+      label: Composure version
+      description: In Settings, under Appearance, then Manage beside Themes.
+  - type: textarea
+    id: companion
+    attributes:
+      label: Composure Companion
+      description: Do you use the Composure Companion plugin? If so, which of its settings have you changed?
+      placeholder: Not installed
+  - type: textarea
+    id: others
+    attributes:
+      label: Other plugins and CSS snippets
+      description: Any that change how notes look. If you can, turn them off and say whether the problem goes away.

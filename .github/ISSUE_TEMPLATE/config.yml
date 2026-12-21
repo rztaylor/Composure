@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problem with the Composure Companion plugin
+    url: https://github.com/rztaylor/composure-companion/issues
+    about: The menus, commands and settings page belong to the plugin, which has its own repository.
