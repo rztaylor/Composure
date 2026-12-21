@@ -115,13 +115,13 @@ By default the sidebars, tabs and status bar sit on a surface slightly apart fro
 | Setting | Default | What it does |
 |---|---|---|
 | Monochrome callouts | Off | Every callout type in the muted ink. Types still differ by icon and title. |
-| Printed-manual callouts | Off | Every callout as icon, thin rule, then text, with its title in bold beside the icon and no tint. Add `bare` to one callout (`> [!tip|bare]`) to drop its title; see [Writing](writing.md#printed-manual-callouts). |
+| Callout layout | Note style default | *Note style default*: bare in Editorial, boxed in the others. *Boxed*: a tinted box in every note style. *Bare*: an icon, a thin rule and the text in every note style, with the title in bold and no box. A callout with the `bare` option (`> [!tip|bare]`) is bare whatever you choose, and drops its title too; see [Writing](writing.md#bare-callouts). |
 
 ![Callouts all in one muted grey, told apart by icon and title](../media/guide/set-callouts-mono.jpg)
-*Editorial, Monochrome callouts on, Reading View, light.*
+*Technical, Monochrome callouts on, Reading View, light.*
 
-![Callouts as an icon, a thin rule and text, with bold titles](../media/guide/set-callouts-manual.jpg)
-*Editorial, Printed-manual callouts on, Reading View, light.*
+![Callouts as an icon, a thin rule and text, with bold titles](../media/guide/set-callouts-bare.jpg)
+*Technical, Callout layout Bare, Reading View, light.*
 
 ## Embedded notes
 
@@ -160,7 +160,7 @@ The names in the theme's settings contract, which Composure Companion saves your
 | Light palette, Dark palette | `composure-palette-light`, `composure-palette-dark` |
 | Light and Dark background contrast | `composure-chrome-light`, `composure-chrome-dark` |
 | Monochrome callouts | `composure-callouts-monochrome` |
-| Printed-manual callouts | `composure-callouts-manual` |
+| Callout layout | `composure-callouts-boxed`, `composure-callouts-bare` |
 | Seamless embedded notes | `composure-embed-seamless` |
 | Properties display | `composure-properties-display` |
 | Diagram alignment, Table alignment | `composure-diagram-align`, `composure-table-align` |

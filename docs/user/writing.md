@@ -55,7 +55,7 @@ For the odd quotation that should stand out, write a quote callout with `feature
 ![A featured quote in larger italic type between two quotation marks in the margins, with an attribution below](../media/guide/quotes-featured.jpg)
 *Editorial, Reading View, light. An ordinary quote callout is above it for comparison.*
 
-It has no rule, fill, icon or title. A featured quote that folds (`> [!quote|feature]-`) keeps its title, which holds the fold arrow. Its attribution shows in both views. Like a hero image, a featured quote stands on its own at the top level of the note: inside another callout, `feature` is ignored and the quote is an ordinary quote callout (with `bare` as well, an ordinary printed manual). Inside a plain `>` quotation it is still featured.
+It has no rule, fill, icon or title. A featured quote that folds (`> [!quote|feature]-`) keeps its title, which holds the fold arrow. Its attribution shows in both views. Like a hero image, a featured quote stands on its own at the top level of the note: inside another callout, `feature` is ignored and the quote is an ordinary quote callout (with `bare` as well, an ordinary bare callout). Inside a plain `>` quotation it is still featured.
 
 ## Lists and tasks
 
@@ -125,17 +125,22 @@ A `---` break is a thin rule across the text, and in Editorial a short centred o
 
 ## Callouts
 
-Callouts take the note's style: a coloured rule on the left, a faint tint of the same colour, and an icon and title. They are compact in Technical and roomier in Portfolio. Folding and nesting work as usual.
+Callouts take the note's style. In Everyday, Technical and Portfolio notes they are boxed: a coloured rule on the left, a faint tint of the same colour, and an icon and title. They are compact in Technical and roomier in Portfolio. In Editorial notes they are [bare](#bare-callouts), like a note in the margin. Folding and nesting work as usual.
 
 ![Callouts of several types, each with a coloured rule, a faint tint and an icon beside its title](../media/guide/callouts-light.jpg)
-*Editorial, Reading View, light.*
+*Technical, Reading View, light.*
 
 ![The same callouts in dark mode](../media/guide/callouts-dark.jpg)
-*Editorial, Reading View, dark.*
+*Technical, Reading View, dark.*
 
-### Printed-manual callouts
+### Bare callouts
 
-For the look of a printed manual (the icon in a column of its own, a thin rule, then the text, with no title and no tint) add `bare` after the callout type:
+A bare callout has no box and no tint: just the icon in a column of its own, a thin rule and the text. Editorial notes set every callout this way, with its title in bold.
+
+![Callouts of several types, each an icon, a thin rule and a bold title over the text, with no tint](../media/guide/callouts-editorial.jpg)
+*Editorial, Reading View, light.*
+
+To make one callout bare in any note style, and drop its title too, add `bare` after the callout type:
 
 ```markdown
 > [!tip|bare]
@@ -145,7 +150,7 @@ For the look of a printed manual (the icon in a column of its own, a thin rule, 
 ![Callouts shown as an icon, a thin coloured rule and text, without titles or tints](../media/guide/callouts-bare.jpg)
 *Editorial, Reading View, light.*
 
-`bare` can share the option text with other words, separated by spaces. A callout that folds (`> [!tip|bare]-`) keeps its title, which holds the fold arrow. To give every callout this layout, with titles kept, turn on **Printed-manual callouts** in [Settings](settings.md#callouts). Patchwork collages keep their own layout.
+`bare` can share the option text with other words, separated by spaces. A callout that folds (`> [!tip|bare]-`) keeps its title, which holds the fold arrow. To make callouts bare, or boxed, in every note style, choose a **Callout layout** in [Settings](settings.md#callouts); titles are kept. Patchwork collages keep their own layout.
 
 ## Properties
 

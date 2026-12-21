@@ -42,7 +42,7 @@ After a choice, a short notice says what happened, for example "Style: Technical
 
 ## Block options
 
-In Live Preview a button appears on a top-level callout or an image while the pointer is over it (always on phones); **Show a style button on callouts and images**, in the plugin's settings, turns these buttons off. It turns the theme's block options on or off for that block: **Printed manual** for a callout (`> [!tip|bare]`), **Featured quote** for a quote callout (`> [!quote|feature]`) and **Hero image** for an image (`![[harbour.jpg|hero]]`). The same options are in the editor's right-click menu with the cursor in the block, and in the command "Style this block…". Only that one word is added or removed, as one undo step.
+In Live Preview a button appears on a top-level callout or an image while the pointer is over it (always on phones); **Show a style button on callouts and images**, in the plugin's settings, turns these buttons off. It turns the theme's block options on or off for that block: **Bare callout** for a callout (`> [!tip|bare]`), **Featured quote** for a quote callout (`> [!quote|feature]`) and **Hero image** for an image (`![[harbour.jpg|hero]]`). The same options are in the editor's right-click menu with the cursor in the block, and in the command "Style this block…". Only that one word is added or removed, as one undo step.
 
 ## What it writes
 

@@ -12,7 +12,7 @@ A note style is a complete look for one note: its rhythm, its heading treatments
 | Class | none | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 | Line height | 1.55 | 1.5 | 1.65 | 1.7 |
 | Headings | A modest bold title, small bold headings in the text font, no rules or fills | A compact bold title with no rule, a rule above each H2, plain bold H3 | A centred serif title with a short rule beneath it, serif H2, H3 as a small capital label | A centred serif italic title, H2 in centred spaced serif capitals, a centred italic H3, no rules |
-| Details | Tight paragraph gaps, understated quotations | Compact tables at the left, compact callouts | A centred serif opening paragraph, a short centred `---` break, a narrower column, understated quotations | Serif body text a little larger, in a narrow column, a centred opening paragraph, larger italic quotations, more room around images, images may be wider than the text |
+| Details | Tight paragraph gaps, understated quotations | Compact tables at the left, compact callouts | A centred serif opening paragraph, a short centred `---` break, a narrower column, understated quotations, callouts with no box | Serif body text a little larger, in a narrow column, a centred opening paragraph, larger italic quotations, more room around images, images may be wider than the text |
 
 ### Everyday
 

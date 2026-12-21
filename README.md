@@ -36,9 +36,9 @@ End a quotation with a name and it becomes a small, muted attribution. Mark one 
 
 ## Callouts that keep their composure
 
-Callouts are square, lightly tinted and calm, in every colour Obsidian gives them, and they stay readable in dark mode. If you would rather have less colour, one setting makes them monochrome. Another sets them like a printed manual: an icon, a thin rule and the text.
+Callouts are square, lightly tinted and calm, in every colour Obsidian gives them, and they stay readable in dark mode. If you would rather have less colour, one setting makes them monochrome. In Editorial they are bare, with no box at all: just an icon, a thin rule and the text. Add `bare` to any callout, or choose it for every note, to get the same look elsewhere.
 
-![The Markdown for a tip and a warning callout, beside how they look in Editorial, half light and half dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/04-callouts.jpg)
+![The Markdown for a tip and a warning callout, beside how they look in Technical, half light and half dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/04-callouts.jpg)
 
 ## Lists you can tick off at a glance
 
@@ -46,7 +46,7 @@ Nested levels hang from a faint guide line. Finished tasks are ticked and muted,
 
 ![A task list in plain Markdown, beside how it looks in Editorial, half dark and half light](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/05-lists.jpg)
 
-## Tables and code, set like a good manual
+## Tables and code, clear and precise
 
 Tables take the width they need, with ruled headers and figures that line up. Seven optional classes add row numbers, stripes, a grid, smaller text and more, one note at a time. Code sits on a quiet panel with restrained syntax colours.
 

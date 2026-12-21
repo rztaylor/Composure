@@ -2768,80 +2768,90 @@ body.composure-callouts-monochrome {
 }
 
 /*
- * The printed-manual layout (proposed): the icon in a column of its own, a
- * thin rule in the callout's colour, then the text; no tint and no outer
- * rule. Per callout with the option `bare` (`> [!tip|bare]`, which also
- * drops the title), or for every callout with the setting
- * body.composure-callouts-manual (titles kept, in bold beside the icon).
- * Obsidian writes a title even when none was typed ("Note"), and the two
- * cannot be told apart in CSS, so only `bare` removes it; a folding callout
- * keeps its title, which holds the fold arrow. Patchwork collages and
- * top-level featured quotes keep their own layout; a featured quote inside
- * another callout is an ordinary callout, so `bare` and the toggle apply.
+ * The bare layout: the icon in a column of its own, a thin rule in the
+ * callout's colour, then the text; no tint and no outer rule. A callout is
+ * bare when any of these holds:
+ *   - it has the option `bare` (`> [!tip|bare]`), which also drops the title;
+ *   - the setting is Bare (body.composure-callouts-bare), in every note style;
+ *   - the note is Editorial, unless the setting is Boxed
+ *     (body.composure-callouts-boxed). An embedded note follows the note that
+ *     shows it, and Technical and Portfolio win over Editorial, as in
+ *     35-presets.css.
+ * The last two keep the title, in bold beside the icon. Obsidian writes a
+ * title even when none was typed ("Note"), and the two cannot be told apart
+ * in CSS, so only `bare` removes it; a folding callout keeps its title, which
+ * holds the fold arrow. Patchwork collages and top-level featured quotes keep
+ * their own layout; a featured quote inside another callout is an ordinary
+ * callout, so it can be bare.
  *
  * Grid: icon | rule (the callout's ::before) | title | fold arrow (just
- * after the title), then the content under the title. The icon column narrows with the pane.
+ * after the title), then the content under the title. The icon column narrows
+ * with the pane.
  */
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) {
-  --composure-manual-icon: clamp(1.25em, 5cqi, 1.75em);
-  --composure-manual-gap: clamp(0.5em, 2cqi, 0.875em);
+.markdown-rendered .callout:is(
+  [data-callout-metadata~="bare" i],
+  body.composure-callouts-bare *,
+  :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial:not(.composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *, body.composure-callouts-boxed *)) *
+):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) {
+  --composure-bare-icon: clamp(1.25em, 5cqi, 1.75em);
+  --composure-bare-gap: clamp(0.5em, 2cqi, 0.875em);
   display: grid;
-  grid-template-columns: var(--composure-manual-icon) 1px minmax(0, max-content) minmax(0, 1fr);
+  grid-template-columns: var(--composure-bare-icon) 1px minmax(0, max-content) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  column-gap: var(--composure-manual-gap);
+  column-gap: var(--composure-bare-gap);
   padding: 0.25em 0;
   border-inline-start: 0;
   background-color: transparent;
-}
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout)))::before {
-  content: "";
-  grid-column: 2;
-  grid-row: 1 / -1;
-  background-color: var(--callout-color);
-}
+  &::before {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / -1;
+    background-color: var(--callout-color);
+  }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title {
-  display: contents;
-}
+  & > .callout-title {
+    display: contents;
+  }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-icon {
-  grid-column: 1;
-  grid-row: 1 / -1;
-  align-self: start;
-  justify-self: center;
-  /* Centred on the first line of text. */
-  height: calc(var(--line-height-normal) * 1em);
-  display: flex;
-  align-items: center;
-}
+  & > .callout-title > .callout-icon {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+    justify-self: center;
+    /* Centred on the first line of text. */
+    height: calc(var(--line-height-normal) * 1em);
+    display: flex;
+    align-items: center;
+  }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-icon .svg-icon {
-  width: 1.15em;
-  height: 1.15em;
-}
+  & > .callout-title > .callout-icon .svg-icon {
+    width: 1.15em;
+    height: 1.15em;
+  }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-title-inner {
-  grid-column: 3;
-  grid-row: 1;
-  font-size: 1em;
-  line-height: var(--line-height-normal);
-}
+  & > .callout-title > .callout-title-inner {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 1em;
+    line-height: var(--line-height-normal);
+  }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-title > .callout-fold {
-  grid-column: 4;
-  grid-row: 1;
-  align-self: start;
-  justify-self: start;
-  margin-inline-start: calc(-1 * var(--composure-manual-gap));
-  height: calc(var(--line-height-normal) * 1em);
-  display: flex;
-  align-items: center;
-}
+  & > .callout-title > .callout-fold {
+    grid-column: 4;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    margin-inline-start: calc(-1 * var(--composure-bare-gap));
+    height: calc(var(--line-height-normal) * 1em);
+    display: flex;
+    align-items: center;
+  }
 
-.markdown-rendered .callout:is([data-callout-metadata~="bare" i], body.composure-callouts-manual *):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) > .callout-content {
-  grid-column: 3 / -1;
-  grid-row: 2;
+  & > .callout-content {
+    grid-column: 3 / -1;
+    grid-row: 2;
+  }
 }
 
 /* Bare: no title (unless it folds); the text starts on the icon's line. */
@@ -4201,8 +4211,10 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  *   stay last so they follow the presets.
  * - Monochrome callouts: body.composure-callouts-monochrome in
  *   66-callouts.css.
- * - Printed-manual callouts: body.composure-callouts-manual in
- *   66-callouts.css.
+ * - Callout layout: body.composure-callouts-boxed and
+ *   body.composure-callouts-bare in 66-callouts.css. The default follows the
+ *   note style (bare in Editorial, boxed in the others) and its class does
+ *   nothing.
  * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
  *   (the same class works on one note, in cssclasses).
  * - Properties display: body.composure-properties-display-strip in
