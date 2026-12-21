@@ -1,0 +1,23 @@
+/* The five desktop pictures of the community listing (COM-107): 1200 x 800, on the README slides'
+   base (../deck/deck.css, deck.js). Every note in them is a real Obsidian capture from
+   ../deck/captures/ (scripts/capture-deck.mjs); render with scripts/render-deck.mjs. */
+@import url("../deck/deck.css");
+html, body { width: 1200px; height: 800px; }
+
+/* One note style: words at the left, one large window running off the bottom. */
+.words { position: absolute; left: 48px; top: 74px; width: 268px; }
+.words .kicker { font-size: 15px; font-weight: 700; color: var(--muted); }
+.words h1 { font-size: 50px; margin-top: 6px; }
+.words h2 { font-size: 22px; font-weight: 650; line-height: 1.3; margin-top: 12px; letter-spacing: -0.01em; }
+.words ul { list-style: none; padding: 0; margin-top: 34px; display: grid; gap: 18px; }
+.words li { font-size: 17px; line-height: 1.4; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
+.words li b { display: block; color: var(--ink); font-weight: 750; }
+.note-window { left: 344px; top: 40px; width: 816px; height: 790px; }
+
+/* The opener: a note in each of the four styles. */
+.open { position: absolute; left: 48px; right: 48px; top: 38px; }
+.open h1 { font-size: 50px; }
+.open p { font-size: 21px; color: var(--muted); margin-top: 8px; font-weight: 450; }
+.tile { position: absolute; width: 544px; height: 304px; border-radius: 10px; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 14px 34px rgb(20 30 40 / 0.20); }
+.tile .tagchip { right: 14px; top: 14px; }

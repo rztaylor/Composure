@@ -16,9 +16,9 @@ patchwork: false
 > 2. Switch Obsidian between light and dark (Settings → Appearance, or the command *Toggle light/dark mode*). Every page is designed for both.
 > 3. Open the **Properties** of any demo and change `composure-editorial` to `composure-technical` or `composure-portfolio`. The note changes shape; its content does not.
 
-## Everyday and three note styles
+## Four note styles
 
-A note without a style class is **Everyday**: a modest bold title, small bold headings in the text font, tight lines, nothing ruled or shaded, for lists, reminders and quick notes. Any note can choose one of three note styles instead, with one class in the native `cssclasses` property. No plugin, no special syntax: if you remove the theme, the note is still a clean Markdown file.
+A note without a style class is **Everyday**: a modest bold title, small bold headings in the text font, tight lines, nothing ruled or shaded, for lists, reminders and quick notes. Any note can choose Technical, Editorial or Portfolio instead, with one class in the native `cssclasses` property. No plugin, no special syntax: if you remove the theme, the note is still a clean Markdown file.
 
 ```yaml
 ---
