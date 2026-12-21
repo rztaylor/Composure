@@ -14,7 +14,7 @@
 // Split: two notes side by side in one window, light and dark.
 // Windows: the three showcase notes from the top, and one with the file explorer open.
 // The slides also use the phone and PDF pictures in docs/media/guide/.
-import { obsidian, run, screenshot, showWindow } from "./run.mjs";
+import { obsidian, run, screenshot, settled, showWindow } from "./run.mjs";
 import { settingJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -77,7 +77,7 @@ async function section(key, heading, p, dark) {
   if (only && !name.includes(only)) return;
   theme(dark);
   setClass(p);
-  await sleep(500);
+  settled({ label: name });
   const find = heading
     ? `[...v.containerEl.querySelectorAll('.markdown-preview-view h2')].find(h => h.textContent.trim() === ${JSON.stringify(heading)})`
     : `v.containerEl.querySelector('.markdown-preview-view .inline-title')`;
@@ -85,9 +85,9 @@ async function section(key, heading, p, dark) {
   const line = heading ? `v.data.split('\\n').findIndex(l => l === ${JSON.stringify("## " + heading)})` : "0";
   for (let i = 0; i < 2; i++) {
     ev(`(() => { const v = ${view}; v.previewMode.applyScroll(Math.max(0, ${line})); return 'ok'; })()`);
-    await sleep(700);
+    settled({ label: name });
     ev(`(() => { const v = ${view}; const el = ${find}; if (!el) return 'none'; const sc = v.containerEl.querySelector('.markdown-preview-view'); sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - 24; document.activeElement?.blur(); return 'ok'; })()`);
-    await sleep(500);
+    settled({ label: name });
   }
   const top = Number(ev(`(() => { const v = ${view}; const el = ${find}; return el ? el.getBoundingClientRect().top : -1; })()`));
   if (!(top >= 0)) throw new Error(`${name}: heading not found`);
@@ -118,11 +118,11 @@ async function windowShot(key, file, dark, { w, h, sidebar }) {
     // Only the Showcase and Demo folders open in the file explorer.
     ev(`(() => { const fe = app.workspace.getLeavesOfType('file-explorer')[0]?.view; if (!fe) return 'none'; for (const [p, item] of Object.entries(fe.fileItems)) { if (item.setCollapsed && p !== '/') item.setCollapsed(!['Showcase', 'Demo'].includes(p)); } return 'ok'; })()`);
   }
-  await sleep(700);
+  settled({ label: name, file });
   readingView();
-  await sleep(1500);
+  settled({ label: name });
   ev(`(() => { const v = ${view}; v.containerEl.querySelectorAll('.metadata-container').forEach(c => c.classList.add('is-collapsed')); v.previewMode.applyScroll(0); document.activeElement?.blur(); return 'ok'; })()`);
-  await sleep(1300);
+  settled({ label: name });
   grab(name, [0, 0, w, h], 80);
 }
 
@@ -139,19 +139,19 @@ async function widthShot(width) {
   ev(`app.workspace.leftSplit.collapse(); app.workspace.rightSplit.collapse(); 'ok'`);
   theme(false);
   ob("open", `path=${WIDTH_NOTE}`);
-  await sleep(700);
+  settled({ label: name, file: WIDTH_NOTE });
   readingView();
   ev(`require('electron').webFrame.setZoomFactor(${ZOOM}); 'ok'`);
-  await sleep(900);
+  settled({ label: name });
   ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) { el.classList.remove('composure-standard', 'composure-wide', 'composure-full'); el.classList.add('composure-${width}'); } return 'ok'; })()`);
-  await sleep(1500);
+  settled({ label: name });
   // Scroll the section's heading to the top, twice: pictures above it load late and move it.
   const line = `v.data.split('\\n').findIndex(l => l === ${JSON.stringify("## " + WIDTH_FROM)})`;
   for (let i = 0; i < 2; i++) {
     ev(`(() => { const v = ${view}; v.previewMode.applyScroll(Math.max(0, ${line})); return 'ok'; })()`);
-    await sleep(900);
+    settled({ label: name });
     ev(`(() => { const v = ${view}; const h = [...v.containerEl.querySelectorAll('.markdown-preview-view h2')].find(h => h.textContent.trim() === ${JSON.stringify(WIDTH_FROM)}); const sc = v.containerEl.querySelector('.markdown-preview-view'); sc.scrollTop += h.getBoundingClientRect().top - sc.getBoundingClientRect().top - 30; document.activeElement?.blur(); return 'ok'; })()`);
-    await sleep(1200);
+    settled({ label: name });
   }
   grab(name, [0, 0, WW, WH], 82);
   ev(`(() => { for (const el of ${view}.containerEl.querySelectorAll('.markdown-preview-view')) el.classList.remove('composure-${width}'); return 'ok'; })()`);
@@ -164,14 +164,14 @@ async function split(dark) {
   ev(`electronWindow.setBounds({x: 14, y: 39, width: ${SW}, height: ${SH}})`);
   theme(dark);
   ob("open", "path=Showcase/Release checklist.md");
-  await sleep(700);
+  settled({ label: name, file: "Showcase/Release checklist.md" });
   ev(`(async () => { const leaf = app.workspace.getLeaf('split', 'vertical'); await leaf.openFile(app.vault.getAbstractFileByPath('Showcase/Havana in colour.md')); return 'ok'; })()`);
   try {
-    await sleep(900);
+    settled({ label: name });
     readingView();
-    await sleep(1500);
+    settled({ label: name });
     ev(`(() => { for (const l of app.workspace.getLeavesOfType('markdown')) { l.view.previewMode.applyScroll(0); l.view.containerEl.querySelectorAll('.metadata-container').forEach(c => c.classList.add('is-collapsed')); } document.activeElement?.blur(); return 'ok'; })()`);
-    await sleep(1200);
+    settled({ label: name });
     grab(name, [0, 0, SW, SH], 78);
   } finally {
     // Close the second pane even when the shot failed, as the guide script does.
@@ -191,9 +191,9 @@ try {
   ev(`electronWindow.setBounds({x: 14, y: 39, width: ${W}, height: ${H}})`);
   ev(`app.workspace.leftSplit.collapse(); app.workspace.rightSplit.collapse(); 'ok'`);
   ob("open", `path=${NOTE}`);
-  await sleep(800);
+  settled({ label: "setup", file: NOTE });
   readingView();
-  await sleep(1500);
+  settled({ label: "setup" });
   scrollbar(true);
   for (const [key, heading] of sections) {
     // The opening of the note also in Everyday (no class), for the typography slide.
