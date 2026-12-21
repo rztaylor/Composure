@@ -1,6 +1,6 @@
 # Testing
 
-- Default validation: `npm run validate` (`node scripts/build.mjs --check`, then `node --test "test/*.test.mjs"`). No dependencies to install. Name test files `test/<name>.test.mjs`.
+- Default validation: `npm run validate` (`node scripts/build.mjs --check`, then `node --test "test/*.test.mjs"`). No dependencies to install. Name test files `test/<name>.test.mjs`. Tests read CSS through `test/css.mjs` (comments, rules, selector lists, tokens, nesting; COM-100): add to it rather than parsing in a test.
 - `node scripts/contrast-report.mjs` prints the palette's contrast ratios as Markdown tables (same tokens and arithmetic as `test/contrast.test.mjs`, shared through `scripts/contrast.mjs`); paste it into the acceptance evidence after palette changes.
 - Automated checks cover the build only: deterministic output, committed `theme.css` up to date, no `@import` or remote `url()`, manifest shape, and WCAG AA contrast of the palette text colours and of the syntax colours on the code surface (`test/contrast.test.mjs`, parsed from `src/20-palette.css`). Rendering is not automated.
 - Manual checks use `composure-test-vault/` (registered in Obsidian on the owner's machine). `npm run vault` builds and installs the theme into it.

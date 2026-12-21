@@ -6,12 +6,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { build } from '../scripts/build.mjs';
+import { stripComments, preludes } from './css.mjs';
 
 const contract = JSON.parse(readFileSync(new URL('../settings-contract.json', import.meta.url), 'utf8'));
 const css = build();
 // CSS without comments.
-const cssOnly = css.replace(/\/\*[\s\S]*?\*\//g, '');
-const rules = [...cssOnly.matchAll(/([^{}]+)\{/g)].map((m) => m[1].split(',').map((s) => s.trim()));
+const cssOnly = stripComments(css);
+const rules = preludes(css).map((p) => p.split(',').map((s) => s.trim()));
 
 const KINDS = new Set(['choice', 'toggle', 'variable-choice', 'themed-colour', 'info']);
 const settings = contract.sections.flatMap((s) => s.settings);

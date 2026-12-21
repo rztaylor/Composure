@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readSource, readPalette, readPercent, readBase, readAccent, readMarkFills, paletteSources, PALETTES, MODES, mix, contrast } from '../scripts/contrast.mjs';
-import { build } from '../scripts/build.mjs';
+import { stripComments, builtCss } from './css.mjs';
 
 // Every palette (COM-61) in both modes goes through every check below. Slate
 // is the default and reads from the theme's own partials; the others from
@@ -171,11 +171,11 @@ for (const { pal, mode, tokens: source, ramp, marks } of VARIANTS) {
 
 // Monochrome callouts (a setting) use the muted ink for every type, the
 // hue already checked above as the quote callout.
-const builtCss = build().replace(/\/\*[\s\S]*?\*\//g, '');
+const css = builtCss();
 const MONOCHROME = /(body\.composure-callouts-monochrome[^{]*?)\s*\{([^}]*)\}/;
 
 test('monochrome callouts set every hue to the muted ink', () => {
-  const block = builtCss.match(MONOCHROME);
+  const block = css.match(MONOCHROME);
   assert.ok(block, 'monochrome block in 66-callouts.css');
   for (const hue of CALLOUT_HUES) {
     assert.match(block[2], new RegExp(`--composure-callout-${hue}:\\s*var\\(--composure-muted\\);`));
@@ -187,8 +187,8 @@ test('monochrome callouts set every hue to the muted ink', () => {
 // after it (COM-87). :is() counts as its most specific argument.
 test('no palette block overrides the monochrome callout hues', () => {
   const classes = (selector) => (selector.replace(/:is\(([^)]*)\)/g, (_, list) => list.split(',')[0]).match(/\.[\w-]+/g) ?? []).length;
-  const monochrome = builtCss.match(MONOCHROME);
-  const palettes = [...builtCss.matchAll(/(body\.composure-palette-[^{]*?)\s*\{([^}]*)\}/g)].filter((m) => m[2].includes('--composure-callout-'));
+  const monochrome = css.match(MONOCHROME);
+  const palettes = [...css.matchAll(/(body\.composure-palette-[^{]*?)\s*\{([^}]*)\}/g)].filter((m) => m[2].includes('--composure-callout-'));
   assert.equal(palettes.length, (PALETTES.length - 1) * MODES.length, 'every palette block but Slate');
   for (const p of palettes) {
     assert.ok(classes(monochrome[1]) >= classes(p[1]), `${monochrome[1]} is as specific as ${p[1]}`);
@@ -235,7 +235,7 @@ for (const mode of MODES) {
     test(`${pal} ${mode} declares exactly Slate's colour names and only colours`, () => {
       const block = blockOf(readSource('21-palettes.css'), `body\\.composure-palette-${mode}-${pal}\\.theme-${mode}`);
       assert.deepEqual(names(block), slateNames);
-      for (const [, prop] of block.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|;)\s*([\w-]+)\s*:/g)) {
+      for (const [, prop] of stripComments(block).matchAll(/(?:^|;)\s*([\w-]+)\s*:/g)) {
         assert.ok(prop.startsWith('--'), `${prop} is not a custom property`);
       }
     });

@@ -9,14 +9,14 @@
 // checked in build.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { build } from '../scripts/build.mjs';
+import { builtCss, rules, value } from './css.mjs';
 
-const css = build().replace(/\/\*[\s\S]*?\*\//g, '');
+const css = builtCss();
 const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1]);
 const declarations = (selector, prop) =>
-  [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-    .filter((m) => m[1].split(',').map((s) => s.trim()).includes(selector))
-    .map((m) => m[2].match(new RegExp(`${prop}\\s*:\\s*([^;]+);`))?.[1].replace(/\s+/g, ' ').trim())
+  rules(css)
+    .filter((r) => r.selector.split(',').map((s) => s.trim()).includes(selector))
+    .map((r) => value(r.body, prop)?.replace(/\s+/g, ' '))
     .filter(Boolean);
 
 test('every embedded face has a renamed Composure family and inline woff2 data', () => {
