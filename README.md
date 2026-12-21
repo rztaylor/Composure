@@ -8,7 +8,7 @@ All of them share one calm, typographic look, grounded in the way good books and
 
 Choosing is easy. The [Composure Companion](https://github.com/rztaylor/composure-companion) plugin puts Style and Width buttons on every note and gives palettes, fonts and spacing a settings page. Without it, a note chooses its style with one line in its properties. Either way nothing locks you in: the theme is plain CSS, with no scripts, network requests or tracking.
 
-> **Not released yet.** Composure and its companion plugin are in development, will be released together, and are not in Obsidian's community directory. Until it is, see [Install](#install) to add it by hand.
+> **Not released yet.** Composure and its companion plugin are in development, will be released together, and are not in Obsidian's community directory. Until then, see [Install](#install) to add the theme by hand.
 
 ## Four note styles
 
