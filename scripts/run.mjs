@@ -66,8 +66,7 @@ export const screenshot = (png, { label, scale } = {}) => {
 // diagrams are drawn, Patchwork galleries are laid out, fonts are in, nothing is animating, and the size, scroll position and
 // pictures of each note have been still for `still` ms. With `file`, that note must be the active
 // one first. Reading View draws only the sections near the view, so wait again after a scroll.
-// Patchwork 1.1.1 hides a gallery until it has measured it and now and then leaves it hidden until
-// its width changes, so one still hidden after a second is nudged by a pixel.
+// Patchwork hides a gallery until it is laid out; before 1.1.2 it sometimes never was (PAT-198).
 // Throws, saying what it was waiting for, after `ms`.
 export const settled = ({ label, file, still = 400, ms = 12000 } = {}) => {
   const state = `() => {
@@ -79,13 +78,12 @@ export const settled = ({ label, file, still = 400, ms = 12000 } = {}) => {
     const late = images.filter(i => !i.complete || !i.naturalWidth);
     if (late.length) waiting.push(late.length + ' images, first ' + (late[0].getAttribute('src') || late[0].alt || '').split('/').pop().slice(0, 60));
     if (views.some(v => v.querySelector('.markdown-rendered code.language-mermaid, .mermaid:not(:has(svg))'))) waiting.push('a diagram');
-    const hidden = views.flatMap(v => [...v.querySelectorAll('.patchwork-laying-out')]);
-    if (hidden.length) waiting.push('a Patchwork gallery to be laid out');
+    if (views.some(v => v.querySelector('.patchwork-laying-out'))) waiting.push('a Patchwork gallery to be laid out');
     if (document.fonts.status !== 'loaded') waiting.push('fonts');
     if (document.getAnimations().some(a => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime) && !a.effect.target?.closest('.is-flashing'))) waiting.push('an animation');
     const drawn = views.map(v => { const s = v.querySelector('.cm-scroller') ?? v; return [s.clientWidth, s.clientHeight, s.scrollHeight, Math.round(s.scrollTop), v.querySelectorAll('*').length]; });
-    return { waiting, hidden, seen: JSON.stringify([drawn, images.map(i => { const r = i.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; })]) };
+    return { waiting, seen: JSON.stringify([drawn, images.map(i => { const r = i.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; })]) };
   }`;
-  const answer = obsidian(["eval", `code=(async () => { const state = ${state.replace(/\n\s*/g, " ")}; const end = Date.now() + ${ms}; let seen = '', since = Date.now(), stuck = 0; for (;;) { const now = state(); if (!now.hidden.length) stuck = 0; else if (!stuck) stuck = Date.now(); else if (Date.now() - stuck > 1000) { for (const g of now.hidden) g.style.width = 'calc(100% - 1px)'; await new Promise(r => setTimeout(r, 100)); for (const g of now.hidden) g.style.width = ''; stuck = 0; } if (now.waiting.length || now.seen !== seen) { seen = now.seen; since = Date.now(); } else if (Date.now() - since >= ${still}) return 'ok'; if (Date.now() > end) return now.waiting.join(', ') || 'the layout to keep still'; await new Promise(r => setTimeout(r, 50)); } })()`], { label }).replace(/^=> /, "");
+  const answer = obsidian(["eval", `code=(async () => { const state = ${state.replace(/\n\s*/g, " ")}; const end = Date.now() + ${ms}; let seen = '', since = Date.now(); for (;;) { const now = state(); if (now.waiting.length || now.seen !== seen) { seen = now.seen; since = Date.now(); } else if (Date.now() - since >= ${still}) return 'ok'; if (Date.now() > end) return now.waiting.join(', ') || 'the layout to keep still'; await new Promise(r => setTimeout(r, 50)); } })()`], { label }).replace(/^=> /, "");
   if (answer !== "ok") throw new Error(`${label ? `${label}: ` : ""}still waiting after ${ms / 1000} s for ${answer}`);
 };
