@@ -397,6 +397,12 @@ test('the standfirst is read without fallbacks in both views and print, never in
   }
 });
 
+test('in Live Preview a closed comment does not stop the standfirst, but one that runs on does (COM-104)', () => {
+  const [line] = rules(partial('src/50-editor.css')).filter((r) => r.body.includes('--composure-standfirst-'));
+  assert.ok(line.selector.includes(':has(> .cm-comment-start:first-child):not(:has(> .cm-comment-end))'), 'only an unclosed comment is left out');
+  assert.equal(line.selector.match(/cm-comment-start/g).length, 1, 'no other condition mentions comments');
+});
+
 test("Editorial's title and opening H1 are centred, H3 is a capital label and no heading is ruled; the short rule's room is worked out once", () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     const editorial = isEditorial(selector);

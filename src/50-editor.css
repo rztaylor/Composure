@@ -170,8 +170,13 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
      lines that carry one (headings, lists, quotes and callouts, code, math,
      tables, footnotes: HyperMD-*; breaks: .hr) are not, nor are blank
      lines, lines that hold an embed or show an embed's source, and lines
-     that start with an HTML block's or a comment's source; block widgets
-     (callouts, tables, math, HTML, note embeds) are not lines at all.
+     that start with an HTML block's source or open a comment that runs on
+     to later lines; block widgets (callouts, tables, math, HTML, note
+     embeds) are not lines at all. A line that starts with a comment closed
+     on it counts, as Reading View drops the comment and keeps the
+     paragraph (COM-104); CSS cannot see text after the comment, so a line
+     that is only a comment counts too, as its empty paragraph does there.
+     The comment itself keeps the note's own text (the next rule).
    - Ends its paragraph: the next line is blank, another kind of block, or
      there is none. A paragraph written across several source lines is not
      a standfirst, as in Reading View, rather than one styled on its first
@@ -182,12 +187,20 @@ body.composure-h3-rule-above .cm-s-obsidian:where(.is-live-preview) .cm-line.Hyp
     :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line),
     :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line,
     :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line:has(> br:only-child) + .cm-line
-  )):where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> :is(.cm-hmd-html-begin, .cm-comment-start):first-child))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)) {
+  )):where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> .cm-hmd-html-begin:first-child), :has(> .cm-comment-start:first-child):not(:has(> .cm-comment-end)))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)) {
   font-family: var(--composure-standfirst-font);
   font-size: var(--composure-standfirst-size);
   line-height: var(--composure-standfirst-line-height);
   color: var(--composure-standfirst-color);
   text-align: var(--composure-standfirst-align);
+}
+
+/* A comment in the standfirst keeps the note's own text, so only the
+   paragraph is set apart. On any other paragraph line this is what the
+   comment inherits already. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line:where(:not([class*="HyperMD-"])) > .cm-comment {
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
 }
 
 /* The start rule is a border image reaching out of the line by the pull:
