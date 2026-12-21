@@ -5,6 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readSource, readPalette, readPercent, readBase, readAccent, readMarkFills, paletteSources, PALETTES, MODES, mix, contrast } from '../scripts/contrast.mjs';
+import { build } from '../scripts/build.mjs';
 
 // Every palette (COM-61) in both modes goes through every check below. Slate
 // is the default and reads from the theme's own partials; the others from
@@ -170,11 +171,28 @@ for (const { pal, mode, tokens: source, ramp, marks } of VARIANTS) {
 
 // Monochrome callouts (a setting) use the muted ink for every type, the
 // hue already checked above as the quote callout.
+const builtCss = build().replace(/\/\*[\s\S]*?\*\//g, '');
+const MONOCHROME = /(body\.composure-callouts-monochrome[^{]*?)\s*\{([^}]*)\}/;
+
 test('monochrome callouts set every hue to the muted ink', () => {
-  const block = calloutSource.match(/body\.composure-callouts-monochrome\s*\{([^}]*)\}/);
+  const block = builtCss.match(MONOCHROME);
   assert.ok(block, 'monochrome block in 66-callouts.css');
   for (const hue of CALLOUT_HUES) {
-    assert.match(block[1], new RegExp(`--composure-callout-${hue}:\\s*var\\(--composure-muted\\);`));
+    assert.match(block[2], new RegExp(`--composure-callout-${hue}:\\s*var\\(--composure-muted\\);`));
+  }
+});
+
+// Both the setting and the palettes declare the hues on body, so the
+// setting must be at least as specific as every palette block and come
+// after it (COM-87). :is() counts as its most specific argument.
+test('no palette block overrides the monochrome callout hues', () => {
+  const classes = (selector) => (selector.replace(/:is\(([^)]*)\)/g, (_, list) => list.split(',')[0]).match(/\.[\w-]+/g) ?? []).length;
+  const monochrome = builtCss.match(MONOCHROME);
+  const palettes = [...builtCss.matchAll(/(body\.composure-palette-[^{]*?)\s*\{([^}]*)\}/g)].filter((m) => m[2].includes('--composure-callout-'));
+  assert.equal(palettes.length, (PALETTES.length - 1) * MODES.length, 'every palette block but Slate');
+  for (const p of palettes) {
+    assert.ok(classes(monochrome[1]) >= classes(p[1]), `${monochrome[1]} is as specific as ${p[1]}`);
+    assert.ok(monochrome.index > p.index, `${monochrome[1]} comes after ${p[1]}`);
   }
 });
 
