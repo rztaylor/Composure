@@ -36,6 +36,10 @@ The file menu (right-click a note in the file explorer, or the note's More optio
 - Choose note style and width…
 - Choose table styles and embeds…
 - Style this block…
+- Insert featured quote
+- Insert credited quotation
+- Insert bare callout
+- Insert captioned image…
 - Show or hide hidden properties
 
 After a choice, a short notice says what happened, for example "Style: Technical", "Properties: Strip" or "Style already Technical; nothing changed", or why nothing was written.
@@ -44,9 +48,17 @@ After a choice, a short notice says what happened, for example "Style: Technical
 
 In Live Preview a button appears on a top-level callout or an image while the pointer is over it (always on phones); **Show a style button on callouts and images**, in the plugin's settings, turns these buttons off. It turns the theme's block options on or off for that block: **Bare callout** for a callout (`> [!tip|bare]`), **Featured quote** for a quote callout (`> [!quote|feature]`) and **Hero image** for an image (`![[harbour.jpg|hero]]`). The same options are in the editor's right-click menu with the cursor in the block, and in the command "Style this block…". Only that one word is added or removed, as one undo step.
 
+## Inserting a block
+
+Four commands write the theme's Markdown for you and leave the cursor where the text goes: a [featured quote](writing.md#featured-quotes), a [quotation with its source](writing.md#crediting-a-quotation), a [bare callout](writing.md#bare-callouts) and an [image with a caption](images.md#captions). They are also under **Insert Composure block** in the editor's right-click menu.
+
+Select some text first to turn it into the quote or callout. The captioned image asks which image in your vault to use. Each insertion is one undo step. They are not offered inside code, a table, a quotation or a callout.
+
+If you rename or move an image that has a caption, change its path in the note as well: Obsidian does not update paths in `<figure>` markup.
+
 ## What it writes
 
-The plugin edits only the Composure classes in the `cssclasses` of the note you chose it for, and, for a block option, that one word in the block. It writes only when you choose, never when Obsidian starts or a note opens. Everything it does, you can do by hand.
+The plugin edits only the Composure classes in the `cssclasses` of the note you chose it for; for a block option, that one word in the block; and the blocks you ask it to insert. It writes only when you choose, never when Obsidian starts or a note opens. Everything it does, you can do by hand.
 
 Obsidian rewrites a note's whole properties block when any plugin changes a property. On the first write to a note it may tidy the YAML: comments in the properties are removed, unneeded quotes are dropped, and `[a, b]` lists become one item per line. If the exact formatting of a note's properties matters to you, edit `cssclasses` by hand in that note.
 
