@@ -14,7 +14,7 @@
 //
 // The captions in docs/user/ name each shot's presentation, view and mode: keep them in step
 // with this list.
-import { obsidian, run, screenshot, showWindow } from "./run.mjs";
+import { obsidian, run, screenshot, settled, showWindow } from "./run.mjs";
 import { settingJs, settingsJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -45,6 +45,9 @@ const openNote = (path) => {
   ob("open", `path=${path}`);
   waitFor(`app.workspace.getActiveFile()?.path === ${JSON.stringify(path)}`, `${path} open`);
 };
+
+// Wait until what is on screen has finished rendering, instead of a fixed time (run.mjs).
+const settle = () => settled({ label: current });
 
 const set = settingJs;
 const sets = settingsJs;
@@ -81,7 +84,7 @@ const shots = [
   ["table-styles", F + "Table styles editorial.md#A numeric table", { cls: { add: "composure-wide" } }],
   ["code-technical-light", F + "Elements technical.md#Code"],
   ["code-editorial-dark", F + "Elements.md", { at: "## Code", dark: true }],
-  ["links-tags", F + "Elements.md#Rules, footnotes and tags"],
+  ["links-tags", F + "Elements.md", { at: "## Rules, footnotes and tags" }],
   ["callouts-light", F + "Callouts and embeds technical.md#Callout types"],
   ["callouts-dark", F + "Callouts and embeds technical.md#Callout types", { dark: true }],
   ["callouts-editorial", F + "Callouts and embeds.md#Callout types"],
@@ -159,7 +162,7 @@ async function shot(name, target, opts = {}) {
     openNote(path);
     ev(`(() => { const v = ${leafView}; v.setState({...v.getState(), mode: '${live ? "source" : "preview"}', source: false}, {history: false}); return 'ok'; })()`);
     waitFor(`${leafView}.getMode() === '${live ? "source" : "preview"}'`, `${live ? "Live Preview" : "Reading View"}`);
-    await sleep(900);
+    settle();
     // A class for this shot only, such as a width.
     if (cls) swapClasses(cls.remove, cls.add);
     if (props) {
@@ -172,7 +175,7 @@ async function shot(name, target, opts = {}) {
       const go = `(() => { const v = ${leafView}; const line = v.data.split('\\n').findIndex(l => l.includes(${JSON.stringify(at)})); v.currentMode.applyScroll(Math.max(0, line - 1)); return line; })()`;
       // Twice: pictures above the line load after the first scroll and push it down.
       if (ev(go) === "-1") throw new Error(`${name}: no line containing ${JSON.stringify(at)} in ${path}`);
-      await sleep(900);
+      settle();
       ev(go);
     } else if (heading) {
       // Awaited (the scroll settles differently otherwise), but never longer than 15 s: an eval
@@ -181,15 +184,15 @@ async function shot(name, target, opts = {}) {
     } else {
       ev(`(() => { const v = ${leafView}; v.getMode() === 'preview' ? v.previewMode.applyScroll(0) : v.editor.scrollTo(0, 0); return 'ok'; })()`);
     }
-    await sleep(1400);
+    settle();
     if (sel) {
       // Reading View renders sections as they come near; bring a late one into the middle.
       ev(`(() => { ${leafView}.containerEl.querySelector(${JSON.stringify(sel)})?.scrollIntoView({block: 'center'}); return 'ok'; })()`);
-      await sleep(900);
+      settle();
     }
     // Obsidian flashes the heading a link lands on; the shot should not show that.
     ev(`(() => { document.querySelectorAll('.is-flashing').forEach(el => el.classList.remove('is-flashing')); document.activeElement?.blur(); return 'ok'; })()`);
-    await sleep(300);
+    settle();
     const mode = ev(`${leafView}.getMode()`);
     if (mode.includes("preview") === live) throw new Error(`${name}: wrong view (${mode})`);
     grab(name, Math.max(w, h), { phone });
@@ -211,9 +214,9 @@ const specials = {
       const second = `${F}Portfolio travel journal.md`;
       ev(`(() => { ${SPLIT} = app.workspace.getLeaf('split', 'vertical'); ${SPLIT}.openFile(app.vault.getAbstractFileByPath(${JSON.stringify(second)})); return 'ok'; })()`);
       waitFor(`${SPLIT}.view?.file?.path === ${JSON.stringify(second)}`, "the second pane");
-      await sleep(900);
+      settle();
       ev(reading);
-      await sleep(1500);
+      settle();
       grab("split-technical-portfolio", 1500);
     } finally {
       // Close the pane this shot opened, by reference: a split left open spoils every later shot.
@@ -254,7 +257,7 @@ const specials = {
       // The Style button's label follows the note, so it is found by the class the companion gives it.
       const button = `${leafView}.containerEl.querySelector('.view-action.composure-companion-action-style')`;
       waitFor(button, "the companion's Style button");
-      await sleep(900);
+      settle();
       ev(`(() => { ${button}.click(); return 'ok'; })()`);
       waitFor(`document.querySelector('.menu')`, "the Style menu");
       await sleep(600);
@@ -274,7 +277,7 @@ async function pdf(name, path, dark) {
   await base({ dark });
   openNote(path);
   ev(reading);
-  await sleep(900);
+  settle();
   const file = join(tmp, `${name}.pdf`);
   // The setter that catches the modal is removed even if the export throws.
   const done = ev(`(async () => { const v = app.workspace.getMostRecentLeaf().view; let modal; Object.defineProperty(Object.prototype, 'ctaEl', {configurable: true, set(x) { modal = this; delete Object.prototype.ctaEl; this.ctaEl = x; }}); try { v.printToPdf(); } finally { delete Object.prototype.ctaEl; } if (!modal) return 'no export modal'; modal.close(); return Promise.race([modal.printToPdf({includeName: true, pageSize: 'A4', landscape: false, marginsType: 0, scale: 1, open: false, filepath: ${JSON.stringify(file)}}).then(() => 'ok'), new Promise(r => setTimeout(() => r('timed out'), 20000))]); })()`);

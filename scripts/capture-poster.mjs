@@ -8,7 +8,7 @@
 // so the listing shows the theme alone; it is enabled again afterwards (the change is not saved).
 // Desktop: a 1600 x 1000 window with the file explorer open. Phone: Obsidian's mobile emulation
 // at 430 x 900 (not a real device). Window size, mode, sidebar and open note are restored at the end.
-import { obsidian, run, screenshot, showWindow } from "./run.mjs";
+import { obsidian, run, screenshot, settled, showWindow } from "./run.mjs";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -41,12 +41,12 @@ async function shot(name, file, dark, { w, h, sidebar, scale }) {
     // Only the Showcase and Demo folders open in the file explorer.
     ev(`(() => { const fe = app.workspace.getLeavesOfType('file-explorer')[0]?.view; if (!fe) return 'none'; for (const [p, item] of Object.entries(fe.fileItems)) { if (item.setCollapsed && p !== '/') item.setCollapsed(!['Showcase', 'Demo'].includes(p)); } return 'ok'; })()`);
   }
-  await sleep(600);
+  settled({ label: name, file });
   ev(`(() => { const v = app.workspace.getMostRecentLeaf().view; v.setState({...v.getState(), mode: 'preview'}, {history: false}); return 'ok'; })()`);
-  await sleep(1500);
+  settled({ label: name });
   ev(`(() => { app.workspace.getMostRecentLeaf().view.metadataEditor?.setCollapse?.(true, false); document.querySelectorAll('.workspace-leaf.mod-active .metadata-container').forEach(c => c.classList.add('is-collapsed')); return 'ok'; })()`);
   ev(`(() => { app.workspace.getMostRecentLeaf().view.previewMode.applyScroll(0); document.activeElement?.blur(); return 'ok'; })()`);
-  await sleep(1200);
+  settled({ label: name });
   const mode = ev(`app.workspace.getMostRecentLeaf().view.getMode()`);
   if (!mode.includes("preview")) throw new Error(`${name}: not in Reading View (${mode})`);
   const png = join(tmp, `${name}.png`);
