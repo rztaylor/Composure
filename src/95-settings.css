@@ -30,8 +30,10 @@
  *   stay last so they follow the presets.
  * - Monochrome callouts: body.composure-callouts-monochrome in
  *   66-callouts.css.
- * - Printed-manual callouts: body.composure-callouts-manual in
- *   66-callouts.css.
+ * - Callout layout: body.composure-callouts-boxed and
+ *   body.composure-callouts-bare in 66-callouts.css. The default follows the
+ *   note style (bare in Editorial, boxed in the others) and its class does
+ *   nothing.
  * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
  *   (the same class works on one note, in cssclasses).
  * - Properties display: body.composure-properties-display-strip in

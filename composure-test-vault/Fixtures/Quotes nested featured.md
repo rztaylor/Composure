@@ -17,11 +17,11 @@ A featured quote stands on its own, like a hero image. Inside another callout it
 
 > [!note] Another outer note
 > > [!tip|bare]
-> > Case 3. Nested printed manual: still drawn as a printed manual.
+> > Case 3. Nested bare callout: still drawn bare.
 
 > [!note] A third outer note
 > > [!quote|bare feature]
-> > Case 4. Nested `bare feature`: an ordinary printed manual.
+> > Case 4. Nested `bare feature`: an ordinary bare callout.
 
 > A plain quote around a callout.
 >

@@ -2,6 +2,12 @@
 
 Durable product and architecture decisions, newest first. "Owner" is the repository owner. A default described as *proposed* has not been approved by the owner from real screenshots.
 
+## 2026-12-21
+
+- **"Printed manual" callouts are now called Bare, and Editorial uses them by default (COM-111; name, Editorial default and three-way setting agreed by the owner; Portfolio still to be settled).** The old name came from one publisher's database manuals and meant nothing to most people; `bare` was already the word typed in `> [!tip|bare]`, so setting, menu and syntax now share it. "Minimal" was rejected because it is also the name of a well-known Obsidian theme. Editorial is bare because a tinted box interrupts an essay, while an icon and a thin rule read like a note in the margin. Everyday and Technical stay boxed, so a warning catches the eye. Portfolio stays boxed for now, because its look has no rules; the owner has both versions to compare.
+  - *Setting.* The toggle `composure-callouts-manual` became the choice `composure-callouts-layout`: Note style default (`composure-callouts-preset`, which no rule uses), Boxed (`composure-callouts-boxed`) and Bare (`composure-callouts-bare`). Nothing has been released, so there is no migration and the contract version stays 1. `|bare` on a callout always wins and also drops the title; there is no per-callout option for a box.
+  - *CSS.* The layout's scope is written once and its rules are nested in it, as in the Properties strip (COM-97). The Editorial part matches the outermost note wrapper only, so an embedded note follows the note that shows it, and it gives way to Technical and Portfolio as `35-presets.css` does. Checked in Obsidian 1.15.1: four note styles, three setting values, Reading View and Live Preview.
+
 ## 2026-12-20
 
 - **The Properties fold arrow takes the label's size, so it sits on the PROPERTIES label's centre (COM-109; owner-approved approach).** Obsidian centres the arrow in a line box of its own at the heading's size (16px, 19.2px line), while Composure draws the label at 0.75em, so the arrow sat about 2.4px low. One custom property, `--composure-properties-title-size` on `.metadata-properties-heading`, now sizes both the label and `.collapse-indicator`; no pixel offsets. Measured in Obsidian 1.15.1, folded, the two line boxes have the same centre (0.00px) in Technical Reading View and Live Preview and Portfolio Reading View; the chevron sits 0.55, 0.55 and 0.27px below the capitals' ink centre, from the font's own metrics.

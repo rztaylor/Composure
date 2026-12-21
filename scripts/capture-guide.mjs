@@ -82,9 +82,10 @@ const shots = [
   ["code-technical-light", F + "Elements technical.md#Code"],
   ["code-editorial-dark", F + "Elements.md", { at: "## Code", dark: true }],
   ["links-tags", F + "Elements.md#Rules, footnotes and tags"],
-  ["callouts-light", F + "Callouts and embeds.md#Callout types"],
-  ["callouts-dark", F + "Callouts and embeds.md#Callout types", { dark: true }],
-  ["callouts-bare", F + "Callouts manual editorial.md"],
+  ["callouts-light", F + "Callouts and embeds technical.md#Callout types"],
+  ["callouts-dark", F + "Callouts and embeds technical.md#Callout types", { dark: true }],
+  ["callouts-editorial", F + "Callouts and embeds.md#Callout types"],
+  ["callouts-bare", F + "Callouts bare editorial.md"],
   ["properties", F + "Properties.md", { props: true }],
   ["properties-strip", "Demo/Operating Kubernetes with k9s.md", { props: true, live: true, cls: { add: "composure-properties-strip" } }],
   ["embeds", F + "Callouts and embeds.md#Embeds"],
@@ -114,8 +115,8 @@ const shots = [
   ["set-title-quiet", F + "Editorial sample.md", { setup: set("composure-title", "composure-title-quiet") }],
   ["set-headings-border", F + "Editorial essay.md", { setup: sets([["composure-h1-treatment", "composure-h1-left-border"], ["composure-h2-treatment", "composure-h2-left-border"], ["composure-h3-treatment", "composure-h3-left-border"]]) }],
   ["set-headings-band", F + "Editorial essay.md", { setup: sets([["composure-h2-treatment", "composure-h2-band"]]) }],
-  ["set-callouts-mono", F + "Callouts and embeds.md#Callout types", { setup: set("composure-callouts-monochrome", true) }],
-  ["set-callouts-manual", F + "Callouts and embeds.md#Callout types", { setup: set("composure-callouts-manual", true) }],
+  ["set-callouts-mono", F + "Callouts and embeds technical.md#Callout types", { setup: set("composure-callouts-monochrome", true) }],
+  ["set-callouts-bare", F + "Callouts and embeds technical.md#Callout types", { setup: set("composure-callouts-layout", "composure-callouts-bare") }],
 ];
 
 // Phone-width shots, in Obsidian's mobile emulation.
