@@ -6,9 +6,9 @@ Your vault is not one kind of writing, so why should every note look the same? C
 
 All of them share one calm, typographic look, grounded in the way good books and manuals are set. Headings are told apart by size, weight and rules, not by colour, so a note reads as well in dark mode, in greyscale or printed as it does on screen. Quotations, callouts, tables, code and images are each drawn with care, in three colour palettes, in light and dark.
 
-Choosing is easy. The [Composure Companion](https://github.com/rztaylor/composure-companion) plugin, coming soon, puts Style and Width buttons on every note and gives palettes, fonts and spacing a settings page. Without it, a note chooses its style with one line in its properties. Either way nothing locks you in: the theme is plain CSS, with no scripts, network requests or tracking.
+Choosing is easy. The [Composure Companion](https://github.com/rztaylor/composure-companion) plugin puts Style and Width buttons on every note and gives palettes, fonts and spacing a settings page. Without it, a note chooses its style with one line in its properties. Either way nothing locks you in: the theme is plain CSS, with no scripts, network requests or tracking.
 
-> **Not released yet.** Composure is in development and is not in Obsidian's theme directory. Until it is, see [Install](#install) to add it by hand.
+> **Not released yet.** Composure and its companion plugin are in development, will be released together, and are not in Obsidian's community directory. Until it is, see [Install](#install) to add it by hand.
 
 ## Four note styles
 
@@ -100,7 +100,7 @@ The styles hold in a narrow pane and at phone width, and a PDF export prints on 
 
 ## Make it yours
 
-Composure looks right with no settings at all. To make it your own, use the [Composure Companion](https://github.com/rztaylor/composure-companion) plugin (not yet released). Its settings page has:
+Composure looks right with no settings at all. To make it your own, use the [Composure Companion](https://github.com/rztaylor/composure-companion) plugin. Its settings page has:
 
 - a default width for each note style, for notes that have not chosen one;
 - fonts for text, headings and the serif, line spacing and text width;
@@ -143,7 +143,7 @@ cssclasses:
 | `![[photo.jpg\|hero]]` | Run an image the full width of the pane |
 | `composure-table-striped` and six more in `cssclasses` | Style the note's tables |
 
-Rather not type any of this? The [Composure Companion](https://github.com/rztaylor/composure-companion) plugin, not yet released, adds Style and Width buttons to every note's header, and commands to the command palette.
+Rather not type any of this? The [Composure Companion](https://github.com/rztaylor/composure-companion) plugin adds Style and Width buttons to every note's header, and commands to the command palette.
 
 The [user guide](docs/user/README.md) covers everything else, with screenshots and examples to copy: [note styles and width](docs/user/presentations.md), [writing](docs/user/writing.md), [images](docs/user/images.md), [PDF export and phones](docs/user/export-and-mobile.md), [settings](docs/user/settings.md), the [companion plugin](docs/user/companion-plugin.md) and [known limits](docs/user/limits.md).
 
