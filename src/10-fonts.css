@@ -87,17 +87,12 @@ body.composure-font-system {
    suit display sizes, while Inter suits running text. A text font chosen
    in Settings > Appearance (--font-text-override, the "??" placeholder
    when unset, so the stack falls through) still wins for headings too.
-   Heading font "Same as text" in the settings follows the body font.
    Only Technical uses this token for its headings (35-presets.css,
    --composure-note-heading-font); Everyday uses the text font, Editorial
    and Portfolio the serif. 30-typography.css hands the note's heading font to Obsidian's
    --h1-font ... --h6-font and --inline-title-font. */
 body {
   --composure-heading-font: var(--font-text-override), "Composure Public Sans", var(--font-default);
-}
-
-body.composure-heading-font-text {
-  --composure-heading-font: var(--font-text);
 }
 
 /* The text font of the note's interface-like blocks (COM-96): Properties,
