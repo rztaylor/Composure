@@ -9,7 +9,10 @@
 // checked in build.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { builtCss, rules, value } from './css.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { brotliDecompressSync } from 'node:zlib';
+import { root, builtCss, partial, rules, value } from './css.mjs';
 
 const css = builtCss();
 const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1]);
@@ -43,3 +46,69 @@ test('the serif token puts the Appearance text font first, then the embedded fac
     'var(--font-text-override), var(--composure-serif-system)',
   ]);
 });
+
+// The files themselves (COM-101). A woff2 file is a header, a table directory
+// and one brotli stream of the tables in directory order (W3C WOFF2, sections
+// 4 and 5), so Node can read a font's name records with no dependency.
+const KNOWN_TAGS = ['cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'post', 'cvt ', 'fpgm', 'glyf', 'loca'];
+function nameRecords(file) {
+  const data = readFileSync(file);
+  assert.equal(data.toString('latin1', 0, 4), 'wOF2', `${file} is a woff2 file`);
+  let at = 48;
+  const base128 = () => {
+    let n = 0;
+    for (;;) {
+      const byte = data[at++];
+      n = n * 128 + (byte & 127);
+      if (byte < 128) return n;
+    }
+  };
+  let offset = 0;
+  let found;
+  for (let i = data.readUInt16BE(12); i > 0; i--) {
+    const flags = data[at++];
+    let tag = KNOWN_TAGS[flags & 63] ?? 'other';
+    if ((flags & 63) === 63) { tag = data.toString('latin1', at, at + 4); at += 4; }
+    let length = base128();
+    // glyf and loca are stored transformed unless the version is 3, other tables when it is not 0.
+    const version = flags >> 6;
+    if (tag === 'glyf' || tag === 'loca' ? version !== 3 : version !== 0) length = base128();
+    if (tag === 'name') found = { offset, length };
+    offset += length;
+  }
+  assert.ok(found, `${file} has a name table`);
+  const tables = brotliDecompressSync(data.subarray(at, at + data.readUInt32BE(20)));
+  assert.equal(tables.length, offset, `${file}: the directory accounts for every byte`);
+  const name = tables.subarray(found.offset, found.offset + found.length);
+  const strings = name.readUInt16BE(4);
+  return Array.from({ length: name.readUInt16BE(2) }, (_, i) => {
+    const [platform, , , id, length, start] = [0, 2, 4, 6, 8, 10].map((o) => name.readUInt16BE(6 + i * 12 + o));
+    const raw = Buffer.from(name.subarray(strings + start, strings + start + length));
+    return { id, text: platform === 1 ? raw.toString('latin1') : raw.swap16().toString('utf16le') };
+  });
+}
+
+const FONT_FILES = readdirSync(join(root, 'src/fonts')).filter((f) => !f.endsWith('.txt'));
+
+test('every file in src/fonts is a woff2 that 10-fonts.css embeds', () => {
+  const embedded = [...partial('src/10-fonts.css').matchAll(/url\("embed:fonts\/([^"]+)"\)/g)].map((m) => m[1]);
+  assert.deepEqual([...FONT_FILES].sort(), embedded.sort());
+});
+
+for (const file of FONT_FILES) {
+  test(`${file} names itself by its Composure family, never by the font it was made from`, () => {
+    const records = nameRecords(join(root, 'src/fonts', file));
+    const face = rules(partial('src/10-fonts.css').replaceAll('@font-face', 'font-face')).find((r) => r.body.includes(`embed:fonts/${file}`));
+    const family = value(face.body, 'font-family').replaceAll('"', '');
+    const of = (...ids) => records.filter((r) => ids.includes(r.id));
+    assert.ok(of(1).length > 0, 'has a family name');
+    for (const { text } of of(1)) assert.equal(text, family, 'the family the theme gives it');
+    for (const { id, text } of of(3, 4, 6, 16, 21, 25)) assert.match(text, /^Composure/, `name record ${id}`);
+    // The copyright (0), trademark (7) and credits (8 to 14) name the original,
+    // as they should. "Source" is Source Serif 4's Reserved Font Name.
+    for (const { id, text } of records.filter((r) => (r.id >= 1 && r.id <= 6) || r.id >= 15)) {
+      assert.doesNotMatch(text.replace(/Composure ?Public ?Sans/g, ''), /Source|Public ?Sans/, `name record ${id}`);
+    }
+    assert.ok(of(0).length > 0 && of(13, 14).length > 0, 'keeps its copyright and licence records');
+  });
+}
