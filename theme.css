@@ -2695,8 +2695,10 @@ body.composure-tables-start :where(.markdown-source-view.mod-cm6) .cm-table-widg
   --callout-content-padding: 0;
 }
 
-/* Monochrome callouts: every type in the muted ink, on a muted tint. */
-body.composure-callouts-monochrome {
+/* Monochrome callouts: every type in the muted ink, on a muted tint. The
+   mode class makes this as specific as the palette blocks (21-palettes.css),
+   which set the same hues on body and come earlier (COM-87). */
+body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
   --composure-callout-blue: var(--composure-muted);
   --composure-callout-teal: var(--composure-muted);
   --composure-callout-green: var(--composure-muted);
