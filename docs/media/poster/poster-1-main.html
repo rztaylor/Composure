@@ -1,15 +1,17 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="poster.css"><style>
+/* The four style captures are the README slides' (scripts/capture-deck.mjs style-), placed by deck.js. */
 body { background: linear-gradient(180deg, #EEF1F3, #D9E0E6); }
-header { position:absolute; left:0; right:0; top:10px; text-align:center; }
-header .name { font-size:26px; }
-header .tag { margin-top:3px; }
-header .tag { font-size:12px; color:var(--muted); }
-.card { position:absolute; width:152px; height:190px; }
-.card .layer { position:absolute; inset:0; border-radius:6px; overflow:hidden; }
-.card .crop { inset:0; width:152px; height:190px; }
-.card .dk { clip-path: polygon(72% 0, 100% 0, 100% 100%, 28% 100%); }
-.chip { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); padding:3px 7px; border-radius:3px; background:rgb(41 60 77 / .92); color:#fff; white-space:nowrap; z-index:3; }
+header { position:absolute; left:0; right:0; top:9px; text-align:center; }
+header .name { font-size:27px; }
+header .tag { margin-top:4px; font-size:12px; color:var(--muted); }
+.tile { position:absolute; width:236px; height:112px; border-radius:5px; overflow:hidden; background:#fff; box-shadow:0 1px 2px rgb(0 0 0 / .16), 0 5px 14px rgb(20 30 40 / .2); }
+.layer { position:absolute; inset:0; overflow:hidden; }
+.layer img { position:absolute; display:block; }
+.chip { position:absolute; right:6px; top:6px; padding:3px 7px; border-radius:3px; background:rgb(41 60 77 / .94); color:#fff; z-index:3; }
 </style></head><body>
-<header><div class="name">Composure</div><div class="tag">Mix three note styles across your vault, in light and dark</div></header>
-<div class="card window" style="left:34px; top:82px; transform:rotate(-4deg); z-index:1"><div class="layer"><div class="crop" data-crop="370 0 760" data-full="1600"><img src="captures/sc-release-light.jpg"></div></div><div class="layer dk"><div class="crop" data-crop="370 0 760" data-full="1600"><img src="captures/sc-release-dark.jpg"></div></div><span class="chip caps">Technical</span></div><div class="card window" style="left:326px; top:82px; transform:rotate(4deg); z-index:1"><div class="layer"><div class="crop" data-crop="370 0 760" data-full="1600"><img src="captures/sc-havana-light.jpg"></div></div><div class="layer dk"><div class="crop" data-crop="370 0 760" data-full="1600"><img src="captures/sc-havana-dark.jpg"></div></div><span class="chip caps">Portfolio</span></div><div class="card window" style="left:180px; top:76px; transform:rotate(0deg); z-index:2"><div class="layer"><div class="crop" data-crop="370 0 760" data-full="1600"><img src="captures/sc-rome-light.jpg"></div></div><div class="layer dk"><div class="crop" data-crop="370 0 760" data-full="1600"><img src="captures/sc-rome-dark.jpg"></div></div><span class="chip caps">Editorial</span></div>
-<script src="crop.js"></script></body></html>
+<header><div class="name">Composure</div><div class="tag">Four note styles, mixed across your vault, in light and dark</div></header>
+<div class="tile" style="left:16px; top:66px" data-shot="x" data-src="../deck/captures/style-everyday-light.jpg ../deck/captures/style-everyday-dark.jpg" data-full="860" data-crop="30 88 560" data-split="light"><span class="chip caps">Everyday</span></div>
+<div class="tile" style="left:260px; top:66px" data-shot="x" data-src="../deck/captures/style-technical-light.jpg ../deck/captures/style-technical-dark.jpg" data-full="860" data-crop="6 88 600" data-split="dark"><span class="chip caps">Technical</span></div>
+<div class="tile" style="left:16px; top:186px" data-shot="x" data-src="../deck/captures/style-editorial-light.jpg ../deck/captures/style-editorial-dark.jpg" data-full="860" data-crop="20 88 820" data-split="dark"><span class="chip caps" style="top:27px">Editorial</span></div>
+<div class="tile" style="left:260px; top:186px" data-shot="x" data-src="../deck/captures/style-portfolio-light.jpg ../deck/captures/style-portfolio-dark.jpg" data-full="1000" data-crop="20 100 940" data-split="light"><span class="chip caps">Portfolio</span></div>
+<script src="../deck/deck.js"></script></body></html>

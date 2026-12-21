@@ -48,6 +48,11 @@ const windows = [
   ["win-release", "Showcase/Release checklist.md", { w: 1100, h: 1000, sidebar: false }],
   ["win-rome", "Showcase/Rome at first light.md", { w: 1100, h: 1000, sidebar: false }],
   ["win-havana", "Showcase/Havana in colour.md", { w: 1100, h: 1000, sidebar: false }],
+  // One window per note style, for the listing pictures (docs/media/listing/), the hero and the poster.
+  ["style-everyday", "Showcase/This weekend.md", { w: 860, h: 860, sidebar: false }],
+  ["style-technical", "Showcase/Release checklist.md", { w: 860, h: 860, sidebar: false }],
+  ["style-editorial", "Showcase/A slower road to Trinidad.md", { w: 860, h: 1060, sidebar: false }],
+  ["style-portfolio", "Showcase/Havana in colour.md", { w: 1000, h: 1000, sidebar: false }],
   ["app-rome", "Showcase/Rome at first light.md", { w: 1500, h: 940, sidebar: true }],
 ];
 // The note's own scrollbar is hidden for the narrow shots, where it would sit over the text edge.

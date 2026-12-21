@@ -2,7 +2,7 @@
 
 [Guide index](README.md) · Next: [Writing](writing.md)
 
-A note style is a complete look for one note: its rhythm, its heading treatments and how much room pictures get. A note without a style class is Everyday, a plain look for quick notes; three more, Technical, Editorial and Portfolio, are chosen note by note. A note style changes only how a note looks, never what it contains.
+A note style is a complete look for one note: its rhythm, its heading treatments and how much room pictures get. There are four. Everyday, a plain look for quick notes, is the default for a note without a style class; Technical, Editorial and Portfolio are chosen note by note. A note style changes only how a note looks, never what it contains.
 
 ## The note styles
 
@@ -16,7 +16,7 @@ A note style is a complete look for one note: its rhythm, its heading treatments
 
 ### Everyday
 
-The plain default, used by every note that names no note style. The title and headings are bold and modest, in the same font as the text, with tighter lines and paragraph gaps and nothing ruled or shaded, so a shopping list or a page of reminders stays a list.
+The default style, used by every note that names no other. The title and headings are bold and modest, in the same font as the text, with tighter lines and paragraph gaps and nothing ruled or shaded, so a shopping list or a page of reminders stays a list.
 
 ![A short note of weekend jobs: a bold title, a task list, and two small bold headings with a bulleted list and a line of text](../media/guide/everyday-reading-light.jpg)
 *Everyday, Reading View, light.*

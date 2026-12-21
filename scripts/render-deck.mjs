@@ -31,17 +31,27 @@ function findChrome() {
 if (!existsSync(join(dir, "captures"))) throw new Error("No captures: run node scripts/capture-deck.mjs first.");
 const chrome = findChrome();
 const parts = process.argv.slice(2);
-const names = readdirSync(dir).filter((f) => /^\d\d-.*\.html$/.test(f)).map((f) => f.replace(/\.html$/, ""))
-  .filter((n) => !parts.length || parts.some((p) => n.includes(p)));
+// The README slides, and the community listing's pictures, which are drawn from the same captures.
+// The directory takes 1200 x 800; the README shows the listing's style pictures from the @2x files.
+const sets = [
+  { dir, width: 1280, height: 760, sizes: [["", 2000]] },
+  { dir: resolve(dir, "..", "listing"), width: 1200, height: 800, sizes: [["", 1200], ["@2x", 2400]] },
+];
 const tmp = mkdtempSync(join(tmpdir(), "composure-deck-"));
-for (const name of names) {
-  const png = join(tmp, `${name}.png`);
-  run(chrome, [
-    "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
-    "--force-device-scale-factor=2", "--window-size=1280,760", "--virtual-time-budget=4000",
-    `--screenshot=${png}`, pathToFileURL(join(dir, `${name}.html`)).href,
-  ], { stdio: "ignore" });
-  run("sips", ["-Z", "2000", "-s", "format", "jpeg", "-s", "formatOptions", "84", png, "--out", join(dir, `${name}.jpg`)], { stdio: "ignore" });
-  console.log(`Rendered ${name}`);
+for (const set of sets) {
+  const names = readdirSync(set.dir).filter((f) => /^\d\d-.*\.html$/.test(f)).map((f) => f.replace(/\.html$/, ""))
+    .filter((n) => !parts.length || parts.some((p) => n.includes(p)));
+  for (const name of names) {
+    const png = join(tmp, `${name}.png`);
+    run(chrome, [
+      "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
+      "--force-device-scale-factor=2", `--window-size=${set.width},${set.height}`, "--virtual-time-budget=4000",
+      `--screenshot=${png}`, pathToFileURL(join(set.dir, `${name}.html`)).href,
+    ], { stdio: "ignore" });
+    for (const [suffix, size] of set.sizes) {
+      run("sips", ["-Z", String(size), "-s", "format", "jpeg", "-s", "formatOptions", "84", png, "--out", join(set.dir, `${name}${suffix}.jpg`)], { stdio: "ignore" });
+    }
+    console.log(`Rendered ${name}`);
+  }
 }
 rmSync(tmp, { recursive: true, force: true });

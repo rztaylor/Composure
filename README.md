@@ -1,18 +1,44 @@
 # Composure
 
-![Composure: one theme, many forms. Three Obsidian notes, a release checklist in Technical, an essay on Rome in Editorial and a Havana photo journal in Portfolio, each shown half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/01-hero.jpg)
+![Composure: one theme, many forms. Four Obsidian notes, a weekend list in Everyday, a release checklist in Technical, a travel essay in Editorial and a Havana photo journal in Portfolio, each shown half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/01-hero.jpg)
 
-Your vault is not one kind of writing, so why should every note look the same? Composure is a theme for [Obsidian](https://obsidian.md) with a plain default for everyday notes and three note styles you can mix note by note: **Technical** for runbooks and reference, **Editorial** for essays and long reads, **Portfolio** for journals full of photographs. Each note can also choose its width: a comfortable reading column, a wider one, or the whole pane.
+Your vault is not one kind of writing, so why should every note look the same? Composure is a theme for [Obsidian](https://obsidian.md) with four note styles you can mix note by note: **Everyday**, the default, for lists, plans and quick notes; **Technical** for runbooks and reference; **Editorial** for essays and long reads; and **Portfolio** for journals full of photographs. Each note can also choose its width: a comfortable reading column, a wider one, or the whole pane.
 
 All of them share one calm, typographic look, grounded in the way good books and manuals are set. Headings are told apart by size, weight and rules, not by colour, so a note reads as well in dark mode, in greyscale or printed as it does on screen. Quotations, callouts, tables, code and images are each drawn with care, in three colour palettes, in light and dark.
 
-There is nothing to learn and nothing to lock you in. A note chooses its style with one line in its properties, the theme is plain CSS with no scripts, network requests or tracking, and it needs no plugins.
+Choosing is easy. The [Composure Companion](https://github.com/rztaylor/composure-companion) plugin puts Style and Width buttons on every note and gives palettes, fonts and spacing a settings page. Without it, a note chooses its style with one line in its properties. Either way nothing locks you in: the theme is plain CSS, with no scripts, network requests or tracking.
 
-> **Not released yet.** Composure is in development and is not in Obsidian's theme directory. Until it is, see [Install](#install) to add it by hand.
+> **Not released yet.** Composure and its companion plugin are in development, will be released together, and are not in Obsidian's community directory. Until then, see [Install](#install) to add the theme by hand.
+
+## Four note styles
+
+### Everyday, for lists, plans and quick notes
+
+Every note starts here, with nothing to set up. Headings are small and bold, lines are tight, and done tasks step back so you can see what is left.
+
+![A weekend list in Everyday: tasks, a shopping list and a small table, half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/listing/02-everyday%402x.jpg)
+
+### Technical, for runbooks and reference
+
+A rule above every section, compact tables and clear code make a long note quick to scan. The column is wider by default, so there is room for detail.
+
+![A release checklist in Technical, with a callout, a table and code, half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/listing/03-technical%402x.jpg)
+
+### Editorial, for essays and long reads
+
+Set like a journal: a centred serif title, a quiet opening paragraph and a comfortable column. Callouts lose their box, so they sit beside the prose like notes in a margin.
+
+![A travel essay in Editorial, with a serif title, a featured quotation and a callout, half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/listing/04-editorial%402x.jpg)
+
+### Portfolio, for photo journals
+
+Set like a photobook: serif italics, a narrow column of text, and pictures that run wider than the words.
+
+![A Havana photo journal in Portfolio, its pictures wider than the text, half in light mode and half in dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/listing/05-portfolio%402x.jpg)
 
 ## Every note chooses its own style
 
-Keep a release checklist beside a travel journal and let each look the part, even side by side in split panes. The choice lives in the note itself, in Obsidian's own `cssclasses` property, so it travels with the note and survives a change of theme. Notes that say nothing are Everyday: plain, bold, small headings and tight lines, for lists and quick notes.
+Keep a release checklist beside a travel journal and let each look the part, even side by side in split panes. The choice lives in the note itself, in Obsidian's own `cssclasses` property, so it travels with the note and survives a change of theme. A note that says nothing is Everyday.
 
 ![Two notes in split panes, a release checklist in Technical and a Havana photo journal in Portfolio, with the three lines of properties that choose a style](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/09-mix.jpg)
 
@@ -26,7 +52,7 @@ A long read wants a narrow column; a runbook full of tables and wide code wants 
 
 Technical draws a rule above every section heading, so a long reference note can be scanned in seconds. Editorial reads like a journal: a centred serif title over a short rule, serif headings and a quiet opening paragraph. Portfolio is set like a photobook: a centred serif italic title, centred headings and serif text in a narrow column, with no rules at all. Everyday notes keep it plain: small bold headings, no rules. The text is Inter; Technical's headings are Public Sans and the serif is Source Serif 4, both built into the theme.
 
-![The opening of the same note in Everyday, the default, and in Technical, Editorial and Portfolio, each cut by a wave from light mode to dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/02-typography.jpg)
+![The opening of the same note in Everyday, the default, and in Technical, Editorial and Portfolio, each cut along a diagonal from light mode to dark](https://raw.githubusercontent.com/rztaylor/Composure/main/docs/media/deck/02-typography.jpg)
 
 ## Quotations with a voice
 
@@ -74,7 +100,7 @@ The styles hold in a narrow pane and at phone width, and a PDF export prints on 
 
 ## Make it yours
 
-Composure works with no settings at all. With the optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin you also get, on its settings page:
+Composure looks right with no settings at all. To make it your own, use the [Composure Companion](https://github.com/rztaylor/composure-companion) plugin. Its settings page has:
 
 - a default width for each note style, for notes that have not chosen one;
 - fonts for text, headings and the serif, line spacing and text width;
@@ -96,7 +122,7 @@ Once it is listed, open **Settings → Appearance → Themes → Manage**, searc
 
 ## Quick start
 
-Every note is Everyday, the plain default, until you say otherwise. To change one, add a class to its `cssclasses` property:
+Every note is Everyday, the default, until you say otherwise. To change one, add a class to its `cssclasses` property:
 
 ```yaml
 ---
@@ -117,7 +143,7 @@ cssclasses:
 | `![[photo.jpg\|hero]]` | Run an image the full width of the pane |
 | `composure-table-striped` and six more in `cssclasses` | Style the note's tables |
 
-Prefer a menu? The optional [Composure Companion](https://github.com/rztaylor/composure-companion) plugin, not yet released, adds Style and Width buttons to every note's header, and commands to the command palette.
+Rather not type any of this? The [Composure Companion](https://github.com/rztaylor/composure-companion) plugin adds Style and Width buttons to every note's header, and commands to the command palette.
 
 The [user guide](docs/user/README.md) covers everything else, with screenshots and examples to copy: [note styles and width](docs/user/presentations.md), [writing](docs/user/writing.md), [images](docs/user/images.md), [PDF export and phones](docs/user/export-and-mobile.md), [settings](docs/user/settings.md), the [companion plugin](docs/user/companion-plugin.md) and [known limits](docs/user/limits.md).
 
@@ -127,7 +153,7 @@ The [user guide](docs/user/README.md) covers everything else, with screenshots a
 - **Installer:** some colours need the browser engine of an Obsidian installer from about 1.2.7 or later (confirmed with 1.4.5). The engine comes with the installer, not with in-app updates, so if you have updated for years without reinstalling, download a fresh installer.
 - **Desktop:** tested on macOS. Windows and Linux are untested.
 - **Mobile:** phone-width layouts are checked in Obsidian's mobile emulation only; real phones and tablets are untested. iOS needs 16.4 or later for everything the theme uses.
-- **Plugins:** none needed. Composure Companion is optional. Patchwork (1.1.1 or later) and Dataview tables are styled to match.
+- **Plugins:** the theme works without any. Composure Companion is the easy way to choose styles, widths and settings. Patchwork (1.1.1 or later) and Dataview tables are styled to match.
 
 The pictures on this page are built from screenshots of Obsidian 1.15.1 on macOS; the headings and notes around them are added. The full list of limits is in the [user guide](docs/user/limits.md).
 

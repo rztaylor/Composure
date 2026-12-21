@@ -8,7 +8,7 @@ The first release. Nothing has been published before it, so this section describ
 
 ### Added
 
-- A plain default, Everyday, and three note styles a note chooses with the native `cssclasses` property, each the same in Reading View, Live Preview and PDF export, light and dark:
+- Four note styles you can mix note by note: Everyday, the default, which needs no class, and Technical, Editorial and Portfolio, which a note chooses with the native `cssclasses` property. Each is the same in Reading View, Live Preview and PDF export, light and dark:
   - **Everyday**, the default for a note with no style class: plain, for lists, reminders and quick notes. A modest bold title (about 26px), small bold headings in the text font (second level about 20px, third about 17px), line height 1.55, tight paragraph gaps, nothing ruled or shaded.
   - **Technical** (`composure-technical`), "Ruled sections": a compact bold title (about 30px) with no rule, a 2px rule above each second-level heading (about 22px) so every section visibly starts, plain bold third-level headings (about 18px), line height 1.5, and compact quotations, callouts and tables, with narrow tables at the left with the text.
   - **Editorial** (`composure-editorial`), a journal: the title, and a first-level heading at the top of the note, centred in the serif at a regular weight, up to about 48px with the width of the pane, each over a short rule; serif second-level headings; third-level headings as small capital labels in the text font; no full-width heading rules. A note that opens with a plain paragraph (or one straight after its first heading) gets a centred, muted serif standfirst; a `---` break is a short centred rule. Body text is in the text font, line height 1.65.
