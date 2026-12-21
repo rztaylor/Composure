@@ -14,7 +14,7 @@ Six heading levels are told apart by size, weight, case and rules, never by colo
 ![The same headings while editing](../media/guide/headings-live-light.jpg)
 *Editorial, Live Preview, light.*
 
-The file name above the note is Obsidian's inline title. [Settings](settings.md#page-title) can give it a rule or make it a small label; Obsidian's own **Show inline title** setting hides it.
+The file name above the note is Obsidian's inline title. [Settings](settings.md#essentials) can make it a small label; Obsidian's own **Show inline title** setting hides it.
 
 ## Quotations
 
@@ -86,7 +86,7 @@ A note can change how all of its tables look by adding any of these classes to `
 | `composure-table-tabular` | Figures of equal width, so columns of numbers line up |
 | `composure-table-small` | Smaller text and tighter cells, to fit more columns |
 | `composure-table-nowrap` | Cells never wrap; a table too wide for the note scrolls sideways |
-| `composure-table-center` | A table narrower than the text stays centred, even in a Technical note or when **Table alignment** is set to Left in [Settings](settings.md#diagrams-and-tables) |
+| `composure-table-center` | A table narrower than the text stays centred, even in a Technical note |
 
 ```yaml
 ---
@@ -101,7 +101,7 @@ cssclasses:
 ![A table of figures with numbered rows, alternate rows shaded and the numbers aligned](../media/guide/table-styles.jpg)
 *Editorial with `composure-table-numbers`, `composure-table-striped`, `composure-table-tabular` and `composure-wide`, Reading View, light.*
 
-A table narrower than the text sits centred, or at the left in Technical notes; the [Table alignment](settings.md#diagrams-and-tables) setting can put tables at the left in every note style. These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
+A table narrower than the text sits centred, or at the left in Technical notes; `composure-table-center` centres a Technical note's tables too. These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
 
 - A table from a Dataview `TABLE` query looks like the note's Markdown tables and takes every class except `composure-table-center`, because it always fills the width of the text.
 - Bases table views take the stripes, gridlines, aligned figures and small text. Row numbers, no-wrap and centring do not apply to them.
@@ -150,7 +150,21 @@ To make one callout bare in any note style, and drop its title too, add `bare` a
 ![Callouts shown as an icon, a thin coloured rule and text, without titles or tints](../media/guide/callouts-bare.jpg)
 *Editorial, Reading View, light.*
 
-`bare` can share the option text with other words, separated by spaces. A callout that folds (`> [!tip|bare]-`) keeps its title, which holds the fold arrow. To make callouts bare, or boxed, in every note style, choose a **Callout layout** in [Settings](settings.md#callouts); titles are kept. Patchwork collages keep their own layout.
+`bare` can share the option text with other words, separated by spaces. A callout that folds (`> [!tip|bare]-`) keeps its title, which holds the fold arrow. Patchwork collages keep their own layout.
+
+### Boxed callouts
+
+Editorial's callouts are bare. To keep one in the tinted box of the other note styles, add `boxed` after the callout type:
+
+```markdown
+> [!tip|boxed]
+> Keep a copy of the configuration before you upgrade.
+```
+
+![An Editorial note whose callouts are bare, except a tip, a warning and a folding question in tinted boxes](../media/guide/callouts-boxed.jpg)
+*Editorial, Reading View, light.*
+
+`boxed` changes nothing in the other note styles, whose callouts are boxed already. A callout with both options (`> [!note|boxed bare]`) is bare. A callout inside a boxed one follows the note: in Editorial it is bare unless it has `boxed` too.
 
 ## Properties
 
@@ -161,7 +175,7 @@ Properties read as a quiet block of metadata under a small capitals label, close
 
 ### Properties as a strip
 
-Properties can also be laid out as a strip: one line under the title that wraps, with each property's name in small capitals and its value beside it, like the status line of a specification. Choose it for the whole vault with **Properties display** in [Settings](settings.md#properties), or for one note with a class in its `cssclasses`:
+Properties can also be laid out as a strip: one line under the title that wraps, with each property's name in small capitals and its value beside it, like the status line of a specification. Choose it for the whole vault with **Properties display** in [Settings](settings.md#essentials), or for one note with a class in its `cssclasses`:
 
 | Class | Properties of this note |
 |---|---|
@@ -201,11 +215,11 @@ cssclasses:
 ![Embedded text that reads as part of the page, with no rule, indent or label](../media/guide/embeds-seamless.jpg)
 *Editorial with `composure-embed-seamless`, Reading View, light.*
 
-The rule, the indent and the label go, and the embedded text keeps the same edge and paragraph spacing as the text around it. Point at an embed to see a dashed outline and Obsidian's open-link button. To make every note behave this way, turn on **Seamless embedded notes** in [Settings](settings.md#embedded-notes). Images, audio, video and PDF embeds are not affected.
+The rule, the indent and the label go, and the embedded text keeps the same edge and paragraph spacing as the text around it. Point at an embed to see a dashed outline and Obsidian's open-link button. To make every note behave this way, turn on **Seamless embedded notes** in [Settings](settings.md#page-elements). Images, audio, video and PDF embeds are not affected.
 
 ## Diagrams, maths and HTML
 
-Mermaid diagrams are drawn in the theme's ink, rules and fills, in light and dark. A diagram narrower than the text sits centred; **Diagram alignment** in [Settings](settings.md#diagrams-and-tables) can put it at the left instead. Maths takes the colour of the text. Raw HTML in a note stays legible.
+Mermaid diagrams are drawn in the theme's ink, rules and fills, in light and dark. A diagram narrower than the text sits centred; **Diagram alignment** in [Settings](settings.md#page-elements) can put it at the left instead. Maths takes the colour of the text. Raw HTML in a note stays legible.
 
 ![A Mermaid flowchart and sequence diagram drawn in greys](../media/guide/mermaid.jpg)
 *Editorial, Reading View, light.*

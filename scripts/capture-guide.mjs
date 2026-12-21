@@ -15,7 +15,7 @@
 // The captions in docs/user/ name each shot's presentation, view and mode: keep them in step
 // with this list.
 import { obsidian, run, screenshot, settled, showWindow } from "./run.mjs";
-import { settingJs, settingsJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
+import { settingJs, clearSettingsJs, settingsPresentJs } from "./theme-settings.mjs";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -50,7 +50,6 @@ const openNote = (path) => {
 const settle = () => settled({ label: current });
 
 const set = settingJs;
-const sets = settingsJs;
 
 const F = "Fixtures/";
 // name, note (path, or path#Heading), then options: live (Live Preview), dark, props (Properties
@@ -89,6 +88,7 @@ const shots = [
   ["callouts-dark", F + "Callouts and embeds technical.md#Callout types", { dark: true }],
   ["callouts-editorial", F + "Callouts and embeds.md#Callout types"],
   ["callouts-bare", F + "Callouts bare editorial.md"],
+  ["callouts-boxed", F + "Callouts boxed editorial.md"],
   ["properties", F + "Properties.md", { props: true }],
   ["properties-strip", "Demo/Operating Kubernetes with k9s.md", { props: true, live: true, cls: { add: "composure-properties-strip" } }],
   ["embeds", F + "Callouts and embeds.md#Embeds"],
@@ -114,12 +114,8 @@ const shots = [
   ["set-chrome-low", F + "Editorial essay.md", { sidebar: true, w: 1300, setup: set("composure-chrome-light", "composure-chrome-light-low") }],
   ["set-chrome-raised", F + "Editorial essay.md", { sidebar: true, w: 1300, setup: set("composure-chrome-light", "composure-chrome-light-raised") }],
   ["set-chrome-true-black", F + "Editorial essay.md", { sidebar: true, w: 1300, dark: true, setup: set("composure-chrome-dark", "composure-chrome-dark-black") }],
-  ["set-title-ruled", F + "Technical sample.md", { setup: set("composure-title", "composure-title-ruled") }],
   ["set-title-quiet", F + "Editorial sample.md", { setup: set("composure-title", "composure-title-quiet") }],
-  ["set-headings-border", F + "Editorial essay.md", { setup: sets([["composure-h1-treatment", "composure-h1-left-border"], ["composure-h2-treatment", "composure-h2-left-border"], ["composure-h3-treatment", "composure-h3-left-border"]]) }],
-  ["set-headings-band", F + "Editorial essay.md", { setup: sets([["composure-h2-treatment", "composure-h2-band"]]) }],
   ["set-callouts-mono", F + "Callouts and embeds technical.md#Callout types", { setup: set("composure-callouts-monochrome", true) }],
-  ["set-callouts-bare", F + "Callouts and embeds technical.md#Callout types", { setup: set("composure-callouts-layout", "composure-callouts-bare") }],
 ];
 
 // Phone-width shots, in Obsidian's mobile emulation.

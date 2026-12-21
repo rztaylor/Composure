@@ -13,7 +13,7 @@ Every Markdown note gets two buttons in its header, **Style** and **Width**, eac
 - **Style**: Everyday, Technical, Editorial, Portfolio; then, under a Properties label, Vault setting, List, Strip; then Tables and embeds….
 - **Width**: Standard, Wider, Full width.
 
-The Style menu ticks the note's style, and Everyday when the note has no style class; choosing Everyday removes the style class. Under Properties, List or Strip lays out this note's Properties that way whatever the [Properties display](settings.md#properties) setting says, and Vault setting removes the class so the note follows the setting. Tables and embeds… opens a small panel of switches for the [table styles](writing.md#table-styles) and seamless embeds: the note changes on screen as you switch, and nothing is written until you choose Done.
+The Style menu ticks the note's style, and Everyday when the note has no style class; choosing Everyday removes the style class. Under Properties, List or Strip lays out this note's Properties that way whatever the [Properties display](settings.md#essentials) setting says, and Vault setting removes the class so the note follows the setting. Tables and embeds… opens a small panel of switches for the [table styles](writing.md#table-styles) and seamless embeds: the note changes on screen as you switch, and nothing is written until you choose Done.
 
 The Width menu ticks the width in effect: the note's own width class, or, for a note without one, its note style's default width. It has no item for the default; the command "Use the note style's default width" removes the width class. Each button's tooltip names what is in effect, for example "Style: Everyday" or "Width: Standard (default)".
 
@@ -54,7 +54,7 @@ A `cssclasses` value the plugin cannot read safely (a number, true or false, a m
 
 ## Theme settings
 
-**Settings → Composure Companion** also holds every Composure setting: a default width for each note style (Everyday, Technical, Editorial and Portfolio width), the text, heading and serif fonts, line spacing, text width, link colour, the page title and headings, palettes, background contrast, callouts, embedded notes, Properties display, and diagram and table alignment. They are described on the [Settings](settings.md) page. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing. There is no default note style setting: a note without a style class is Everyday.
+**Settings → Composure Companion** also holds every Composure setting: the page title, Properties display, palettes, monochrome callouts, seamless embedded notes, diagram alignment, the sans-serif and serif fonts, text width, line spacing, background contrast and link colour. They are described on the [Settings](settings.md) page. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing. There is no default note style setting: a note without a style class is Everyday.
 
 ## Properties display
 

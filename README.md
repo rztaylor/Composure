@@ -102,11 +102,12 @@ The styles hold in a narrow pane and at phone width, and a PDF export prints on 
 
 Composure looks right with no settings at all. To make it your own, use the [Composure Companion](https://github.com/rztaylor/composure-companion) plugin. Its settings page has:
 
-- a default width for each note style, for notes that have not chosen one;
-- fonts for text, headings and the serif, line spacing and text width;
-- the three palettes, chosen separately for light and dark;
-- how the sidebars sit against the note, including true black for OLED screens;
-- heading treatments, the page title, callout and embed styles, Properties as a list or a one-line strip, and whether small tables and diagrams sit centred or at the left.
+- the page title, Properties as a list or a one-line strip, and the three palettes, chosen separately for light and dark;
+- monochrome callouts, seamless embeds, and whether small diagrams sit centred or at the left;
+- the sans-serif and serif fonts, text width and line spacing;
+- how the sidebars sit against the note, including true black for OLED screens, and the link colour.
+
+Each note style keeps its own width, headings and callouts: a note changes its width with a class, not a setting.
 
 It also respects Obsidian's own settings: accent colour, font size, a font chosen in Appearance, and Readable line length. [Every setting, with pictures](docs/user/settings.md).
 
