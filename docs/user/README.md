@@ -17,7 +17,7 @@ Composure is a theme for [Obsidian](https://obsidian.md) that makes notes read l
 
 ## In one minute
 
-1. Install Composure and select it under **Settings → Appearance → Themes**. Every note now uses Everyday, the plain note style for notes without a class.
+1. In **Settings → Appearance → Themes → Manage**, search for **Composure** and select **Install and use**. Every note now uses Everyday, the plain note style for notes without a class.
 2. To give one note a different note style, add a class to its `cssclasses` property:
 
    ```yaml
