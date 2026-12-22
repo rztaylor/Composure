@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Composure: an Obsidian theme with considered typography and three per-note document presentations.",
+  "homepage": "https://github.com/rztaylor/Composure",
   "license": "MIT",
   "type": "module",
   "scripts": {
