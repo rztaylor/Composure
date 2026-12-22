@@ -4007,6 +4007,13 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
     max-width: 100%;
   }
 
+  /* A no-wrap note's tables wrap in print (COM-120): nothing scrolls on
+     paper, and Obsidian's inline overflow on the table's wrapper would cut
+     a table wider than the page at its edge. */
+  .print .composure-table-nowrap {
+    --table-white-space: normal;
+  }
+
   .print .markdown-rendered table:has(tr > :nth-child(6)) {
     table-layout: fixed;
     width: 100%;

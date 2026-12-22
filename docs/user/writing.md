@@ -85,7 +85,7 @@ A note can change how all of its tables look by adding any of these classes to `
 | `composure-table-grid` | A border around every cell |
 | `composure-table-tabular` | Figures of equal width, so columns of numbers line up |
 | `composure-table-small` | Smaller text and tighter cells, to fit more columns |
-| `composure-table-nowrap` | Cells never wrap; a table too wide for the note scrolls sideways |
+| `composure-table-nowrap` | Cells never wrap; a table too wide for the note scrolls sideways. In print and PDF export the cells wrap, so the table fits the page |
 | `composure-table-center` | A table narrower than the text stays centred, even in a Technical note |
 
 ```yaml
