@@ -1605,13 +1605,17 @@ body {
   --composure-mark-room: var(--composure-h1-title-mark-room);
 }
 
-:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-p > p:not(:has(.internal-embed, > br)),
-:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 + .el-p > p:not(:has(.internal-embed, > br)) {
-  font-family: var(--composure-standfirst-font);
-  font-size: var(--composure-standfirst-size);
-  line-height: var(--composure-standfirst-line-height);
-  color: var(--composure-standfirst-color);
-  text-align: var(--composure-standfirst-align);
+/* (The paragraph's condition is written once, as the parent; `&` is the
+   paragraph. COM-118.) */
+p:not(:has(.internal-embed, > br)) {
+  :where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-p > &,
+  :where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 + .el-p > & {
+    font-family: var(--composure-standfirst-font);
+    font-size: var(--composure-standfirst-size);
+    line-height: var(--composure-standfirst-line-height);
+    color: var(--composure-standfirst-color);
+    text-align: var(--composure-standfirst-align);
+  }
 }
 
 /* The room beneath a large heading is the note style's: a little more than
@@ -1665,11 +1669,11 @@ body {
    widget for the hidden properties source (a bare div with
    contenteditable="false"; viewport gaps are div.cm-gap), so the first
    heading is its next sibling. Nor has a heading that follows another
-   across one blank line: Obsidian takes its padding away there (the last
-   selector is Obsidian's own, in app.css of 1.15.1). */
+   across one blank line: Obsidian takes its padding away there (that
+   selector, Obsidian's own in app.css of 1.15.1, is with the other rules
+   that look at a blank line, below). */
 .cm-s-obsidian:where(.is-live-preview) .cm-content > .cm-line.HyperMD-header:first-child,
-.cm-s-obsidian:where(.is-live-preview) .cm-content > div:first-child:not([class])[contenteditable="false"] + .cm-line.HyperMD-header,
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header):has(> br:only-child) + .cm-line.HyperMD-header {
+.cm-s-obsidian:where(.is-live-preview) .cm-content > div:first-child:not([class])[contenteditable="false"] + .cm-line.HyperMD-header {
   --composure-gap-above: 0px;
 }
 
@@ -1701,11 +1705,9 @@ body {
 }
 
 /* Room above the text of an H2: the space above, the rule above and its
-   gap. The second selector beats Obsidian's rule that removes the padding
-   of a heading after another heading (above), so the rule above keeps its
-   room there too. */
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header):has(> br:only-child) + .cm-line.HyperMD-header-2 {
+   gap. Said again for an H2 after another heading, with the rules that
+   look at a blank line, below. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
   padding-top: calc(var(--composure-gap-above) + var(--composure-above-width) + var(--composure-above-gap));
 }
 
@@ -1721,62 +1723,87 @@ body {
   background-size: 100% var(--composure-above-width);
 }
 
-/* An H2 straight after a `---` break keeps the break as its only rule,
-   as in Reading View: the break's line, then at most one blank line. */
-.cm-s-obsidian:where(.is-live-preview) :is(.cm-line.hr, .cm-line.hr + .cm-line:has(> br:only-child)) + .cm-line.HyperMD-header-2 {
-  --composure-above-width: 0px;
-  --composure-above-gap: 0em;
-}
+/* ---- Rules that look at a blank line ---------------------------------- */
 
-/* The opening of the note (COM-95), as in Reading View (40-reading-view.css):
-   its first block, after the hidden front matter (CodeMirror's bare,
-   zero-height widget; see above) and at most one blank line. An H1 there
-   takes the title's short rule, painted as a background stripe at the
-   foot of the line, like the rule above (no pseudo-element, so caret,
-   selection and the height map stay CodeMirror's). The rule has zero
-   specificity beyond the line. Only the note's own editor
-   (.cm-contentContainer): a table cell being edited is a CodeMirror editor
-   of its own, whose first line is not the note's opening. */
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1:where(.cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line)) {
-  --composure-mark-width: var(--composure-h1-title-mark-width);
-  --composure-mark-room: var(--composure-h1-title-mark-room);
-  background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
-  background-repeat: no-repeat;
-  background-position: 50% 100%;
-  background-size: var(--composure-mark-width) 1px;
-}
+/* A blank line is a line that holds only a line break. Several rules need
+   one: a heading after another heading across a blank line, a heading or
+   the note's opening after a break or the front matter and a blank line.
+   The condition is written once, as the parent of those rules: the parent
+   has no declarations, and `&` stands for the blank line in each selector
+   below, which matches, and weighs, what it would written out in full
+   (`&` in a list such as :is() or :where() adds :not(.HyperMD-header),
+   which a blank line always satisfies). The community directory's scan
+   counts every :has() in the file (COM-118). */
+.cm-line:not(.HyperMD-header):has(> br:only-child) {
+  /* No space above a heading that follows another across one blank line
+     (see the first-line rule at the top). */
+  .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header + & + .cm-line.HyperMD-header {
+    --composure-gap-above: 0px;
+  }
 
-/* The standfirst, as in Reading View. One rule, three conditions, each one
-   list in the selector, in this order:
-   - Where: the line that opens the note (as for the H1 above), or the line
-     straight after (or one blank line after) an H1 there.
-   - A paragraph line: a paragraph line has no line class of its own, so
-     lines that carry one (headings, lists, quotes and callouts, code, math,
-     tables, footnotes: HyperMD-*; breaks: .hr) are not, nor are blank
-     lines, lines that hold an embed or show an embed's source, and lines
-     that start with an HTML block's source or open a comment that runs on
-     to later lines; block widgets (callouts, tables, math, HTML, note
-     embeds) are not lines at all. A line that starts with a comment closed
-     on it counts, as Reading View drops the comment and keeps the
-     paragraph (COM-104); CSS cannot see text after the comment, so a line
-     that is only a comment counts too, as its empty paragraph does there.
-     The comment itself keeps the note's own text (the next rule).
-   - Ends its paragraph: the next line is blank, another kind of block, or
-     there is none. A paragraph written across several source lines is not
-     a standfirst, as in Reading View, rather than one styled on its first
-     line only.
-   Zero specificity beyond the line, like the H1 above. The cursor in the
-   line changes none of this. */
-.cm-s-obsidian:where(.is-live-preview) .cm-line:where(.cm-contentContainer > .cm-content > :is(
-    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line),
-    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line,
-    :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line):has(> br:only-child) + .cm-line).HyperMD-header-1 + .cm-line:has(> br:only-child) + .cm-line
-  )):where(:not([class*="HyperMD-"], .hr, :has(> br:only-child), :has(.internal-embed, .cm-formatting-embed), :has(> .cm-hmd-html-begin:first-child), :has(> .cm-comment-start:first-child):not(:has(> .cm-comment-end)))):where(:last-child, :has(+ .cm-line > br:only-child), :has(+ :not(.cm-line)), :has(+ [class*="HyperMD-"]), :has(+ .hr)) {
-  font-family: var(--composure-standfirst-font);
-  font-size: var(--composure-standfirst-size);
-  line-height: var(--composure-standfirst-line-height);
-  color: var(--composure-standfirst-color);
-  text-align: var(--composure-standfirst-align);
+  /* An H2 there keeps the room for its rule above: this beats Obsidian's
+     rule that removes the padding of a heading after another heading. */
+  .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header + & + .cm-line.HyperMD-header-2 {
+    padding-top: calc(var(--composure-gap-above) + var(--composure-above-width) + var(--composure-above-gap));
+  }
+
+  /* An H2 straight after a `---` break keeps the break as its only rule,
+     as in Reading View: the break's line, then at most one blank line. */
+  .cm-s-obsidian:where(.is-live-preview) :is(.cm-line.hr, .cm-line.hr + &) + .cm-line.HyperMD-header-2 {
+    --composure-above-width: 0px;
+    --composure-above-gap: 0em;
+  }
+
+  /* The opening of the note (COM-95), as in Reading View (40-reading-view.css):
+     its first block, after the hidden front matter (CodeMirror's bare,
+     zero-height widget; see above) and at most one blank line. An H1 there
+     takes the title's short rule, painted as a background stripe at the
+     foot of the line, like the rule above (no pseudo-element, so caret,
+     selection and the height map stay CodeMirror's). The rule has zero
+     specificity beyond the line. Only the note's own editor
+     (.cm-contentContainer): a table cell being edited is a CodeMirror editor
+     of its own, whose first line is not the note's opening. */
+  .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1:where(.cm-contentContainer > .cm-content > :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, &:is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line) + .cm-line)) {
+    --composure-mark-width: var(--composure-h1-title-mark-width);
+    --composure-mark-room: var(--composure-h1-title-mark-room);
+    background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
+    background-repeat: no-repeat;
+    background-position: 50% 100%;
+    background-size: var(--composure-mark-width) 1px;
+  }
+
+  /* The standfirst, as in Reading View. One rule, three conditions, each one
+     list in the selector, in this order:
+     - Where: the line that opens the note (as for the H1 above), or the line
+       straight after (or one blank line after) an H1 there.
+     - A paragraph line: a paragraph line has no line class of its own, so
+       lines that carry one (headings, lists, quotes and callouts, code, math,
+       tables, footnotes: HyperMD-*; breaks: .hr) are not, nor are blank
+       lines, lines that hold an embed or show an embed's source, and lines
+       that start with an HTML block's source or open a comment that runs on
+       to later lines; block widgets (callouts, tables, math, HTML, note
+       embeds) are not lines at all. A line that starts with a comment closed
+       on it counts, as Reading View drops the comment and keeps the
+       paragraph (COM-104); CSS cannot see text after the comment, so a line
+       that is only a comment counts too, as its empty paragraph does there.
+       The comment itself keeps the note's own text (the next rule).
+     - Ends its paragraph: the next line is blank, another kind of block, or
+       there is none. A paragraph written across several source lines is not
+       a standfirst, as in Reading View, rather than one styled on its first
+       line only.
+     Zero specificity beyond the line, like the H1 above. The cursor in the
+     line changes none of this. */
+  .cm-s-obsidian:where(.is-live-preview) .cm-line:where(.cm-contentContainer > .cm-content > :is(
+      :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, &:is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line) + .cm-line),
+      :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, &:is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line) + .cm-line).HyperMD-header-1 + .cm-line,
+      :is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line, &:is(.cm-line:first-child, div:first-child:not([class])[contenteditable="false"] + .cm-line) + .cm-line).HyperMD-header-1 + & + .cm-line
+    )):where(:not([class*="HyperMD-"], .hr, :has(> br:only-child, .internal-embed, .cm-formatting-embed, > .cm-hmd-html-begin:first-child), :has(> .cm-comment-start:first-child):not(:has(> .cm-comment-end)))):where(:last-child, :has(+ .cm-line > br:only-child, + :not(.cm-line), + [class*="HyperMD-"], + .hr)) {
+    font-family: var(--composure-standfirst-font);
+    font-size: var(--composure-standfirst-size);
+    line-height: var(--composure-standfirst-line-height);
+    color: var(--composure-standfirst-color);
+    text-align: var(--composure-standfirst-align);
+  }
 }
 
 /* A comment in the standfirst keeps the note's own text, so only the
@@ -1879,22 +1906,22 @@ body {
   margin-block-start: 0.5em;
   padding-inline-start: 0;
   list-style: none;
-}
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li {
-  margin-inline-start: 0;
-  padding-inline-start: 0;
-  font-size: 0.8em;
-  font-style: normal;
-  color: var(--composure-muted);
-}
+  & > li {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    font-size: 0.8em;
+    font-style: normal;
+    color: var(--composure-muted);
+  }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li > .list-bullet {
-  display: none;
-}
+  & > li > .list-bullet {
+    display: none;
+  }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li::before {
-  content: "\2014\2002";
+  & > li::before {
+    content: "\2014\2002";
+  }
 }
 
 /* Attribution: <cite> in a quote or featured quote. */
@@ -3836,17 +3863,29 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   /* Obsidian gives a heading its section gap through the .el-* wrappers,
      which the export does not have; restore it after any content block,
      as on screen (not after another heading, the title or front matter). */
-  .print .markdown-preview-view > div:not(.mod-frontmatter):not(:has(> :is(h1, h2, h3, h4, h5, h6))) + div > :is(h1, h2, h3, h4, h5, h6),
   .print .markdown-preview-view > hr + div > :is(h1, h2, h3, h4, h5, h6) {
     margin-top: var(--heading-spacing);
   }
 
   /* Keep a heading with the text after it, and whole. Each block is in its
      own div, so the div carries the request too. */
-  .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
-  .print .markdown-preview-view > div:has(> :is(h1, h2, h3, h4, h5, h6)) {
+  .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
     page-break-after: avoid;
     page-break-inside: avoid;
+  }
+
+  /* A block that holds a heading, written once for both of the above: `&`
+     is that block (COM-118). The gap returns after a block that is not
+     one; the block itself stays with what follows. */
+  div:has(> :is(h1, h2, h3, h4, h5, h6)) {
+    .print .markdown-preview-view > div:not(.mod-frontmatter):not(&) + div > :is(h1, h2, h3, h4, h5, h6) {
+      margin-top: var(--heading-spacing);
+    }
+
+    .print .markdown-preview-view > & {
+      page-break-after: avoid;
+      page-break-inside: avoid;
+    }
   }
 
   /* The file name, printed as a title when "Include file name as title" is
@@ -3887,13 +3926,15 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
     --composure-mark-room: var(--composure-h1-title-mark-room);
   }
 
-  .print > .markdown-preview-view > .mod-frontmatter + div > p:not(:has(.internal-embed, > br)),
-  .print > .markdown-preview-view > .mod-frontmatter + div:has(> h1) + div > p:not(:has(.internal-embed, > br)) {
-    font-family: var(--composure-standfirst-font);
-    font-size: var(--composure-standfirst-size);
-    line-height: var(--composure-standfirst-line-height);
-    color: var(--composure-standfirst-color);
-    text-align: var(--composure-standfirst-align);
+  p:not(:has(.internal-embed, > br)) {
+    .print > .markdown-preview-view > .mod-frontmatter + div > &,
+    .print > .markdown-preview-view > .mod-frontmatter + div:has(> h1) + div > & {
+      font-family: var(--composure-standfirst-font);
+      font-size: var(--composure-standfirst-size);
+      line-height: var(--composure-standfirst-line-height);
+      color: var(--composure-standfirst-color);
+      text-align: var(--composure-standfirst-align);
+    }
   }
 
   /* A `---` break, as on screen (65-misc.css); the export does not wrap it. */
@@ -3971,10 +4012,10 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   .print .markdown-rendered table:has(tr > :nth-child(6)) {
     table-layout: fixed;
     width: 100%;
-  }
 
-  .print .markdown-rendered table:has(tr > :nth-child(6)) :is(th, td) {
-    overflow-wrap: anywhere;
+    & :is(th, td) {
+      overflow-wrap: anywhere;
+    }
   }
 
   .print .markdown-rendered :is(th, td) {

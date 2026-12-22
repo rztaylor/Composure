@@ -71,3 +71,22 @@ test('the author link is a profile, not the repository', () => {
   assert.match(manifest.authorUrl, /^https:\/\/github\.com\/[^/]+$/);
   assert.ok(build().startsWith(`/*! Composure ${manifest.version} | ${pkg.homepage}\n`), 'the banner names the repository');
 });
+
+// The directory's scan counts every `:has(` written in theme.css, and 30
+// flagged places in all is the most for a Satisfactory scorecard (COM-118).
+// A condition several rules share is written once, as the parent of nested
+// rules (see 70-images.css). Raise this number only knowingly.
+test('theme.css keeps its count of :has() down', () => {
+  const count = (builtCss().match(/:has\(/g) || []).length;
+  assert.ok(count <= 30, `${count} uses of :has(); the scorecard counts each one`);
+});
+
+// Chromium does not resolve the nesting selector inside :has() (150), so a
+// rule written that way silently matches nothing.
+test('no nested rule uses & inside :has()', () => {
+  for (const m of builtCss().matchAll(/:has\(/g)) {
+    let depth = 1, i = m.index + 5, arg = '';
+    while (depth && i < m.input.length) { const ch = m.input[i++]; if (ch === '(') depth++; else if (ch === ')') depth--; if (depth) arg += ch; }
+    assert.ok(!arg.includes('&'), `& inside :has(${arg.slice(0, 60)})`);
+  }
+});
