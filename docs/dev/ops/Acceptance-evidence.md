@@ -1,85 +1,93 @@
 # Acceptance evidence
 
-Results of walking the theme matrix in [`docs/dev/specs/Acceptance.md`](../specs/Acceptance.md) against the actual app. This file records the latest walk (COM-36, the release candidate) and replaces the first one (COM-10, 2026-12-12, on `afa3d5f`); the criteria stay in `Acceptance.md`. Every result below was measured or captured again on the build named here; earlier screenshots were not reused. The companion plugin section is out of scope.
+Results of walking the theme matrix in [`docs/dev/specs/Acceptance.md`](../specs/Acceptance.md) against the actual app. This file records the latest walk (COM-108, 2026-12-22, after the note styles were redesigned as Everyday, Technical, Editorial and Portfolio) and replaces the walk of 2026-12-16 (COM-36), whose measurements described the earlier looks; the criteria stay in `Acceptance.md`. Every result below was measured or captured again on the build named here; earlier screenshots were not reused, except those of the defects D1 to D6, kept as their record.
 
 | | |
 |---|---|
-| Date | 2026-12-16 |
-| Theme build tested | `theme.css` of commit `af54a453bd0a5f4a1a2efb20de757405bdd5cfa4` (COM-40 head; COM-36 changes no theme CSS), installed with `npm run vault` |
-| Obsidian | 1.15.1 (installer 1.15.1), Electron 43.8.9, Chromium 150.0.7871.250 |
+| Date | 2026-12-22 |
+| Theme build tested | `theme.css` of commit `69019063a69c804d32eab970a54d460c2d9b6e9c` (`main` after COM-118), installed with `npm run vault` |
+| Obsidian | 1.15.1, Electron 43.8.9, Chromium 150.0.7871.250 |
 | OS | macOS 26.6.2 (build 25G83) |
-| Display | 3840 × 2160 display at scale 2 ("looks like" 1920 × 1080, `devicePixelRatio` 2); app window 1414 × 1000 unless stated |
-| Vault | `composure-test-vault/` (fixtures in `Fixtures/`, throwaway copies in `Scratch/com36/`, deleted afterwards) |
-| Plugins present | Patchwork 1.1.0, Style Settings 1.0.9, Dataview; all enabled, Style Settings with no saved values, unless stated. Composure Companion was disabled during captures so its header buttons do not appear |
-| How | Obsidian CLI (`obsidian vault=composure-test-vault eval …`, `dev:screenshot`, `dev:mobile`, `dev:cdp`), computed styles and geometry read in the app, rendered fonts read with the DevTools protocol (`CSS.getPlatformFontsForNode`), real mouse and key events through `webContents.sendInputEvent`, PDFs through Obsidian's own export code (see `.agents/facts/testing.md`) |
-| `npm run validate` | Pass: `theme.css is up to date`, 623 tests, 0 failures |
+| Display | 2560 × 1440 at scale 1 (`devicePixelRatio` 1), 165 Hz; app window 1414 × 1000 unless stated. Captures are taken at two pixels per point through the DevTools protocol and downscaled |
+| Vault | `composure-test-vault/` (fixtures in `Fixtures/`, throwaway copies in `Scratch/com108/`, deleted afterwards) |
+| Plugins present | Patchwork 1.1.2, Dataview 0.5.68, Composure Companion 0.1.0. The companion was disabled during the walk, so its header buttons do not appear and nothing is set on `body`; theme settings were put on `body` by hand, as the companion would (`scripts/theme-settings.mjs`). Style Settings is not installed |
+| How | Obsidian CLI through `scripts/run.mjs` (`eval`, `dev:mobile`, `dev:cdp`), computed styles and geometry read in the app, real mouse and key events through `webContents.sendInputEvent`, PDFs through Obsidian's own export code (see `.agents/facts/testing.md`) |
+| `npm run validate` | Pass: `theme.css is up to date`, 666 tests, 0 failures |
 
-Result keys: **PASS** (checked and met), **PARTIAL** (checked, but part of the line is untested or a defect affects it), **FAIL**, **UNTESTED**. Screenshots are in [`docs/media/evidence/`](../../media/evidence/); each file name gives note style, mode (light or dark) and view. "Reading" is Reading View, "live-preview" Live Preview. All captures are of the real app at 2× and downscaled.
+Result keys: **PASS** (checked and met), **PARTIAL** (checked, but part of the line is untested or a defect affects it), **FAIL**, **UNTESTED**. Screenshots are in [`docs/media/evidence/`](../../media/evidence/); each file name gives note style, mode (light or dark) and view. "Reading" is Reading View, "live-preview" Live Preview.
 
 ## Theme matrix
 
 | # | Matrix line (abridged) | Result | Evidence |
 |---|---|---|---|
-| 1 | 3 note styles × light/dark × Reading View/Live Preview; Source Mode usability | PASS (paragraph gaps differ by design, L1) | [Note styles, modes and views](#1-note-styles-modes-and-views) |
-| 2 | macOS, Windows, iOS, Android, Linux | PARTIAL: macOS desktop only; the rest UNTESTED (COM-34) | [Platforms](#2-platforms) |
+| 1 | Everyday and the 3 note styles × light/dark × Reading View/Live Preview; Source Mode usability | PASS (paragraph gaps differ by design, L1) | [Note styles, modes and views](#1-note-styles-modes-and-views) |
+| 2 | macOS, Windows, iOS, Android, Linux | PARTIAL: macOS desktop only; the rest UNTESTED (COM-34 Windows, COM-114 Linux, COM-115 Android; iOS will not be tested) | [Platforms](#2-platforms) |
 | 3 | Narrow split panes, wide displays, zoom and text scaling, readable line length on/off, sidebar open/closed, popouts | PASS (system-level text scaling not tested) | [Widths, scaling, popouts](#3-widths-scaling-and-popouts) |
 | 4 | H1–H6 in greyscale, wrapping headings, inline title, all modes, no duplicated titles | PASS | [Headings](#4-headings-in-greyscale) |
-| 5 | Consistent proportions and spacing; no horizontal page scroll at ~320 CSS px | PASS: none at 320px on 49 notes; at the 390px phone emulation none after the fix for D5 (COM-78) | [Proportions and 320px](#5-proportions-spacing-and-320-px) |
+| 5 | Consistent proportions and spacing; no horizontal page scroll at ~320 CSS px | PASS: none at 320px on 56 notes in both views | [Proportions and 320px](#5-proportions-spacing-and-320-px) |
 | 6 | Contrast AA, links not colour-only, keyboard focus, selection and caret, search highlights, touch targets | PASS (touch targets in mobile emulation only) | [Accessibility](#6-contrast-focus-selection-search-touch) |
-| 7 | Lists, tasks, tables, code, quotes, nested callouts, footnotes, math, Mermaid, properties, tags, embeds, links functional; images keep ratio, consistent gaps, no cropping | PARTIAL: everything checked works; editing a property by typing and some Live Preview clicks were not repeated | [Functional checks](#7-elements-remain-functional) |
+| 7 | Lists, tasks, tables, code, quotes, nested callouts, footnotes, math, Mermaid, properties, tags, embeds, links functional; images keep ratio, consistent gaps, no cropping | PARTIAL: everything checked works; editing a property by typing, Dataview tables and some Live Preview clicks were not repeated | [Functional checks](#7-elements-remain-functional) |
 | 8 | Patchwork fixture with the installed plugin; no broad selectors overriding gallery widths or spacing | PASS | [Patchwork](#8-patchwork) |
 | 9 | Split panes, note switches, transclusions, theme switch, reload: no leakage; embedded-note behaviour defined | PASS | [Leakage](#9-no-style-leakage) |
-| 10 | No recognised class inherits the default; explicit class overrides the default; unknown class harmless; deterministic conflicts; without optional plugins | PASS | [Classes and defaults](#10-classes-defaults-and-optional-plugins) |
-| 11 | Print/PDF in each note style: light colours, no chrome, page breaks, no clipping; limits documented | PASS after the fix for D6 (COM-79; embedded section headings lost their space above in print) | [Print](#11-print-and-pdf) |
+| 10 | No recognised class shows Everyday; explicit class wins; unknown class harmless; deterministic conflicts; without optional plugins | PASS | [Classes and optional plugins](#10-classes-and-optional-plugins) |
+| 11 | Print/PDF in Everyday and each note style: light colours, no chrome, page breaks, no clipping; limits documented | PARTIAL: a table in a note with `composure-table-nowrap` is cut at the page edge (D7, COM-120); a Bases view prints its toolbar | [Print](#11-print-and-pdf) |
 | 12 | No network dependencies; no unexpected edits; responsive with long notes and many images | PASS | [Network, edits, performance](#12-network-edits-and-responsiveness) |
 
 ## 1. Note styles, modes and views
 
-Captured on the realistic fixtures `Technical runbook` (`composure-technical`), `Editorial essay` (no class, so implicit Editorial) and `Portfolio travel journal` (`composure-portfolio`), sidebars collapsed, Properties folded, scrolled to the top, Slate palette:
+Captured on `Weekend jobs` (no class: Everyday), `Technical runbook`, `Editorial essay` and `Portfolio travel journal`, sidebars collapsed, Properties folded, scrolled to the top, Slate palette:
 
 | Note style | Light, Reading | Light, Live Preview | Dark, Reading | Dark, Live Preview |
 |---|---|---|---|---|
+| Everyday | [image](../../media/evidence/everyday-light-reading.jpg) | [image](../../media/evidence/everyday-light-live-preview.jpg) | [image](../../media/evidence/everyday-dark-reading.jpg) | [image](../../media/evidence/everyday-dark-live-preview.jpg) |
 | Technical | [image](../../media/evidence/technical-light-reading.jpg) | [image](../../media/evidence/technical-light-live-preview.jpg) | [image](../../media/evidence/technical-dark-reading.jpg) | [image](../../media/evidence/technical-dark-live-preview.jpg) |
 | Editorial | [image](../../media/evidence/editorial-light-reading.jpg) | [image](../../media/evidence/editorial-light-live-preview.jpg) | [image](../../media/evidence/editorial-dark-reading.jpg) | [image](../../media/evidence/editorial-dark-live-preview.jpg) |
 | Portfolio | [image](../../media/evidence/portfolio-light-reading.jpg) | [image](../../media/evidence/portfolio-light-live-preview.jpg) | [image](../../media/evidence/portfolio-dark-reading.jpg) | [image](../../media/evidence/portfolio-dark-live-preview.jpg) |
 
-Computed in both views, light and dark (identical in Reading View and Live Preview for every value below):
+Computed on copies of `Headings` in each style (size in px / weight, at Obsidian's default 16px), identical in Reading View and Live Preview, and in light and dark, for every value below:
 
-| Note style | Body | Line height | Text column | H1 | H2 | H3 | H4 / H5 / H6 |
-|---|---|---|---|---|---|---|---|
-| Technical | 16px Inter | 1.5 | 725px | 40px / 720, 3px rule | 32px / 700, shaded band | 26px / 680, 1px rule | 21px / 700; 17px / 650 small caps; 16px / 700 italic |
-| Editorial | same | 1.65 | 725px | 40px, 1px rule | 32px, plain | 26px, 1px rule | same |
-| Portfolio | same | 1.7 | 725px (images wider, section 3) | 40px, no rule | 32px, plain | plain | same |
+| | Everyday | Technical | Editorial | Portfolio |
+|---|---|---|---|---|
+| Body | 16 Inter, line height 1.55 | 16 Inter, 1.5 | 16 Inter, 1.65 | 17 Composure Serif, 1.7 |
+| Opening paragraph | as body | as body | 20 serif, centred, muted ink, 1.5 | 19.1 serif, centred, 1.7 |
+| Text column (no width class) | 725px | 1050px (Wider) | 680px | 580px |
+| Inline title | 26 / 720 Inter | 30 / 760 Public Sans | 48 / 400 serif, centred, short rule | 42.5 / 400 serif italic, centred |
+| H1 | 26 / 720 | 30 / 760 Public Sans | 48 / 400 serif, centred, short rule | 42.5 / 400 serif italic, centred |
+| H2 | 20 / 700 | 22 / 740, 2px rule above | 28 / 400 serif | 18.1 / 400 serif capitals, tracked, centred |
+| H3 | 17 / 700 | 18 / 720 | 13 / 700 Inter capitals, tracked | 19.1 / 400 serif italic, centred |
+| H4 | 16 / 700 | 16 / 700 | 21 / 700 serif | 17 / 700 serif |
+| H5 | 17 / 650 small capitals | 17 / 650 small capitals | 17 / 650 serif small capitals | 18.1 / 650 serif small capitals |
+| H6 | 16 / 700 italic | 16 / 700 italic | 16 / 700 serif italic | 17 / 700 serif italic |
 
-- **Fonts actually rendered** (DevTools protocol, Reading View): body text in "Inter Variable", the copy Obsidian ships; headings and the inline title in Composure's embedded Public Sans. In the font stack Obsidian's own `"??"` placeholder comes first and is skipped.
-- **Colours** (Slate): text `rgb(41, 60, 77)` on paper `rgb(242, 245, 248)` (light), `rgb(220, 227, 234)` on `rgb(32, 37, 42)` (dark), which are the tokens `#293C4D` / `#F2F5F8` and `#DCE3EA` / `#20252A`.
-- **Heading treatments in Live Preview** are painted differently (a background image and shadows on the line), so their computed styles differ from Reading View, but captures of every treatment side by side show the same rule, band and border in both views (section 4).
-- **Source Mode**, one note in each mode: [light](../../media/evidence/technical-light-source-mode.jpg), [dark](../../media/evidence/technical-dark-source-mode.jpg). Front matter folds, `#` markers, fences and table pipes show; headings keep their sizes (40 / 32px) without rules or band; nothing overlaps. Usable.
-- **Parity.** No differences found beyond paragraph spacing (L1). The first-heading gap (D1) and hero width (D2) stay fixed (sections 3 and 5).
+- **Fonts.** The first family in each computed stack after Obsidian's own `"??"` placeholder is Inter, `Composure Public Sans` or `Composure Serif` as above; the PDF exports (section 11) embed exactly these: Inter, Composure Public Sans (Technical headings), Composure Serif (Editorial and Portfolio), Menlo (code).
+- **Colours** (Slate): text `rgb(41, 60, 77)` on paper `#F2F5F8` (light), `rgb(220, 227, 234)` on `#20252A` (dark); Editorial's opening paragraph in the muted ink `rgb(79, 98, 116)` / `rgb(170, 184, 196)`.
+- **Rules in Live Preview** (Technical's rule above H2, Editorial's short rules) are painted on the editor line as a background image, so their computed styles differ from Reading View; the captures above and in section 4 show the same rule in both views.
+- **Source Mode**, Technical runbook: [light](../../media/evidence/technical-light-source-mode.jpg), [dark](../../media/evidence/technical-dark-source-mode.jpg). Front matter, `#` markers, fences and table pipes show; headings keep their sizes (30 / 22px) without rules; no sideways scroll. Usable.
+- **Parity.** No differences found beyond paragraph spacing (L1).
 
 ### Palettes
 
-Switched through Style Settings (`composure-palette-light` / `-dark`), Editorial, Technical and Portfolio notes in both views. A palette changed colours only: line height, text column and heading sizes were the same as with Slate in every case.
+Set on `body` as the companion does (`composure-palette-light-*` / `-dark-*`). Each palette was measured on all four styles in both views and both modes (48 states with Slate): line height, text column and H1 size were the same as with Slate in every state, so a palette changes colours only.
 
 | Palette | Mode | Paper | Ink | Panels (`--background-secondary`) | Capture |
 |---|---|---|---|---|---|
-| Slate | light / dark | `rgb(242, 245, 248)` / `rgb(32, 37, 42)` | `rgb(41, 60, 77)` / `rgb(220, 227, 234)` | `#E9EEF3` / `#1B2024` | section 1 |
-| Graphite | light | `rgb(245, 245, 245)` | `rgb(31, 31, 31)` | `#EEEEEE` | [Technical, Reading](../../media/evidence/palette-graphite-technical-light-reading.jpg) |
-| Graphite | dark | `rgb(30, 30, 30)` | `rgb(226, 226, 226)` | `#181818` | [Portfolio, Live Preview](../../media/evidence/palette-graphite-portfolio-dark-live-preview.jpg) |
-| Flexoki | light | `rgb(255, 252, 240)` | `rgb(16, 15, 15)` | `#F2F0E5` | [Editorial, Live Preview](../../media/evidence/palette-flexoki-editorial-light-live-preview.jpg) |
-| Flexoki | dark | `rgb(16, 15, 15)` | `rgb(206, 205, 195)` | `#1C1B1A` | [Technical, Reading](../../media/evidence/palette-flexoki-technical-dark-reading.jpg) |
+| Slate | light / dark | `#F2F5F8` / `#20252A` | `rgb(41, 60, 77)` / `rgb(220, 227, 234)` | `#E9EEF3` / `#1B2024` | section 1 |
+| Graphite | light | `#F5F5F5` | `rgb(31, 31, 31)` | `#EEEEEE` | [Technical, Reading](../../media/evidence/palette-graphite-technical-light-reading.jpg) |
+| Graphite | dark | `#1E1E1E` | `rgb(226, 226, 226)` | `#181818` | [Portfolio, Live Preview](../../media/evidence/palette-graphite-portfolio-dark-live-preview.jpg) |
+| Flexoki | light | `#FFFCF0` | `rgb(16, 15, 15)` | `#F2F0E5` | [Editorial, Live Preview](../../media/evidence/palette-flexoki-editorial-light-live-preview.jpg) |
+| Flexoki | dark | `#100F0F` | `rgb(206, 205, 195)` | `#1C1B1A` | [Everyday, Reading](../../media/evidence/palette-flexoki-everyday-dark-reading.jpg) |
 
 Contrast of every palette is in section 6.
 
 ### Background contrast
 
-`composure-chrome-light` and `-dark`, file explorer open, Editorial essay in Reading View, window 1300 × 800. Style Settings names the options Default, Low contrast, Raised (light only) and True black (dark only); there is no option called "High".
+`composure-chrome-light-*` and `-dark-*`, file explorer open, Editorial essay in Reading View, window 1300 × 800.
 
-| Option | Note paper | Panels, title bar and tab bar | Capture |
+| Option | Note paper | Tab bar, title bar and panels | Capture |
 |---|---|---|---|
 | Light, Default | `#F2F5F8` | `#E9EEF3` | section 1 |
 | Light, Low contrast | `#F2F5F8` | `#F2F5F8` (one surface) | [image](../../media/evidence/chrome-low-editorial-light-reading.jpg) |
-| Light, Raised | `#F2F5F8` | `#DFE7EE` (a step darker) | (measured only) |
+| Light, Raised | `#F2F5F8` | `#DFE7EE` (a step darker) | [image](../../media/evidence/chrome-raised-editorial-light-reading.jpg) |
 | Dark, Default | `#20252A` | `#1B2024` | section 1 |
 | Dark, Low contrast | `#20252A` | `#20252A` | [image](../../media/evidence/chrome-low-editorial-dark-reading.jpg) |
 | Dark, True black | `#000000` | `#000000` | [image](../../media/evidence/chrome-true-black-editorial-dark-reading.jpg) |
@@ -89,12 +97,12 @@ Contrast of every palette is in section 6.
 | Platform | Result |
 |---|---|
 | macOS 26.6.2 desktop, Obsidian 1.15.1 | Tested (everything in this file) |
-| High-density (2×) rendering | Tested: this walk ran on a scale-2 display (the COM-10 walk was at scale 1) |
+| Display density | This walk ran on a scale-1 display; the walk of 2026-12-16 ran at scale 2 |
 | Phone and tablet layouts | Desktop mobile emulation only (`dev:mobile on`; phone layout at a 390px window, tablet layout at 768px); not a real device |
-| Windows | UNTESTED (COM-34, the owner) |
-| Linux | UNTESTED (COM-34) |
-| iOS (iPhone, iPad) | UNTESTED (COM-34) |
-| Android | UNTESTED (COM-34) |
+| Windows | UNTESTED (COM-34) |
+| Linux | UNTESTED (COM-114) |
+| Android | UNTESTED (COM-115) |
+| iOS (iPhone, iPad) | UNTESTED; will not be tested, for lack of hardware |
 | Real mobile devices of any kind | UNTESTED |
 | Obsidian versions other than 1.15.1 (`minAppVersion` 1.4.5 comes from research) | UNTESTED |
 | Mobile PDF export (`printToPdfMobile`) | UNTESTED |
@@ -102,43 +110,46 @@ Contrast of every palette is in section 6.
 
 ## 3. Widths, scaling and popouts
 
-- **Narrow split panes.** Window 640px, two vertical panes of exactly 320px, sidebars collapsed: [light](../../media/evidence/narrow-320-light.jpg) (Technical runbook in Live Preview, Portfolio travel journal in Reading View), [dark](../../media/evidence/narrow-320-dark.jpg) (Elements technical in Reading View, Editorial essay in Live Preview). Side padding tightens, titles and properties wrap; `scrollWidth` equals `clientWidth` (320) in all four panes. Every note at 320px: section 5.
-- **Window widths.** 768px desktop window: text column 704px (the pane less 32px padding each side), every note style, both views, no sideways scroll; [Technical, Reading](../../media/evidence/window-768-technical-light-reading.jpg). Tablet layout in mobile emulation at 768px: no sideways scroll in either view; [Technical, Live Preview](../../media/evidence/tablet-768-technical-light-live-preview.jpg). Phone layout at 390px: section 6.
-- **Wide display, sidebar open, readable line length on and off.** Window 2540px with the file explorer open (pane 2240px): [on](../../media/evidence/wide-2540-rll-on-sidebar-open.jpg), [off](../../media/evidence/wide-2540-rll-off-sidebar-open.jpg). Technical and Portfolio: text column 725px with readable line length on, 2176px with it off, in both views; no sideways scroll in any combination.
-- **Hero image** (D2 check), `Portfolio travel journal`, natural width 1024px: x / width / height 758 / 1024 / 381 at a 2540px window, 388 / 1024 / 381 at 1800px, 195 / 1024 / 381 at 1414px, identical in Reading View and Live Preview; never enlarged, centred.
-- **Sidebar closed** is the default state of every other capture here.
-- **Note widths** (`composure-standard`, `-wide`, `-full`), window 1800px, sidebars collapsed, all three note styles, both views; text column / left edge in the pane:
+- **Narrow split panes.** Window 640px, two vertical panes of exactly 320px, sidebars collapsed: [light](../../media/evidence/narrow-320-light.jpg) (Technical runbook in Live Preview, Portfolio travel journal in Reading View), [dark](../../media/evidence/narrow-320-dark.jpg) (Weekend jobs in Reading View, Editorial essay in Live Preview). Side padding tightens, titles wrap, Editorial's title shrinks with the pane (47.6px at a 628px pane, 48px at full width). Every note at 320px: section 5.
+- **Window widths.** 768px desktop window, six notes covering every style, both views: no sideways scroll. Tablet layout in mobile emulation at 768px, four notes, both views: none. Phone layout at 390px: section 6.
+- **Wide display, sidebar open.** Window 2540px with the file explorer open (pane about 2240px), one note of each style, both views: no sideways scroll; columns as in the table below.
+- **Hero image**, `Portfolio travel journal`, natural width 1024px: x / width / height 751 / 1024 / 381 at a 2540px window, 381 / 1024 / 381 at 1800px, 188 / 1024 / 381 at 1414px, identical in Reading View and Live Preview; never enlarged, centred.
+- **Note widths** (`composure-standard`, `-wide`, `-full`), window 1800px, sidebars collapsed, both views; text column / left edge in the pane:
 
-| Width | Technical | Editorial | Portfolio |
-|---|---|---|---|
-| none (Standard by default) | 725 / 538px | 725 / 538px | 725 / 538px (images 1024px) |
-| `composure-standard` | 725 / 538px | 725 / 538px | 725 / 538px |
-| `composure-wide` | 1050 / 375px | 1050 / 375px | 1050 / 375px |
-| `composure-full` | 1736 / 32px | 1736 / 32px | 1736 / 32px |
+| Width | Everyday | Technical | Editorial | Portfolio |
+|---|---|---|---|---|
+| none | 725 / 530px | 1050 / 368px (Technical opens Wider) | 680 / 553px | 580 / 603px |
+| `composure-standard` | 725 / 530px | 725 / 530px | 680 / 553px | 580 / 603px |
+| `composure-wide` | 1050 / 368px | 1050 / 368px | 1050 / 368px | 1050 / 368px |
+| `composure-full` | 1721 / 32px | 1721 / 32px | 1721 / 32px | 1721 / 32px |
 
-  Identical in Reading View and Live Preview. Captures, Technical, Reading View, light: [Standard](../../media/evidence/width-standard-technical-light-reading.jpg), [Wider](../../media/evidence/width-wide-technical-light-reading.jpg), [Full width](../../media/evidence/width-full-technical-light-reading.jpg). Several width classes on one note: Standard + Wider + Full gave Full (1350px in a 1414px window), Standard + Wider + an unknown `composure-unknown-width` gave Wider (1050px). With readable line length off every width filled the pane (1736px).
-- **Style Settings width scale** (`composure-user-width-scale`), Technical, both views: 0.9 gives Standard 652px and Wider 945px; 1.15 gives 833 and 1208px; 1.3 gives 942 and 1365px; Full stays 1736px at every scale. **Default width** (`composure-default-width`): Wider made an unclassed note 1050px and Full 1736px, while a note with `composure-standard` stayed 725px.
-- **Obsidian font size** (`app.setBaseFontSize`): 14 and 20px. Body, inline title and H1–H6 scale with it in both views (14px: H1 35, H2 28, H3 22.75px; 20px: H1 50, H2 40, H3 32.5, H4 26.25px). The Standard column follows the font up to its cap: 636px at 14px, 725px at 16px, 760px at 20px, the same in Technical and Editorial. [14px](../../media/evidence/font-size-14-technical-light-reading.jpg), [20px](../../media/evidence/font-size-20-technical-light-reading.jpg). Restored to the default (no saved value).
-- **Zoom** (Obsidian's `window:zoom-in` / `window:zoom-out` commands): factor 1.2 and 0.833. CSS sizes unchanged (text column 724px, the whole window scales), no sideways scroll in either view: [120%](../../media/evidence/zoom-120-technical-light-reading.jpg), [83%](../../media/evidence/zoom-83-technical-light-reading.jpg). Reset to 100%. System-level text scaling (macOS accessibility zoom or larger text) was not tested.
-- **Popout window** (`app.workspace.openPopoutLeaf()`): its body carries the theme, mode and Style Settings classes; Editorial essay there measured line height 1.65, column 725px, 1px H1 rule, Inter, paper `rgb(242, 245, 248)` in both views, while the main window's split (Technical runbook 1.5 / 3px, Portfolio travel journal 1.7 / no rule) kept its own values before and after the popout closed. [Popout, Live Preview](../../media/evidence/popout-editorial-light-live-preview.jpg).
+  Identical in Reading View and Live Preview. Several width classes on one note: Standard + Wider + Full gave Full, Standard + Wider + an unknown `composure-unknown-width` gave Wider. With readable line length off every note filled the pane (1721px), whatever its style or width class.
+- **Text width setting** (`--composure-user-width-scale`), both views, no width class: 0.9 gives 652 / 945 / 612 / 522px (Everyday / Technical / Editorial / Portfolio); 1.15 gives 833 / 1208 / 782 / 667px; 1.3 gives 942 / 1365 / 884 / 754px. Full width stays 1721px at every value.
+- **Line spacing setting** (`--composure-user-line-spacing`), both views: −0.1 gives 1.45 / 1.4 / 1.55 / 1.6; +0.1 gives 1.65 / 1.6 / 1.75 / 1.8; +0.2 gives 1.75 / 1.7 / 1.85 / 1.9: each style's own line height plus the setting.
+- **Obsidian font size** (`app.setBaseFontSize`), 14 and 20px. Body, inline title and headings scale with it in both views: at 14px the body, title, H2 and H3 are 14 / 22.75 / 17.5 / 14.9px in Everyday, 14 / 26.25 / 19.25 / 15.75px in Technical, 14 / 42 / 24.5 / 11.4px in Editorial and 14.9 / 37.2 / 15.8 / 16.7px in Portfolio; at 20px, 20 / 32.5 / 25 / 21.25px, 20 / 37.5 / 27.5 / 22.5px, 20 / 60 / 35 / 16.25px and 21.25 / 53.1 / 22.6 / 23.9px. The Standard column follows the font up to its cap: Everyday 636px at 14px and 760px at 20px, Editorial 601 and 680px, Portfolio 513 and 580px. [20px, Technical](../../media/evidence/font-size-20-technical-light-reading.jpg). Restored to the default (no saved value).
+- **Zoom** (Obsidian's `window:zoom-in` / `window:zoom-out` commands): factors 1.095 and 0.913. CSS sizes unchanged (columns 724 / 1050 / 680 / 580px), no sideways scroll in either view. Reset to 100%. System-level text scaling was not tested.
+- **Popout window** (`app.workspace.openPopoutLeaf()`): its body carries the theme and mode classes; Editorial essay there measured line height 1.65, column 680px, a 48px serif title and paper `rgb(242, 245, 248)` in both views, while the main window's Technical runbook kept 1.5, 1050px and a 30px title before, during and after.
 
 ## 4. Headings in greyscale
 
-`Fixtures/Headings.md` (Editorial, inline title, a wrapping H1), captured and converted to greyscale:
+Copies of `Fixtures/Headings.md` in each style (inline title, a wrapping H1 and H2), captured and converted to greyscale:
 
-- [Light, Reading View](../../media/evidence/headings-greyscale-light-reading.jpg), [light, Live Preview](../../media/evidence/headings-greyscale-light-live-preview.jpg), [dark, Reading View](../../media/evidence/headings-greyscale-dark-reading.jpg), [dark, Live Preview](../../media/evidence/headings-greyscale-dark-live-preview.jpg).
+| Note style | Light, Reading View | Dark, Live Preview |
+|---|---|---|
+| Everyday | [image](../../media/evidence/headings-greyscale-everyday-light-reading.jpg) | [image](../../media/evidence/headings-greyscale-everyday-dark-live-preview.jpg) |
+| Technical | [image](../../media/evidence/headings-greyscale-technical-light-reading.jpg) | [image](../../media/evidence/headings-greyscale-technical-dark-live-preview.jpg) |
+| Editorial | [image](../../media/evidence/headings-greyscale-editorial-light-reading.jpg) | [image](../../media/evidence/headings-greyscale-editorial-dark-live-preview.jpg) |
+| Portfolio | [image](../../media/evidence/headings-greyscale-portfolio-light-reading.jpg) | [image](../../media/evidence/headings-greyscale-portfolio-dark-live-preview.jpg) |
 
-All six levels are distinct without colour: sizes 40 / 32 / 26 / 21 / 17 / 16px, weights 720 / 700 / 680 / 700 / 650 / 700, the H1 and H3 rules, H5 in tracked small capitals, H6 bold italic; identical in both modes and views. The wrapping H1 keeps its line height. The inline title ("Headings") is 40px / 720 without a rule; the note's own H1 follows it; the page has one `h1` and the theme generates no text (`content:` is only ever empty in `src/`), so no title is duplicated.
+All six levels are distinct without colour in every style, by size, weight, face, capitals, italics, alignment and rules (the table in section 1); identical in both modes and views. Where two levels share a size they differ in another way: Everyday's H3 (17px bold) and H5 (17px small capitals, tracked); Portfolio's H2 (capitals) and H5 (small capitals). In Everyday the inline title and an H1 are the same 26px bold, by design. Wrapping headings keep their line height, and Technical's rule sits above the first line only. The page has one `h1` and the theme generates no text, so no title is duplicated.
 
-**Page title options** (`composure-title`), all three note styles, both views: Title (default) 40px / 720, no rule; Ruled title adds the note style's H1 rule (3px in Technical, 1px in Editorial, none in Portfolio, as its H1 has none); Quiet sets 17px / 500 in the muted ink `rgb(79, 98, 116)`. [Ruled](../../media/evidence/title-ruled-editorial-light-reading.jpg), [Quiet](../../media/evidence/title-quiet-editorial-light-reading.jpg).
-
-**Heading treatments** (`composure-h1-treatment` to `-h3-`): Plain, Rule below, Shaded band and Left border, each applied to H1–H3 on Technical runbook and Portfolio travel journal, compared in captures of both views: the same rule, band or border in Reading View and Live Preview in every case, and Plain removed Technical's band and rules. Mixed (H1 left border, H2 band, H3 left border) on Headings: [light, Reading View](../../media/evidence/heading-treatments-editorial-light-reading.jpg), [light, Live Preview](../../media/evidence/heading-treatments-editorial-light-live-preview.jpg), [dark, Reading View](../../media/evidence/heading-treatments-editorial-dark-reading.jpg), [dark, Live Preview](../../media/evidence/heading-treatments-editorial-dark-live-preview.jpg).
+**Page title: Quiet** (`composure-title-quiet`), all four styles, both views: 17px / 500 Inter in the muted ink `rgb(79, 98, 116)`, at the start of the line (18.1px in Portfolio, whose text is larger). [Editorial](../../media/evidence/title-quiet-editorial-light-reading.jpg). The Ruled title option and the heading treatment settings of the earlier walk no longer exist (COM-113).
 
 ## 5. Proportions, spacing and 320 px
 
-- **No horizontal page scroll at 320px.** All 49 notes in `Fixtures/`, `Demo/`, `Showcase/` and `Start.md`, in Reading View and Live Preview, scrolled from top to bottom in a 320px pane (window 640px, two panes): `scrollWidth` never exceeded `clientWidth` on the Reading View or the editor scroller. Tables and Reading View code scroll inside themselves. Also none in the 768px window, at a 2240px pane, at zoom 83% and 120%, and on 10 of the 12 note and view combinations at the 390px phone emulation; the other two (`Table styles technical`, both views, both modes) scrolled sideways by 1px because of its Bases embed (D5, fixed in COM-78: after the fix all 49 notes, both views and modes, at 390px have none).
+- **No horizontal page scroll at 320px.** All 56 notes in `Fixtures/`, `Demo/`, `Showcase/` and `Start.md`, in Reading View and Live Preview, scrolled from top to bottom in a 320px pane (window 640px, two panes): `scrollWidth` never exceeded `clientWidth` on the Reading View or the editor scroller. Tables and Reading View code scroll inside themselves. Also none in the 768px window, at the 2540px window, at either zoom, and at the 390px phone emulation (nine notes covering every style, tables, callouts, images and a Bases embed, both views, both modes).
 - **Proportions.** The heading scale is in `em` of the body and identical in both views (section 1); it follows Obsidian's font size (section 3).
-- **Spacing between views.** Live Preview spaces paragraphs by the blank source line, so it is looser than Reading View in every note style (L1). The first heading after the properties sits at the same place in both views (D1 stays fixed; compare the section 1 captures).
+- **Spacing between views.** Live Preview spaces paragraphs by the blank source line, so it is looser than Reading View in every note style (L1; visible in each pair of captures in section 1).
 
 ## 6. Contrast, focus, selection, search, touch
 
@@ -446,83 +457,82 @@ Generated by `node scripts/contrast-report.mjs` on this build, which reads the s
 | Selection | Link `#5C93C5` | default selection `#1c2c3b` | 4.37:1 | 3:1 | pass |
 | Tooltip | Tooltip text (paper) `#100F0F` | tooltip (ink) `#CECDC3` | 11.98:1 | 4.5:1 | pass |
 
+
 ### Checked in the running app
 
-- **Rendered colours match the tokens** (Slate, Reading View): text `rgb(41, 60, 77)` / `rgb(220, 227, 234)`, paper `rgb(242, 245, 248)` / `rgb(32, 37, 42)`, links `rgb(0, 102, 188)` / `rgb(130, 182, 232)`, `--background-modifier-border-focus` `#0066BC` / `#82B6E8`, caret `#293C4D` / `#DCE3EA`. Graphite and Flexoki paper and ink: section 1.
-- **Selection.** `--text-selection` at run time is the accent mixed at 20% (light) or 25% (dark) over the paper: about `#c2dbf0` in light mode (ink 7.94:1, muted 4.40:1, links 4.04:1) and `#334658` in dark (7.52, 4.81, 4.55:1), matching the table.
-- **Links are not colour-only.** Internal links: solid underline at 55% of the link colour; unresolved: dotted underline in the palette's red (`rgb(176, 42, 58)` / `rgb(242, 157, 168)`); external: underline plus Obsidian's arrow icon. Both modes.
-- **Keyboard focus,** with real Tab key events (the window was not focused, so `Emulation.setFocusEmulationEnabled` was turned on through `dev:cdp`): links in Reading View get a 2px solid outline in `#0066BC` / `#82B6E8` with a 2px offset ([light](../../media/evidence/focus-link-light.png), [dark](../../media/evidence/focus-link-dark.png)); the view-header buttons a 3px ring in the same colours ([light](../../media/evidence/focus-view-header-light.jpg), [dark](../../media/evidence/focus-view-header-dark.jpg)).
-- **Search highlights** (in-note search for "measure" in Editorial essay, typed into the search field): counter "1 / 2"; the active match has a 3px ring in the accent colour as Obsidian adjusts it at run time (`rgb(0, 103, 194)` / `rgb(151, 198, 236)`, close to the link colour) in both views. [Light and dark, both views](../../media/evidence/search-highlights-light-dark.jpg) (top light, bottom dark; left Reading View, right Live Preview).
-- **Touch targets** (mobile emulation, phone layout, 390px): view-header actions 44 × 44px, navigation bar buttons 49 × 52px, Obsidian's own sizes. The floating editing toolbar was not open, so it was not measured. Not measured on a device.
-- **Phone layout** (mobile emulation, 390 × 844px): Technical runbook, Editorial essay, Portfolio travel journal, Elements technical and Table styles technical in both views and modes: no sideways scroll (D5 fixed in COM-78). [Technical, light, Live Preview](../../media/evidence/phone-390-technical-light-live-preview.jpg), [Portfolio, dark, Reading View](../../media/evidence/phone-390-portfolio-dark-reading.jpg). D4 stays fixed: the `sh` code label in Technical runbook (box y 30–57) is clear of the first code line (text from y 63).
+- **Selection and caret.** `--text-selection` is the accent mixed at 20% (light) or 25% (dark) with transparent; the caret is the ink, `#293C4D` / `#DCE3EA`. The contrast of text on the selection is in the tables above.
+- **Links are not colour-only**, the same in all four styles and both views. Internal links: solid underline at 55% of the link colour (`rgb(0, 102, 188)` / `rgb(130, 182, 232)`); unresolved: dotted underline in the palette's red (`rgb(176, 42, 58)` / `rgb(242, 157, 168)`); external: underline plus Obsidian's arrow icon.
+- **Keyboard focus,** with real Tab key events (focus emulation turned on through `dev:cdp`, as the window was not frontmost): a link in Reading View gets a 2px solid outline in `rgb(0, 102, 188)` / `rgb(130, 182, 232)` with a 2px offset ([light](../../media/evidence/focus-link-light.jpg), [dark](../../media/evidence/focus-link-dark.jpg)); view-header buttons and the search field's buttons a 3px ring in the same colour, the search field a 2px ring ([view header, light](../../media/evidence/focus-view-header-light.jpg)).
+- **Search highlights** (in-note search for "measure" in Editorial essay, typed into the search field): counter "1 / 2"; the active match has a 3px ring in the accent colour as Obsidian adjusts it at run time (`rgb(0, 103, 194)` / `rgb(151, 198, 236)`) in both views and modes. [Dark, Live Preview](../../media/evidence/search-highlight-dark-live-preview.jpg).
+- **Touch targets** (mobile emulation, phone layout, 390px): view-header actions 44 × 44px, navigation bar buttons 49 × 52px, Obsidian's own sizes. Not measured on a device.
+- **Phone layout** (mobile emulation, 390 × 844px): no sideways scroll (section 5); the text starts 23.4px from the edge and is 328px wide. [Everyday, light, Reading View](../../media/evidence/phone-390-everyday-light-reading.jpg), [Technical, light, Live Preview](../../media/evidence/phone-390-technical-light-live-preview.jpg), [Editorial, light, Reading View](../../media/evidence/phone-390-editorial-light-reading.jpg), [Portfolio, dark, Reading View](../../media/evidence/phone-390-portfolio-dark-reading.jpg). D4 stays fixed: the `Shell` code label in Technical runbook (box y 714–742) is clear of the first code line (text from y 748).
 
 ## 7. Elements remain functional
 
-On Scratch copies of `Elements technical` and `Callouts and embeds`, with real mouse events at the element's centre after checking `elementFromPoint` there (so nothing drawn by the theme covers the control):
+On Scratch copies of `Elements` and `Callouts and embeds` in each of the four styles, with real mouse events at the element's centre:
 
 | Check | Reading View | Live Preview |
 |---|---|---|
-| Task checkbox click toggles `[ ]` / `[x]` | PASS (file changed) | PASS (editor text changed back) |
-| Fold and unfold an H2 | PASS (fold arrow click) | PASS (fold arrow click; the section hid and came back) |
-| Fold a foldable callout ("Expanded, but foldable") | PASS | PASS |
+| Task checkbox click toggles `[ ]` / `[x]` and back | PASS in all four styles (file changed) | PASS in all four (editor text changed and changed back) |
+| Fold and unfold an H2 | PASS in all four | PASS in all four (the section's lines hid and came back) |
+| Fold a foldable callout ("Expanded, but foldable") | PASS in all four | PASS in all four |
 | Nested callouts to the third level render | PASS | PASS |
-| Footnote reference click scrolls to the footnote | PASS (0 → 3190px) | not tested |
-| Copy-code | PASS (the copy button copied the block's 365 characters; the clipboard was restored) | not tested |
-| Properties | Key and value fields are reachable (`elementFromPoint` hits them); editing by typing was not repeated | not tested separately (same markup) |
-| Follow an internal link | PASS (opened `Headings`) | not tested |
-| Hover preview | PASS (popover 452px wide with the linked note's own Editorial values, line height 1.65; [image](../../media/evidence/hover-preview-light-reading.jpg)) | not tested |
-| Tag click opens search | PASS (`tag:#design-test`) | not tested |
-| Math (3 `mjx-container`), Mermaid (2 SVGs), embeds render | PASS | PASS |
+| Footnote reference click scrolls to the footnote | PASS in all four (0 → about 3000px) | not tested |
+| Copy code | PASS in all four (the button copied the block's 365 characters; the clipboard was restored) | not tested |
+| Follow an internal link | PASS (opened `Headings`), Everyday | not tested |
+| Hover preview | PASS (popover 452px wide showing the linked note in its own Editorial style; [image](../../media/evidence/hover-preview-light-reading.jpg)), Everyday | not tested |
+| Tag click opens search | PASS (`tag:#design-test`), Everyday | not tested |
+| Math (3 `mjx-container`), Mermaid (2 SVGs), embeds render | PASS in all four | PASS in all four |
+| Properties | Unfold, list and strip layouts measured (below); editing by typing was not repeated | same |
 
-Features added since COM-10, all three note styles, light and dark, both views unless stated:
+By element, both views unless stated; values were identical in Reading View and Live Preview wherever "both views" is written:
 
-- **Completed tasks** are muted, not struck through: `text-decoration-line: none`, colour `rgb(79, 98, 116)` / `rgb(170, 184, 196)` (the muted ink), in Elements, Elements technical and Elements portfolio. [dark, Reading View](../../media/evidence/tasks-technical-dark-reading.jpg), [dark, Live Preview](../../media/evidence/tasks-technical-dark-live-preview.jpg). Printed the same (section 11).
-- **Table style classes** on `Table styles editorial` (numbers, striped, tabular), `technical` (grid, small, nowrap, striped), `portfolio` (center, striped) and `none`: row numbers (`counter(composure-row)`), stripes on alternate rows (`rgb(233, 238, 243)` / `rgb(41, 49, 56)`), 1px cell borders, `tabular-nums`, small text (13.1px in Technical), `white-space: nowrap`, and centring (equal 258px either side) all identical in both views; without classes none of them apply. A wide table scrolls inside its wrapper and has the same column widths in both views. [Editorial, Reading](../../media/evidence/table-styles-editorial-light-reading.jpg), [Live Preview](../../media/evidence/table-styles-editorial-light-live-preview.jpg), [Technical, dark, Reading](../../media/evidence/table-styles-technical-dark-reading.jpg), [Live Preview](../../media/evidence/table-styles-technical-dark-live-preview.jpg).
-- **Dataview tables** (copies of the Dataview scratch notes: Technical with numbers, striped and tabular; grid, small and nowrap; Portfolio with center and striped; no classes): the Dataview `TABLE` took the same row numbers, stripes, gridlines, figures, size and wrapping as the Markdown table in the same note, in both views; it always fills the text column (725px), so `composure-table-center` does not apply, as documented. [Technical, light, Reading](../../media/evidence/dataview-technical-light-reading.jpg), [Portfolio, dark, Live Preview](../../media/evidence/dataview-portfolio-dark-live-preview.jpg).
-- **Seamless embeds** (`Embeds seamless editorial`, `technical`, `portfolio`): every embed has no rule, no padding, no title, and its text starts at the page's text edge (0px), in both views; without the class (`Embeds across presets`) embeds have a 2px rule, a title and text indented 22px. The Style Settings option `composure-embed-seamless` gave the same seamless values on `Embeds across presets`. The gap above a heading that starts an embedded section equals the gap above the same heading in a whole-note embed on screen (49px), but not in print (D6). [Reading](../../media/evidence/embeds-seamless-editorial-light-reading.jpg), [Live Preview](../../media/evidence/embeds-seamless-editorial-light-live-preview.jpg), [heading embed, Reading](../../media/evidence/embeds-seamless-heading-editorial-light-reading.jpg), [Live Preview](../../media/evidence/embeds-seamless-heading-editorial-light-live-preview.jpg).
-- **Featured quotes** (`[!quote|feature]` in `Quotes editorial`, `technical`, `portfolio`): no rule, no fill, title hidden, text italic 18px, attribution 14.4px in the muted ink, in both views; the quotation marks hang in the margins. A featured quote that folds keeps its title. [Portfolio, dark, Reading](../../media/evidence/quotes-portfolio-dark-reading.jpg), [Live Preview](../../media/evidence/quotes-portfolio-dark-live-preview.jpg).
-- **Quotation attribution:** in Reading View a closing one-item list and `<cite>` are set small (12.8px; 14.4px in Portfolio) and muted, the list with a dash and no bullet; a quotation ending in a longer list stays a list. In Live Preview the list form shows as typed (`- Mark Twain`) and `<cite>` is small and muted, as documented.
-- **Printed-manual callouts** (`[!tip|bare]` in `Callouts bare editorial`, `technical`, `portfolio`): no tint, no outer rule, title hidden, the icon in its own column with a thin rule in the callout's colour, in both views; a bare callout that folds keeps its title. [Technical, Reading](../../media/evidence/callouts-bare-technical-light-reading.jpg), [Live Preview](../../media/evidence/callouts-bare-technical-light-live-preview.jpg). The Style Settings option `composure-callouts-manual` gave every callout that layout with its title kept in bold beside the icon: [Reading](../../media/evidence/callouts-manual-setting-technical-light-reading.jpg), [Live Preview](../../media/evidence/callouts-manual-setting-technical-light-live-preview.jpg).
-- **Monochrome callouts** (`composure-callouts-monochrome`): every type has the 3px rule and title in the muted ink (`rgb(79, 98, 116)` / `rgb(170, 184, 196)`) and the same neutral fill; types still differ by icon and title. [dark, Reading](../../media/evidence/callouts-monochrome-editorial-dark-reading.jpg), [Live Preview](../../media/evidence/callouts-monochrome-editorial-dark-live-preview.jpg).
+- **Completed tasks** are muted, not struck through: `text-decoration-line: none`, colour `rgb(79, 98, 116)`, in every style, both views. Printed the same (section 11).
+- **Tables.** Every style: header fill `rgb(223, 231, 238)` at weight 650, a 1px rule between rows, no vertical borders. Style classes on `Table styles editorial` (numbers, striped, tabular), `technical` (grid, small, nowrap, striped), `portfolio` (center, striped) and `none`: row numbers from a counter, stripes on alternate rows (`rgb(233, 238, 243)`), 1px cell borders with grid, `tabular-nums`, small text (13.1px in Technical), `white-space: nowrap`, all identical in both views; without classes none apply. A narrow table sits centred in Everyday, Editorial and Portfolio (equal space either side) and at the left in Technical. [Editorial, Reading](../../media/evidence/table-styles-editorial-light-reading.jpg). Dataview tables were not repeated in this walk.
+- **Quotations** (`Quotes editorial`, `technical`, `portfolio`), both views: a plain quotation has a 4px rule on a fill, upright 16px Inter in Technical and Editorial, italic 19.1px serif in Portfolio; a `[!quote]` callout follows the style's callouts (bare in Editorial, a 4px or 3px rule on a fill elsewhere); a featured quote (`[!quote|feature]`) has no rule or fill and is italic at 18px (19.1px in Portfolio). [Portfolio, dark, Reading](../../media/evidence/quotes-portfolio-dark-reading.jpg), [Live Preview](../../media/evidence/quotes-portfolio-dark-live-preview.jpg).
+- **Callouts**, 17 top-level callouts per fixture, both views: tinted with a 4px rule and a title in Technical, a 3px rule in Everyday and Portfolio, square corners; in Editorial every callout is bare (no tint, no outer rule, the icon in its own column, laid out as a grid). `|bare` gives that layout in Technical; `|boxed` gives an Editorial callout the tinted box with a 3px rule and its title; with both, bare wins. [Editorial](../../media/evidence/callouts-editorial-light-reading.jpg), [boxed in Editorial](../../media/evidence/callouts-boxed-editorial-light-reading.jpg), [bare in Technical](../../media/evidence/callouts-bare-technical-light-reading.jpg).
+- **Monochrome callouts** (`composure-callouts-monochrome`): all 12 types share one rule, title colour (`rgb(79, 98, 116)`) and fill; types still differ by icon and title.
+- **Embeds** (`Embeds across presets`): a 2px rule, a title and text indented 22px. **Seamless embeds** (`Embeds seamless editorial`, `technical`, `portfolio`, and the `composure-embed-seamless` setting on `Embeds across presets`): no rule, no title, text at the page's text edge (0px), in both views.
+- **Properties** (`Properties`, 14 properties): the list is a column 684px wide with 13px muted labels; with Properties display set to Strip the visible properties flow as wrapping lines (13 on 6 lines at Editorial's 680px, `cssclasses` left out), in both views. [List](../../media/evidence/properties-list-light-reading.jpg), [strip](../../media/evidence/properties-strip-light-reading.jpg).
 
-Images: on `Images`, `Images technical`, `Images portfolio`, `Portfolio travel journal` and `Patchwork portfolio`, scrolled top to bottom in both views, no image outside a Patchwork block had a displayed aspect ratio more than 0.003 from its natural ratio, except the fixture's deliberately distorted `![[peru-sillustani-tower.jpg|200x100]]` (alt text "as written"), which Obsidian draws at the size written; no `object-fit: cover` outside Patchwork, so nothing is cropped except Patchwork's own cells. Gallery gaps: section 8.
+Images: on `Images`, `Images technical`, `Images portfolio` and `Portfolio travel journal`, scrolled top to bottom in both views, 13 images each: no image outside a Patchwork block had a displayed aspect ratio more than 0.004 from its natural ratio, except the fixture's deliberately distorted `![[peru-sillustani-tower.jpg|200x100]]`, which Obsidian draws at the size written; none uses `object-fit: cover`, none has rounded corners, none is taller than 80% of the window; the widest is 1024px in Editorial (a hero at its natural width), 1050px in Technical and 1100px in Portfolio (the canvas).
 
 ## 8. Patchwork
 
-Patchwork 1.1.0 installed and enabled. `Fixtures/Patchwork.md` (Editorial) and `Fixtures/Patchwork portfolio.md`, both views: the gallery is Patchwork's (`.patchwork-gallery`), the collage renders, and the first gallery row measures 354 + 136 + 219px plus two 8px gaps (725px, the Editorial column) and 541 + 209 + 334px plus two 8px gaps (1100px, the Portfolio canvas), identical in Reading View and Live Preview, no sideways scroll. The theme's Patchwork selectors set no widths, gaps or spacing inside a Patchwork block (as in COM-10; `src/` unchanged there). [Enabled](../../media/evidence/patchwork-portfolio-light-reading-enabled.jpg).
+Patchwork 1.1.2 installed and enabled. `Fixtures/Patchwork.md` (Everyday) and `Fixtures/Patchwork portfolio.md`, both views: the gallery is Patchwork's, the collage renders, and the first gallery row measures 354 + 136 + 219px plus two 8px gaps (725px, the Everyday column) and 541 + 209 + 334px plus two 8px gaps (1100px, the Portfolio canvas), identical in Reading View and Live Preview, no sideways scroll. [Enabled](../../media/evidence/patchwork-portfolio-light-reading-enabled.jpg).
 
-**Patchwork disabled** (`app.plugins.disablePlugin('patchwork')`, then enabled again): plain stacked images at the column or canvas, ratios kept (largest difference 0.003), no sideways scroll. [Disabled](../../media/evidence/patchwork-portfolio-light-reading-disabled.jpg).
+**Patchwork disabled** (`app.plugins.disablePlugin('patchwork')`, then enabled again): plain stacked images, ratios kept (13 images, none distorted), none wider than 1024px, in both views. [Disabled](../../media/evidence/patchwork-portfolio-light-reading-disabled.jpg).
 
 ## 9. No style leakage
 
-Values per pane: line height, text column, H1 rule, H2 band (Reading View).
+Values per pane: line height / body font / inline title size / text column.
 
 | Scenario | Result |
 |---|---|
-| Vertical split, Technical runbook \| Portfolio travel journal, all four view combinations | Technical 1.5 / 643px / 3px / band; Portfolio 1.7 / 643px / 0px / none, every time. [Image](../../media/evidence/split-technical-reading-portfolio-live-light.jpg) (Technical in Reading View, Portfolio in Live Preview) |
-| Switch notes in both panes (Editorial \| Technical, then Portfolio \| Editorial) | Each pane took its new note's values at once (1.65 / 1px, 1.5 / 3px, then 1.7 / 0px, 1.65 / 1px); the other pane unchanged |
-| Transclusions (`Embeds across presets`, Technical host) | Embedded paragraphs (a note whose own classes resolve to Portfolio, a section of an unclassed note, a Technical section) all at line height 1.5; the embedded H1 has the 3px rule and the embedded H2 the band, in both views. Embeds take the host's note style, as documented. [Image](../../media/evidence/embeds-host-technical-light-reading.jpg) |
-| Theme switch Composure → default → Composure | Default: paper white, system font, H2 23.4px, no band. Back: every computed value of Technical runbook (paragraph, H1–H3, quote, link, code, title, column) identical to before |
-| App reload (`obsidian reload`) with a Technical \| Portfolio split | Both panes restored with their own values; theme Composure, light |
+| Vertical split, Technical runbook \| Portfolio travel journal, all four view combinations | Technical 1.5 / Inter / 30px / 628px; Portfolio 1.7 / Composure Serif / 42.5px / 580px, every time. [Image](../../media/evidence/split-technical-reading-portfolio-live-light.jpg) (Technical in Reading View, Portfolio in Live Preview) |
+| Switch notes in both panes (Editorial \| Everyday, then Portfolio \| Everyday) | Each pane took its new note's values at once (1.65 / Inter / 47.6px, 1.55 / Inter / 26px, then 1.7 / serif / 42.5px); the other pane unchanged |
+| Transclusions (`Embeds across presets`, Technical host) | The three embedded notes and sections (one of them a note whose own classes say Portfolio) all read at line height 1.5 in Inter, with Technical's Public Sans H2 and its 2px rule, in both views. Embeds take the host's note style, as documented. [Image](../../media/evidence/embeds-host-technical-light-reading.jpg) |
+| Theme switch Composure → default → Composure | Default: paper white, system font, H2 23.4px, no rule. Back: every computed value of Technical runbook (title, H1–H3, paragraph, quote, link, code, table header, list item) identical to before |
+| App reload (`obsidian reload`) with a Technical \| Portfolio split | Both panes restored with their own values; theme Composure |
 | Popout window | Section 3 |
 
-## 10. Classes, defaults and optional plugins
+## 10. Classes and optional plugins
 
-Line height / H1 rule / H2 band, identical in Reading View and Live Preview:
+Line height / body font / inline title / text column, identical in Reading View and Live Preview:
 
-| Note (classes) | No default set | Default Technical (Style Settings) | Default Portfolio | Default Editorial |
-|---|---|---|---|---|
-| `Editorial essay` (none) | Editorial (1.65, 1px) | Technical (1.5, 3px, band) | Portfolio (1.7, 0px) | Editorial |
-| `Default sample` (`unrelated-example`) | Editorial | Technical | Portfolio | Editorial |
-| `Preset unknown class` (`unrelated-example`, `composure-unknown`, `Composure-Technical`) | Editorial | Technical | Portfolio | Editorial |
-| `Editorial sample` (`composure-editorial`) | Editorial | **Editorial** | **Editorial** | Editorial |
-| `Technical sample` (`composure-technical`) | Technical | Technical | **Technical** | **Technical** |
-| `Portfolio sample` (`composure-portfolio`) | Portfolio | **Portfolio** | Portfolio | **Portfolio** |
-| `Preset conflict` (all three plus `unrelated-example`) | Portfolio (1.7, 0px) | Portfolio | Portfolio | Portfolio |
+| Note (classes) | Shows as |
+|---|---|
+| `Weekend jobs` (none) | Everyday (1.55, Inter, 26px, 725px) |
+| `Default sample` (`unrelated-example`) | Everyday |
+| `Preset unknown class` (`unrelated-example`, `composure-unknown`, `Composure-Technical`) | Everyday |
+| `Editorial sample` (`composure-editorial`, `unrelated-example`) | Editorial (1.65, Inter, 48px, 680px) |
+| `Technical sample` (`composure-technical`, `unrelated-example`) | Technical (1.5, Inter, 30px, 1050px) |
+| `Portfolio sample` (`composure-portfolio`, `unrelated-example`) | Portfolio (1.7, Composure Serif, 42.5px, 580px) |
+| `Preset conflict` (all three plus `unrelated-example`) | Portfolio |
 
-A recognised class never followed the vault default; unknown and wrongly cased classes are harmless and fall to the default. Width classes behave the same way (section 3). The default was cleared afterwards (`settings` `{}`).
+A note with no recognised class is Everyday; unknown and wrongly cased classes are harmless; several style classes resolve to Portfolio. There is no default note style setting (COM-92), so nothing else can change these. Width classes behave the same way (section 3).
 
-**Without Style Settings:** with the plugin disabled, body carried no `composure-*` or `css-settings-manager` class, and the three realistic fixtures in both views and both modes (12 states, 9 elements each: paragraph, H1–H3, quote, link, inline code, inline title, text column; font, size, weight, line height, colours, borders, padding, margins, letter spacing, style, box size) matched the plugin-enabled state except one value: the Reading View column of Portfolio travel journal in dark mode was 10121px tall instead of 10120px (lazy rendering; no style differed). Re-enabled: every value identical. **Without Patchwork:** section 8. **With Dataview:** section 7.
+**Without the companion plugin:** the walk ran with Composure Companion disabled. With it enabled and nothing changed, `body` carried no `composure-*` class and no `--composure-*` variable, and the four realistic fixtures in both views and both modes (16 states, 9 elements each: title, H1–H3, paragraph, quote, link, inline code, text column; font, size, weight, style, line height, colours, borders, padding, margins, letter spacing, alignment, width) matched the disabled state in every value. **Without Patchwork:** section 8.
 
 ## 11. Print and PDF
 
@@ -530,33 +540,35 @@ Exported from **dark mode** through Obsidian's export code (A4, default margins,
 
 | Note | Pages | Pages shown |
 |---|---|---|
-| Technical runbook | 2 | [p1](../../media/evidence/pdf-technical-from-dark-p1.jpg), [p2](../../media/evidence/pdf-technical-from-dark-p2.jpg) |
+| Weekend jobs (Everyday) | 1 | [p1](../../media/evidence/pdf-everyday-from-dark-p1.jpg) |
+| Technical runbook | 2 | [p1](../../media/evidence/pdf-technical-from-dark-p1.jpg) |
 | Editorial essay | 2 | [p1](../../media/evidence/pdf-editorial-from-dark-p1.jpg) |
 | Portfolio travel journal | 10 | [p1](../../media/evidence/pdf-portfolio-from-dark-p1.jpg) |
-| Quotes portfolio | 2 | [p2](../../media/evidence/pdf-quotes-portfolio-from-dark-p2.jpg) (featured quotes) |
-| Callouts bare technical | 2 | [p1](../../media/evidence/pdf-callouts-bare-technical-from-dark-p1.jpg) (bare callouts) |
-| Elements technical, Print stress, Table styles technical, Embeds seamless editorial | 5, 13, 1, 2 | (all pages looked at; not kept) |
+| Callouts and embeds (Editorial) | 5 | [p1](../../media/evidence/pdf-callouts-editorial-from-dark-p1.jpg) (bare callouts) |
+| Quotes portfolio, Callouts bare technical, Elements technical, Elements in Everyday, Print stress, Table styles technical, Embeds seamless editorial | 2, 2, 4, 5, 13, 1, 2 | (all pages looked at; not kept) |
 
-White paper and the light ink in every export (the export removes `theme-dark`), no app chrome, properties not printed, note styles kept (Technical H1 rule and H2 band, Editorial rules, Portfolio plain headings and italic standfirst). In Print stress the long code block wraps and continues over three pages, the 35-row table breaks between rows, the wide table fits the page with words broken in narrow columns (documented), the long callout continues on the next page, the folded callout prints open, the portrait photograph moves whole to the next page, and no heading was left at the foot of a page in the 39 pages looked at. Featured quotes print with their marks and attribution; bare callouts with icon and rule; table style classes (grid, small, stripes) print; completed tasks print muted without a line through. Fonts embedded: Inter (body), Public Sans (headings), Menlo (code). Defect D6: in `Embeds seamless editorial`, a heading that starts an embedded section loses its space above in the PDF. Export limits are in [`docs/user/limits.md`](../../user/limits.md) (PDF export).
+White paper and the light ink in every export, no app chrome, properties not printed, note styles kept (Everyday's small bold headings, Technical's rule above each H2, Editorial's centred serif title, short rule and standfirst, Portfolio's centred serif italics and capitals). In Print stress the long code block wraps and continues over four pages, the 35-row table breaks between rows with its header repeated, the wide table fits the page with words broken in narrow columns (documented), the long callout continues on the next page, the folded callout prints open, the portrait photograph moves whole to the next page, and no heading was left at the foot of a page in the 49 pages looked at. Featured quotes print with their marks and attribution; bare callouts as on screen; math and Mermaid diagrams print; completed tasks print muted without a line through; no copy buttons or fold arrows. Fonts embedded: Inter, Composure Public Sans, Composure Serif, Menlo, and MathJax's own.
+
+Two things did not meet the line, both on `Table styles technical`: its tables are cut at the right edge of the page with a scrollbar drawn beneath, because the note's `composure-table-nowrap` still applies in print (D7, COM-120); and its Bases table view prints its own toolbar (Group, Search) and a scrollbar, not yet compared with the default theme (noted in COM-120). Export limits are in [`docs/user/limits.md`](../../user/limits.md) (PDF export).
 
 ## 12. Network, edits and responsiveness
 
-- **Network.** `theme.css` has no `@import`; its only `url()`s are the embedded `data:` fonts. `npm run validate` (`test/build.test.mjs`, "the theme loads nothing from the network") passes.
-- **No unexpected edits.** After the walk `git status` shows no change under `composure-test-vault/` outside ignored paths: fixtures were never edited (clicks used copies in `Scratch/com36/`, deleted afterwards). Font size, zoom, readable line length and Style Settings were restored.
-- **Responsiveness** with a generated `Scratch/com36/Long note.md` (2,105 lines: 110 sections with headings, a list with a task, a table, a code block, a callout, and in the first 60 sections a photograph from the fixtures; `composure-portfolio`), three runs each, window 1414 × 1000, on a 60Hz display:
+- **Network.** `theme.css` has no `@import`; its only `url()`s are embedded `data:` fonts and images. `npm run validate` (`test/build.test.mjs`, "the theme loads nothing from the network") passes.
+- **No unexpected edits.** After the walk `git status` shows no change under `composure-test-vault/`: fixtures were never edited (clicks used copies in `Scratch/com108/`, deleted afterwards). Font size, zoom, readable line length, mobile emulation, window size, mode and plugins were restored.
+- **Responsiveness** with a generated `Scratch/com108/Long note.md` (2,105 lines: 110 sections with a heading, a list with a task, a table, a code block, a callout, and in the first 60 sections a photograph from the fixtures; `composure-portfolio`), two runs each, window 1414 × 1000, on a 165Hz display:
 
 | Theme | View | Open to first paint | Scroll, 150 frames at 120px per frame | Frames over 50ms |
 |---|---|---|---|---|
-| Composure | Reading View | 29–39ms | median 16.6ms, p95 22.0ms, max 23ms | 0 |
-| Default | Reading View | 29–40ms | median 16.6ms, p95 20.9ms, max 22ms | 0 |
-| Composure | Live Preview | 38–49ms | median 16.7ms, p95 17.6ms, max 31ms | 0 |
-| Default | Live Preview | 35–37ms | median 16.7ms, p95 19.1ms, max 30ms | 0 |
+| Composure | Reading View | 63–64ms | median 6.0–6.1ms, p95 9.4–10.9ms, max 13ms | 0 |
+| Default | Reading View | 49–52ms | median 6.0ms, p95 8.2–9.3ms, max 11ms | 0 |
+| Composure | Live Preview | 36–45ms | median 6.0–6.1ms, p95 7.8–9.7ms, max 21ms | 0 |
+| Default | Live Preview | 22–35ms | median 6.0ms, p95 8.7–9.2ms, max 15ms | 0 |
 
-"Open to first paint" is from `leaf.openFile` to two animation frames later (Obsidian renders lazily); scrolling sets `scrollTop` once per animation frame, so a median of 16.7ms is the display's frame rate. Rough figures from one machine; they show no meaningful difference between Composure and the default theme, not an absolute claim.
+"Open to first paint" is from `leaf.openFile` to two animation frames later (Obsidian renders lazily); scrolling sets `scrollTop` once per animation frame, so a median of 6ms is the display's frame rate. Composure opens the note about 12ms later than the default theme and scrolls as smoothly. Rough figures from one machine, not an absolute claim; typing, a Canvas and the cost of `:has()` were measured in COM-77 (`release-governance.md`, "Performance check").
 
 ## Companion plugin
 
-Out of scope for this walk: the plugin lives in its own repository since COM-39 and is tested there. The table below is the COM-10 record, kept unchanged for reference; it was not repeated on this build.
+Out of scope for this walk: the plugin lives in its own repository since COM-39 and is tested there. The table below is the COM-10 record of the first prototype, kept unchanged for reference; it was not repeated on this build, and the plugin has changed a great deal since (its settings page, Style and Width buttons, block options).
 
 Composure Companion 0.1.0 (prototype, `plugin/`; then named Composure Presets, id `composure-presets`, renamed in COM-43), build of branch `COM-12-plugin-menu`, Obsidian 1.15.1 on macOS 26.6.2, Composure theme, light unless stated, window 1414 × 1145. Menus were driven with Obsidian's own menus (`nativeMenus` off; macOS uses native menus by default, not captured). Every case used a note in `Scratch/plugin/` and compared the file before and after from the shell (`diff`, modification times). Unit tests: 119 (`cd plugin && npm test`).
 
@@ -571,7 +583,7 @@ Composure Companion 0.1.0 (prototype, `plugin/`; then named Composure Presets, i
 
 ## Defects found
 
-D1 to D4 were found in COM-10 (the measurements in Actual are from that walk, on the theme of `afa3d5f`) and fixed in later tickets, as the Status column records; this walk found them still fixed (sections 1, 3 and 6). D5 and D6 were new in this walk and are fixed in COM-78 and COM-79.
+D1 to D4 were found in COM-10 and D5 and D6 in COM-36; all six were fixed in later tickets, as the Status column records, with the measurements of those walks. This walk found D7.
 
 | Id | Title | Reproduce | Expected | Actual (measured) | Evidence | Severity | Status |
 |---|---|---|---|---|---|---|---|
@@ -581,16 +593,17 @@ D1 to D4 were found in COM-10 (the measurements in Actual are from that walk, on
 | D4 | On a phone, the code block's language label touches the end of the first code line in Live Preview | Mobile emulation, 390px window, light, Live Preview, `Technical runbook` (`sh` block) | Label clear of the code | Label box x 300–346, y 376–404; first code line's text reaches x 334 at y 393–409, so they overlap by 34 × 11px. **Identical in the default theme** (label 300–345, text to 335): Obsidian's layout; the theme could add room | [Composure](../../media/evidence/defect-phone-code-label-composure.png), [default theme](../../media/evidence/defect-phone-code-label-default-theme.png) | Low (native) | **Fixed in COM-17.** On a pane of 600px or less (the Markdown leaf, a named size container) the opening fence line of a Live Preview code block is made as tall as the label needs (21 → 37px on the emulated phone, 21 → 36px in a 560px desktop window), so the label sits above the first code line whatever its length. Mobile emulation, 390px, light: label y 399–426, first code line's text now starts at y 432 (before 416), no overlap; the same with a `JavaScript` label in Editorial and Portfolio, and in dark. Unchanged (measured before and after): Reading View at 390px (block 328 × 81, copy button) and desktop at 1414px in both views (fence line 21px, label 44 × 26, block 850 × 66); a 640px window (pane over 600px) keeps 21px. CodeMirror's height map equals the DOM heights with and without the caret in the block; caret, click mapping and selection in the first code line work; the fence line keeps its height while editing (Obsidian removes the label then), so nothing jumps. Mobile emulation, not a real device. [Before and after](../../media/evidence/fixed-phone-code-label-composure.png) |
 | D5 | A Bases embed makes a phone-width note scroll sideways by 1px | Mobile emulation (`dev:mobile on`), window 390 × 844 (phone layout), light or dark, Reading View or Live Preview: open `Fixtures/Table styles technical.md` and scroll to its Bases table (`base` block) | No horizontal page scroll, as with the default theme | The Bases embed is 391.2px wide, from x −0.6 to 390.6, in a 390px scroller whose side padding is 23.4px; `scrollWidth` 391 against `clientWidth` 390, so the page moves 0.5–1px sideways. Default theme at the same size: embed exactly 390px, padding 24px, no scroll. At a 400px phone window the padding is 24px and there is no scroll; no desktop pane (320px to 2240px) showed it | (measured only; a 1px shift does not show in a capture) | Low | **Fixed in COM-78.** On phones Obsidian declares the Bases embed's edge-to-edge width and shift on `body.is-phone` with `--file-margins-x`, so they resolved to body's 24px instead of the note's 23.4px padding. The theme declares them again on the note with its own margin. After, mobile emulation 390 × 844: the Bases embed is x 0 to 390 (390px), `scrollWidth` 390 = `clientWidth` 390 in Reading View and Live Preview, light and dark; all 49 notes in both views and modes at 390px show no sideways scroll. Obsidian's own reset inside callouts still applies. Mobile emulation, not a real device. |
 | D6 | In print, a heading at the start of an embedded section has no space above it in a seamless note | Export `Fixtures/Embeds seamless editorial.md` to PDF (any mode; A4, default margins) and compare the two "Field notes" headings on page 1 | The same space above the heading as when the whole note is embedded, as on screen (49px above both in Reading View) | Text box gap from the previous line to the heading (pdftotext): 33.5pt above "Field notes" in the whole-note embed, 2.8pt above "Field notes" in the heading embed (`![[Embed source#Field notes]]`), so it touches the paragraph before. Not checked for embeds without `composure-embed-seamless` | (measured only) | Low (print only) | **Fixed in COM-79.** The export builds embeds without the sizer, so the section's heading was the embedded wrapper's first child and lost its top margin; it happened without seamless embeds too (3.5pt). In print the theme now gives it the gap a heading has after a paragraph: in an ordinary embed the empty title is a flex box, so margins add up and the heading gets the difference of heading and paragraph spacing; a seamless embed hides the title, so they collapse and it gets the full heading spacing. After (pdftotext, gap above "Field notes", whole-note / heading embed): seamless Editorial 33.5 / 32.8pt, Technical 30.5 / 30.5, Portfolio 41.0 / 41.0; without seamless Editorial 33.5 / 33.5, Technical 30.5 / 30.5, Portfolio 41.8 / 41.0; seamless from the Style Settings toggle 32.8 / 33.5. Screen unchanged (print rules only). [Seamless](../../media/evidence/pdf-embeds-seamless-editorial-p1.jpg), [ordinary](../../media/evidence/pdf-embeds-plain-editorial-p1.jpg) |
+| D7 | A no-wrap table is cut off at the page edge in PDF export | Export `Fixtures/Table styles technical.md` (`composure-table-nowrap` among its classes) to PDF, A4, default margins, light or dark | Every column on the page, as with any other table in print | "A numeric table" is cut at the right edge of the page (its last column, Note, mid-word) and a scrollbar is drawn under it. In the print DOM Obsidian gives the table's wrapper an inline `overflow-x: auto`, which the theme's print rule cannot override; ordinary tables fit anyway because print limits them to the page width, but `--table-white-space: nowrap` still applies | (seen in the exported page; not kept) | Low to medium (print only, and only with the no-wrap class) | Open: COM-120 |
 
 ## Known limitations (not defects)
 
 - **L1. Paragraph gaps in Live Preview are blank source lines** (decision log, COM-3 and COM-4). Live Preview is therefore looser than Reading View in every note style (visible in every pair of captures in section 1). As documented.
-- Attribution written as a closing list item in a plain quotation shows as typed in Live Preview (section 7), as documented.
-- Hover previews show the linked note's own note style at the full title size (H1 40px in a popover about 450px wide), because they sit outside a Markdown leaf (decision log, COM-7).
-- `composure-table-center` does not apply to Dataview tables, which always fill the text column (section 7), as documented.
+- Attribution written as a closing list item in a plain quotation shows as typed in Live Preview, as documented.
+- Hover previews show the linked note's own note style at the full title size (a 48px Editorial title in a popover about 450px wide), because they sit outside a Markdown leaf (decision log, COM-7).
+- `composure-table-center` does not apply to Dataview tables, which always fill the text column, as documented.
 - An explicitly sized image (`|200x100`) is drawn at the size written, even if that distorts it; that is Obsidian's behaviour.
 - Mobile emulation is not a real device; the phone and tablet results in this file do not stand for iOS or Android.
 
 ## How to repeat
 
-`.agents/facts/testing.md` and `docs/dev/guides/Obsidian-DOM-notes.md` describe driving the app. The contrast tables come from `node scripts/contrast-report.mjs`. When reading a Reading View root in a note with embeds, select `.markdown-reading-view > .markdown-preview-view`: an embed in the Live Preview editor contains its own `.markdown-preview-view`, which comes first in the document.
+`.agents/facts/testing.md` and `docs/dev/guides/Obsidian-DOM-notes.md` describe driving the app. The contrast tables come from `node scripts/contrast-report.mjs`. When reading a Reading View root in a note with embeds, select `.markdown-reading-view > .markdown-preview-view`: an embed in the Live Preview editor contains its own `.markdown-preview-view`, which comes first in the document. In Reading View a note with front matter has a hidden `pre.frontmatter` with its own copy button: leave it out when looking for a code block.
