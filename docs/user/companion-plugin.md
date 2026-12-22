@@ -6,6 +6,12 @@ Composure needs no plugin: a note style is a class in a note's `cssclasses`. **[
 
 > The companion plugin is **not released yet** and is not in Obsidian's community directory. This page describes its current development version (0.1.0); details may change before its first release. Its own README is the full reference.
 
+## First use
+
+The first time it loads, the plugin asks where your notes get their title: from the file name, or from a heading you write. It sets [Page title](settings.md#essentials) to match, Title or Quiet. Close the question to keep the default; it is asked once, and you can change the answer in the settings.
+
+The plugin works only while Composure is the active theme. With another theme it adds nothing, and a notice says so when it loads.
+
 ## Choosing a note style and a width
 
 Every Markdown note gets two buttons in its header, **Style** and **Width**, each with its own menu:
@@ -35,6 +41,7 @@ The file menu (right-click a note in the file explorer, or the note's More optio
 - Set Properties layout: Strip
 - Choose note style and width…
 - Choose table styles and embeds…
+- Check this note's Composure classes
 - Style this block…
 - Insert featured quote
 - Insert credited quotation
@@ -43,6 +50,10 @@ The file menu (right-click a note in the file explorer, or the note's More optio
 - Show or hide hidden properties
 
 After a choice, a short notice says what happened, for example "Style: Technical", "Properties: Strip" or "Style already Technical; nothing changed", or why nothing was written.
+
+## Checking a note's classes
+
+A mistyped class does nothing and gives no warning. The command "Check this note's Composure classes" lists each problem with its fix: a class in the wrong case or not quite spelt right (`Composure-Technical`, `composure-wider`), several styles or widths at once, or a Composure class in the old `cssclass` property, which Obsidian ignores. Switch off any fix you do not want, then choose Apply; nothing is written before that. A fix never changes which style or width is in effect. When a class does nothing, the Style and Width menus say so and offer the check.
 
 ## Block options
 
@@ -58,7 +69,7 @@ If you rename or move an image that has a caption, change its path in the note a
 
 ## What it writes
 
-The plugin edits only the Composure classes in the `cssclasses` of the note you chose it for; for a block option, that one word in the block; and the blocks you ask it to insert. It writes only when you choose, never when Obsidian starts or a note opens. Everything it does, you can do by hand.
+The plugin edits only the Composure classes in the `cssclasses` of the note you chose it for (and, if you apply that fix, in its old `cssclass`); for a block option, that one word in the block; and the blocks you ask it to insert. It writes only when you choose, never when Obsidian starts or a note opens. Everything it does, you can do by hand.
 
 Obsidian rewrites a note's whole properties block when any plugin changes a property. On the first write to a note it may tidy the YAML: comments in the properties are removed, unneeded quotes are dropped, and `[a, b]` lists become one item per line. If the exact formatting of a note's properties matters to you, edit `cssclasses` by hand in that note.
 
