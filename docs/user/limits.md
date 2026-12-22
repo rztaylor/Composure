@@ -54,6 +54,8 @@ Most of these are Obsidian's:
 - The page is the measure: Portfolio's wide image canvas and hero images print at the page width.
 - Wide tables (six or more columns) are fitted to the page in equal columns, so a long word in a narrow column can break mid-word.
 - A block that must stay whole (an image, a table row) moves to the next page and can leave space at the foot of the previous one.
+- A Bases view prints as Obsidian draws it, with its toolbar and, under a table view, a scrollbar; the default theme prints the same.
+- No-wrap tables (`composure-table-nowrap`) wrap in print, so they fit the page.
 - Folded callouts print open. A raw HTML `<details>` element prints as it is shown.
 - Links keep their underline, but their URLs are not printed.
 - A font chosen in Obsidian's Appearance settings is used in print instead of Composure's font.

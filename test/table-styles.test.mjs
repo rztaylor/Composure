@@ -57,3 +57,12 @@ test('composure-table-grid reaches Dataview table cells', () => {
   assert.ok(css.includes(`${grid} > :is(thead, tbody) > tr > :is(th, td)`), 'no inline borders');
   assert.ok(css.includes(`${grid} > thead > tr > th`), 'no header top border');
 });
+
+// Print (COM-120): nothing scrolls on paper, so a no-wrap table wider than the
+// page was cut at its edge. In print the class stops applying and cells wrap.
+test('composure-table-nowrap does not apply in print', () => {
+  const at = css.indexOf('.print .composure-table-nowrap {');
+  assert.notEqual(at, -1, 'no print rule for composure-table-nowrap');
+  assert.match(css.slice(at, css.indexOf('}', at)), /--table-white-space:\s*normal;/);
+  assert.ok(at > css.indexOf('@media print'), 'the rule is outside @media print');
+});
