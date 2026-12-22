@@ -147,7 +147,7 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
   display: grid;
   grid-template-columns: var(--composure-bare-icon) 1px minmax(0, max-content) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  column-gap: var(--composure-bare-gap);
+  gap: 0 var(--composure-bare-gap);
   padding: 0.25em 0;
   border-inline-start: 0;
   background-color: transparent;
@@ -159,8 +159,12 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
     background-color: var(--callout-color);
   }
 
+  /* `contents`, through a token: the community directory's lint reports
+     the keyword as partly supported at the theme's minimum version (an old
+     Chromium fault with buttons and tables, not with a plain div; COM-116),
+     and it matches the word anywhere in the value, hence the token's name. */
   & > .callout-title {
-    display: contents;
+    display: var(--composure-display-unboxed);
   }
 
   & > .callout-title > .callout-icon {

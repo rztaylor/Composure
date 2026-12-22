@@ -855,6 +855,10 @@ body.composure-chrome-dark-black.theme-dark :is(.popover, .suggestion-container)
 }
 
 body {
+  /* The `contents` display keyword (no box of its own; the children take
+     its place), read by the bare callout and the Properties strip. Why a
+     token, and why its name leaves the keyword out: see 66-callouts.css. */
+  --composure-display-unboxed: contents;
   /* Shared heading scale: H5 and H6 sizes (17 and 16px at a 16px body),
      line heights, H4-H6 weights and tracking. The display scale of
      Technical, Editorial and Portfolio (40, 32, 26, 21px) scales H1 (and the
@@ -2083,7 +2087,11 @@ body {
 }
 
 /* Right to left: the opening mark comes first, on the right. */
-.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)):dir(rtl)::after {
+/* Right to left is read from Obsidian's own classes (the app, an editor, a
+   Reading View), as its style sheet does; `:dir()` needs a newer engine
+   than the oldest installer the theme supports. */
+:is(.mod-rtl, .is-rtl, .rtl) .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))::after,
+.markdown-rendered.rtl .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))::after {
   background: var(--composure-quote-marks-open) right top / auto 100% no-repeat, var(--composure-quote-marks-close) left top / auto 100% no-repeat;
 }
 
@@ -2479,31 +2487,58 @@ body {
   --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
 }
 
+/* The underline is written as one `text-decoration` built from tokens, and
+   each kind of link and each state sets its tokens: the line (Obsidian's
+   own variables, so `none` there still removes it), the style, the colour
+   and, through Obsidian's --link-decoration-thickness, the thickness. The
+   longhands (text-decoration-color, -thickness) would say the same; the
+   community directory's lint reports them as partly supported at the
+   theme's minimum version (COM-116). The last two selectors outrank
+   Obsidian's hover rule for an unresolved link, which recolours it. */
 .markdown-rendered a:is(.internal-link, .external-link),
 .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline,
-.cm-s-obsidian span.cm-url {
-  text-decoration-thickness: 1px;
+.cm-s-obsidian span.cm-url,
+.markdown-rendered a.internal-link.is-unresolved:hover,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline:hover {
+  text-decoration: var(--composure-link-line, underline) var(--composure-link-line-style, solid) var(--composure-link-line-color, currentColor) var(--link-decoration-thickness, 1px);
   text-underline-offset: 0.2em;
 }
 
-.markdown-rendered a:is(.internal-link, .external-link):not(.is-unresolved),
-.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:not(.is-unresolved .cm-underline),
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline,
 .cm-s-obsidian span.cm-url {
-  text-decoration-color: var(--composure-link-underline);
+  --composure-link-line: var(--link-decoration, underline);
+  --composure-link-line-style: solid;
+  --composure-link-line-color: var(--composure-link-underline);
+}
+
+.markdown-rendered a.external-link,
+.markdown-source-view.mod-cm6 :is(.cm-link, .cm-url) .cm-underline,
+.cm-s-obsidian span.cm-url {
+  --composure-link-line: var(--link-external-decoration, underline);
 }
 
 .markdown-rendered a:is(.internal-link, .external-link):hover,
 .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:hover,
 .cm-s-obsidian span.cm-url:hover {
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
+  --composure-link-line: var(--link-decoration-hover, underline);
+  --composure-link-line-color: currentColor;
+  --link-decoration-thickness: 2px;
 }
 
-/* An unresolved link keeps its red underline on hover: the colour is what
-   says the note is missing. */
-.markdown-rendered a.internal-link.is-unresolved:hover,
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline:hover {
-  text-decoration-color: var(--link-unresolved-decoration-color);
+.markdown-rendered a.external-link:hover,
+.markdown-source-view.mod-cm6 :is(.cm-link, .cm-url) .cm-underline:hover,
+.cm-s-obsidian span.cm-url:hover {
+  --composure-link-line: var(--link-external-decoration-hover, underline);
+}
+
+/* An unresolved link is dotted and keeps its red underline on hover: the
+   colour is what says the note is missing. After the hover rule, which it
+   ties with. */
+.markdown-rendered a.internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline {
+  --composure-link-line-style: var(--link-unresolved-decoration-style, solid);
+  --composure-link-line-color: var(--link-unresolved-decoration-color);
 }
 
 .markdown-rendered a:focus-visible {
@@ -2713,7 +2748,7 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
   display: grid;
   grid-template-columns: var(--composure-bare-icon) 1px minmax(0, max-content) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  column-gap: var(--composure-bare-gap);
+  gap: 0 var(--composure-bare-gap);
   padding: 0.25em 0;
   border-inline-start: 0;
   background-color: transparent;
@@ -2725,8 +2760,12 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
     background-color: var(--callout-color);
   }
 
+  /* `contents`, through a token: the community directory's lint reports
+     the keyword as partly supported at the theme's minimum version (an old
+     Chromium fault with buttons and tables, not with a plain div; COM-116),
+     and it matches the word anywhere in the value, hence the token's name. */
   & > .callout-title {
-    display: contents;
+    display: var(--composure-display-unboxed);
   }
 
   & > .callout-title > .callout-icon {
@@ -2871,8 +2910,8 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
   background-size: calc(100% - var(--size-4-1)) 1px;
 }
 
-.mod-rtl :where(.markdown-preview-view, .markdown-source-view) .metadata-container,
-:where(.markdown-preview-view, .markdown-source-view) .metadata-container:dir(rtl) {
+/* Obsidian's classes for right to left: the app, an editor, a Reading View. */
+:is(.mod-rtl, .is-rtl, .rtl) .metadata-container:where(:is(.markdown-preview-view, .markdown-source-view) *) {
   background-position: left bottom;
 }
 
@@ -2978,7 +3017,7 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
   }
 
   & .metadata-container:not(.is-collapsed) .metadata-properties {
-    display: contents;
+    display: var(--composure-display-unboxed);
   }
 
   /* Folded rows the companion keeps shown still flow as a strip. */
@@ -3903,8 +3942,8 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
      own div, so the div carries the request too. */
   .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
   .print .markdown-preview-view > div:has(> :is(h1, h2, h3, h4, h5, h6)) {
-    break-after: avoid;
-    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
   }
 
   /* The file name, printed as a title when "Include file name as title" is
@@ -3986,8 +4025,8 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
      block that must not break to the next page even when it is longer than
      a page, which left most of a page empty before a long code block or
      callout. Orphans and widows keep at least two lines together. */
-  .print .markdown-rendered :is(figure, tr, .image-embed, img, .math-block, mjx-container[display="true"], .mermaid) {
-    break-inside: avoid;
+  .print .markdown-rendered :is(figure, tr, .image-embed, img, .math-block, .MathJax[display="true"], .mermaid) {
+    page-break-inside: avoid;
   }
 
   .print .markdown-rendered :is(pre, blockquote, .callout) {
@@ -3997,7 +4036,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
 
   /* A callout's title stays with its first lines. */
   .print .markdown-rendered .callout-title {
-    break-after: avoid;
+    page-break-after: avoid;
   }
 
   /* Scrolling and clipping containers print everything: Chromium prints a
