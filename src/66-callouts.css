@@ -197,7 +197,7 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
     justify-self: start;
     margin-inline-start: calc(-1 * var(--composure-bare-gap));
     height: calc(var(--line-height-normal) * 1em);
-    display: flex;
+    /* Obsidian's own display (flex) is kept, so print can hide the arrow. */
     align-items: center;
   }
 

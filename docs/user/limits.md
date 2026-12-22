@@ -10,7 +10,7 @@ What Composure does not do, where the two views differ, and what has not been te
 - **Windows, Linux, iOS and Android are untested.** Phone-width layouts were checked in Obsidian's mobile emulation on a desktop, never on a real device.
 - **Minimum Obsidian version: 1.4.5.** This comes from research into the features the theme uses, not from running older versions.
 - **Older installers.** Obsidian's browser engine comes with its installer, not with in-app updates. Some of Composure's colours need an engine from an installer of about version 1.2.7 or later (confirmed for 1.4.5); on an older one those colours fall back. If you have updated Obsidian for years without reinstalling, download a fresh installer.
-- **iOS 16.4 or later** is needed for everything the theme uses, although Obsidian itself runs on iOS 15. Properties as a strip needs iOS 16.5, and an installer as recent as the colours do; on an older one Properties stay a list.
+- **iOS 16.5 or later** is needed for everything the theme uses, although Obsidian itself runs on iOS 15. On iOS 16.4 the colours work, but image placement, the opening paragraph, quotation bylines, bare callouts and Properties as a strip fall back to Obsidian's own layout; on desktop these need an installer as recent as the colours do.
 - Right-to-left notes and screen readers have not been tested.
 
 ## Reading View and Live Preview

@@ -82,22 +82,22 @@
   margin-block-start: 0.5em;
   padding-inline-start: 0;
   list-style: none;
-}
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li {
-  margin-inline-start: 0;
-  padding-inline-start: 0;
-  font-size: 0.8em;
-  font-style: normal;
-  color: var(--composure-muted);
-}
+  & > li {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    font-size: 0.8em;
+    font-style: normal;
+    color: var(--composure-muted);
+  }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li > .list-bullet {
-  display: none;
-}
+  & > li > .list-bullet {
+    display: none;
+  }
 
-:is(.markdown-rendered blockquote, .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)) > .callout-content) > ul:last-child:has(> li:only-child) > li::before {
-  content: "\2014\2002";
+  & > li::before {
+    content: "\2014\2002";
+  }
 }
 
 /* Attribution: <cite> in a quote or featured quote. */

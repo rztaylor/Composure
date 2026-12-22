@@ -66,13 +66,17 @@
   --composure-mark-room: var(--composure-h1-title-mark-room);
 }
 
-:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-p > p:not(:has(.internal-embed, > br)),
-:where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 + .el-p > p:not(:has(.internal-embed, > br)) {
-  font-family: var(--composure-standfirst-font);
-  font-size: var(--composure-standfirst-size);
-  line-height: var(--composure-standfirst-line-height);
-  color: var(--composure-standfirst-color);
-  text-align: var(--composure-standfirst-align);
+/* (The paragraph's condition is written once, as the parent; `&` is the
+   paragraph. COM-118.) */
+p:not(:has(.internal-embed, > br)) {
+  :where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-p > &,
+  :where(.markdown-preview-sizer:not(.markdown-embed *)) > :is(.mod-header, .mod-header + .mod-frontmatter) + .el-h1 + .el-p > & {
+    font-family: var(--composure-standfirst-font);
+    font-size: var(--composure-standfirst-size);
+    line-height: var(--composure-standfirst-line-height);
+    color: var(--composure-standfirst-color);
+    text-align: var(--composure-standfirst-align);
+  }
 }
 
 /* The room beneath a large heading is the note style's: a little more than

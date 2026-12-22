@@ -90,134 +90,181 @@
 
 /* ---- Reading View: image paragraphs -------------------------------------- */
 
-/* Room above and below, for the note's own paragraphs (images in callouts,
-   lists and quotes keep those blocks' spacing). */
-.markdown-preview-sizer > .el-p > p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
-  margin-block: var(--composure-image-space);
+/* An image paragraph holds only images that Composure places (no width of
+   their own, not floated or centred by Patchwork) and line breaks. The
+   condition is written once, as the parent of the rules that use it: the
+   parent has no declarations, and `&` stands for the paragraph in each rule
+   below, so each selector matches, and weighs, what it would written out in
+   full. The community directory's scan counts every :has() in the file
+   (COM-118). */
+p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
+  /* Room above and below, for the note's own paragraphs (images in callouts,
+     lists and quotes keep those blocks' spacing). */
+  .markdown-preview-sizer > .el-p > & {
+    margin-block: var(--composure-image-space);
+  }
+
+  /* Each image is a block of its own size, centred or at the start. */
+  .markdown-rendered & > .image-embed {
+    display: block;
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    inset-inline-start: var(--composure-image-shift);
+    translate: calc(-1 * var(--composure-image-shift)) 0;
+  }
+
+  .markdown-rendered & > .image-embed > img {
+    display: block;
+  }
+
+  /* Images on consecutive lines stack, a gutter apart. */
+  .markdown-rendered & > br {
+    display: none;
+  }
+
+  .markdown-rendered & > .image-embed ~ .image-embed {
+    margin-top: var(--composure-image-gutter);
+  }
+
+  /* Images on one line sit side by side, a gutter apart, each shrunk by the
+     same factor until the row fits, tops aligned. */
+  &:has(> .image-embed ~ .image-embed):not(:has(> br)) {
+    .markdown-rendered & {
+      display: flex;
+      justify-content: var(--composure-image-align);
+      align-items: flex-start;
+      gap: var(--composure-image-gutter);
+    }
+
+    .markdown-rendered & > .image-embed {
+      flex: 0 1 auto;
+      min-width: 0;
+      margin: 0;
+      inset-inline-start: 0;
+      translate: none;
+    }
+  }
+
+  /* The canvas. An image paragraph may use it: wider than the measure in
+     Portfolio, centred on the prose column, never wider than the pane.
+     Images narrower than the canvas keep their size. Only with readable
+     line length on, and only for the note's own top-level blocks. The
+     paragraph itself widens, out of its block (.el-p), which keeps the
+     measure. */
+  :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > & {
+    --composure-breakout: min(var(--composure-canvas), 100cqi);
+    width: var(--composure-breakout);
+    max-width: none;
+    margin-inline: calc((100% - var(--composure-breakout)) / 2);
+  }
+
+  /* A hero image, alone in its paragraph, may use the pane from edge to
+     edge (Hero, below). */
+  :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > &:has(> .image-embed[alt="hero"]:only-child) {
+    --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
+  }
 }
 
-/* Each image is a block of its own size, centred or at the start. */
-.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) > .image-embed {
-  display: block;
-  position: relative;
-  width: max-content;
-  max-width: 100%;
-  inset-inline-start: var(--composure-image-shift);
-  translate: calc(-1 * var(--composure-image-shift)) 0;
-}
-
-.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) > .image-embed > img {
-  display: block;
-}
-
-/* Images on consecutive lines stack, a gutter apart. */
-.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) > br {
-  display: none;
-}
-
-.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) > .image-embed ~ .image-embed {
-  margin-top: var(--composure-image-gutter);
-}
-
-/* Images on one line sit side by side, a gutter apart, each shrunk by the
-   same factor until the row fits, tops aligned. */
-.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))):has(> .image-embed ~ .image-embed):not(:has(> br)) {
-  display: flex;
-  justify-content: var(--composure-image-align);
-  align-items: flex-start;
-  gap: var(--composure-image-gutter);
-}
-
-.markdown-rendered p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))):has(> .image-embed ~ .image-embed):not(:has(> br)) > .image-embed {
-  flex: 0 1 auto;
-  min-width: 0;
-  margin: 0;
-  inset-inline-start: 0;
-  translate: none;
-}
-
-/* ---- Live Preview: image lines ------------------------------------------ */
-
-/* Room around an image line matches Reading View when, as usual, a blank
-   line separates it from the text: the blank line gives one body line, the
-   padding the rest. Consecutive image lines are a gutter apart. */
-.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) {
-  padding-block: max(
-    0px,
-    calc(var(--composure-image-space) - var(--line-height-normal) * var(--font-text-size))
-  );
-  /* An image wider than the line must not push the widget buffer after it
-     onto a line of its own. */
-  white-space: nowrap;
-}
-
-.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(+ .cm-line > .image-embed:not([width], .patchwork-float, .patchwork-center)) {
-  padding-bottom: 0;
-}
-
-.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed:not([width], .patchwork-float, .patchwork-center)) + .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) {
-  padding-top: var(--composure-image-gutter);
-}
-
-.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) > .image-embed {
-  /* Obsidian's inline-flex is kept, so the widget buffers either side share
-     the image's line box instead of adding a line each. */
-  width: max-content;
-  max-width: var(--composure-breakout, 100%);
-  inset-inline-start: var(--composure-image-shift);
-  translate: calc(-1 * var(--composure-image-shift)) 0;
-  /* Relative positioning moves the image, not its place in the line: the
-     widget buffer after it would sit past the pane's edge and make the
-     editor scroll sideways. A negative end margin of the overhang keeps the
-     line's content within the line. */
-  margin-inline-end: calc(100% - var(--composure-breakout, 100%));
-}
-
-/* Images on one line sit side by side, as in Reading View. */
-.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) {
-  display: flex;
-  justify-content: var(--composure-image-align);
-  align-items: flex-start;
-}
-
-.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) > .image-embed {
-  flex: 0 1 auto;
-  min-width: 0;
-  inset-inline-start: 0;
-  translate: none;
-  margin-inline-end: 0;
-}
-
-.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) > .image-embed ~ .image-embed {
-  margin-inline-start: var(--composure-image-gutter);
-}
-
-/* ---- The canvas ---------------------------------------------------------- */
-
-/* An image paragraph may use the canvas: wider than the measure in
-   Portfolio, centred on the prose column, never wider than the pane. Images
-   narrower than the canvas keep their size. Only with readable line length
-   on, and only for the note's own top-level paragraphs. In the editor the
-   line keeps the measure (caret and selection stay in the prose column) and
-   the embed inside it breaks out; a row of images breaks out as a whole. */
-:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > .image-embed):not(:has(> p > :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
+/* So may a Patchwork gallery or collage (the plugin measures the width it
+   is given and lays its rows and cells out again, keeping its own gaps,
+   corners and captions; nothing inside the blocks is styled; floated and
+   centred Patchwork pictures stay in the prose column; Patchwork 1.1.1 or
+   later keeps a short gallery row barely cropped on a wide canvas, 1.1.0
+   stretched it and cropped heavily, COM-49) and a raw HTML figure whose
+   image has no width (Captions, below). */
+:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > :is(.el-p, .el-div, .el-figure):has(> .patchwork-gallery, > .callout.patchwork-collage-callout, > figure > img:not([width])) {
   --composure-breakout: min(var(--composure-canvas), 100cqi);
   width: var(--composure-breakout);
   max-width: none;
   margin-inline: calc((100% - var(--composure-breakout)) / 2);
 }
 
-:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) {
-  --composure-breakout: min(var(--composure-canvas), 100cqi);
+/* ---- Live Preview: image lines ------------------------------------------ */
+
+/* An image line is the editor's image paragraph: only placed images, the
+   widget buffers CodeMirror puts around them and line breaks. Written once,
+   as above. */
+.cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))) {
+  /* Room around an image line matches Reading View when, as usual, a blank
+     line separates it from the text: the blank line gives one body line, the
+     padding the rest. Consecutive image lines are a gutter apart. */
+  .markdown-source-view.mod-cm6 .cm-content > & {
+    padding-block: max(
+      0px,
+      calc(var(--composure-image-space) - var(--line-height-normal) * var(--font-text-size))
+    );
+    /* An image wider than the line must not push the widget buffer after it
+       onto a line of its own. */
+    white-space: nowrap;
+  }
+
+  .markdown-source-view.mod-cm6 .cm-content > &:has(+ .cm-line > .image-embed:not([width], .patchwork-float, .patchwork-center)) {
+    padding-bottom: 0;
+  }
+
+  .markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .image-embed:not([width], .patchwork-float, .patchwork-center)) + & {
+    padding-top: var(--composure-image-gutter);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-content > & > .image-embed {
+    /* Obsidian's inline-flex is kept, so the widget buffers either side share
+       the image's line box instead of adding a line each. */
+    width: max-content;
+    max-width: var(--composure-breakout, 100%);
+    inset-inline-start: var(--composure-image-shift);
+    translate: calc(-1 * var(--composure-image-shift)) 0;
+    /* Relative positioning moves the image, not its place in the line: the
+       widget buffer after it would sit past the pane's edge and make the
+       editor scroll sideways. A negative end margin of the overhang keeps the
+       line's content within the line. */
+    margin-inline-end: calc(100% - var(--composure-breakout, 100%));
+  }
+
+  /* Images on one line sit side by side, as in Reading View. With readable
+     line length on, the row breaks out to the canvas as a whole (below). */
+  &:has(> .image-embed ~ .image-embed) {
+    .markdown-source-view.mod-cm6 .cm-content > & {
+      display: flex;
+      justify-content: var(--composure-image-align);
+      align-items: flex-start;
+    }
+
+    .markdown-source-view.mod-cm6 .cm-content > & > .image-embed {
+      flex: 0 1 auto;
+      min-width: 0;
+      inset-inline-start: 0;
+      translate: none;
+      margin-inline-end: 0;
+    }
+
+    .markdown-source-view.mod-cm6 .cm-content > & > .image-embed ~ .image-embed {
+      margin-inline-start: var(--composure-image-gutter);
+    }
+
+    .markdown-source-view.mod-cm6:where(.is-live-preview.is-readable-line-width) .cm-content > & > .image-embed:first-of-type {
+      margin-inline-start: calc((100% - var(--composure-breakout)) / 2);
+    }
+
+    .markdown-source-view.mod-cm6:where(.is-live-preview.is-readable-line-width) .cm-content > & > .image-embed:last-of-type {
+      margin-inline-end: calc((100% - var(--composure-breakout)) / 2);
+    }
+  }
+
+  /* The canvas: the line keeps the measure (caret and selection stay in the
+     prose column) and the embed inside it breaks out. */
+  :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > & {
+    --composure-breakout: min(var(--composure-canvas), 100cqi);
+  }
+
+  /* A hero image alone on its line (Hero, below). The embed takes the wider
+     limit itself, found the way the hero rule finds it. */
+  :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > & > .image-embed[alt="hero"]:only-of-type {
+    --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
+  }
 }
 
-.markdown-source-view.mod-cm6:where(.is-live-preview.is-readable-line-width) .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) > .image-embed:first-of-type {
-  margin-inline-start: calc((100% - var(--composure-breakout)) / 2);
-}
-
-.markdown-source-view.mod-cm6:where(.is-live-preview.is-readable-line-width) .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed ~ .image-embed) > .image-embed:last-of-type {
-  margin-inline-end: calc((100% - var(--composure-breakout)) / 2);
-}
+/* ---- The canvas: the image being edited ----------------------------------- */
 
 /* While its source is being edited (the caret in the link), Obsidian shows
    the image in a tooltip under the line and keeps the space the image had.
@@ -249,20 +296,10 @@
   max-height: var(--composure-image-max-height);
 }
 
-/* Patchwork galleries and collages use the canvas too. The plugin measures
-   the width it is given and lays its rows and cells out again, keeping its
-   own gaps, corners and captions; nothing inside the blocks is styled.
-   Floated and centred Patchwork pictures stay in the prose column.
-   Patchwork 1.1.1 or later keeps a short gallery row barely cropped on a
-   wide canvas; 1.1.0 stretched it and cropped heavily (COM-49). */
-:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > :is(.el-p:has(> .patchwork-gallery), .el-div:has(> .callout.patchwork-collage-callout)) {
-  --composure-breakout: min(var(--composure-canvas), 100cqi);
-  width: var(--composure-breakout);
-  max-width: none;
-  margin-inline: calc((100% - var(--composure-breakout)) / 2);
-}
-
-:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > :is(.patchwork-gallery, .cm-embed-block:has(> .markdown-rendered > .callout.patchwork-collage-callout)) {
+/* Patchwork galleries and collages, and raw HTML figures whose image has no
+   width, use the canvas in Live Preview too (Reading View: with the image
+   paragraph, above). */
+:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > :is(.patchwork-gallery, :is(.cm-embed-block, .cm-html-embed):has(> .markdown-rendered > .callout.patchwork-collage-callout, > figure > img:not([width]))) {
   --composure-breakout: min(var(--composure-canvas), 100cqi);
   width: var(--composure-breakout);
   max-width: none;
@@ -280,14 +317,6 @@
    pane (an image without a natural size, an SVG, fills the width). Never
    applied automatically. Only alone in its paragraph and with readable line
    length on. */
-:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p:has(> p > .image-embed[alt="hero"]:only-child):not(:has(> p > :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
-  --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
-}
-
-:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float, .patchwork-center), .cm-widgetBuffer, br))):has(> .image-embed[alt="hero"]):not(:has(> .image-embed ~ .image-embed)) {
-  --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
-}
-
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > p > .image-embed[alt="hero"]:only-child,
 :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-line > .image-embed[alt="hero"]:only-of-type {
   --composure-image-shift: 50%;
@@ -333,19 +362,4 @@
   font-size: 0.875em;
   line-height: 1.45;
   color: var(--composure-muted);
-}
-
-:where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-figure:has(> figure > img:not([width])) {
-  --composure-breakout: min(var(--composure-canvas), 100cqi);
-  width: var(--composure-breakout);
-  max-width: none;
-  margin-inline: calc((100% - var(--composure-breakout)) / 2);
-}
-
-:where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-html-embed:has(> figure > img:not([width])) {
-  --composure-breakout: min(var(--composure-canvas), 100cqi);
-  width: var(--composure-breakout);
-  max-width: none;
-  position: relative;
-  inset-inline-start: calc((100% - var(--composure-breakout)) / 2);
 }

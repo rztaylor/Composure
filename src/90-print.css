@@ -50,17 +50,29 @@
   /* Obsidian gives a heading its section gap through the .el-* wrappers,
      which the export does not have; restore it after any content block,
      as on screen (not after another heading, the title or front matter). */
-  .print .markdown-preview-view > div:not(.mod-frontmatter):not(:has(> :is(h1, h2, h3, h4, h5, h6))) + div > :is(h1, h2, h3, h4, h5, h6),
   .print .markdown-preview-view > hr + div > :is(h1, h2, h3, h4, h5, h6) {
     margin-top: var(--heading-spacing);
   }
 
   /* Keep a heading with the text after it, and whole. Each block is in its
      own div, so the div carries the request too. */
-  .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
-  .print .markdown-preview-view > div:has(> :is(h1, h2, h3, h4, h5, h6)) {
+  .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
     page-break-after: avoid;
     page-break-inside: avoid;
+  }
+
+  /* A block that holds a heading, written once for both of the above: `&`
+     is that block (COM-118). The gap returns after a block that is not
+     one; the block itself stays with what follows. */
+  div:has(> :is(h1, h2, h3, h4, h5, h6)) {
+    .print .markdown-preview-view > div:not(.mod-frontmatter):not(&) + div > :is(h1, h2, h3, h4, h5, h6) {
+      margin-top: var(--heading-spacing);
+    }
+
+    .print .markdown-preview-view > & {
+      page-break-after: avoid;
+      page-break-inside: avoid;
+    }
   }
 
   /* The file name, printed as a title when "Include file name as title" is
@@ -101,13 +113,15 @@
     --composure-mark-room: var(--composure-h1-title-mark-room);
   }
 
-  .print > .markdown-preview-view > .mod-frontmatter + div > p:not(:has(.internal-embed, > br)),
-  .print > .markdown-preview-view > .mod-frontmatter + div:has(> h1) + div > p:not(:has(.internal-embed, > br)) {
-    font-family: var(--composure-standfirst-font);
-    font-size: var(--composure-standfirst-size);
-    line-height: var(--composure-standfirst-line-height);
-    color: var(--composure-standfirst-color);
-    text-align: var(--composure-standfirst-align);
+  p:not(:has(.internal-embed, > br)) {
+    .print > .markdown-preview-view > .mod-frontmatter + div > &,
+    .print > .markdown-preview-view > .mod-frontmatter + div:has(> h1) + div > & {
+      font-family: var(--composure-standfirst-font);
+      font-size: var(--composure-standfirst-size);
+      line-height: var(--composure-standfirst-line-height);
+      color: var(--composure-standfirst-color);
+      text-align: var(--composure-standfirst-align);
+    }
   }
 
   /* A `---` break, as on screen (65-misc.css); the export does not wrap it. */
@@ -185,10 +199,10 @@
   .print .markdown-rendered table:has(tr > :nth-child(6)) {
     table-layout: fixed;
     width: 100%;
-  }
 
-  .print .markdown-rendered table:has(tr > :nth-child(6)) :is(th, td) {
-    overflow-wrap: anywhere;
+    & :is(th, td) {
+      overflow-wrap: anywhere;
+    }
   }
 
   .print .markdown-rendered :is(th, td) {
@@ -215,9 +229,12 @@
 
   /* Copy buttons, fold arrows, the embed's open-link button (Obsidian
      hides that one too) and audio players mean nothing on paper. Folded
-     callouts print open (Obsidian's rule). */
-  .print .markdown-rendered :is(.copy-code-button, .callout-fold, .heading-collapse-indicator, .collapse-indicator, .markdown-embed-link, .metadata-add-button, .media-embed audio) {
-    display: none !important;
+     callouts print open (Obsidian's rule). The copy button is named again
+     the way 63-code.css names it, to outweigh the rule there that shows it
+     when the pointer is elsewhere. */
+  .print .markdown-rendered :is(.copy-code-button, .callout-fold, .heading-collapse-indicator, .collapse-indicator, .markdown-embed-link, .metadata-add-button, .media-embed audio),
+  .print .markdown-rendered pre > button.copy-code-button {
+    display: none;
   }
 
   /* No room needs keeping for the open-link button. */
