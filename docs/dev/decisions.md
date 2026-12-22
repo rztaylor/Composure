@@ -2,6 +2,10 @@
 
 Durable product and architecture decisions, newest first. "Owner" is the repository owner. A default described as *proposed* has not been approved by the owner from real screenshots.
 
+## 2026-12-22
+
+- **Warnings from the community directory's scan are cleared where an equivalent spelling exists; `:has()`, `!important` and the file size stay (COM-116; the owner asked for as many as possible to be resolved, the choices below are proposed).** The scan counts every flagged place towards the listing's scorecard. Fixed without changing the design: the author link (now the profile), `:dir()` (Obsidian's right-to-left classes), the `text-decoration` longhands (one shorthand built from tokens), `column-gap` and `break-*` (`gap`, `page-break-*`) and the `mjx-container` selector (`.MathJax`). `display: contents` is only silenced, by reading the keyword from a token, because nothing else lays out the bare callout and the Properties strip; it can go back to an honest warning if the owner prefers. `minAppVersion` stays 1.4.5: raising it would clear one warning of the four and shut out working installs. One visible change: a Live Preview link's underline takes the full link colour on hover, as in Reading View (the old rule lost to its own resting rule there). The embedded fonts keep `theme.css` over the size limit, so the comments stay in it too: stripping them would not clear the warning. Detail and counts: `docs/dev/ops/release-governance.md`, "Preview scan".
+
 ## 2026-12-21
 
 - **Each note style keeps its own look: the settings that overrode it are removed, and one callout can be `boxed` (COM-113; owner 2026-12-21, for removing each setting, the names Sans-serif and Serif, and the groups).** The note styles are designed as wholes, and the settings that changed one part of every style at once worked against that and crowded the settings page. This replaces COM-88's per-style width settings, COM-9's heading treatments, COM-111's Callout layout, COM-93's Table alignment setting, COM-86's Ruled title and the Heading font setting.

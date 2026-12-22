@@ -74,7 +74,27 @@ Checked against Obsidian's developer docs as published in `obsidianmd/obsidian-d
 | Avoid `:has()` unless necessary (performance, especially Canvas) | Recommendation; used for images, quotations, the opening paragraph, editor headings and print, all scoped to Markdown views or print. Measured (COM-77, below): no noticeable cost |
 | No vertical margins on Live Preview editor lines | Pass: vertical margins only inside rendered widgets (callouts, figures, properties), never on `.cm-line` |
 | Name the minimum installer when using recent CSS | Fixed: the README's Compatibility now names the installer (about 1.2.7, confirmed 1.4.5) besides iOS 16.4 |
-| Automated scan | Not run: it needs the owner's directory account (**Run preview scan** on `main`) |
+| Automated scan | Run by the owner on 2026-12-22; see the next section |
+
+### Preview scan (COM-116, 2026-12-22)
+
+The owner ran **Run preview scan** on `main`. It reported only warnings, about 110 flagged places. What is known about the scorecard comes from reading some 140 public theme scorecards (inferred, not documented, and the scanner may change): the level counts every flagged place, not every rule (none is Passed, up to 30 Satisfactory, from about 34 Caution, from about 600 Risks); the size warning appears for a release `theme.css` above about 100 KiB, counted raw, embedded fonts included.
+
+| Warning | Places | Result |
+|---|---|---|
+| `authorUrl` points at the theme's repository | 1 | Fixed: the manifest names the author's profile; the banner of `theme.css` takes the repository from `package.json` (`homepage`) |
+| `:dir()` not supported at 1.4.5 | 2 | Fixed: right to left is read from Obsidian's classes (`.mod-rtl`, `.is-rtl`, `.rtl`), as its own style sheet does. A direction that comes only from a `dir` attribute is no longer seen; Obsidian puts none on a callout or on Properties |
+| `text-decoration` partly supported | 5 | Fixed: link underlines are one `text-decoration` built from tokens (`64-links.css`). Same rendering, measured in Obsidian 1.15.1, except that a Live Preview link's underline now takes the full link colour on hover, as it always did in Reading View |
+| Multi-column partly supported | 5 | Fixed: `gap` for `column-gap` in the bare callout's grid; `page-break-*` for `break-*` in print (Chromium reads them as the same properties). The theme never used multi-column layout |
+| `display: contents` partly supported | 2 | Silenced, not changed: the keyword is read from a token, `--composure-display-unboxed`. The old Chromium fault behind the warning concerns buttons and tables; the theme uses it on two plain `div`s |
+| Unknown type selector `mjx-container` | 1 | Fixed: `.MathJax[display="true"]` |
+| Avoid `!important` | 3 | Kept, as in the guidelines check above |
+| Avoid `:has()` | about 90 | Kept for now. It decides the level: 30 flagged places in all is the most for Satisfactory |
+| Theme CSS larger than recommended | 1 | Kept. `theme.css` is about 420 KB: 226 KB the four embedded fonts, 82 KB comments, 120 KB rules. Under 100 KiB is out of reach with the fonts embedded, so Passed is too |
+
+The four browser-feature warnings come from stylelint's `plugin/no-unsupported-browser-features` (doiuse and caniuse data): run against `chrome 114`, the engine of the 1.4.5 installer, it flags the same lines as the scan (and CSS nesting, which the scan does not report). In each case the feature works in that engine and the warning concerns a part the theme does not use, so an equivalent spelling was enough; raising `minAppVersion` would have cleared only `:dir()` (Chromium 120). `test/build.test.mjs` keeps the flagged spellings out. The fixes were checked with that local run, not yet with a second preview scan.
+
+Dead CSS was looked for as a way to the size limit: every selector in `theme.css` was tried against all 43 fixture notes in Reading View and Live Preview (Obsidian 1.15.1). The 89 that matched nothing all belong to a state the walk did not enter (a setting, print, a phone, right to left, a hover preview, Dataview, a selected image). What the removal of the heading treatments (COM-113) left is token plumbing, not rules: the editor and Reading View still read H1 and H3 fill, padding and rule-above tokens and a start-edge border that no style sets. One token nothing read was removed here; the rest is a small saving and a change to heading layout in both views, so it is left for its own ticket.
 
 ### Performance check (COM-77, 2026-12-21)
 
