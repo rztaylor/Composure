@@ -4,7 +4,7 @@
 
 Composure needs no plugin: a note style is a class in a note's `cssclasses`. **[Composure Companion](https://github.com/rztaylor/composure-companion)** is an optional plugin, in its own repository, for choosing that class from a menu instead of typing it, for changing the theme's settings, and for keeping Properties out of the way.
 
-> The companion plugin is released as 1.0.0 and is not in Obsidian's community directory yet. Until it is, download `main.js`, `manifest.json` and `styles.css` from its [latest release](https://github.com/rztaylor/composure-companion/releases/latest) into a folder named `composure-companion` inside your vault's `.obsidian/plugins/` folder, then turn it on under **Settings → Community plugins**. This page describes version 1.0.0. Its own README is the full reference.
+> The companion plugin is released as 1.0.1 and is not in Obsidian's community directory yet. Until it is, download `main.js`, `manifest.json` and `styles.css` from its [latest release](https://github.com/rztaylor/composure-companion/releases/latest) into a folder named `composure-companion` inside your vault's `.obsidian/plugins/` folder, then turn it on under **Settings → Community plugins**. This page describes version 1.0. Its own README is the full reference.
 
 ## First use
 
