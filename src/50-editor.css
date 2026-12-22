@@ -47,7 +47,6 @@
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1 {
   --composure-band-fill: var(--composure-h1-fill, transparent);
   --composure-edge-width: var(--composure-h1-edge-width, 0px);
-  --composure-edge-color: var(--composure-h1-edge-color, currentcolor);
   border-bottom: var(--composure-h1-rule);
   --composure-above-width: var(--composure-h1-rule-above-width, 0px);
   --composure-above-color: var(--composure-h1-rule-above-color, currentcolor);
@@ -61,7 +60,6 @@
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
   --composure-band-fill: var(--composure-h2-fill);
   --composure-edge-width: var(--composure-h2-edge-width, 0px);
-  --composure-edge-color: var(--composure-h2-edge-color, currentcolor);
   border-bottom: var(--composure-h2-rule);
   --composure-above-width: var(--composure-h2-rule-above-width);
   --composure-above-color: var(--composure-h2-rule-above-color);
@@ -76,7 +74,6 @@
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
   --composure-band-fill: var(--composure-h3-fill, transparent);
   --composure-edge-width: var(--composure-h3-edge-width, 0px);
-  --composure-edge-color: var(--composure-h3-edge-color, currentcolor);
   border-bottom: var(--composure-h3-rule);
   --composure-above-width: var(--composure-h3-rule-above-width, 0px);
   --composure-above-color: var(--composure-h3-rule-above-color, currentcolor);

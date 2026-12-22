@@ -177,6 +177,10 @@
 }
 
 /* Right to left: the opening mark comes first, on the right. */
-.markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout)):dir(rtl)::after {
+/* Right to left is read from Obsidian's own classes (the app, an editor, a
+   Reading View), as its style sheet does; `:dir()` needs a newer engine
+   than the oldest installer the theme supports. */
+:is(.mod-rtl, .is-rtl, .rtl) .markdown-rendered .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))::after,
+.markdown-rendered.rtl .callout[data-callout-metadata~="feature" i]:not(:where(.callout .callout))::after {
   background: var(--composure-quote-marks-open) right top / auto 100% no-repeat, var(--composure-quote-marks-close) left top / auto 100% no-repeat;
 }

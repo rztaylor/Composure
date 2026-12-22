@@ -59,8 +59,8 @@
      own div, so the div carries the request too. */
   .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
   .print .markdown-preview-view > div:has(> :is(h1, h2, h3, h4, h5, h6)) {
-    break-after: avoid;
-    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
   }
 
   /* The file name, printed as a title when "Include file name as title" is
@@ -142,8 +142,8 @@
      block that must not break to the next page even when it is longer than
      a page, which left most of a page empty before a long code block or
      callout. Orphans and widows keep at least two lines together. */
-  .print .markdown-rendered :is(figure, tr, .image-embed, img, .math-block, mjx-container[display="true"], .mermaid) {
-    break-inside: avoid;
+  .print .markdown-rendered :is(figure, tr, .image-embed, img, .math-block, .MathJax[display="true"], .mermaid) {
+    page-break-inside: avoid;
   }
 
   .print .markdown-rendered :is(pre, blockquote, .callout) {
@@ -153,7 +153,7 @@
 
   /* A callout's title stays with its first lines. */
   .print .markdown-rendered .callout-title {
-    break-after: avoid;
+    page-break-after: avoid;
   }
 
   /* Scrolling and clipping containers print everything: Chromium prints a

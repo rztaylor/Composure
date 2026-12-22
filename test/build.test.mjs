@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from '../scripts/build.mjs';
+import { builtCss } from './css.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -47,4 +48,26 @@ test('each embedded font carries its full licence text', () => {
     }
   }
   assert.doesNotMatch(css, /@licence-text/, 'every licence placeholder is replaced');
+});
+
+// The community directory's scan (COM-116). It lints theme.css against the
+// engine of the manifest's minimum version and counts every flagged line
+// towards the listing's scorecard. Each of these was a warning that has an
+// equivalent spelling the lint accepts; docs/dev/ops/release-governance.md
+// lists them and the warnings that remain.
+test('theme.css avoids the spellings the directory lint flags', () => {
+  const css = builtCss();
+  assert.doesNotMatch(css, /:dir\(/, 'right to left from .mod-rtl, .is-rtl, .rtl, not :dir()');
+  assert.doesNotMatch(css, /text-decoration-(line|style|color|thickness)\s*:/, 'underlines through the text-decoration shorthand and tokens');
+  assert.doesNotMatch(css, /[\s;{](column-gap|columns|column-count|column-width)\s*:/, 'gap, not column-gap');
+  assert.doesNotMatch(css, /[\s;{]break-(before|after|inside)\s*:/, 'page-break-*, not break-*');
+  assert.doesNotMatch(css, /display\s*:[^;]*contents/, 'display: contents through --composure-display-unboxed');
+  assert.doesNotMatch(css, /mjx-container/, '.MathJax, not the mjx-container element');
+});
+
+test('the author link is a profile, not the repository', () => {
+  const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
+  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  assert.match(manifest.authorUrl, /^https:\/\/github\.com\/[^/]+$/);
+  assert.ok(build().startsWith(`/*! Composure ${manifest.version} | ${pkg.homepage}\n`), 'the banner names the repository');
 });

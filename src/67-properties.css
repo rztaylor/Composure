@@ -86,8 +86,8 @@
   background-size: calc(100% - var(--size-4-1)) 1px;
 }
 
-.mod-rtl :where(.markdown-preview-view, .markdown-source-view) .metadata-container,
-:where(.markdown-preview-view, .markdown-source-view) .metadata-container:dir(rtl) {
+/* Obsidian's classes for right to left: the app, an editor, a Reading View. */
+:is(.mod-rtl, .is-rtl, .rtl) .metadata-container:where(:is(.markdown-preview-view, .markdown-source-view) *) {
   background-position: left bottom;
 }
 
@@ -193,7 +193,7 @@
   }
 
   & .metadata-container:not(.is-collapsed) .metadata-properties {
-    display: contents;
+    display: var(--composure-display-unboxed);
   }
 
   /* Folded rows the companion keeps shown still flow as a strip. */

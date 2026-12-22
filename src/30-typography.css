@@ -34,6 +34,10 @@
 }
 
 body {
+  /* The `contents` display keyword (no box of its own; the children take
+     its place), read by the bare callout and the Properties strip. Why a
+     token, and why its name leaves the keyword out: see 66-callouts.css. */
+  --composure-display-unboxed: contents;
   /* Shared heading scale: H5 and H6 sizes (17 and 16px at a 16px body),
      line heights, H4-H6 weights and tracking. The display scale of
      Technical, Editorial and Portfolio (40, 32, 26, 21px) scales H1 (and the

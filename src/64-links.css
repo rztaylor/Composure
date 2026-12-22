@@ -15,31 +15,58 @@
   --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
 }
 
+/* The underline is written as one `text-decoration` built from tokens, and
+   each kind of link and each state sets its tokens: the line (Obsidian's
+   own variables, so `none` there still removes it), the style, the colour
+   and, through Obsidian's --link-decoration-thickness, the thickness. The
+   longhands (text-decoration-color, -thickness) would say the same; the
+   community directory's lint reports them as partly supported at the
+   theme's minimum version (COM-116). The last two selectors outrank
+   Obsidian's hover rule for an unresolved link, which recolours it. */
 .markdown-rendered a:is(.internal-link, .external-link),
 .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline,
-.cm-s-obsidian span.cm-url {
-  text-decoration-thickness: 1px;
+.cm-s-obsidian span.cm-url,
+.markdown-rendered a.internal-link.is-unresolved:hover,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline:hover {
+  text-decoration: var(--composure-link-line, underline) var(--composure-link-line-style, solid) var(--composure-link-line-color, currentColor) var(--link-decoration-thickness, 1px);
   text-underline-offset: 0.2em;
 }
 
-.markdown-rendered a:is(.internal-link, .external-link):not(.is-unresolved),
-.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:not(.is-unresolved .cm-underline),
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline,
 .cm-s-obsidian span.cm-url {
-  text-decoration-color: var(--composure-link-underline);
+  --composure-link-line: var(--link-decoration, underline);
+  --composure-link-line-style: solid;
+  --composure-link-line-color: var(--composure-link-underline);
+}
+
+.markdown-rendered a.external-link,
+.markdown-source-view.mod-cm6 :is(.cm-link, .cm-url) .cm-underline,
+.cm-s-obsidian span.cm-url {
+  --composure-link-line: var(--link-external-decoration, underline);
 }
 
 .markdown-rendered a:is(.internal-link, .external-link):hover,
 .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:hover,
 .cm-s-obsidian span.cm-url:hover {
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
+  --composure-link-line: var(--link-decoration-hover, underline);
+  --composure-link-line-color: currentColor;
+  --link-decoration-thickness: 2px;
 }
 
-/* An unresolved link keeps its red underline on hover: the colour is what
-   says the note is missing. */
-.markdown-rendered a.internal-link.is-unresolved:hover,
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline:hover {
-  text-decoration-color: var(--link-unresolved-decoration-color);
+.markdown-rendered a.external-link:hover,
+.markdown-source-view.mod-cm6 :is(.cm-link, .cm-url) .cm-underline:hover,
+.cm-s-obsidian span.cm-url:hover {
+  --composure-link-line: var(--link-external-decoration-hover, underline);
+}
+
+/* An unresolved link is dotted and keeps its red underline on hover: the
+   colour is what says the note is missing. After the hover rule, which it
+   ties with. */
+.markdown-rendered a.internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline {
+  --composure-link-line-style: var(--link-unresolved-decoration-style, solid);
+  --composure-link-line-color: var(--link-unresolved-decoration-color);
 }
 
 .markdown-rendered a:focus-visible {
