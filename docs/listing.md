@@ -1,6 +1,6 @@
 # Community listing text
 
-Text for Composure's entry in Obsidian's community directory (COM-59, COM-107). Status: **proposed on 2026-12-21**. The owner agreed to present four note styles; the full wording below awaits approval. The text approved on 2026-12-13 described three styles. Limits (owner, 2026-12-13): short description 200 characters, long description 1,000 characters. Plain text, ready to paste; the counts include spaces. The long description field shows no paragraph breaks, so it is written as one continuous block.
+Text for Composure's entry in Obsidian's community directory (COM-59, COM-107). Status: **approved by the owner on 2026-12-22** for 1.0.0, as written below (four note styles; it names the Composure Companion plugin as available, so both are listed together). The text approved on 2026-12-13 described three styles. Limits (owner, 2026-12-13): short description 200 characters, long description 1,000 characters. Plain text, ready to paste; the counts include spaces. The long description field shows no paragraph breaks, so it is written as one continuous block.
 
 ## Short description (164 characters)
 
@@ -13,3 +13,19 @@ Composure is a clean, calm theme rooted in time-tested typography: comfortable l
 ## Desktop pictures
 
 Five, at 1200 × 800, in this order, from `docs/media/listing/`: `01-features.jpg`, `02-everyday.jpg`, `03-technical.jpg`, `04-editorial.jpg`, `05-portfolio.jpg`.
+
+## Mobile pictures
+
+None for 1.0.0 (owner, 2026-12-22). The directory takes up to five at 900 × 1600, but no real phone has been tested yet (Android is COM-115; iOS will not be tested), and a listing picture cannot say that it comes from desktop emulation. Add them once a real phone has been checked.
+
+## Checked against the directory's limits (2026-12-22)
+
+| Item | Limit | Actual |
+|---|---|---|
+| Short description | 200 characters | 164 |
+| Long description | 1,000 characters | 912 |
+| Desktop pictures | up to 5, 1200 × 800, JPEG, PNG or WebP, 5 MB each | 5, each 1200 × 800 JPEG, 130 to 252 KB |
+| Mobile pictures | up to 5, 900 × 1600 | none, as above |
+| `screenshot.png` in the repository root | about 512 × 288 | 512 × 288 PNG, 79 KB |
+
+The limits are those of Obsidian's developer docs as read on 2026-12-03 (`.agents/facts/release.md`). The owner pastes the text and uploads the pictures under **Edit listing** in the directory; nothing in the repository does that.
