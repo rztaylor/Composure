@@ -77,7 +77,7 @@ Most of these are Obsidian's:
 
 ## Companion plugin
 
-Not released yet. Its limits are on [its own page](companion-plugin.md#limits).
+Its limits are on [its own page](companion-plugin.md#limits).
 
 ## Reporting a problem
 
