@@ -2712,7 +2712,7 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
     justify-self: start;
     margin-inline-start: calc(-1 * var(--composure-bare-gap));
     height: calc(var(--line-height-normal) * 1em);
-    display: flex;
+    /* Obsidian's own display (flex) is kept, so print can hide the arrow. */
     align-items: center;
   }
 
@@ -3313,17 +3313,14 @@ p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float
       translate: none;
     }
   }
-}
 
-/* The canvas. An image paragraph may use it: wider than the measure in
-   Portfolio, centred on the prose column, never wider than the pane. Images
-   narrower than the canvas keep their size. Only with readable line length
-   on, and only for the note's own top-level blocks. The paragraph's block
-   (.el-p) is what widens, so the condition is written again for it: the
-   nesting selector does not work inside :has() (Chromium 150), or the
-   block could be "the one that holds an image paragraph". */
-.el-p:has(> p > .image-embed):not(:has(> p > :not(.image-embed:not([width], .patchwork-float, .patchwork-center), br))) {
-  :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > & {
+  /* The canvas. An image paragraph may use it: wider than the measure in
+     Portfolio, centred on the prose column, never wider than the pane.
+     Images narrower than the canvas keep their size. Only with readable
+     line length on, and only for the note's own top-level blocks. The
+     paragraph itself widens, out of its block (.el-p), which keeps the
+     measure. */
+  :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > & {
     --composure-breakout: min(var(--composure-canvas), 100cqi);
     width: var(--composure-breakout);
     max-width: none;
@@ -3332,7 +3329,7 @@ p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float
 
   /* A hero image, alone in its paragraph, may use the pane from edge to
      edge (Hero, below). */
-  :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > &:has(> p > .image-embed[alt="hero"]:only-child) {
+  :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-p > &:has(> .image-embed[alt="hero"]:only-child) {
     --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
   }
 }
@@ -3428,8 +3425,9 @@ p:has(> .image-embed):not(:has(> :not(.image-embed:not([width], .patchwork-float
     --composure-breakout: min(var(--composure-canvas), 100cqi);
   }
 
-  /* A hero image alone on its line (Hero, below). */
-  :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > &:has(> .image-embed[alt="hero"]):not(:has(> .image-embed ~ .image-embed)) {
+  /* A hero image alone on its line (Hero, below). The embed takes the wider
+     limit itself, found the way the hero rule finds it. */
+  :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > & > .image-embed[alt="hero"]:only-of-type {
     --composure-breakout: calc(100cqi + 2 * var(--file-margins-x, 32px));
   }
 }
@@ -4042,9 +4040,12 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
 
   /* Copy buttons, fold arrows, the embed's open-link button (Obsidian
      hides that one too) and audio players mean nothing on paper. Folded
-     callouts print open (Obsidian's rule). */
-  .print .markdown-rendered :is(.copy-code-button, .callout-fold, .heading-collapse-indicator, .collapse-indicator, .markdown-embed-link, .metadata-add-button, .media-embed audio) {
-    display: none !important;
+     callouts print open (Obsidian's rule). The copy button is named again
+     the way 63-code.css names it, to outweigh the rule there that shows it
+     when the pointer is elsewhere. */
+  .print .markdown-rendered :is(.copy-code-button, .callout-fold, .heading-collapse-indicator, .collapse-indicator, .markdown-embed-link, .metadata-add-button, .media-embed audio),
+  .print .markdown-rendered pre > button.copy-code-button {
+    display: none;
   }
 
   /* No room needs keeping for the open-link button. */

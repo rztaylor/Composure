@@ -78,7 +78,7 @@ test('the author link is a profile, not the repository', () => {
 // rules (see 70-images.css). Raise this number only knowingly.
 test('theme.css keeps its count of :has() down', () => {
   const count = (builtCss().match(/:has\(/g) || []).length;
-  assert.ok(count <= 30, `${count} uses of :has(); the scorecard counts each one`);
+  assert.ok(count <= 26, `${count} uses of :has(); the scorecard counts each one`);
 });
 
 // Chromium does not resolve the nesting selector inside :has() (150), so a
@@ -89,4 +89,13 @@ test('no nested rule uses & inside :has()', () => {
     while (depth && i < m.input.length) { const ch = m.input[i++]; if (ch === '(') depth++; else if (ch === ')') depth--; if (depth) arg += ch; }
     assert.ok(!arg.includes('&'), `& inside :has(${arg.slice(0, 60)})`);
   }
+});
+
+// Two uses remain, each against something Obsidian sets inline or with
+// !important itself (the featured quote's containment, the image preview's
+// max-width). The scan counts each one.
+test('theme.css keeps !important to the two Obsidian forces', () => {
+  const css = builtCss().replace(/\/\*[\s\S]*?\*\//g, '');
+  const count = (css.match(/!important/g) || []).length;
+  assert.ok(count <= 2, `${count} uses of !important`);
 });

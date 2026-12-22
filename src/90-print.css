@@ -229,9 +229,12 @@
 
   /* Copy buttons, fold arrows, the embed's open-link button (Obsidian
      hides that one too) and audio players mean nothing on paper. Folded
-     callouts print open (Obsidian's rule). */
-  .print .markdown-rendered :is(.copy-code-button, .callout-fold, .heading-collapse-indicator, .collapse-indicator, .markdown-embed-link, .metadata-add-button, .media-embed audio) {
-    display: none !important;
+     callouts print open (Obsidian's rule). The copy button is named again
+     the way 63-code.css names it, to outweigh the rule there that shows it
+     when the pointer is elsewhere. */
+  .print .markdown-rendered :is(.copy-code-button, .callout-fold, .heading-collapse-indicator, .collapse-indicator, .markdown-embed-link, .metadata-add-button, .media-embed audio),
+  .print .markdown-rendered pre > button.copy-code-button {
+    display: none;
   }
 
   /* No room needs keeping for the open-link button. */
