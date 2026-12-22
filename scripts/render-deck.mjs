@@ -54,4 +54,16 @@ for (const set of sets) {
     console.log(`Rendered ${name}`);
   }
 }
+// The directory's screenshot.png (512 x 288, in the repository root) is the listing's first
+// picture drawn at 16:9 (COM-121): the slide widens itself on a canvas this wide.
+if (!parts.length || parts.some((p) => "screenshot".includes(p) || "01-features".includes(p))) {
+  const png = join(tmp, "screenshot.png");
+  run(chrome, [
+    "--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
+    "--force-device-scale-factor=2", "--window-size=1422,800", "--virtual-time-budget=4000",
+    `--screenshot=${png}`, pathToFileURL(resolve(dir, "..", "listing", "01-features.html")).href,
+  ], { stdio: "ignore" });
+  run("sips", ["-z", "288", "512", "-s", "format", "png", png, "--out", resolve(dir, "..", "..", "..", "screenshot.png")], { stdio: "ignore" });
+  console.log("Rendered screenshot.png");
+}
 rmSync(tmp, { recursive: true, force: true });
