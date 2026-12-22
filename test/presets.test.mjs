@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { build } from '../scripts/build.mjs';
-import { root, stripComments, partial, rules, parts, value, tokens } from './css.mjs';
+import { root, stripComments, builtCss, partial, rules, parts, value, tokens } from './css.mjs';
 
 const PRESETS = ['editorial', 'technical', 'portfolio']; // priority order, lowest first
 
@@ -61,10 +61,9 @@ test('Everyday and every preset set the same complete set of tokens', () => {
   for (const set of rest) assert.deepEqual(set, first, 'presets differ in which tokens they set');
 });
 
-test('Everyday headings are plain: no rule or fill on H1-H3, in the text font', () => {
+test('Everyday headings are plain: no rule on H1-H3, in the text font', () => {
   const v = (t) => value(everydayRule.body, t);
   for (const t of ['--composure-h1-rule', '--composure-h2-rule', '--composure-h3-rule']) assert.equal(v(t), 'none', t);
-  assert.equal(v('--composure-h2-fill'), 'transparent');
   assert.equal(v('--composure-note-heading-font'), 'var(--font-text)');
 });
 
@@ -186,16 +185,15 @@ const ABOVE = ['width', 'color', 'gap'].map((k) => `rule-above-${k}`);
 const above = (body, level) => Object.fromEntries(ABOVE.map((k) => [k, value(body, `--composure-h${level}-${k}`)]));
 const NO_RULE_ABOVE = { 'rule-above-width': '0px', 'rule-above-color': 'currentcolor', 'rule-above-gap': '0em' };
 const ruleAbove = (width, color) => ({ 'rule-above-width': width, 'rule-above-color': color, 'rule-above-gap': '0.4em' });
-const RULE_ABOVE = { 1: ruleAbove('2px', 'var(--composure-ink)'), 2: ruleAbove('2px', 'var(--composure-ink)'), 3: ruleAbove('1px', 'var(--composure-rule)') };
+const RULE_ABOVE = ruleAbove('2px', 'var(--composure-ink)');
 
-// A heading token that a note style uses is set in every style block (or
-// worked out from those on the view, 30-typography.css) and read without a
-// fallback; one no style sets (the H1 and H3 rule above, fill and padding,
-// every start rule) is set in no style block and read with the note
-// style's look as its fallback. Either way every view reads a defined
-// value, and a style that starts using one of those tokens moves it into
-// every block (Everyday and every preset set the same set).
-test('heading tokens are set by every note style or read with a fallback, never neither', () => {
+// Every heading token the view adapters read is set in every style block
+// (or worked out from those on the view, 30-typography.css) and read
+// without a fallback, so every view reads a defined value (Everyday and
+// every preset set the same set). The tokens no style set, read with a
+// fallback (fill, padding, start rules, the H1 and H3 rule above), were
+// removed in COM-117.
+test('every heading token the adapters read is set by every note style', () => {
   // Tokens worked out from the style's on the view (30-typography.css) count as set.
   const typography = rules(partial('src/30-typography.css'));
   const derived = typography.filter((r) => r.selector === ':where(.markdown-preview-view, .markdown-source-view)').flatMap((r) => tokens(r.body));
@@ -205,9 +203,16 @@ test('heading tokens are set by every note style or read with a fallback, never 
   const reads = [...adapters.matchAll(/var\((--composure-h[1-3]-[\w-]+)\s*(,)?/g)];
   assert.ok(reads.length > 20, 'the adapters read heading tokens');
   for (const [, token, comma] of reads) {
-    if (comma) assert.ok(!styleTokens.has(token), `${token} is set by every note style but read with a fallback`);
-    else assert.ok(styleTokens.has(token), `${token} is read without a fallback but not set by the note styles`);
+    assert.ok(!comma, `${token} is read with a fallback: set it in every note style instead`);
+    assert.ok(styleTokens.has(token), `${token} is read but not set by the note styles`);
   }
+});
+
+// What the removed heading treatments needed (COM-113, COM-117): a fill,
+// padding, a start rule and the pull into the margin on H1-H3, and a rule
+// above on H1 and H3.
+test('no heading fill, padding, start rule or pull token is left', () => {
+  assert.doesNotMatch(builtCss(), /--composure-(h[1-3]-(fill|pad-(block|inline)|edge-\w+)|h[13]-rule-above-\w+|heading-pull|pull-(start|end)|band-fill|edge-(width|x)|pad-[xy])\b/);
 });
 
 // Both views draw the same heading look (Reading View and Live Preview
@@ -228,8 +233,7 @@ test('Reading View and Live Preview both draw each heading alignment and case to
 test("Technical's H2 has a rule above; no other style rules or shades a heading", () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     const technical = selector.includes('.composure-technical');
-    assert.deepEqual(above(body, 2), technical ? RULE_ABOVE[2] : NO_RULE_ABOVE, `H2 rule above in ${selector}`);
-    assert.equal(value(body, '--composure-h2-fill'), 'transparent', `H2 band in ${selector}`);
+    assert.deepEqual(above(body, 2), technical ? RULE_ABOVE : NO_RULE_ABOVE, `H2 rule above in ${selector}`);
   }
   const technical = presetRules.find((r) => r.selector.includes('.composure-technical')).body;
   for (const level of LEVELS) assert.equal(value(technical, `--composure-h${level}-rule`), 'none', `Technical H${level} rule below`);
