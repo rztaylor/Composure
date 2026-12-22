@@ -8,7 +8,7 @@ All of them share one calm, typographic look, grounded in the way good books and
 
 Choosing is easy. The [Composure Companion](https://github.com/rztaylor/composure-companion) plugin puts Style and Width buttons on every note and gives palettes, fonts and spacing a settings page. Without it, a note chooses its style with one line in its properties. Either way nothing locks you in: the theme is plain CSS, with no scripts, network requests or tracking.
 
-> **New:** Composure is in [Obsidian's community theme directory](https://community.obsidian.md/themes/composure). It is tested on macOS. [Composure Companion](https://github.com/rztaylor/composure-companion) is not in the directory yet; its README says how to add it by hand.
+> **New:** Composure and its plugin, Composure Companion, are both in Obsidian's community directory: [the theme](https://community.obsidian.md/themes/composure), [the plugin](https://community.obsidian.md/plugins/composure-companion). Tested on macOS. See [Install](#install).
 
 ## Four note styles
 
@@ -115,7 +115,9 @@ It also respects Obsidian's own settings: accent colour, font size, a font chose
 
 In Obsidian, open **Settings → Appearance → Themes → Manage**, search for **Composure** and select **Install and use**. Or start from [its page in the directory](https://community.obsidian.md/themes/composure).
 
-To add it by hand instead:
+For the Style and Width buttons and the settings page, add the plugin too: **Settings → Community plugins → Browse**, search for **Composure Companion**, then **Install** and **Enable**.
+
+To add the theme by hand instead:
 
 1. Download `theme.css` and `manifest.json` from the [latest release](https://github.com/rztaylor/Composure/releases/latest).
 2. Put both in a folder named `Composure` inside your vault's `.obsidian/themes/` folder.
