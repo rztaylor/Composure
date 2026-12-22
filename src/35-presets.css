@@ -73,9 +73,6 @@ body {
   --composure-h1-rule-gap: 0em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: transparent;
-  --composure-h2-pad-block: 0em;
-  --composure-h2-pad-inline: 0em;
   --composure-h2-rule-above-width: 0px;
   --composure-h2-rule-above-color: currentcolor;
   --composure-h2-rule-above-gap: 0em;
@@ -174,9 +171,6 @@ body {
   --composure-h1-rule-gap: 0em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: transparent;
-  --composure-h2-pad-block: 0em;
-  --composure-h2-pad-inline: 0em;
   --composure-h2-rule-above-width: 0px;
   --composure-h2-rule-above-color: currentcolor;
   --composure-h2-rule-above-gap: 0em;
@@ -269,9 +263,6 @@ body {
   --composure-h1-rule-gap: 0em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: transparent;
-  --composure-h2-pad-block: 0em;
-  --composure-h2-pad-inline: 0em;
   --composure-h2-rule-above-width: 2px;
   --composure-h2-rule-above-color: var(--composure-ink);
   --composure-h2-rule-above-gap: 0.4em;
@@ -370,9 +361,6 @@ body {
   --composure-h1-rule-gap: 0em;
   --composure-h2-rule: none;
   --composure-h2-rule-gap: 0em;
-  --composure-h2-fill: transparent;
-  --composure-h2-pad-block: 0em;
-  --composure-h2-pad-inline: 0em;
   --composure-h2-rule-above-width: 0px;
   --composure-h2-rule-above-color: currentcolor;
   --composure-h2-rule-above-gap: 0em;

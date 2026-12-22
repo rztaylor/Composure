@@ -31,106 +31,57 @@
   --composure-gap-above: 0px;
 }
 
-/* H1-H3 treatments: a bottom rule is a border on the line; vertical padding
-   sits inside the line box, so the fold arrow and `#` markers stay in the
-   line's normal flow. A rule above (the Technical H2) is painted below the
-   space above the heading and the padding makes room for it and its gap.
-   As in Reading View, no note style sets the H1 and H3 rule above, fill
-   and padding or any start rule today; the fallbacks are the note style's
-   look.
-
-   The heading text starts at the line's own edge, like body text, and the
-   band and start rule are painted outside the line, out into the side
-   margin by the padding (COM-25; capped at the margin as in Reading View).
-   CodeMirror lines cannot take margins (DOM notes), so nothing outside the
-   line is laid out: only painted. */
+/* H1-H3 rules: a rule below is a border on the line; its gap is padding
+   inside the line box, so the fold arrow and `#` markers stay in the
+   line's normal flow. Only H2 can have a rule above (Technical's), painted
+   below the space above the heading. As in Reading View, headings have no
+   fill, padding or start rule (COM-117). */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-1 {
-  --composure-band-fill: var(--composure-h1-fill, transparent);
-  --composure-edge-width: var(--composure-h1-edge-width, 0px);
   border-bottom: var(--composure-h1-rule);
-  --composure-above-width: var(--composure-h1-rule-above-width, 0px);
-  --composure-above-color: var(--composure-h1-rule-above-color, currentcolor);
-  --composure-above-gap: var(--composure-h1-rule-above-gap, 0em);
-  --composure-pad-y: var(--composure-h1-pad-block, 0em);
-  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-pad-y) + var(--composure-mark-room, 0px));
-  --composure-pad-x: var(--composure-h1-pad-inline, 0em);
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-mark-room, 0px));
   text-align: var(--composure-h1-align);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
-  --composure-band-fill: var(--composure-h2-fill);
-  --composure-edge-width: var(--composure-h2-edge-width, 0px);
-  border-bottom: var(--composure-h2-rule);
   --composure-above-width: var(--composure-h2-rule-above-width);
-  --composure-above-color: var(--composure-h2-rule-above-color);
   --composure-above-gap: var(--composure-h2-rule-above-gap);
-  --composure-pad-y: var(--composure-h2-pad-block);
-  padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-pad-y));
-  --composure-pad-x: var(--composure-h2-pad-inline);
+  border-bottom: var(--composure-h2-rule);
+  padding-bottom: var(--composure-h2-rule-gap);
   text-transform: var(--composure-h2-transform);
   text-align: var(--composure-h2-align);
 }
 
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-3 {
-  --composure-band-fill: var(--composure-h3-fill, transparent);
-  --composure-edge-width: var(--composure-h3-edge-width, 0px);
   border-bottom: var(--composure-h3-rule);
-  --composure-above-width: var(--composure-h3-rule-above-width, 0px);
-  --composure-above-color: var(--composure-h3-rule-above-color, currentcolor);
-  --composure-above-gap: var(--composure-h3-rule-above-gap, 0em);
-  --composure-pad-y: var(--composure-h3-pad-block, 0em);
-  padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-pad-y));
-  --composure-pad-x: var(--composure-h3-pad-inline, 0em);
+  padding-bottom: var(--composure-h3-rule-gap);
   text-transform: var(--composure-h3-transform);
   text-align: var(--composure-h3-align);
 }
 
-/* How far the band and start rule reach out of the line into the margin
-   (the pull, as in Reading View): padding and start rule, capped at the
-   note's side margin. */
-.cm-s-obsidian:where(.is-live-preview) .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) {
-  --composure-pull-start: min(var(--composure-pad-x) + var(--composure-edge-width), var(--composure-margin-x));
-  --composure-pull-end: min(var(--composure-pad-x), var(--composure-margin-x));
+/* Room above the text of an H2: the space above, the rule above and its
+   gap. The second selector beats Obsidian's rule that removes the padding
+   of a heading after another heading (above), so the rule above keeps its
+   room there too. */
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2,
+.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header):has(> br:only-child) + .cm-line.HyperMD-header-2 {
+  padding-top: calc(var(--composure-gap-above) + var(--composure-above-width) + var(--composure-above-gap));
 }
 
-/* Room above the text of H1-H3: the space above, the rule above and its
-   gap, and the band's padding. The second selector beats Obsidian's rule
-   that removes the padding of a heading after another heading (above), so
-   the rule above and the band keep their room there too. */
-.cm-s-obsidian:where(.is-live-preview) .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3),
-.cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header):has(> br:only-child) + .cm-line.HyperMD-header:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3) {
-  padding-top: calc(var(--composure-gap-above) + var(--composure-above-width) + var(--composure-above-gap) + var(--composure-pad-y));
-}
-
-/* Rules above, bands (a band chosen for any level) and start rules are
-   painted from below the space above the heading, so that space stays
-   unshaded without vertical margins on the line (CodeMirror measures line
-   heights). The rule above is the first background image: a stripe as wide
-   as the line (the text column) and as high as the rule, at the top of the
-   padding, so on a heading that wraps it sits over the first line only.
-   The band is the second; the parts of it out in the margin are two box
-   shadows, each the line's box moved out by the pull and shrunk by the
-   space above (--composure-gap-above, g): a shadow with spread -g/2 moved
-   down by g/2 covers exactly the shaded rows. Only H2 is painted, as only
-   H2 has a rule above (Technical's). A note style that gives H1 or H3 a
-   rule above or a band of its own sets that level's tokens in every style
-   block (35-presets.css), drops the fallbacks, and paints the level here
-   as H2. */
+/* The rule above is painted from below the space above the heading, so
+   that space stays clear without vertical margins on the line (CodeMirror
+   measures line heights): a background stripe as wide as the line (the
+   text column) and as high as the rule, at the top of the padding, so on a
+   heading that wraps it sits over the first line only. */
 .cm-s-obsidian:where(.is-live-preview) .cm-line.HyperMD-header-2 {
-  background-image:
-    linear-gradient(var(--composure-above-color), var(--composure-above-color)),
-    linear-gradient(var(--composure-band-fill), var(--composure-band-fill));
+  background-image: linear-gradient(var(--composure-h2-rule-above-color), var(--composure-h2-rule-above-color));
   background-repeat: no-repeat;
-  background-position: 0 var(--composure-gap-above), bottom;
-  background-size: 100% var(--composure-above-width), 100% calc(100% - var(--composure-gap-above));
-  box-shadow:
-    calc(-1 * var(--composure-pull-start) - var(--composure-gap-above) / 2) calc(var(--composure-gap-above) / 2) 0 calc(var(--composure-gap-above) / -2) var(--composure-band-fill),
-    calc(var(--composure-pull-end) + var(--composure-gap-above) / 2) calc(var(--composure-gap-above) / 2) 0 calc(var(--composure-gap-above) / -2) var(--composure-band-fill);
+  background-position: 0 var(--composure-gap-above);
+  background-size: 100% var(--composure-above-width);
 }
 
-/* A heading straight after a `---` break keeps the break as its only rule,
+/* An H2 straight after a `---` break keeps the break as its only rule,
    as in Reading View: the break's line, then at most one blank line. */
-.cm-s-obsidian:where(.is-live-preview) :is(.cm-line.hr, .cm-line.hr + .cm-line:has(> br:only-child)) + .cm-line.HyperMD-header {
+.cm-s-obsidian:where(.is-live-preview) :is(.cm-line.hr, .cm-line.hr + .cm-line:has(> br:only-child)) + .cm-line.HyperMD-header-2 {
   --composure-above-width: 0px;
   --composure-above-gap: 0em;
 }

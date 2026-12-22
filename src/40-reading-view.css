@@ -5,34 +5,15 @@
  * 30-typography.css; only the rules and fills are drawn here.
  */
 
-/* H1-H3 treatments. A note style sets a bottom rule and, for the Technical
-   H2, a rule above: a border over the heading's box, below its section gap
-   (the margin), with a gap of its own to the text. It is always solid, as
-   Live Preview paints it as a stripe (50-editor.css). The rule above, fill,
-   padding and start rule of H1 and H3, and the start rule of H2, are
-   tokens no note style sets today (the vault-wide heading treatments were
-   removed in COM-113); the fallbacks are the note style's look.
-
-   A heading of the note itself (not one in an embed, callout or list) is
-   pulled out into the side margin by its start rule and padding
-   (--composure-heading-pull, below), so its text starts at the same edge as
-   the body text and only the band or the rule sits outside it. The pull
-   never exceeds the note's side margin (--composure-margin-x, at least
-   16px; 85-responsive.css), so the band stays inside the pane; on a margin
-   narrower than the rule and padding the gap to the text shrinks instead.
-   The end of a band reaches past the text by its padding too, so the text
-   wraps at the measure. COM-25. */
+/* H1-H3 rules. A note style sets a rule below each level and, for the
+   Technical H2, a rule above: a border on the heading's box, below its
+   section gap (the margin), with a gap of its own to the text. It is always
+   solid, as Live Preview paints it as a stripe (50-editor.css). Headings
+   have no fill, padding or start rule: the vault-wide heading treatments
+   that drew them went in COM-113 and their tokens in COM-117. */
 .markdown-rendered h1 {
   border-bottom: var(--composure-h1-rule);
-  border-inline-start: var(--composure-h1-edge-width, 0px) var(--composure-h1-edge-style, none) var(--composure-h1-edge-color, currentcolor);
-  --composure-pad-x: var(--composure-h1-pad-inline, 0em);
-  --composure-edge-x: var(--composure-h1-edge-width, 0px);
-  padding: var(--composure-h1-pad-block, 0em) var(--composure-pad-x);
-  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-h1-pad-block, 0em) + var(--composure-mark-room, 0px));
-  border-top: var(--composure-h1-rule-above-width, 0px) solid var(--composure-h1-rule-above-color, currentcolor);
-  --composure-above-gap: var(--composure-h1-rule-above-gap, 0em);
-  padding-top: calc(var(--composure-above-gap) + var(--composure-h1-pad-block, 0em));
-  background-color: var(--composure-h1-fill, transparent);
+  padding-bottom: calc(var(--composure-h1-rule-gap) + var(--composure-mark-room, 0px));
   text-align: var(--composure-h1-align);
   /* The title's short rule, on an H1 that opens the note only (below). */
   background-image: linear-gradient(var(--composure-ink), var(--composure-ink));
@@ -42,56 +23,26 @@
 }
 
 .markdown-rendered h2 {
-  border-bottom: var(--composure-h2-rule);
-  border-inline-start: var(--composure-h2-edge-width, 0px) var(--composure-h2-edge-style, none) var(--composure-h2-edge-color, currentcolor);
-  --composure-pad-x: var(--composure-h2-pad-inline);
-  --composure-edge-x: var(--composure-h2-edge-width, 0px);
-  padding: var(--composure-h2-pad-block) var(--composure-pad-x);
-  padding-bottom: calc(var(--composure-h2-rule-gap) + var(--composure-h2-pad-block));
-  border-top: var(--composure-h2-rule-above-width) solid var(--composure-h2-rule-above-color);
   --composure-above-gap: var(--composure-h2-rule-above-gap);
-  padding-top: calc(var(--composure-above-gap) + var(--composure-h2-pad-block));
-  background-color: var(--composure-h2-fill);
+  border-top: var(--composure-h2-rule-above-width) solid var(--composure-h2-rule-above-color);
+  border-bottom: var(--composure-h2-rule);
+  padding-top: var(--composure-above-gap);
+  padding-bottom: var(--composure-h2-rule-gap);
   text-transform: var(--composure-h2-transform);
   text-align: var(--composure-h2-align);
 }
 
 .markdown-rendered h3 {
   border-bottom: var(--composure-h3-rule);
-  border-inline-start: var(--composure-h3-edge-width, 0px) var(--composure-h3-edge-style, none) var(--composure-h3-edge-color, currentcolor);
-  --composure-pad-x: var(--composure-h3-pad-inline, 0em);
-  --composure-edge-x: var(--composure-h3-edge-width, 0px);
-  padding: var(--composure-h3-pad-block, 0em) var(--composure-pad-x);
-  padding-bottom: calc(var(--composure-h3-rule-gap) + var(--composure-h3-pad-block, 0em));
-  border-top: var(--composure-h3-rule-above-width, 0px) solid var(--composure-h3-rule-above-color, currentcolor);
-  --composure-above-gap: var(--composure-h3-rule-above-gap, 0em);
-  padding-top: calc(var(--composure-above-gap) + var(--composure-h3-pad-block, 0em));
-  background-color: var(--composure-h3-fill, transparent);
+  padding-bottom: var(--composure-h3-rule-gap);
   text-transform: var(--composure-h3-transform);
   text-align: var(--composure-h3-align);
 }
 
-/* The pull. --composure-pull-start is how far the box reaches out at the
-   start (rule and padding, capped at the margin); the start padding is what
-   is left of it after the rule. Elsewhere the pull is 0 and nothing moves. */
-.markdown-rendered :is(h1, h2, h3) {
-  --composure-pull-start: calc(var(--composure-heading-pull, 0) * min(var(--composure-pad-x) + var(--composure-edge-x), var(--composure-margin-x)));
-  --composure-pull-end: calc(var(--composure-heading-pull, 0) * min(var(--composure-pad-x), var(--composure-margin-x)));
-  margin-inline: calc(-1 * var(--composure-pull-start)) calc(-1 * var(--composure-pull-end));
-  padding-inline-start: max(0px, var(--composure-pad-x) - var(--composure-heading-pull, 0) * (var(--composure-pad-x) + var(--composure-edge-x)) + var(--composure-pull-start));
-}
-
-/* Headings of the note: direct sections of the sizer in Reading View, of
-   the note in the print DOM (which has no sizer). Embedded notes have their
-   own sizer and are left alone. */
-:where(.markdown-preview-sizer, .print .markdown-preview-view) > div > :where(h1, h2, h3):not(:where(.markdown-embed *)) {
-  --composure-heading-pull: 1;
-}
-
-/* A heading straight after a `---` break keeps the break as its only rule:
+/* An H2 straight after a `---` break keeps the break as its only rule:
    no rule above it as well (on screen, .el-hr + div; in the print DOM the
    hr is a direct child of the note). */
-.markdown-rendered :is(.el-hr, hr) + div > :is(h1, h2, h3) {
+.markdown-rendered :is(.el-hr, hr) + div > h2 {
   border-top: none;
   --composure-above-gap: 0em;
 }
