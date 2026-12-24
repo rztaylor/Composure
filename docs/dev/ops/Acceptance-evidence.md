@@ -596,7 +596,9 @@ Composure Companion 0.1.0 (prototype, `plugin/`; then named Composure Presets, i
 | Properties, unfolded, Live Preview, light | Same rows and values; dates have no calendar icon (Obsidian's change); the block is 4px taller |
 | PDF export, Callouts and embeds technical, A4 | Five pages, identical pixel for pixel between the versions at 60 dpi |
 | Composure Companion 1.0.2: loads, header buttons, More options, image menu, Properties fold, settings page | Pass, same as on 1.15.1; no new errors in the console |
-| Mobile emulation, the Electron 45 installer, keyboard focus, popout windows, the other PDF fixtures | NOT CHECKED on 1.16.2 |
+| The current installer (Electron 45.3.4, Chromium 156), theme 1.0.1 on 1.16.2 (COM-125): the same 64 dumps against those taken on Electron 43.8.9 | Pass: 57 identical element for element. 7 differ only in content sized after it loads: the PDF embed in the two Images fixtures (Obsidian sets its height inline to fit the page once the PDF has loaded; 800px before), the Patchwork fixture's gallery, and 5px of total height in Callouts and embeds |
+| Settings, Properties and PDF export on the current installer | NOT CHECKED |
+| Mobile emulation, keyboard focus, popout windows, the other PDF fixtures | NOT CHECKED on 1.16.2 |
 
 ## Defects found
 
