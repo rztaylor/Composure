@@ -589,7 +589,7 @@ Composure Companion 0.1.0 (prototype, `plugin/`; then named Composure Presets, i
 | Check | Result |
 |---|---|
 | Selectors and variables of `theme.css` against both versions' `app.css` and `app.js` | No selector lost. Two variables the theme sets are no longer read (slider thumb border and focus shadow) |
-| Every element's computed style and box, 29 fixtures, Reading View and Live Preview, light; three fixtures also dark. Released theme (1.0.0), 1.15.1 against 1.16.2 | FAIL: callout content indent and gaps, inline code radius and Live Preview fill, code block padding, language label radius, footnote references (defect D8) |
+| Every element's computed style and box, 29 fixtures, Reading View and Live Preview, light; seven of them also dark, covering the four note styles. Released theme (1.0.0), 1.15.1 against 1.16.2 | FAIL: callout content indent and gaps, inline code radius and Live Preview fill, code block padding, language label radius, footnote references (defect D8) |
 | The same, this change on 1.15.1 against 1.0.0 on 1.15.1 | Pass: every element identical |
 | The same, this change on 1.16.2 against 1.0.0 on 1.15.1 | Pass for callouts and code. Left: footnote references (a decision), the copy button's size, Live Preview heading lines 1 to 2px, a Patchwork collage at the top of a callout 8px lower |
 | Settings (Editor, Appearance, Composure Companion), light | Toggles were rounded rectangles (D8); pills after the change. Steppers and dropdowns take the theme's outline |
