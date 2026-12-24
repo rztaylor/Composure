@@ -2414,6 +2414,16 @@ p:not(:has(.internal-embed, > br)) {
   --link-decoration-thickness: 1px;
   --link-unresolved-decoration-color: var(--composure-callout-red);
   --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
+  /* Footnote references: Obsidian 1.16 draws them as round grey labels.
+     Here they stay a small raised number in the link colour, in both
+     views, with nothing behind it. Earlier versions do not read these. */
+  --footnote-ref-background: transparent;
+  --footnote-ref-background-hover: transparent;
+  --footnote-ref-color: var(--link-color);
+  --footnote-ref-color-hover: var(--link-color-hover);
+  --footnote-ref-padding-x: 0;
+  --footnote-ref-padding-y: 0;
+  --footnote-ref-radius: 0;
 }
 
 /* The underline is written as one `text-decoration` built from tokens, and
