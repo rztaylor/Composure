@@ -1,6 +1,6 @@
 # Obsidian DOM notes
 
-Observed in Obsidian 1.15.1 (macOS, Electron 43, Chromium 150) with the test vault, December 2026, by reading the live DOM and computed styles through `obsidian eval`. Recheck after Obsidian updates; class names here are observations, not a documented API.
+Observed in Obsidian 1.15.1 (macOS, Electron 43, Chromium 150) with the test vault, December 2026, by reading the live DOM and computed styles through `obsidian eval`. Recheck after Obsidian updates; class names here are observations, not a documented API. What differs in 1.16.2 is in "Obsidian 1.16.2 (COM-122)" at the end; the rest was not read again there.
 
 ## A Markdown leaf
 
@@ -353,3 +353,19 @@ Public Sans 2.001 has no `smcp` (small capitals) feature. `font-variant-caps: sm
 - Split pane: `app.workspace.getLeaf('split', 'vertical')`, then `leaf.openFile(app.vault.getAbstractFileByPath(path))`; `leaf.detach()` closes it.
 - Readable line length: `app.vault.setConfig('readableLineLength', false|true)` applies at once.
 - Hover preview: `app.workspace.trigger('hover-link', {event, source: 'preview', hoverParent: view, targetEl, linktext, sourcePath})`.
+
+## Obsidian 1.16.2 (COM-122)
+
+Compared with 1.15.1 on the same machine and installer (Electron 43.8.9, Chromium 150), two instances side by side on copies of the test vault. Method: `app.css` and `app.js` of both versions taken from their `.asar` files and compared; then every element's computed style and box in every fixture, both views, compared between the versions.
+
+- No class or attribute the theme selects was removed. Of the Obsidian variables the theme sets, two are no longer read: `--slider-thumb-border-color` and `--slider-thumb-shadow-focus` (a slider's focus is now a 3px outline in `--background-modifier-border-focus`).
+- Callouts: `.callout-content` has `padding-inline-start: var(--callout-content-indent)` (default `calc(var(--icon-size) + var(--size-4-2))`, 24px). `.callout` has `margin-block: var(--p-spacing)` (was `margin: 1em 0`), and the Live Preview rule `.markdown-source-view.mod-cm6 .callout { margin: 0 }` is gone; the widget is flush through `.markdown-rendered > :first-child` and `:last-child`. New: `.callout-content > :first-child { margin-top: … }`, which also reaches a Patchwork collage.
+- Inline code: `--code-inline-radius`, `--code-inline-background`, `--code-inline-padding-*`, `--code-inline-size`, `--code-inline-border-*`. In Live Preview the rule is `.cm-s-obsidian span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code):not(.obsidian-search-match-highlight)`, which outranks `.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) span.cm-inline-code`: set the variables rather than the properties.
+- Code blocks: `--code-padding-x` (20px) and `--code-padding-y` (16px); `.code-block-flair` has its own radius (`--radius-s`) and sits 8px from the top and right; the copy button has no margin and 8px padding.
+- Footnotes: references are labels styled by `--footnote-ref-background`, `-background-hover`, `-color`, `-color-hover`, `-padding-x`, `-padding-y`, `-radius`. Reading View no longer shows the brackets; Live Preview folds the reference to `span.cm-footref-label.is-collapsed`.
+- Controls: `--toggle-radius`, `--toggle-thumb-radius` and `--slider-thumb-radius` default to `var(--radius-xl)` (were fixed lengths). `--toggle-background` defaults to `--background-modifier-border-hover`. Number settings such as Font size are a `.stepper` (two `.stepper-button`s, `--stepper-*` variables) instead of a slider.
+- Settings: a tab's `containerEl` is inside `.setting-tab-screen`, inside `.vertical-tab-content-container`.
+- Properties: date and date-time values are a `div.date-input` instead of `input[type=date]`; the calendar icon is gone.
+- Live Preview: a blank line has `.HyperMD-empty-line`; `img.cm-widgetBuffer` is `vertical-align: baseline` (was `text-top`), which moves heading lines by 1 to 2px. An embed whose note shows its title has `.markdown-embed.show-inline-title`.
+- Other: `--corner-shape: superellipse(1.33)` on macOS (the theme sets `round`), iframes inside `div.webview-frame`, and `#invert` on an image link inverts it in dark mode.
+- Print: the print DOM is still `body > .print > .markdown-preview-view.markdown-rendered` with the note's classes; an exported fixture (Callouts and embeds technical, A4) is the same picture, page for page, from both versions.

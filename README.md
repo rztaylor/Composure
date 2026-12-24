@@ -152,7 +152,7 @@ The [user guide](docs/user/README.md) covers everything else, with screenshots a
 
 ## Compatibility
 
-- **Obsidian 1.4.5 or later.** That minimum comes from research into the features the theme uses; only 1.15.1 has been tested.
+- **Obsidian 1.4.5 or later.** That minimum comes from research into the features the theme uses; only 1.15.1 and 1.16.2 have been tested.
 - **Installer:** some colours need the browser engine of an Obsidian installer from about 1.2.7 or later (confirmed with 1.4.5). The engine comes with the installer, not with in-app updates, so if you have updated for years without reinstalling, download a fresh installer.
 - **Desktop:** tested on macOS. Windows and Linux are untested.
 - **Mobile:** phone-width layouts are checked in Obsidian's mobile emulation only; real phones and tablets are untested. iOS needs 16.5 or later for everything the theme uses.
