@@ -41,6 +41,19 @@
   --callout-title-size: calc(var(--composure-callout-title-scale) * 1em);
   --callout-title-weight: var(--composure-callout-title-weight);
   --callout-content-padding: 0;
+  /* Obsidian 1.16 indents the content to the title's text, past the icon.
+     Here the text starts at the icon's edge, and the bare layout gives it a
+     column of its own. Earlier versions do not read the variable. */
+  --callout-content-indent: 0;
+}
+
+/* Obsidian 1.16 spaces a callout like a paragraph (--p-spacing), which pulls
+   boxed callouts together in Reading View where paragraphs sit close
+   (Technical). The gap stays what it was before 1.16. One class, so
+   Obsidian's reset for the first and last child of a rendered block still
+   wins: that is what keeps the Live Preview widget flush. */
+:where(.markdown-preview-view, .markdown-source-view) .callout {
+  margin-block: 1em;
 }
 
 /* Monochrome callouts: every type in the muted ink, on a muted tint. The

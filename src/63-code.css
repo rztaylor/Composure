@@ -25,6 +25,15 @@
   --composure-code-border: var(--composure-rule-strong);
   --code-normal: var(--composure-ink);
   --code-radius: 0;
+  /* Obsidian 1.16 gives inline code its own variables, and code blocks
+     more padding. Inline code stays square and on the quote fill in both
+     views (from 1.16 a rule of Obsidian's outranks the Live Preview one
+     further down), and a block keeps the padding it had before 1.16.
+     Earlier versions do not read these. */
+  --code-inline-radius: 0;
+  --code-inline-background: var(--composure-quote-fill);
+  --code-padding-x: var(--size-4-4);
+  --code-padding-y: var(--size-4-3);
   --code-comment: var(--composure-muted);
   --code-punctuation: var(--composure-muted);
   --code-operator: var(--composure-muted);
@@ -91,6 +100,12 @@
   opacity: 1;
   outline: 2px solid var(--composure-link);
   outline-offset: -2px;
+}
+
+/* Live Preview's language label took the block's radius until Obsidian
+   1.16, which gives it a rounded one of its own. */
+.markdown-source-view.mod-cm6 .code-block-flair {
+  border-radius: 0;
 }
 
 /* Inline code: muted red ink on the light quote fill. */
