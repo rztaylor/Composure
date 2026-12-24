@@ -1,6 +1,6 @@
 # Release governance
 
-Composure has not been released. The first release is 1.0.0 of the theme, followed by 1.0.0 of the companion plugin from its own repository (owner, 2026-12-12). This records the policy releases follow; `.agents/facts/release.md` is the short form agents read.
+Composure 1.0.0 was released on 2026-12-22, as was 1.0.0 of the companion plugin from its own repository; 1.0.1 (2026-12-24) carries the fixes for Obsidian 1.16. This records the policy releases follow; `.agents/facts/release.md` is the short form agents read.
 
 ## Versioning and tags
 
@@ -21,7 +21,7 @@ A release is blocked until:
 
 ## Support boundaries
 
-Desktop on macOS is tested during development. Windows, Linux, iOS and Android are untested until someone records evidence; say so in the release notes. Minimum Obsidian version is the one in `manifest.json` (1.4.5 for the theme, 1.4.4 for the plugin), set from research into the features each needs (COM-35); only 1.15.1 is tested, so the release notes say the minimum is researched, not tested, and name the installer and iOS limits recorded in the decision log.
+Desktop on macOS is tested during development. Windows, Linux, iOS and Android are untested until someone records evidence; say so in the release notes. Minimum Obsidian version is the one in `manifest.json` (1.4.5 for the theme, 1.4.4 for the plugin), set from research into the features each needs (COM-35); only 1.15.1 and 1.16.2 are tested, so the release notes say the minimum is researched, not tested, and name the installer and iOS limits recorded in the decision log.
 
 ## Publishing
 

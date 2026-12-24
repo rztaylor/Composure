@@ -4,6 +4,8 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
 ### Fixed
 
 - Obsidian 1.16 changed several of its defaults, which moved things in Composure 1.0.0. On Obsidian 1.16 they are back where they are on 1.15.1, and nothing changes on 1.15.1:
@@ -15,7 +17,8 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
-- Checked on Obsidian 1.16.2 as well as 1.15.1 (macOS desktop): every fixture note measured side by side in Reading View and Live Preview, Settings, Properties, PDF export and the companion plugin's menus. See the known limits for what that check did not cover.
+- Checked on Obsidian 1.16.2 as well as 1.15.1, on macOS desktop: the theme's test notes measured side by side on both versions in Reading View and Live Preview, light and dark, with Settings, Properties, PDF export and the companion plugin's menus. That check ran on the browser engine of the 1.15.1 installer, not the newer installer Obsidian now offers.
+- Unchanged from 1.0.0: requires Obsidian 1.4.5 or later (researched, not tested; use a current installer), and iOS 16.5 or later for everything the theme uses. Windows, Linux, Android and iOS are still untested, as are right-to-left notes and screen readers. The known limits are in the user guide (`docs/user/limits.md`).
 
 ## [1.0.0] - 2026-12-22
 
