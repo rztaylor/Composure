@@ -2292,6 +2292,15 @@ p:not(:has(.internal-embed, > br)) {
   --composure-code-border: var(--composure-rule-strong);
   --code-normal: var(--composure-ink);
   --code-radius: 0;
+  /* Obsidian 1.16 gives inline code its own variables, and code blocks
+     more padding. Inline code stays square and on the quote fill in both
+     views (from 1.16 a rule of Obsidian's outranks the Live Preview one
+     further down), and a block keeps the padding it had before 1.16.
+     Earlier versions do not read these. */
+  --code-inline-radius: 0;
+  --code-inline-background: var(--composure-quote-fill);
+  --code-padding-x: var(--size-4-4);
+  --code-padding-y: var(--size-4-3);
   --code-comment: var(--composure-muted);
   --code-punctuation: var(--composure-muted);
   --code-operator: var(--composure-muted);
@@ -2360,6 +2369,12 @@ p:not(:has(.internal-embed, > br)) {
   outline-offset: -2px;
 }
 
+/* Live Preview's language label took the block's radius until Obsidian
+   1.16, which gives it a rounded one of its own. */
+.markdown-source-view.mod-cm6 .code-block-flair {
+  border-radius: 0;
+}
+
 /* Inline code: muted red ink on the light quote fill. */
 .markdown-rendered :not(pre) > code,
 .cm-s-obsidian .cm-line:not(.HyperMD-codeblock) span.cm-inline-code {
@@ -2399,6 +2414,16 @@ p:not(:has(.internal-embed, > br)) {
   --link-decoration-thickness: 1px;
   --link-unresolved-decoration-color: var(--composure-callout-red);
   --composure-link-underline: color-mix(in srgb, currentColor 55%, transparent);
+  /* Footnote references: Obsidian 1.16 draws them as round grey labels.
+     Here they stay a small raised number in the link colour, in both
+     views, with nothing behind it. Earlier versions do not read these. */
+  --footnote-ref-background: transparent;
+  --footnote-ref-background-hover: transparent;
+  --footnote-ref-color: var(--link-color);
+  --footnote-ref-color-hover: var(--link-color-hover);
+  --footnote-ref-padding-x: 0;
+  --footnote-ref-padding-y: 0;
+  --footnote-ref-radius: 0;
 }
 
 /* The underline is written as one `text-decoration` built from tokens, and
@@ -2556,6 +2581,19 @@ p:not(:has(.internal-embed, > br)) {
   --callout-title-size: calc(var(--composure-callout-title-scale) * 1em);
   --callout-title-weight: var(--composure-callout-title-weight);
   --callout-content-padding: 0;
+  /* Obsidian 1.16 indents the content to the title's text, past the icon.
+     Here the text starts at the icon's edge, and the bare layout gives it a
+     column of its own. Earlier versions do not read the variable. */
+  --callout-content-indent: 0;
+}
+
+/* Obsidian 1.16 spaces a callout like a paragraph (--p-spacing), which pulls
+   boxed callouts together in Reading View where paragraphs sit close
+   (Technical). The gap stays what it was before 1.16. One class, so
+   Obsidian's reset for the first and last child of a rendered block still
+   wins: that is what keeps the Live Preview widget flush. */
+:where(.markdown-preview-view, .markdown-source-view) .callout {
+  margin-block: 1em;
 }
 
 /* Monochrome callouts: every type in the muted ink, on a muted tint. The
@@ -3619,7 +3657,13 @@ body:is(.theme-light, .theme-dark) {
   --tab-switcher-preview-corner-shape: round;
   --status-bar-radius: var(--radius-l) 0 0 0;
   --swatch-radius: var(--radius-s);
-  /* Toggles and slider thumbs keep their familiar rounded shapes. */
+  /* Toggles and slider thumbs keep their familiar rounded shapes. From
+     Obsidian 1.16 they take their radius from --radius-xl, which is small
+     here, so it is given: any radius of half the control's height or more
+     draws the same pill, which is what earlier versions already had. */
+  --toggle-radius: 24px;
+  --toggle-thumb-radius: 24px;
+  --slider-thumb-radius: 24px;
 
   /* ---- Surfaces and lines -------------------------------------------- */
   --titlebar-background: var(--composure-chrome);

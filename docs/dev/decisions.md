@@ -2,6 +2,19 @@
 
 Durable product and architecture decisions, newest first. "Owner" is the repository owner. A default described as *proposed* has not been approved by the owner from real screenshots.
 
+## 2026-12-24
+
+- **On Obsidian 1.16 the theme keeps the look it was released with (COM-122; the owner chose the footnote look on 2026-12-24).** Obsidian 1.16.0 to 1.16.2 removed no selector the theme uses, but changed defaults under it. Compared on 1.15.1 and 1.16.2 side by side, every element of every fixture, the released theme differed in seven ways; five are put back by setting Obsidian's new variables, which earlier versions do not read, so nothing changes on 1.15.1 (measured: every element identical there).
+  - *Callout content* is indented past the icon from 1.16 (`--callout-content-indent`). Set to 0: the text starts at the callout's edge as designed, and the bare layout has a column of its own for the icon.
+  - *Callout gaps* follow `--p-spacing` from 1.16, so they shrank in Reading View wherever paragraphs sit close (16px to 10.4px in Technical). They are `1em` again, set with one class so that Obsidian's reset for the first and last child of a rendered block still wins; that reset is what keeps the Live Preview widget flush.
+  - *Inline code* gets `--code-inline-radius: 0` and `--code-inline-background` (the quote fill). The second matters for parity: a new rule of Obsidian's outranks the theme's Live Preview rule, and inline code had taken the code block's fill there.
+  - *Code blocks* keep 12px by 16px padding (`--code-padding-x`, `-y`; 1.16 raised them to 16px by 20px), and the Live Preview language label its square corners.
+  - *Toggles* take `--radius-xl` from 1.16, which is 6px here, so they turned into rounded rectangles. `--toggle-radius`, `--toggle-thumb-radius` and `--slider-thumb-radius` are now given.
+  - *Footnote references (owner, 2026-12-24)*: 1.16 draws them as round grey labels without brackets. The theme sets the new `--footnote-ref-*` variables so that a reference is a small raised number in the link colour with nothing behind it, the same in both views. It is not the 1.15.1 look (`[1]` in Reading View, `[^1]` in Live Preview): the brackets are Obsidian's and are gone. The owner chose it from a comparison picture of actual Obsidian (1.15.1, 1.16.2's default and this, both views, light), over a squared version of Obsidian's label and Obsidian's default.
+  - *Left as Obsidian now has them:* the copy button (4px taller, 2px nearer the corner), steppers in place of some sliders, date properties without the calendar icon, and Live Preview heading lines 1 to 2px taller or shorter (an image buffer's alignment changed).
+  - *Not fixed here:* a Patchwork collage that opens a callout gains 8px above it on 1.16, from a new rule of Obsidian's for a callout's first child. `--slider-thumb-border-color` and `--slider-thumb-shadow-focus` are no longer read on 1.16 and stay for earlier versions.
+  - *Not checked:* the newer installer (Electron 45) that Obsidian recommends with 1.16.2, mobile emulation, and a full acceptance walk on 1.16.2.
+
 ## 2026-12-22
 
 - **The directory screenshot is the features picture (owner, COM-121).** `screenshot.png` was the four-tile poster of COM-52. The owner prefers the listing's first picture, so `screenshot.png` is now that slide drawn at 16:9 and scaled to 512 × 288, by the script that renders the listing pictures. It is drawn again rather than cropped, because the slide is 3:2 and a 16:9 crop would cut its list of features: on the wider canvas the wall of notes grows by a fifth to fill the width. At 512 px the small second line under each feature is hard to read; the headings are not. The old poster stays as the guide's opening picture.

@@ -4,6 +4,19 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Fixed
+
+- Obsidian 1.16 changed several of its defaults, which moved things in Composure 1.0.0. On Obsidian 1.16 they are back where they are on 1.15.1, and nothing changes on 1.15.1:
+  - Callout text starts at the callout's edge again instead of 24px in, so a bare callout's text sits beside its rule, and the gap between callouts in Reading View no longer shrinks with the note style's paragraph spacing (it had closed up most in Technical).
+  - Inline code is square again, and has the same background in Live Preview as in Reading View (it had taken the darker code block colour in Live Preview).
+  - Code blocks keep their padding, and the language label in Live Preview its square corners.
+  - Toggles in Settings are pills again, not small rounded rectangles.
+- Footnote references are a small raised number in the link colour in both views. Obsidian 1.16 draws them as round grey labels and no longer shows the square brackets, which did not suit the theme's square, quiet inline elements.
+
+### Changed
+
+- Checked on Obsidian 1.16.2 as well as 1.15.1 (macOS desktop): every fixture note measured side by side in Reading View and Live Preview, Settings, Properties, PDF export and the companion plugin's menus. See the known limits for what that check did not cover.
+
 ## [1.0.0] - 2026-12-22
 
 The first release. Nothing has been published before it, so this section describes the theme as it is.

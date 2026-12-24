@@ -94,6 +94,6 @@ Under **Settings → Composure Companion → Properties**. These options change 
 
 ## Limits
 
-Tested on macOS with Obsidian 1.15.1 only, and on phones only in desktop mobile emulation. See the plugin's [README](https://github.com/rztaylor/composure-companion#known-limits) for its full list of known limits.
+Tested on macOS only, with Obsidian 1.15.1 and 1.16.2, and on phones only in desktop mobile emulation. See the plugin's [README](https://github.com/rztaylor/composure-companion#known-limits) for its full list of known limits.
 
 Next: [Known limits](limits.md)

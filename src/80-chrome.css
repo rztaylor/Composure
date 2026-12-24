@@ -84,7 +84,13 @@ body:is(.theme-light, .theme-dark) {
   --tab-switcher-preview-corner-shape: round;
   --status-bar-radius: var(--radius-l) 0 0 0;
   --swatch-radius: var(--radius-s);
-  /* Toggles and slider thumbs keep their familiar rounded shapes. */
+  /* Toggles and slider thumbs keep their familiar rounded shapes. From
+     Obsidian 1.16 they take their radius from --radius-xl, which is small
+     here, so it is given: any radius of half the control's height or more
+     draws the same pill, which is what earlier versions already had. */
+  --toggle-radius: 24px;
+  --toggle-thumb-radius: 24px;
+  --slider-thumb-radius: 24px;
 
   /* ---- Surfaces and lines -------------------------------------------- */
   --titlebar-background: var(--composure-chrome);
