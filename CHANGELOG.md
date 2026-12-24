@@ -4,6 +4,10 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Changed
+
+- The theme's test notes were measured again on Obsidian's current installer (Electron 45) with Obsidian 1.16.2, and are the same there as on the older installer's engine. Settings, Properties and PDF export were not repeated on it.
+
 ## [1.0.1] - 2026-12-24
 
 ### Fixed

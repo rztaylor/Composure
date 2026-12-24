@@ -13,7 +13,7 @@ Durable product and architecture decisions, newest first. "Owner" is the reposit
   - *Footnote references (owner, 2026-12-24)*: 1.16 draws them as round grey labels without brackets. The theme sets the new `--footnote-ref-*` variables so that a reference is a small raised number in the link colour with nothing behind it, the same in both views. It is not the 1.15.1 look (`[1]` in Reading View, `[^1]` in Live Preview): the brackets are Obsidian's and are gone. The owner chose it from a comparison picture of actual Obsidian (1.15.1, 1.16.2's default and this, both views, light), over a squared version of Obsidian's label and Obsidian's default.
   - *Left as Obsidian now has them:* the copy button (4px taller, 2px nearer the corner), steppers in place of some sliders, date properties without the calendar icon, and Live Preview heading lines 1 to 2px taller or shorter (an image buffer's alignment changed).
   - *Not fixed here:* a Patchwork collage that opens a callout gains 8px above it on 1.16, from a new rule of Obsidian's for a callout's first child. `--slider-thumb-border-color` and `--slider-thumb-shadow-focus` are no longer read on 1.16 and stay for earlier versions.
-  - *Not checked:* the newer installer (Electron 45) that Obsidian recommends with 1.16.2, mobile emulation, and a full acceptance walk on 1.16.2.
+  - *Not checked:* mobile emulation, and a full acceptance walk on 1.16.2. The newer installer (Electron 45) that Obsidian recommends with 1.16.2 was not checked for 1.0.1; the notes were measured on it afterwards with the same result (COM-125, see the acceptance evidence), but not Settings, Properties or PDF export.
 
 ## 2026-12-22
 

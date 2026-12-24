@@ -6,7 +6,7 @@ What Composure does not do, where the two views differ, and what has not been te
 
 ## Platforms
 
-- **Tested on macOS desktop only, with Obsidian 1.15.1 and 1.16.2.** The full acceptance walk was on 1.15.1; on 1.16.2 the same notes were measured against it side by side, with the browser engine of the 1.15.1 installer, not the newer one Obsidian now offers.
+- **Tested on macOS desktop only, with Obsidian 1.15.1 and 1.16.2.** The full acceptance walk was on 1.15.1; on 1.16.2 the same notes were measured against it side by side on the 1.15.1 installer's browser engine, and measured again on Obsidian's current installer (Electron 45), with the same result.
 - **Windows, Linux, iOS and Android are untested.** Phone-width layouts were checked in Obsidian's mobile emulation on a desktop, never on a real device.
 - **Minimum Obsidian version: 1.4.5.** This comes from research into the features the theme uses, not from running older versions.
 - **Older installers.** Obsidian's browser engine comes with its installer, not with in-app updates. Some of Composure's colours need an engine from an installer of about version 1.2.7 or later (confirmed for 1.4.5); on an older one those colours fall back. If you have updated Obsidian for years without reinstalling, download a fresh installer.
