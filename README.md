@@ -103,7 +103,8 @@ The styles hold in a narrow pane and at phone width, and a PDF export prints on 
 Composure looks right with no settings at all. To make it your own, use the [Composure Companion](https://github.com/rztaylor/composure-companion) plugin. Its settings page has:
 
 - the page title, Properties as a list or a one-line strip, and the three palettes, chosen separately for light and dark;
-- monochrome callouts, seamless embeds, and whether small diagrams sit centred or at the left;
+- gridlines, stripes and the other table looks, and seamless embeds, for every note of a style;
+- monochrome callouts, and whether small diagrams sit centred or at the left;
 - the sans-serif and serif fonts, text width and line spacing;
 - how the sidebars sit against the note, including true black for OLED screens, and the link colour.
 

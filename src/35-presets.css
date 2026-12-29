@@ -127,6 +127,17 @@ body {
   --composure-image-gutter: 8px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
+
+  /* Looks the vault switched on for this style (62-tables.css,
+     68-embeds.css): empty is on, unset is off. */
+  --composure-table-numbers: var(--composure-everyday-table-numbers);
+  --composure-table-striped: var(--composure-everyday-table-striped);
+  --composure-table-grid: var(--composure-everyday-table-grid);
+  --composure-table-tabular: var(--composure-everyday-table-tabular);
+  --composure-table-small: var(--composure-everyday-table-small);
+  --composure-table-nowrap: var(--composure-everyday-table-nowrap);
+  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-embed-seamless: var(--composure-everyday-embed-seamless);
 }
 
 /* Editorial: "Journal" (COM-91, COM-95), for essays and journals. The
@@ -224,6 +235,17 @@ body {
   --composure-image-gutter: 8px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
+
+  /* Looks the vault switched on for this style (62-tables.css,
+     68-embeds.css): empty is on, unset is off. */
+  --composure-table-numbers: var(--composure-editorial-table-numbers);
+  --composure-table-striped: var(--composure-editorial-table-striped);
+  --composure-table-grid: var(--composure-editorial-table-grid);
+  --composure-table-tabular: var(--composure-editorial-table-tabular);
+  --composure-table-small: var(--composure-editorial-table-small);
+  --composure-table-nowrap: var(--composure-editorial-table-nowrap);
+  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-embed-seamless: var(--composure-editorial-embed-seamless);
 }
 
 /* Technical: "Ruled sections" (COM-91, COM-93). A compact title with no
@@ -317,6 +339,17 @@ body {
   --composure-image-gutter: 6px;
   --composure-image-align: start;
   --composure-image-shift: 0%;
+
+  /* Looks the vault switched on for this style (62-tables.css,
+     68-embeds.css): empty is on, unset is off. */
+  --composure-table-numbers: var(--composure-technical-table-numbers);
+  --composure-table-striped: var(--composure-technical-table-striped);
+  --composure-table-grid: var(--composure-technical-table-grid);
+  --composure-table-tabular: var(--composure-technical-table-tabular);
+  --composure-table-small: var(--composure-technical-table-small);
+  --composure-table-nowrap: var(--composure-technical-table-nowrap);
+  --composure-table-center: var(--composure-technical-table-center);
+  --composure-embed-seamless: var(--composure-technical-embed-seamless);
 }
 
 /* Portfolio: "Photobook" (COM-91, COM-96), for image-rich notes: the text
@@ -416,6 +449,17 @@ body {
   --composure-image-gutter: 12px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
+
+  /* Looks the vault switched on for this style (62-tables.css,
+     68-embeds.css): empty is on, unset is off. */
+  --composure-table-numbers: var(--composure-portfolio-table-numbers);
+  --composure-table-striped: var(--composure-portfolio-table-striped);
+  --composure-table-grid: var(--composure-portfolio-table-grid);
+  --composure-table-tabular: var(--composure-portfolio-table-tabular);
+  --composure-table-small: var(--composure-portfolio-table-small);
+  --composure-table-nowrap: var(--composure-portfolio-table-nowrap);
+  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-embed-seamless: var(--composure-portfolio-embed-seamless);
 }
 
 /*

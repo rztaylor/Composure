@@ -31,7 +31,7 @@ The two views match in structure, but not in every measurement.
 
 ## Tables
 
-- The table style classes apply to every table in the note, not to one table.
+- The table styles apply to every table in a note, or in every note of a style, not to one table.
 - Centring does not apply to Dataview tables, which always fill the width of the text. Row numbers, no-wrap and centring do not apply to Bases table views.
 
 ## Embedded notes and previews

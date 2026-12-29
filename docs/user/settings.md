@@ -4,14 +4,14 @@
 
 Composure needs no settings. The vault-wide choices on this page are made in the optional **[Composure Companion](companion-plugin.md)** plugin. Without the plugin, or with it installed and nothing changed, notes look exactly the same.
 
-Open them with **Settings → Composure Companion**. The theme's settings come first, in four groups: Essentials, Page elements, Fonts and text, and Colours. The plugin adds its own Properties group after Essentials. A change applies at once. The settings apply only while Composure is the active theme; choose another theme, or turn the plugin off, and they are all removed.
+Open them with **Settings → Composure Companion**. The theme's settings come first, in five groups: Essentials, Tables and embeds, Page elements, Fonts and text, and Colours. The plugin adds its own Properties group after Essentials. A change applies at once. The settings apply only while Composure is the active theme; choose another theme, or turn the plugin off, and they are all removed.
 
 ![The Composure Companion settings page: Essentials open, then the Properties, Page elements, Fonts and text, and Colours groups folded](../media/guide/companion-settings.jpg)
 *Settings → Composure Companion as it opens: Essentials open, the other groups folded. Obsidian 1.15.1, light.*
 
 Four things to know first:
 
-- **Each note style keeps its own look.** Its width, headings, callout layout and table alignment are part of the style, and no setting here changes them. A note changes its own with `cssclasses` (its width, for example, or `composure-table-center`), and one callout with `boxed` or `bare`; see [Note styles and width](presentations.md) and [Writing](writing.md).
+- **Each note style keeps its own look.** Its width, headings, callout layout and table alignment are part of the style, and no setting here changes them. The table looks and seamless embeds are the exception, and are chosen style by style. A note changes its own with `cssclasses` (its width, for example, or `composure-table-center`), and one callout with `boxed` or `bare`; see [Note styles and width](presentations.md) and [Writing](writing.md).
 - **A class on a note always wins.** A setting here applies only to notes that have not chosen for themselves in `cssclasses`.
 - **Obsidian's own settings come first.** A text font chosen in **Settings → Appearance** overrides the Sans-serif and Serif choices here. Text size is Obsidian's **Font size**; headings, spacing and widths follow it, so Composure has no size setting of its own. Obsidian's accent colour still colours the interface.
 - The choices also apply to PDF export.
@@ -54,12 +54,28 @@ A palette is chosen separately for light mode (**Light palette**) and dark mode 
 
 Slate is shown throughout the rest of this guide. A palette changes colours only: the page, the text, fills, rules, links, code, callouts and the app's own panels. It never changes sizes, spacing or structure, and headings are never coloured by level. Every palette passes the same automated contrast checks as Slate; a few of Flexoki's published colours are nudged slightly darker or lighter to do so.
 
+## Tables and embeds
+
+Each of these is switched on for one [note style](presentations.md) at a time, and then applies to every note of that style, including the notes that have it from the default note style. Technical notes can have gridlines and stripes, say, while Editorial ones stay plain. All are off to begin with.
+
+| Setting | What it does | For one note |
+|---|---|---|
+| Row numbers | A row number at the start of each row. | `composure-table-numbers` |
+| Stripes | Every other row lightly shaded. | `composure-table-striped` |
+| Gridlines | A border around every cell. | `composure-table-grid` |
+| Aligned figures | Figures of equal width, so columns of numbers line up. | `composure-table-tabular` |
+| Small text | Smaller text and tighter cells, to fit more columns. | `composure-table-small` |
+| No wrapping | Cells never wrap; a table too wide for the note scrolls sideways. | `composure-table-nowrap` |
+| Centred | A table narrower than the text is centred. Technical only: the other styles centre their tables already. | `composure-table-center` |
+| Seamless embeds | Embedded notes, sections and blocks read as part of the page, with no rule, indent or label. | `composure-embed-seamless` |
+
+A note's own classes add to what its style has. To leave a style's choices out of one note, add `composure-table-plain` (its tables then have only the looks the note names itself) or `composure-embed-framed` (its embeds keep their rule, indent and label). An embedded note follows the note that shows it. See [Table styles](writing.md#table-styles) and [Seamless embeds](writing.md#seamless-embeds).
+
 ## Page elements
 
 | Setting | Choices (default first) | What it does |
 |---|---|---|
 | Monochrome callouts | Off, On | Every callout type in the muted ink. Types still differ by icon and title. |
-| Seamless embedded notes | Off, On | Embedded notes, sections and blocks read as part of the page, with no rule, indent or label. For one note only, add `composure-embed-seamless` to its `cssclasses`; see [Writing](writing.md#seamless-embeds). |
 | Diagram alignment | Centred, Left | Where a Mermaid diagram narrower than the text sits. Wide diagrams always fit the text. |
 
 ![Callouts all in one muted grey, told apart by icon and title](../media/guide/set-callouts-mono.jpg)
@@ -117,8 +133,10 @@ The names in the theme's settings contract, which Composure Companion saves your
 | Page title | `composure-title` |
 | Properties display | `composure-properties-display` |
 | Light palette, Dark palette | `composure-palette-light`, `composure-palette-dark` |
+| Row numbers, Stripes, Gridlines, Aligned figures | `composure-style-table-numbers`, `-striped`, `-grid`, `-tabular` |
+| Small text, No wrapping, Centred | `composure-style-table-small`, `-nowrap`, `-center` |
+| Seamless embeds | `composure-style-embed-seamless` |
 | Monochrome callouts | `composure-callouts-monochrome` |
-| Seamless embedded notes | `composure-embed-seamless` |
 | Diagram alignment | `composure-diagram-align` |
 | Sans-serif | `composure-font` |
 | Serif | `composure-serif-font` |
@@ -127,6 +145,6 @@ The names in the theme's settings contract, which Composure Companion saves your
 | Light and Dark background contrast | `composure-chrome-light`, `composure-chrome-dark` |
 | Link colour | `composure-user-link` |
 
-A choice is applied as a class on the app's `body`, for example `composure-palette-light-graphite`, `composure-palette-dark-flexoki` or `composure-properties-display-strip`, and a snippet may use those classes too. Line spacing, Text width and Link colour are CSS variables (`--composure-user-line-spacing`, `--composure-user-width-scale`, `--composure-user-link`), so without the plugin a [CSS snippet](https://help.obsidian.md/snippets) can set them on `body`; the other settings need the plugin.
+A choice is applied as a class on the app's `body`, for example `composure-palette-light-graphite`, `composure-palette-dark-flexoki` or `composure-properties-display-strip`, and a snippet may use those classes too. A setting made per note style has a class for each, such as `composure-technical-table-grid` or `composure-editorial-embed-seamless`; `composure-embed-seamless` on `body`, the setting of version 1.0, still switches seamless embeds on for all four. Line spacing, Text width and Link colour are CSS variables (`--composure-user-line-spacing`, `--composure-user-width-scale`, `--composure-user-link`), so without the plugin a [CSS snippet](https://help.obsidian.md/snippets) can set them on `body`; the other settings need the plugin.
 
 Next: [Companion plugin](companion-plugin.md)

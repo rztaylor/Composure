@@ -9,7 +9,7 @@
 ```json
 {
   "theme": "Composure",
-  "version": 1,
+  "version": 2,
   "sections": [
     { "id": "composure-section-…", "title": "…", "settings": [ … ] }
   ]
@@ -22,6 +22,7 @@ Sections and settings are in display order. Every setting has an `id` (stable; t
 |---|---|---|
 | `choice` | `options` (`label`, `value`), `default` | Add the chosen option's `value` as a class on `body`. At the default add nothing: a default class is either unused or sits beside plain `body` in the same rule (tested), so it changes nothing. |
 | `toggle` | `class`, `default` (always `false`) | Add `class` to `body` while on. |
+| `style-toggle` | `classes` (note style to class) | One switch for each note style named (`everyday`, `technical`, `editorial`, `portfolio`), all off by default. Add a style's class to `body` while its switch is on. The theme applies it to the notes of that style. |
 | `variable-choice` | `variable`, `options` (`label`, `value`), `default` | Set `variable` on `body` to the chosen value. At the default write nothing; the theme reads it as `var(--composure-user-x, <note style value>)`. |
 | `themed-colour` | `variable`, `default` (`light`, `dark`, hex) | Set `variable` to the light colour while `body` has `.theme-light` and the dark colour while it has `.theme-dark`. At the default write nothing. |
 | `info` | `description` | Help text only; nothing to apply. |
@@ -30,9 +31,13 @@ A plugin applies settings only while Composure is the active theme, and removes 
 
 ## Version
 
-`version` is a whole number. Version 1 is the contract the theme's 1.0.0 ships with; until 1.0.0 it changes freely, because nothing has been released.
+`version` is a whole number. Version 1 is the contract of the theme's 1.0.0 and 1.0.1. Version 2 (COM-127) adds the kind `style-toggle` and replaces the setting `composure-embed-seamless` with `composure-style-embed-seamless`, chosen per note style.
 
-After 1.0.0, increase it when a change would make a plugin built against the old contract wrong: a class, variable, setting id or option value removed or renamed; a default changed; or an option given a different meaning. Adding a setting or an option, or rewording a title, label or description, keeps the number, because an older plugin then only misses the new choice. Record every change in `CHANGELOG.md`, and a version increase in the decision log as well.
+Increase it when a change would make a plugin built against the old contract wrong: a class, variable, setting id or option value removed or renamed; a default changed; an option given a different meaning; or a new kind of setting. Adding a setting or an option, or rewording a title, label or description, keeps the number, because an older plugin then only misses the new choice.
+
+A body class that leaves the contract keeps working in the CSS where it can, for an older plugin and for snippets; the test lists it as legacy.
+
+Record every change in `CHANGELOG.md`, and a version increase in the decision log as well.
 
 ## Changing a setting
 
