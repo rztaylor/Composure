@@ -85,8 +85,8 @@ Under **Settings → Composure Companion → Properties**. These options change 
 
 - **Folded on open** (on by default).
 - **Visibility rules**: Always shown, Shown if not empty, or Never shown, for a property or a family of them, and **Default visibility** for every property no rule matches. By default `cssclasses` is Never shown, so the class you chose stays out of sight.
-  - `*` stands for any characters: `Wibble *` matches Wibble size, Wibble colour and Wibble date. Use it once, or at both ends (`*draft*`).
-  - The first rule that matches decides, so put a specific rule above a broader one with **Move up** and **Move down**: `Wibble date: Always shown` above `Wibble *: Never shown` keeps the date in sight and hides the rest.
+  - `*` stands for any characters: `project*` matches project-code, project_owner and project status. Use as many as you like.
+  - The most specific rule wins, wherever it stands in the list: `project*: Never shown` with `project-status: Always shown` hides every project property except the status.
 - **Show all**, at the end of the Properties heading line (or the command "Show or hide hidden properties"), shows every property until you switch it back. In the Strip layout it does not bring back `cssclasses`, which the theme leaves out of the strip; use the List layout or Source mode to see it.
 
 ![The Properties heading of a note folded to one line](../media/guide/plugin-properties.jpg)
