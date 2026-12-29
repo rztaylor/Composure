@@ -179,7 +179,7 @@ body {
    an unresolved calc(), which a plugin parsing a px value would misread,
    so every other note style keeps Obsidian's values untouched. A style
    that sets another scale joins this selector. */
-:where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio, body.composure-default-portfolio :not(.composure-everyday, .composure-editorial, .composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --font-text-size: calc(var(--composure-text-size-base) * var(--composure-text-scale));
   --font-preferred-size: calc(var(--composure-preferred-size-base) * var(--composure-text-scale));
 }
@@ -187,7 +187,7 @@ body {
 /* In a hover preview Obsidian sizes the text from --popover-font-size, so
    the scaled sizes above would reach only the tables and quotations. There
    a scaled note style takes the preview's own size throughout (COM-105). */
-:where(.hover-popover) :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+:where(.hover-popover) :where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio, body.composure-default-portfolio :not(.composure-everyday, .composure-editorial, .composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --font-text-size: var(--popover-font-size);
   --font-preferred-size: var(--popover-font-size);
 }

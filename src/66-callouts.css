@@ -153,7 +153,7 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
  */
 .markdown-rendered .callout:is(
   [data-callout-metadata~="bare" i],
-  :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial:not(.composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *)) *:not([data-callout-metadata~="boxed" i])
+  :where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial:not(.composure-technical, .composure-portfolio), body.composure-default-editorial :not(.composure-everyday, .composure-editorial, .composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *)) *:not([data-callout-metadata~="boxed" i])
 ):not(.patchwork-collage-callout, [data-callout-metadata~="feature" i]:not(:where(.callout .callout))) {
   --composure-bare-icon: clamp(1.25em, 5cqi, 1.75em);
   --composure-bare-gap: clamp(0.5em, 2cqi, 0.875em);

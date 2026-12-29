@@ -4,6 +4,10 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- A default note style for the whole vault: Everyday (as before), Technical, Editorial or Portfolio. Every note that names no style then looks exactly as if it named that one, its width included, and nothing is written to your notes. A note's own class still wins, and the new class `composure-everyday` keeps a note Everyday. It is the first setting in Composure Companion, from the plugin version that offers it.
+
 ### Changed
 
 - The theme's test notes were measured again on Obsidian's current installer (Electron 45) with Obsidian 1.16.2, and are the same there as on the older installer's engine. Settings, Properties and PDF export were not repeated on it.

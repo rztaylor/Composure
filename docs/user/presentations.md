@@ -2,21 +2,21 @@
 
 [Guide index](README.md) · Next: [Writing](writing.md)
 
-A note style is a complete look for one note: its rhythm, its heading treatments and how much room pictures get. There are four. Everyday, a plain look for quick notes, is the default for a note without a style class; Technical, Editorial and Portfolio are chosen note by note. A note style changes only how a note looks, never what it contains.
+A note style is a complete look for one note: its rhythm, its heading treatments and how much room pictures get. There are four. Everyday, a plain look for quick notes, is the default for a note without a style class unless you [choose another default](#a-default-for-the-whole-vault); Technical, Editorial and Portfolio are chosen note by note. A note style changes only how a note looks, never what it contains.
 
 ## The note styles
 
-| | Everyday (no class) | Technical | Editorial | Portfolio |
+| | Everyday (the default) | Technical | Editorial | Portfolio |
 |---|---|---|---|---|
 | Good for | Lists, reminders, household and quick notes | Runbooks, specifications, meeting and reference notes | Essays, journals, long reads | Travel and photo journals, galleries, visual notes |
-| Class | none | `composure-technical` | `composure-editorial` | `composure-portfolio` |
+| Class | none, or `composure-everyday` | `composure-technical` | `composure-editorial` | `composure-portfolio` |
 | Line height | 1.55 | 1.5 | 1.65 | 1.7 |
 | Headings | A modest bold title, small bold headings in the text font, no rules or fills | A compact bold title with no rule, a rule above each H2, plain bold H3 | A centred serif title with a short rule beneath it, serif H2, H3 as a small capital label | A centred serif italic title, H2 in centred spaced serif capitals, a centred italic H3, no rules |
 | Details | Tight paragraph gaps, understated quotations | Compact tables at the left, compact callouts | A centred serif opening paragraph, a short centred `---` break, a narrower column, understated quotations, callouts with no box | Serif body text a little larger, in a narrow column, a centred opening paragraph, larger italic quotations, more room around images, images may be wider than the text |
 
 ### Everyday
 
-The default style, used by every note that names no other. The title and headings are bold and modest, in the same font as the text, with tighter lines and paragraph gaps and nothing ruled or shaded, so a shopping list or a page of reminders stays a list.
+The default style, used by every note that names no other, unless the vault has another default. The title and headings are bold and modest, in the same font as the text, with tighter lines and paragraph gaps and nothing ruled or shaded, so a shopping list or a page of reminders stays a list.
 
 ![A short note of weekend jobs: a bold title, a task list, and two small bold headings with a bulleted list and a line of text](../media/guide/everyday-reading-light.jpg)
 *Everyday, Reading View, light.*
@@ -81,10 +81,18 @@ cssclasses:
 
 Or open the note's Properties, add a property named `cssclasses` and type the class as its value. The [companion plugin](companion-plugin.md) does the same from a menu.
 
-- A note without a note style class is Everyday. There is no setting that changes this, so a note looks the same in every vault.
+- A note without a note style class has the vault's default note style: Everyday, unless you [choose another](#a-default-for-the-whole-vault).
 - Class names are case-sensitive: `composure-technical`, not `Composure-Technical`.
 - Other classes in `cssclasses` are left alone.
-- If a note lists more than one note style class, Portfolio wins over Technical, and Technical over Editorial.
+- If a note lists more than one note style class, Portfolio wins over Technical, and Technical over Editorial. `composure-everyday` gives way to all three.
+
+### A default for the whole vault
+
+If most of your notes are of one kind, make its style the default: **Default note style**, first in the [settings](settings.md#essentials), set through the companion plugin. A vault of runbooks can be Technical throughout, with no class in any note.
+
+- Every note without a note style class then looks exactly as if it had that style's class, its width included. Nothing is written to your notes.
+- A note's own class always wins. To keep one note Everyday, give it `composure-everyday`.
+- The default is a setting of your vault, not of the note. Opened in another vault, a note without a class has that vault's default; give a note its class if its look has to travel with it.
 
 ## Each note keeps its own style
 
@@ -93,7 +101,7 @@ Note styles belong to notes, not to the vault, so two notes open side by side ea
 ![Two notes side by side: a Technical runbook on the left and a Portfolio travel journal on the right](../media/guide/split-technical-portfolio.jpg)
 *Technical (left) and Portfolio (right) in a split, Reading View, light.*
 
-An embedded note (`![[Note]]`) takes the note style of the note that embeds it, so one page keeps one rhythm: a Technical note embedded in an Everyday note is shown as Everyday, and a note without a class embedded in a Technical note is shown as Technical. A hover preview shows the linked note in its own style.
+An embedded note (`![[Note]]`) takes the note style of the note that embeds it, so one page keeps one rhythm: a Technical note embedded in an Everyday note is shown as Everyday, and an Everyday note embedded in a Technical note is shown as Technical. A hover preview shows the linked note in its own style.
 
 ## Width
 

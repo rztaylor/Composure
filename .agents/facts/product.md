@@ -1,7 +1,7 @@
 # Product
 
 - Name: Composure. Tagline: "One theme. Many forms."
-- What: an Obsidian community theme (CSS only) with considered typography and a plain default note style, Everyday, for every note without a style class (it has no class of its own and no setting changes it; COM-92), and three note styles chosen per note: Technical, Editorial and Portfolio. Optional companion plugin for choosing the note style, separately packaged.
+- What: an Obsidian community theme (CSS only) with considered typography and a plain default note style, Everyday, for every note without a style class (COM-92; a vault can set another default note style, and `composure-everyday` keeps a note out of it: COM-126), and three note styles chosen per note: Technical, Editorial and Portfolio. Optional companion plugin for choosing the note style, separately packaged.
 - Naming (COM-53, owner, 2026-12-16): user-facing text says "note style" (short form "style"), never "presentation". Class names, setting ids, the guide's file name `presentations.md`, CSS identifiers and developer docs keep the older word.
 - Audience: Obsidian users who want notes that read like published documents: engineers (runbooks, specs), writers (essays, journals) and photographers or travellers (image-rich notes).
 - Canonical intent: `docs/dev/specs/Specification.md`. Inspiration: Marxico's rendered Markdown, Swiss editorial typography, technical documentation, travel publications. No pixel-fidelity claim and no copied CSS or assets.

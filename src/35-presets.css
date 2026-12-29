@@ -2,7 +2,7 @@
  * Note styles (presentations). A note chooses one with the native
  * `cssclasses` property: composure-technical, composure-editorial or
  * composure-portfolio. A note that names none of them is Everyday, the plain
- * default (COM-92), which has no class of its own. Each block sets the
+ * default (COM-92), unless the vault chose another default (below). Each block sets the
  * complete set of tokens that differ between styles, including the heading
  * scale of H1-H4, the heading font and the default width (a width class on
  * the note overrides it: see Widths, at the end); the mapping onto
@@ -27,6 +27,14 @@
  * Technical, a Technical embed in an Everyday note is Everyday. Hover
  * previews and canvas cards are not nested in a note and keep their own
  * style (Everyday without a class).
+ *
+ * Default note style (COM-126): body.composure-default-<style>, a vault-wide
+ * setting, gives a note that names no style that style's block, through the
+ * same selector, so it looks exactly as if it had the class. The class
+ * composure-everyday keeps a note out of it; it needs no rule of its own,
+ * because what such a note then inherits is Everyday. The default is matched
+ * on the wrapper and not on body: the blocks read variables that are set on
+ * the wrapper, and an app surface outside notes must not change.
  */
 
 /* Everyday: the default, for notes without a style class. Plain: a modest
@@ -127,7 +135,7 @@ body {
    serif as a standfirst, H3 a small capital label in the text font, a `---`
    break a short centred rule, the body in the text font in a narrower
    column (Editorial's Standard width, below). No heading is ruled. */
-:where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-editorial, body.composure-default-editorial :not(.composure-everyday, .composure-editorial, .composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.65;
   --composure-canvas-width: initial;       /* no wider canvas: the measure */
   --composure-note-width: var(--composure-editorial-width);   /* Widths, below */
@@ -222,7 +230,7 @@ body {
    rule, a 2px ink rule above each H2 so every section visibly starts, a
    plain bold H3, and
    tables at the start with the text. */
-:where(.markdown-preview-view, .markdown-source-view):where(.composure-technical):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-technical, body.composure-default-technical :not(.composure-everyday, .composure-editorial, .composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.5;
   --composure-canvas-width: initial;
   --composure-note-width: var(--composure-technical-width);   /* Widths, below */
@@ -320,7 +328,7 @@ body {
    paragraph is centred. Properties, tables, callouts and Bases views stay
    in the text font (--composure-interface-text-font, 10-fonts.css). No
    heading is ruled. The body size is scaled in 30-typography.css. */
-:where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
+:where(.markdown-preview-view, .markdown-source-view):where(.composure-portfolio, body.composure-default-portfolio :not(.composure-everyday, .composure-editorial, .composure-technical, .composure-portfolio)):not(:where(.markdown-preview-view *, .markdown-source-view *)) {
   --composure-line-height: 1.7;
   --composure-canvas-width: 1100px;         /* images may break out to this */
   --composure-note-width: var(--composure-portfolio-width);   /* Widths, below */
