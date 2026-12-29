@@ -34,7 +34,7 @@ test('no rule puts a preset class on body or html', () => {
     for (const part of selector.split(',')) {
       assert.doesNotMatch(
         part,
-        /\b(body|html)[.:#\w-]*\.composure-(editorial|technical|portfolio)\b/,
+        /\b(body|html)[.:#\w-]*\.composure-(editorial|technical|portfolio)(?![\w-])/,
         `preset class on body/html: ${part.trim()}`,
       );
     }
@@ -274,16 +274,15 @@ test("Technical's H2 has a rule above; no other style rules or shades a heading"
 });
 
 // Tables (COM-93): centred in every style but Technical, whose tables sit
-// at the start with the text, through a style token; composure-table-center
-// on a note follows it, so it wins.
+// at the start with the text, through a style token; the Centred look
+// (composure-table-center on a note, or the vault's choice) goes before it.
 test('tables sit at the start in Technical and centred elsewhere', () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     assert.equal(value(body, '--composure-table-margin'), isTechnical(selector) ? '0' : 'auto', selector);
   }
   const css = partial('src/62-tables.css');
   const margins = rules(css).filter((r) => /margin-inline\s*:/.test(r.body)).map((r) => [r.selector.split(',')[0].trim(), value(r.body, 'margin-inline')]);
-  assert.deepEqual(margins.map(([, v]) => v), ['var(--composure-table-margin)', 'auto'], 'default, then the centred class');
-  assert.match(margins[1][0], /^\.composure-table-center:is/);
+  assert.deepEqual(margins.map(([, v]) => v), ['var(--composure-table-centred, var(--composure-table-margin))']);
 });
 
 // Editorial's Journal (COM-95): a standfirst, a centred serif title and

@@ -199,8 +199,8 @@
   /* A no-wrap note's tables wrap in print (COM-120): nothing scrolls on
      paper, and Obsidian's inline overflow on the table's wrapper would cut
      a table wider than the page at its edge. */
-  .print .composure-table-nowrap {
-    --table-white-space: normal;
+  .print .markdown-preview-view {
+    --composure-table-nowrap: initial;
   }
 
   .print .markdown-rendered table:has(tr > :nth-child(6)) {
@@ -246,7 +246,7 @@
 
   /* No room needs keeping for the open-link button. */
   .print .markdown-preview-view {
-    --embed-padding: 0 0 0 var(--size-4-5);
+    --embed-padding: var(--composure-seamless-padding, 0 0 0 var(--size-4-5));
   }
 
   /* An embedded section starts with its heading. The print view builds
@@ -259,11 +259,6 @@
      A seamless embed hides the title, so the two margins collapse: the full
      heading spacing. */
   .print .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child {
-    margin-top: max(0px, var(--heading-spacing) - var(--p-spacing));
-  }
-
-  body.composure-embed-seamless .print .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child,
-  .print .composure-embed-seamless .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child {
-    margin-top: var(--heading-spacing);
+    margin-top: max(0px, var(--heading-spacing) - var(--p-spacing) * (1 - var(--composure-seamless, 0)));
   }
 }

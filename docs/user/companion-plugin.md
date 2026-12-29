@@ -77,7 +77,7 @@ A `cssclasses` value the plugin cannot read safely (a number, true or false, a m
 
 ## Theme settings
 
-**Settings → Composure Companion** also holds every Composure setting: the default note style, the page title, Properties display, palettes, monochrome callouts, seamless embedded notes, diagram alignment, the sans-serif and serif fonts, text width, line spacing, background contrast and link colour. They are described on the [Settings](settings.md) page. The page has five groups: Essentials, open when the page opens, then the plugin's own Properties settings, Page elements, Fonts and text, and Colours, which start folded. A folded group names what it holds and any setting changed in it; each menu marks its default, and a changed setting has a button that restores it. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing. **Default note style** decides the style of every note without a style class; see [A default for the whole vault](presentations.md#a-default-for-the-whole-vault).
+**Settings → Composure Companion** also holds every Composure setting: the default note style, the page title, Properties display, the table looks and seamless embeds of each note style, palettes, monochrome callouts, diagram alignment, the sans-serif and serif fonts, text width, line spacing, background contrast and link colour. They are described on the [Settings](settings.md) page. The page has six groups: Essentials, open when the page opens, then the plugin's own Properties settings, Tables and embeds, Page elements, Fonts and text, and Colours, which start folded. A folded group names what it holds and any setting changed in it; each menu marks its default, and a changed setting has a button that restores it. They apply only while Composure is the active theme, write nothing to notes, and a setting left at its default changes nothing. **Default note style** decides the style of every note without a style class; see [A default for the whole vault](presentations.md#a-default-for-the-whole-vault).
 
 ## Properties display
 
@@ -85,8 +85,8 @@ Under **Settings → Composure Companion → Properties**. These options change 
 
 - **Folded on open** (on by default).
 - **Visibility rules**: Always shown, Shown if not empty, or Never shown, for a property or a family of them, and **Default visibility** for every property no rule matches. By default `cssclasses` is Never shown, so the class you chose stays out of sight.
-  - `*` stands for any characters: `Wibble *` matches Wibble size, Wibble colour and Wibble date. Use it once, or at both ends (`*draft*`).
-  - The first rule that matches decides, so put a specific rule above a broader one with **Move up** and **Move down**: `Wibble date: Always shown` above `Wibble *: Never shown` keeps the date in sight and hides the rest.
+  - `*` stands for any characters: `project*` matches project-code, project_owner and project status. Use as many as you like.
+  - The most specific rule wins, wherever it stands in the list: `project*: Never shown` with `project-status: Always shown` hides every project property except the status.
 - **Show all**, at the end of the Properties heading line (or the command "Show or hide hidden properties"), shows every property until you switch it back. In the Strip layout it does not bring back `cssclasses`, which the theme leaves out of the strip; use the List layout or Source mode to see it.
 
 ![The Properties heading of a note folded to one line](../media/guide/plugin-properties.jpg)

@@ -14,9 +14,11 @@ const css = build();
 const cssOnly = stripComments(css);
 const rules = preludes(css).map((p) => p.split(',').map((s) => s.trim()));
 
-const KINDS = new Set(['choice', 'toggle', 'variable-choice', 'themed-colour', 'info']);
+const KINDS = new Set(['choice', 'toggle', 'style-toggle', 'variable-choice', 'themed-colour', 'info']);
 const settings = contract.sections.flatMap((s) => s.settings);
 const ofKind = (kind) => settings.filter((s) => s.kind === kind);
+const STYLES = ['everyday', 'technical', 'editorial', 'portfolio'];
+const styleClasses = () => ofKind('style-toggle').flatMap((s) => Object.values(s.classes));
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
 
 test('the contract names its theme, a whole-number version and its sections', () => {
@@ -57,7 +59,7 @@ test('choices have distinct labelled options and a default among them', () => {
     assert.equal(new Set(values).size, values.length, `${s.id} repeats a value`);
     assert.ok(values.includes(s.default), `${s.id} default ${s.default} is not an option`);
   }
-  const classes = [...ofKind('choice').flatMap((s) => s.options.map((o) => o.value)), ...ofKind('toggle').map((s) => s.class)];
+  const classes = [...ofKind('choice').flatMap((s) => s.options.map((o) => o.value)), ...ofKind('toggle').map((s) => s.class), ...styleClasses()];
   assert.equal(new Set(classes).size, classes.length, 'a class belongs to two settings');
   for (const c of classes) assert.match(c, /^composure-[a-z0-9-]+$/, `class ${c}`);
 });
@@ -73,7 +75,21 @@ test('every class the contract names is used on body by the theme', () => {
     assert.equal(s.default, false, `${s.id} toggles start off`);
     assert.match(cssOnly, new RegExp(`body\\.${esc(s.class)}(?![\\w-])`), `class ${s.class} is not used`);
   }
+  for (const c of styleClasses()) assert.match(cssOnly, new RegExp(`body\\.${esc(c)}(?![\\w-])`), `class ${c} is not used`);
 });
+
+test('a style toggle names a class for each note style it is offered for', () => {
+  assert.ok(ofKind('style-toggle').length > 0);
+  for (const s of ofKind('style-toggle')) {
+    const styles = Object.keys(s.classes);
+    assert.ok(styles.length > 0 && styles.every((x) => STYLES.includes(x)), `${s.id}: ${styles}`);
+    for (const x of styles) assert.ok(s.classes[x].startsWith(`composure-${x}-`), `${s.id}: ${s.classes[x]} for ${x}`);
+  }
+});
+
+// Body classes of an earlier contract that still work, for an older plugin
+// or a snippet; the plugin no longer sets them.
+const LEGACY = new Set(['composure-embed-seamless']);
 
 test('a default class changes nothing, so leaving a setting at its default can add no class', () => {
   for (const s of ofKind('choice')) {
@@ -96,7 +112,7 @@ test('every variable the contract names is read by the theme with a fallback and
 });
 
 test('every setting class and user variable in the theme is in the contract', () => {
-  const classes = new Set([...ofKind('choice').flatMap((s) => s.options.map((o) => o.value)), ...ofKind('toggle').map((s) => s.class)]);
+  const classes = new Set([...ofKind('choice').flatMap((s) => s.options.map((o) => o.value)), ...ofKind('toggle').map((s) => s.class), ...styleClasses(), ...LEGACY]);
   for (const [, name] of cssOnly.matchAll(/body\.(composure-[\w-]+)/g)) {
     assert.ok(classes.has(name), `body.${name} is not in the contract`);
   }

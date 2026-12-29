@@ -10,7 +10,7 @@ const settings = new Map(contract.sections.flatMap((s) => s.settings).map((s) =>
 
 // Every class the contract names; clearing removes them all.
 const allClasses = [...settings.values()].flatMap((s) =>
-  s.kind === 'choice' ? s.options.map((o) => o.value) : s.kind === 'toggle' ? [s.class] : []);
+  s.kind === 'choice' ? s.options.map((o) => o.value) : s.kind === 'toggle' ? [s.class] : s.kind === 'style-toggle' ? Object.values(s.classes) : []);
 const STYLE_ID = 'composure-capture-settings';
 
 // Variables go in one style element, so a themed colour can differ by mode.
@@ -21,7 +21,7 @@ const varRule = (s, value) => {
   return `body { ${s.variable}: ${value}; }`;
 };
 
-/** JavaScript that sets one setting (by contract id) to a value: an option value, true/false, or {light, dark}. */
+/** JavaScript that sets one setting (by contract id) to a value: an option value, true/false, {light, dark}, or the note styles a style toggle is on for. */
 export function settingJs(id, value) {
   const s = settings.get(id);
   if (!s) throw new Error(`No setting ${id} in settings-contract.json`);
@@ -31,6 +31,10 @@ export function settingJs(id, value) {
     return `(() => { document.body.classList.remove(...${JSON.stringify(others)}); document.body.classList.add(${JSON.stringify(value)}); return 'ok'; })()`;
   }
   if (s.kind === 'toggle') return `(() => { document.body.classList.toggle(${JSON.stringify(s.class)}, ${!!value}); return 'ok'; })()`;
+  if (s.kind === 'style-toggle') {
+    const on = value.map((style) => s.classes[style] ?? (() => { throw new Error(`${id} is not offered for ${style}`); })());
+    return `(() => { document.body.classList.remove(...${JSON.stringify(Object.values(s.classes))}); document.body.classList.add(...${JSON.stringify(on)}); return 'ok'; })()`;
+  }
   if (s.kind === 'variable-choice' || s.kind === 'themed-colour') {
     const rule = varRule(s, value);
     return `(() => { let el = document.getElementById('${STYLE_ID}'); if (!el) { el = document.head.createEl('style', {attr: {id: '${STYLE_ID}'}}); } el.textContent += ${JSON.stringify(rule + '\n')}; return 'ok'; })()`;

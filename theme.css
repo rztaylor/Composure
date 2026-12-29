@@ -1181,6 +1181,17 @@ body {
   --composure-image-gutter: 8px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
+
+  /* Looks the vault switched on for this style (62-tables.css,
+     68-embeds.css): empty is on, unset is off. */
+  --composure-table-numbers: var(--composure-everyday-table-numbers);
+  --composure-table-striped: var(--composure-everyday-table-striped);
+  --composure-table-grid: var(--composure-everyday-table-grid);
+  --composure-table-tabular: var(--composure-everyday-table-tabular);
+  --composure-table-small: var(--composure-everyday-table-small);
+  --composure-table-nowrap: var(--composure-everyday-table-nowrap);
+  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-embed-seamless: var(--composure-everyday-embed-seamless);
 }
 
 /* Editorial: "Journal" (COM-91, COM-95), for essays and journals. The
@@ -1278,6 +1289,17 @@ body {
   --composure-image-gutter: 8px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
+
+  /* Looks the vault switched on for this style (62-tables.css,
+     68-embeds.css): empty is on, unset is off. */
+  --composure-table-numbers: var(--composure-editorial-table-numbers);
+  --composure-table-striped: var(--composure-editorial-table-striped);
+  --composure-table-grid: var(--composure-editorial-table-grid);
+  --composure-table-tabular: var(--composure-editorial-table-tabular);
+  --composure-table-small: var(--composure-editorial-table-small);
+  --composure-table-nowrap: var(--composure-editorial-table-nowrap);
+  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-embed-seamless: var(--composure-editorial-embed-seamless);
 }
 
 /* Technical: "Ruled sections" (COM-91, COM-93). A compact title with no
@@ -1371,6 +1393,17 @@ body {
   --composure-image-gutter: 6px;
   --composure-image-align: start;
   --composure-image-shift: 0%;
+
+  /* Looks the vault switched on for this style (62-tables.css,
+     68-embeds.css): empty is on, unset is off. */
+  --composure-table-numbers: var(--composure-technical-table-numbers);
+  --composure-table-striped: var(--composure-technical-table-striped);
+  --composure-table-grid: var(--composure-technical-table-grid);
+  --composure-table-tabular: var(--composure-technical-table-tabular);
+  --composure-table-small: var(--composure-technical-table-small);
+  --composure-table-nowrap: var(--composure-technical-table-nowrap);
+  --composure-table-center: var(--composure-technical-table-center);
+  --composure-embed-seamless: var(--composure-technical-embed-seamless);
 }
 
 /* Portfolio: "Photobook" (COM-91, COM-96), for image-rich notes: the text
@@ -1470,6 +1503,17 @@ body {
   --composure-image-gutter: 12px;
   --composure-image-align: center;
   --composure-image-shift: 50%;
+
+  /* Looks the vault switched on for this style (62-tables.css,
+     68-embeds.css): empty is on, unset is off. */
+  --composure-table-numbers: var(--composure-portfolio-table-numbers);
+  --composure-table-striped: var(--composure-portfolio-table-striped);
+  --composure-table-grid: var(--composure-portfolio-table-grid);
+  --composure-table-tabular: var(--composure-portfolio-table-tabular);
+  --composure-table-small: var(--composure-portfolio-table-small);
+  --composure-table-nowrap: var(--composure-portfolio-table-nowrap);
+  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-embed-seamless: var(--composure-portfolio-embed-seamless);
 }
 
 /*
@@ -2060,22 +2104,32 @@ p:not(:has(.internal-embed, > br)) {
  * and the th/td themselves have no padding.
  */
 
+/* Obsidian's own values for what a table look changes, read on body, where
+   Obsidian sets them, so that a view can go back to them without referring
+   to itself. */
+body {
+  --composure-base-row-alt: var(--table-row-alt-background);
+  --composure-base-row-alt-hover: var(--table-row-alt-background-hover);
+  --composure-base-white-space: var(--table-white-space);
+  --composure-base-bases-column-border: var(--bases-table-column-border-width);
+  --composure-base-bases-text-size: var(--bases-table-font-size);
+}
+
 :where(.markdown-preview-view, .markdown-source-view) {
   --table-border-width: 1px;
   --table-border-color: var(--composure-rule);
-  --table-column-first-border-width: 0;
-  --table-column-last-border-width: 0;
+  --table-column-first-border-width: var(--composure-table-gridline, 0);
+  --table-column-last-border-width: var(--composure-table-gridline, 0);
   --table-header-background: var(--composure-section-fill);
   --table-header-background-hover: var(--composure-section-fill);
   --table-header-border-color: var(--composure-rule-strong);
   --table-header-color: var(--composure-ink);
   --table-header-weight: 650;
-  --table-text-size: calc(var(--font-text-size) * var(--composure-table-scale));
+  --table-text-size: calc(var(--font-text-size) * var(--composure-table-scale) * var(--composure-table-small-text, 1));
   --table-header-size: var(--table-text-size);
-  /* Cell padding as drawn: the preset's, unless a table style class below
-     changes it. */
-  --composure-cell-pad-block: var(--composure-table-pad-block);
-  --composure-cell-pad-inline: var(--composure-table-pad-inline);
+  /* Cell padding as drawn: the preset's, tighter with Small text. */
+  --composure-cell-pad-block: calc(var(--composure-table-pad-block) * var(--composure-table-small-block, 1));
+  --composure-cell-pad-inline: calc(var(--composure-table-pad-inline) * var(--composure-table-small-inline, 1));
 }
 
 .markdown-rendered table {
@@ -2085,13 +2139,14 @@ p:not(:has(.internal-embed, > br)) {
 }
 
 .markdown-rendered :is(th, td) {
-  border-inline-width: 0;
+  border-inline-width: var(--composure-table-gridline, 0);
   padding: var(--composure-cell-pad-block) var(--composure-cell-pad-inline);
 }
 
-/* No border above the header: the shading is its top edge. */
+/* No border above the header, unless there are gridlines: the shading is
+   its top edge. */
 .markdown-rendered thead th {
-  border-top-width: 0;
+  border-top-width: var(--composure-table-gridline, 0);
 }
 
 .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
@@ -2113,13 +2168,13 @@ p:not(:has(.internal-embed, > br)) {
   font-size: var(--table-header-size);
   font-weight: var(--table-header-weight);
   border: var(--table-border-width) solid var(--table-header-border-color);
-  border-top-width: var(--table-header-border-width);
-  border-inline-width: 0;
+  border-top-width: var(--composure-table-gridline, var(--table-header-border-width));
+  border-inline-width: var(--composure-table-gridline, 0);
 }
 
 .markdown-rendered .table-view-table > tbody > tr > td {
   border: var(--table-border-width) solid var(--table-border-color);
-  border-inline-width: 0;
+  border-inline-width: var(--composure-table-gridline, 0);
 }
 
 /* Wide tables may use the canvas (Portfolio): a table keeps the measure
@@ -2155,51 +2210,150 @@ p:not(:has(.internal-embed, > br)) {
   translate: -50% 0;
 }
 
-/* ---- Table style classes (COM-67) --------------------------------------
-   Opt-in note classes for `cssclasses`; each works alone and they combine.
-   They style every table of the note and never its width (COM-46). On the
-   note wrapper in both views (in Reading View the wrapper is itself the
-   .markdown-rendered element, so the selectors go from the wrapper straight
-   to the table), so Markdown tables, tables a plugin renders
-   as a <table> (Dataview) and, where it makes sense, Bases table views
-   (.bases-view, a grid of divs with virtualised rows) follow.
+/* ---- Table looks (COM-67, COM-127) -------------------------------------
+   Seven looks a note can have for all its tables, chosen by the note with a
+   class in `cssclasses`, or by the vault for every note of a style with a
+   class on body. Each works alone and they combine. They never set a
+   table's width (COM-46), and they reach Markdown tables, tables a plugin
+   renders as a <table> (Dataview) and, where it makes sense, Bases table
+   views (.bases-view, a grid of divs with virtualised rows).
 
-   composure-table-numbers   a muted row number in a gutter of the first cell
-   composure-table-striped   every other row on the quote fill
-   composure-table-grid      a border on every side of every cell
-   composure-table-tabular   figures of equal width, so columns of numbers align
-   composure-table-small     smaller text and tighter cells
-   composure-table-nowrap    cells never wrap; the table scrolls sideways
-   composure-table-center    a table narrower than the text sits centred, even
-                             in Technical
+   numbers   a muted row number in a gutter of the first cell
+   striped   every other row on the quote fill
+   grid      a border on every side of every cell
+   tabular   figures of equal width, so columns of numbers align
+   small     smaller text and tighter cells
+   nowrap    cells never wrap; the table scrolls sideways
+   center    a table narrower than the text sits centred, even in Technical
 
    Row lines only (no vertical borders) is Composure's default table, so it
-   has no class. */
+   has no class.
+
+   How a look is switched. Each has one flag, --composure-table-<look>:
+   empty means on, unset (initial) means off. The flag is
+   - set by the note style's block from the vault's choice for that style
+     (35-presets.css; the body classes are below), so it follows the style
+     the note really has, embeds and the default note style included;
+   - switched off by composure-table-plain on the note, which leaves only
+     the looks the note names itself;
+   - switched on by the note's own class.
+   The view then works out values from the flags: `var(<flag>) <value>` is
+   the value when the flag is empty and nothing at all when it is unset, so
+   each place that reads it falls back to what it is without the look. */
+
+body.composure-everyday-table-numbers { --composure-everyday-table-numbers: ; }
+body.composure-everyday-table-striped { --composure-everyday-table-striped: ; }
+body.composure-everyday-table-grid { --composure-everyday-table-grid: ; }
+body.composure-everyday-table-tabular { --composure-everyday-table-tabular: ; }
+body.composure-everyday-table-small { --composure-everyday-table-small: ; }
+body.composure-everyday-table-nowrap { --composure-everyday-table-nowrap: ; }
+
+body.composure-editorial-table-numbers { --composure-editorial-table-numbers: ; }
+body.composure-editorial-table-striped { --composure-editorial-table-striped: ; }
+body.composure-editorial-table-grid { --composure-editorial-table-grid: ; }
+body.composure-editorial-table-tabular { --composure-editorial-table-tabular: ; }
+body.composure-editorial-table-small { --composure-editorial-table-small: ; }
+body.composure-editorial-table-nowrap { --composure-editorial-table-nowrap: ; }
+
+body.composure-technical-table-numbers { --composure-technical-table-numbers: ; }
+body.composure-technical-table-striped { --composure-technical-table-striped: ; }
+body.composure-technical-table-grid { --composure-technical-table-grid: ; }
+body.composure-technical-table-tabular { --composure-technical-table-tabular: ; }
+body.composure-technical-table-small { --composure-technical-table-small: ; }
+body.composure-technical-table-nowrap { --composure-technical-table-nowrap: ; }
+body.composure-technical-table-center { --composure-technical-table-center: ; }
+
+body.composure-portfolio-table-numbers { --composure-portfolio-table-numbers: ; }
+body.composure-portfolio-table-striped { --composure-portfolio-table-striped: ; }
+body.composure-portfolio-table-grid { --composure-portfolio-table-grid: ; }
+body.composure-portfolio-table-tabular { --composure-portfolio-table-tabular: ; }
+body.composure-portfolio-table-small { --composure-portfolio-table-small: ; }
+body.composure-portfolio-table-nowrap { --composure-portfolio-table-nowrap: ; }
+
+.composure-table-plain:is(.markdown-preview-view, .markdown-source-view) {
+  --composure-table-numbers: initial;
+  --composure-table-striped: initial;
+  --composure-table-grid: initial;
+  --composure-table-tabular: initial;
+  --composure-table-small: initial;
+  --composure-table-nowrap: initial;
+  --composure-table-center: initial;
+}
+
+.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) { --composure-table-numbers: ; }
+.composure-table-striped:is(.markdown-preview-view, .markdown-source-view) { --composure-table-striped: ; }
+.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) { --composure-table-grid: ; }
+.composure-table-tabular:is(.markdown-preview-view, .markdown-source-view) { --composure-table-tabular: ; }
+.composure-table-small:is(.markdown-preview-view, .markdown-source-view) { --composure-table-small: ; }
+.composure-table-nowrap:is(.markdown-preview-view, .markdown-source-view) { --composure-table-nowrap: ; }
+.composure-table-center:is(.markdown-preview-view, .markdown-source-view) { --composure-table-center: ; }
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  /* Row numbers. */
+  --composure-table-number-counter: var(--composure-table-numbers) composure-row;
+  --composure-table-number: var(--composure-table-numbers) counter(composure-row);
+  --composure-table-number-cell: var(--composure-table-numbers) relative;
+  --composure-table-number-gutter: var(--composure-table-numbers) 2.5em;
+
+  /* Stripes: Obsidian's own alternate-row variables; a Bases row gets the
+     fill as an image, so without stripes its colour stays Obsidian's. */
+  --composure-table-stripe: var(--composure-table-striped) var(--composure-quote-fill);
+  --composure-table-stripe-image: var(--composure-table-striped) linear-gradient(var(--composure-quote-fill), var(--composure-quote-fill));
+  --table-row-alt-background: var(--composure-table-stripe, var(--composure-base-row-alt));
+  --table-row-alt-background-hover: var(--composure-table-stripe, var(--composure-base-row-alt-hover));
+
+  /* Gridlines, the header's top edge included. */
+  --composure-table-gridline: var(--composure-table-grid) var(--table-border-width);
+  --bases-table-column-border-width: var(--composure-table-gridline, var(--composure-base-bases-column-border));
+
+  /* Aligned figures. */
+  --composure-table-figures: var(--composure-table-tabular) tabular-nums lining-nums;
+
+  /* Small: text at 87.5% of the preset's table size, cells tighter. */
+  --composure-table-small-text: var(--composure-table-small) 0.875;
+  --composure-table-small-block: var(--composure-table-small) 0.6;
+  --composure-table-small-inline: var(--composure-table-small) 0.75;
+  --composure-table-small-bases: var(--composure-table-small) var(--table-text-size);
+  --bases-table-font-size: var(--composure-table-small-bases, var(--composure-base-bases-text-size));
+
+  /* No wrapping: Obsidian's own variable; the table's wrapper scrolls. */
+  --composure-table-one-line: var(--composure-table-nowrap) nowrap;
+  --table-white-space: var(--composure-table-one-line, var(--composure-base-white-space));
+
+  /* Centred in every note style but Technical (COM-81, COM-93), whose
+     --composure-table-margin is 0 (35-presets.css). */
+  --composure-table-centred: var(--composure-table-center) auto;
+}
 
 /* Row numbers. A CSS counter drawn in a gutter at the start of each body
    row's first cell: absolutely placed, so the cell's own content, the Live
    Preview cell editor and the row handle are untouched. The header cell is
    indented to match. Live Preview pads .table-cell-wrapper, not the cell.
-   Not for Bases: its rows are virtualised, so a counter would restart. */
-.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) table {
-  counter-reset: composure-row;
+   Not for Bases: its rows are virtualised, so a counter would restart. The
+   gutter rules weigh the same as the cell padding rules above, so a plugin
+   that pads its own cells keeps its padding. */
+:where(.markdown-preview-view, .markdown-source-view) table {
+  counter-reset: var(--composure-table-number-counter, none);
 }
 
-.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) tbody > tr {
-  counter-increment: composure-row;
+:where(.markdown-preview-view, .markdown-source-view) tbody > tr {
+  counter-increment: var(--composure-table-number-counter, none);
 }
 
-.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) tr > :is(th, td):first-child {
-  position: relative;
+:where(.markdown-preview-view, .markdown-source-view) tr > :is(th, td):first-child {
+  position: var(--composure-table-number-cell, static);
 }
 
-.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) table:not(.table-editor) tr > :is(th, td):first-child,
-.composure-table-numbers.markdown-source-view.mod-cm6 .cm-table-widget tr > :is(th, td):first-child > .table-cell-wrapper {
-  padding-inline-start: calc(var(--composure-cell-pad-inline) + 2.5em);
+.markdown-rendered :is(th, td):where(:first-child) {
+  padding-inline-start: calc(var(--composure-cell-pad-inline) + var(--composure-table-number-gutter, 0em));
 }
 
-.composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) tbody > tr > td:first-child::before {
-  content: counter(composure-row);
+.markdown-source-view.mod-cm6 .cm-table-widget :where(:is(th, td):first-child) > .table-cell-wrapper {
+  padding-inline-start: calc(var(--composure-cell-pad-inline) + var(--composure-table-number-gutter, 0em));
+}
+
+:where(.markdown-preview-view, .markdown-source-view) tbody > tr > td:first-child::before {
+  content: var(--composure-table-number, none);
   position: absolute;
   inset-block-start: var(--composure-cell-pad-block);
   inset-inline-start: var(--composure-cell-pad-inline);
@@ -2210,66 +2364,20 @@ p:not(:has(.internal-embed, > br)) {
   pointer-events: none;
 }
 
-/* Stripes: Obsidian's own alternate-row variable. */
-.composure-table-striped:is(.markdown-preview-view, .markdown-source-view) {
-  --table-row-alt-background: var(--composure-quote-fill);
-  --table-row-alt-background-hover: var(--composure-quote-fill);
+:where(.markdown-preview-view, .markdown-source-view) .bases-tbody > .bases-tr:nth-child(even) {
+  background-image: var(--composure-table-stripe-image, none);
 }
 
-.composure-table-striped:is(.markdown-preview-view, .markdown-source-view) .bases-tbody > .bases-tr:nth-child(even) {
-  background-color: var(--composure-quote-fill);
+:where(.markdown-preview-view, .markdown-source-view) :where(th, td, .bases-td) {
+  font-variant-numeric: var(--composure-table-figures, inherit);
 }
 
-/* Gridlines on every cell, the header's top edge included. The Dataview
-   selectors repeat the two rules above its cell rules (COM-73). */
-.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) {
-  --table-column-first-border-width: var(--table-border-width);
-  --table-column-last-border-width: var(--table-border-width);
-  --bases-table-column-border-width: var(--table-border-width);
-}
-
-.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) :is(th, td),
-.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) .table-view-table > :is(thead, tbody) > tr > :is(th, td) {
-  border-inline-width: var(--table-border-width);
-}
-
-.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) thead th,
-.composure-table-grid:is(.markdown-preview-view, .markdown-source-view) .table-view-table > thead > tr > th {
-  border-top-width: var(--table-border-width);
-}
-
-/* Aligned figures. */
-.composure-table-tabular:is(.markdown-preview-view, .markdown-source-view) :is(th, td, .bases-td) {
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-/* Small: text at 87.5% of the preset's table size, cells tighter. */
-.composure-table-small:is(.markdown-preview-view, .markdown-source-view) {
-  --table-text-size: calc(var(--font-text-size) * var(--composure-table-scale) * 0.875);
-  --bases-table-font-size: var(--table-text-size);
-  --composure-cell-pad-block: calc(var(--composure-table-pad-block) * 0.6);
-  --composure-cell-pad-inline: calc(var(--composure-table-pad-inline) * 0.75);
-}
-
-/* No wrapping: Obsidian's own variable; the table's wrapper scrolls. */
-.composure-table-nowrap:is(.markdown-preview-view, .markdown-source-view) {
-  --table-white-space: nowrap;
-}
-
-/* Centred by default (COM-81), at the start in Technical (COM-93): the note
-   style's --composure-table-margin (auto or 0, 35-presets.css). Only a
-   table narrower than its wrapper has room to move. In Live Preview the
-   table sits in .table-wrapper, which is as wide as the table and carries
-   the row and column buttons, so that is what moves. A note with
-   composure-table-center centres its tables in every style. */
+/* Where a table narrower than its wrapper sits. In Live Preview the table
+   sits in .table-wrapper, which is as wide as the table and carries the row
+   and column buttons, so that is what moves. */
 :where(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
 :where(.markdown-source-view.mod-cm6) .cm-table-widget > .table-wrapper {
-  margin-inline: var(--composure-table-margin);
-}
-
-.composure-table-center:is(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
-.composure-table-center.markdown-source-view.mod-cm6 .cm-table-widget > .table-wrapper {
-  margin-inline: auto;
+  margin-inline: var(--composure-table-centred, var(--composure-table-margin));
 }
 
 /* ---- 63-code.css ---- */
@@ -3066,13 +3174,13 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  --embed-border-start: 2px solid var(--composure-rule-strong);
+  --embed-border-start: var(--composure-seamless-rule, 2px solid var(--composure-rule-strong));
   --embed-border-end: none;
   --embed-border-top: none;
   --embed-border-bottom: none;
   --embed-background: transparent;
   /* End padding keeps text clear of the open-link button in the corner. */
-  --embed-padding: 0 28px 0 var(--size-4-5);
+  --embed-padding: var(--composure-seamless-padding, 0 28px 0 var(--size-4-5));
 }
 
 /* A Bases view in a note (an embedded .base, or a base code block) is data,
@@ -3102,44 +3210,78 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
   border-radius: 0;
 }
 
-/* ---- Seamless embeds (COM-69) ------------------------------------------
-   Opt-in: `composure-embed-seamless` in a note's cssclasses, or on body from
-   the setting of the same name. An embedded note, section or
-   block then reads as part of the page: no rule, no indent, no title, and
-   paragraph spacing that matches the text around it. The embed stays
-   discoverable: under the pointer it gets a dashed outline and the native
-   open-link button, which is hidden until then (kept faintly visible where
-   there is no pointer to hover with). Media embeds are not note embeds and
-   are untouched.
+/* ---- Seamless embeds (COM-69, COM-127) ---------------------------------
+   Opt-in: `composure-embed-seamless` in a note's cssclasses, or the vault's
+   choice for the note's style. An embedded note, section or block then
+   reads as part of the page: no rule, no indent, no title, and paragraph
+   spacing that matches the text around it. The embed stays discoverable:
+   under the pointer it gets a dashed outline and the native open-link
+   button, which is hidden until then (kept faintly visible where there is
+   no pointer to hover with). Media embeds are not note embeds and are
+   untouched.
 
-   The class sits on the note wrapper (a note class), above it (body) or on
-   an embedded note's own wrapper, so the tokens are set on every wrapper at
-   or below the class; Obsidian reads them on the embed and on the embedded
-   wrapper inside it. */
+   One flag, --composure-embed-seamless, works as the table looks' flags do
+   (62-tables.css): the note style's block sets it from the vault's choice,
+   `composure-embed-framed` on a note switches it off, and the note's own
+   class switches it on. It is inherited, so it reaches embeds inside an
+   embedded note, and an embedded note's own class counts for its embeds.
+   `composure-embed-seamless` on body is every style at once: the setting
+   before COM-127, kept for an older companion plugin and for snippets. */
 
-.composure-embed-seamless:is(.markdown-preview-view, .markdown-source-view),
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) :is(.markdown-preview-view, .markdown-source-view) {
-  --embed-border-start: none;
-  --embed-padding: 0;
+body.composure-everyday-embed-seamless { --composure-everyday-embed-seamless: ; }
+body.composure-editorial-embed-seamless { --composure-editorial-embed-seamless: ; }
+body.composure-technical-embed-seamless { --composure-technical-embed-seamless: ; }
+body.composure-portfolio-embed-seamless { --composure-portfolio-embed-seamless: ; }
+
+body.composure-embed-seamless {
+  --composure-everyday-embed-seamless: ;
+  --composure-editorial-embed-seamless: ;
+  --composure-technical-embed-seamless: ;
+  --composure-portfolio-embed-seamless: ;
 }
 
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-title {
-  display: none;
+.composure-embed-framed:is(.markdown-preview-view, .markdown-source-view) { --composure-embed-seamless: initial; }
+.composure-embed-seamless:is(.markdown-preview-view, .markdown-source-view) { --composure-embed-seamless: ; }
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --composure-seamless: var(--composure-embed-seamless) 1;
+  --composure-seamless-rule: var(--composure-embed-seamless) none;
+  --composure-seamless-padding: var(--composure-embed-seamless) 0;
+  --composure-seamless-title: var(--composure-embed-seamless) none;
+  --composure-seamless-link: var(--composure-embed-seamless) 0;
+  --composure-seamless-link-shown: var(--composure-embed-seamless) 1;
+  --composure-seamless-link-fill: var(--composure-embed-seamless) linear-gradient(var(--background-primary), var(--background-primary));
+  --composure-seamless-outline: var(--composure-embed-seamless) 1px dashed var(--composure-rule-strong);
 }
 
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link {
-  opacity: 0;
-  background-color: var(--background-primary);
+@media (hover: none) {
+  :where(.markdown-preview-view, .markdown-source-view) {
+    --composure-seamless-link: var(--composure-embed-seamless) 0.6;
+  }
 }
 
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed:hover {
-  outline: 1px dashed var(--composure-rule-strong);
+/* Each fallback is Obsidian's own value. */
+.markdown-embed.inline-embed > .markdown-embed-title {
+  display: var(--composure-seamless-title, flex);
+}
+
+.markdown-embed.inline-embed > .markdown-embed-link {
+  opacity: var(--composure-seamless-link, var(--icon-opacity));
+  background-image: var(--composure-seamless-link-fill, none);
+}
+
+.markdown-embed.inline-embed:hover {
+  outline: var(--composure-seamless-outline, none);
   outline-offset: 6px;
 }
 
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed:hover > .markdown-embed-link,
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link:focus-visible {
-  opacity: 1;
+.markdown-embed.inline-embed:hover > .markdown-embed-link,
+.markdown-embed.inline-embed > .markdown-embed-link:focus-visible {
+  opacity: var(--composure-seamless-link-shown, var(--icon-opacity));
+}
+
+.markdown-embed.inline-embed > .markdown-embed-link:hover {
+  opacity: var(--composure-seamless-link-shown, var(--icon-opacity-hover));
 }
 
 /* An embedded section starts with its heading, which Obsidian sets flush
@@ -3147,14 +3289,8 @@ body.composure-callouts-monochrome:is(.theme-light, .theme-dark) {
    heading has after a paragraph. The embed is its own formatting context,
    so the heading's margin adds to the paragraph gap around the embed
    instead of collapsing with it: give it the difference. */
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed .markdown-preview-sizer > .mod-ui + div:not(.mod-ui) > :is(h1, h2, h3, h4, h5, h6):first-child {
-  margin-top: max(0px, var(--heading-spacing) - var(--p-spacing));
-}
-
-@media (hover: none) {
-  :is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link {
-    opacity: 0.6;
-  }
+.markdown-embed.inline-embed .markdown-preview-sizer > .mod-ui + div:not(.mod-ui) > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: calc(var(--composure-seamless, 0) * max(0px, var(--heading-spacing) - var(--p-spacing)));
 }
 
 /* ---- 69-rich-content.css ---- */
@@ -4062,8 +4198,8 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
   /* A no-wrap note's tables wrap in print (COM-120): nothing scrolls on
      paper, and Obsidian's inline overflow on the table's wrapper would cut
      a table wider than the page at its edge. */
-  .print .composure-table-nowrap {
-    --table-white-space: normal;
+  .print .markdown-preview-view {
+    --composure-table-nowrap: initial;
   }
 
   .print .markdown-rendered table:has(tr > :nth-child(6)) {
@@ -4109,7 +4245,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
 
   /* No room needs keeping for the open-link button. */
   .print .markdown-preview-view {
-    --embed-padding: 0 0 0 var(--size-4-5);
+    --embed-padding: var(--composure-seamless-padding, 0 0 0 var(--size-4-5));
   }
 
   /* An embedded section starts with its heading. The print view builds
@@ -4122,12 +4258,7 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
      A seamless embed hides the title, so the two margins collapse: the full
      heading spacing. */
   .print .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child {
-    margin-top: max(0px, var(--heading-spacing) - var(--p-spacing));
-  }
-
-  body.composure-embed-seamless .print .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child,
-  .print .composure-embed-seamless .markdown-embed.inline-embed .markdown-embed-content > .markdown-preview-view > :is(h1, h2, h3, h4, h5, h6):first-child {
-    margin-top: var(--heading-spacing);
+    margin-top: max(0px, var(--heading-spacing) - var(--p-spacing) * (1 - var(--composure-seamless, 0)));
   }
 }
 
@@ -4159,8 +4290,11 @@ body :is(textarea, input:is([type="text"], [type="search"], [type="email"], [typ
  *   90-print.css).
  * - Monochrome callouts: body.composure-callouts-monochrome in
  *   66-callouts.css.
- * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
- *   (the same class works on one note, in cssclasses).
+ * - Tables and embeds, for each note style: body.composure-<style>-table-*
+ *   in 62-tables.css and body.composure-<style>-embed-seamless in
+ *   68-embeds.css. Each sets one flag, which the style's block in
+ *   35-presets.css reads. (body.composure-embed-seamless, every style at
+ *   once, is the setting of 1.0 and still works.)
  * - Properties display: body.composure-properties-display-strip in
  *   67-properties.css; List, the default, has no class. A note's own
  *   composure-properties-strip or composure-properties-list wins.

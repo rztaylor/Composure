@@ -13,13 +13,13 @@
  */
 
 :where(.markdown-preview-view, .markdown-source-view) {
-  --embed-border-start: 2px solid var(--composure-rule-strong);
+  --embed-border-start: var(--composure-seamless-rule, 2px solid var(--composure-rule-strong));
   --embed-border-end: none;
   --embed-border-top: none;
   --embed-border-bottom: none;
   --embed-background: transparent;
   /* End padding keeps text clear of the open-link button in the corner. */
-  --embed-padding: 0 28px 0 var(--size-4-5);
+  --embed-padding: var(--composure-seamless-padding, 0 28px 0 var(--size-4-5));
 }
 
 /* A Bases view in a note (an embedded .base, or a base code block) is data,
@@ -49,44 +49,78 @@
   border-radius: 0;
 }
 
-/* ---- Seamless embeds (COM-69) ------------------------------------------
-   Opt-in: `composure-embed-seamless` in a note's cssclasses, or on body from
-   the setting of the same name. An embedded note, section or
-   block then reads as part of the page: no rule, no indent, no title, and
-   paragraph spacing that matches the text around it. The embed stays
-   discoverable: under the pointer it gets a dashed outline and the native
-   open-link button, which is hidden until then (kept faintly visible where
-   there is no pointer to hover with). Media embeds are not note embeds and
-   are untouched.
+/* ---- Seamless embeds (COM-69, COM-127) ---------------------------------
+   Opt-in: `composure-embed-seamless` in a note's cssclasses, or the vault's
+   choice for the note's style. An embedded note, section or block then
+   reads as part of the page: no rule, no indent, no title, and paragraph
+   spacing that matches the text around it. The embed stays discoverable:
+   under the pointer it gets a dashed outline and the native open-link
+   button, which is hidden until then (kept faintly visible where there is
+   no pointer to hover with). Media embeds are not note embeds and are
+   untouched.
 
-   The class sits on the note wrapper (a note class), above it (body) or on
-   an embedded note's own wrapper, so the tokens are set on every wrapper at
-   or below the class; Obsidian reads them on the embed and on the embedded
-   wrapper inside it. */
+   One flag, --composure-embed-seamless, works as the table looks' flags do
+   (62-tables.css): the note style's block sets it from the vault's choice,
+   `composure-embed-framed` on a note switches it off, and the note's own
+   class switches it on. It is inherited, so it reaches embeds inside an
+   embedded note, and an embedded note's own class counts for its embeds.
+   `composure-embed-seamless` on body is every style at once: the setting
+   before COM-127, kept for an older companion plugin and for snippets. */
 
-.composure-embed-seamless:is(.markdown-preview-view, .markdown-source-view),
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) :is(.markdown-preview-view, .markdown-source-view) {
-  --embed-border-start: none;
-  --embed-padding: 0;
+body.composure-everyday-embed-seamless { --composure-everyday-embed-seamless: ; }
+body.composure-editorial-embed-seamless { --composure-editorial-embed-seamless: ; }
+body.composure-technical-embed-seamless { --composure-technical-embed-seamless: ; }
+body.composure-portfolio-embed-seamless { --composure-portfolio-embed-seamless: ; }
+
+body.composure-embed-seamless {
+  --composure-everyday-embed-seamless: ;
+  --composure-editorial-embed-seamless: ;
+  --composure-technical-embed-seamless: ;
+  --composure-portfolio-embed-seamless: ;
 }
 
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-title {
-  display: none;
+.composure-embed-framed:is(.markdown-preview-view, .markdown-source-view) { --composure-embed-seamless: initial; }
+.composure-embed-seamless:is(.markdown-preview-view, .markdown-source-view) { --composure-embed-seamless: ; }
+
+:where(.markdown-preview-view, .markdown-source-view) {
+  --composure-seamless: var(--composure-embed-seamless) 1;
+  --composure-seamless-rule: var(--composure-embed-seamless) none;
+  --composure-seamless-padding: var(--composure-embed-seamless) 0;
+  --composure-seamless-title: var(--composure-embed-seamless) none;
+  --composure-seamless-link: var(--composure-embed-seamless) 0;
+  --composure-seamless-link-shown: var(--composure-embed-seamless) 1;
+  --composure-seamless-link-fill: var(--composure-embed-seamless) linear-gradient(var(--background-primary), var(--background-primary));
+  --composure-seamless-outline: var(--composure-embed-seamless) 1px dashed var(--composure-rule-strong);
 }
 
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link {
-  opacity: 0;
-  background-color: var(--background-primary);
+@media (hover: none) {
+  :where(.markdown-preview-view, .markdown-source-view) {
+    --composure-seamless-link: var(--composure-embed-seamless) 0.6;
+  }
 }
 
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed:hover {
-  outline: 1px dashed var(--composure-rule-strong);
+/* Each fallback is Obsidian's own value. */
+.markdown-embed.inline-embed > .markdown-embed-title {
+  display: var(--composure-seamless-title, flex);
+}
+
+.markdown-embed.inline-embed > .markdown-embed-link {
+  opacity: var(--composure-seamless-link, var(--icon-opacity));
+  background-image: var(--composure-seamless-link-fill, none);
+}
+
+.markdown-embed.inline-embed:hover {
+  outline: var(--composure-seamless-outline, none);
   outline-offset: 6px;
 }
 
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed:hover > .markdown-embed-link,
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link:focus-visible {
-  opacity: 1;
+.markdown-embed.inline-embed:hover > .markdown-embed-link,
+.markdown-embed.inline-embed > .markdown-embed-link:focus-visible {
+  opacity: var(--composure-seamless-link-shown, var(--icon-opacity));
+}
+
+.markdown-embed.inline-embed > .markdown-embed-link:hover {
+  opacity: var(--composure-seamless-link-shown, var(--icon-opacity-hover));
 }
 
 /* An embedded section starts with its heading, which Obsidian sets flush
@@ -94,12 +128,6 @@
    heading has after a paragraph. The embed is its own formatting context,
    so the heading's margin adds to the paragraph gap around the embed
    instead of collapsing with it: give it the difference. */
-:is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed .markdown-preview-sizer > .mod-ui + div:not(.mod-ui) > :is(h1, h2, h3, h4, h5, h6):first-child {
-  margin-top: max(0px, var(--heading-spacing) - var(--p-spacing));
-}
-
-@media (hover: none) {
-  :is(body.composure-embed-seamless, .markdown-preview-view.composure-embed-seamless, .markdown-source-view.composure-embed-seamless) .markdown-embed.inline-embed > .markdown-embed-link {
-    opacity: 0.6;
-  }
+.markdown-embed.inline-embed .markdown-preview-sizer > .mod-ui + div:not(.mod-ui) > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: calc(var(--composure-seamless, 0) * max(0px, var(--heading-spacing) - var(--p-spacing)));
 }

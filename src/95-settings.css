@@ -25,8 +25,11 @@
  *   90-print.css).
  * - Monochrome callouts: body.composure-callouts-monochrome in
  *   66-callouts.css.
- * - Seamless embedded notes: body.composure-embed-seamless in 68-embeds.css
- *   (the same class works on one note, in cssclasses).
+ * - Tables and embeds, for each note style: body.composure-<style>-table-*
+ *   in 62-tables.css and body.composure-<style>-embed-seamless in
+ *   68-embeds.css. Each sets one flag, which the style's block in
+ *   35-presets.css reads. (body.composure-embed-seamless, every style at
+ *   once, is the setting of 1.0 and still works.)
  * - Properties display: body.composure-properties-display-strip in
  *   67-properties.css; List, the default, has no class. A note's own
  *   composure-properties-strip or composure-properties-list wins.

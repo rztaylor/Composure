@@ -101,7 +101,11 @@ cssclasses:
 ![A table of figures with numbered rows, alternate rows shaded and the numbers aligned](../media/guide/table-styles.jpg)
 *Editorial with `composure-table-numbers`, `composure-table-striped`, `composure-table-tabular` and `composure-wide`, Reading View, light.*
 
-A table narrower than the text sits centred, or at the left in Technical notes; `composure-table-center` centres a Technical note's tables too. These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
+A table narrower than the text sits centred, or at the left in Technical notes; `composure-table-center` centres a Technical note's tables too.
+
+To give every note of a style the same tables, switch the looks on for that style in [Settings](settings.md#tables-and-embeds): gridlines and stripes for all Technical notes, say. A note's own classes then add to them. To leave the vault's looks out of one note, add `composure-table-plain`: its tables have only the looks the note names itself.
+
+These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
 
 - A table from a Dataview `TABLE` query looks like the note's Markdown tables and takes every class except `composure-table-center`, because it always fills the width of the text.
 - Bases table views take the stripes, gridlines, aligned figures and small text. Row numbers, no-wrap and centring do not apply to them.
@@ -215,7 +219,7 @@ cssclasses:
 ![Embedded text that reads as part of the page, with no rule, indent or label](../media/guide/embeds-seamless.jpg)
 *Editorial with `composure-embed-seamless`, Reading View, light.*
 
-The rule, the indent and the label go, and the embedded text keeps the same edge and paragraph spacing as the text around it. Point at an embed to see a dashed outline and Obsidian's open-link button. To make every note behave this way, turn on **Seamless embedded notes** in [Settings](settings.md#page-elements). Images, audio, video and PDF embeds are not affected.
+The rule, the indent and the label go, and the embedded text keeps the same edge and paragraph spacing as the text around it. Point at an embed to see a dashed outline and Obsidian's open-link button. To make every note of a style behave this way, switch on **Seamless embeds** for that style in [Settings](settings.md#tables-and-embeds); `composure-embed-framed` then gives one note its rule, indent and label back. Images, audio, video and PDF embeds are not affected.
 
 ## Diagrams, maths and HTML
 
