@@ -20,6 +20,7 @@ Four things to know first:
 
 | Setting | Choices (default first) | What it does |
 |---|---|---|
+| Default note style | Everyday, Technical, Editorial, Portfolio | The [note style](presentations.md#a-default-for-the-whole-vault) of every note that names none, its width included. A note's own class wins; `composure-everyday` keeps one note Everyday. |
 | Page title | Title, Quiet | The file name above the note. **Title** sets it as the note style's title. **Quiet** sets it as a small muted label at the start of the line, so the note's own first heading reads as its title. |
 | Properties display | List, Strip | How a note's Properties are laid out when unfolded: one property per row, or the properties flowing as one wrapping line of small capital names and their values. The folded line and folding stay the same. For one note, add `composure-properties-strip` or `composure-properties-list` to its `cssclasses`; see [Writing](writing.md#properties-as-a-strip). |
 | Light palette, Dark palette | Slate, Graphite, Flexoki | The colours of light mode and of dark mode, chosen separately; see below. |
@@ -112,6 +113,7 @@ The names in the theme's settings contract, which Composure Companion saves your
 
 | Setting | Id |
 |---|---|
+| Default note style | `composure-default-style` |
 | Page title | `composure-title` |
 | Properties display | `composure-properties-display` |
 | Light palette, Dark palette | `composure-palette-light`, `composure-palette-dark` |

@@ -2,6 +2,14 @@
 
 Durable product and architecture decisions, newest first. "Owner" is the repository owner. A default described as *proposed* has not been approved by the owner from real screenshots.
 
+## 2026-12-29
+
+- **A vault can have a default note style again (COM-126, owner, 2026-12-29; reverses that part of COM-92).** After using the theme on a vault of mostly technical notes the owner asked to make Technical the default there. Everyday stays the default of the theme, so nothing changes until the setting is used.
+  - *Mechanism.* `body.composure-default-<style>` joins the style's own block as a second branch of its wrapper selector, for wrappers with none of the four style classes. COM-9 did it by resolving the tokens on `body`; that would now differ from the class, because the blocks read variables set on the wrapper (`--composure-heading-gap-below` reads `--p-spacing`), and it would reach surfaces outside notes. The two rules that name one style elsewhere (Portfolio's text size, Editorial's bare callouts) have the same branch; a test fails if a new one does not.
+  - *`composure-everyday`* is a new note class. It has no rule: it only keeps a note out of the default, and what the note then inherits is Everyday. It gives way to the other three classes.
+  - *The cost COM-92 named is accepted:* a note without a class can look different in another vault. The guide says so and says what to do about it.
+  - *Checked* in Obsidian 1.16.2 (macOS, dark, 1400px): computed styles of seven fixtures in both views are the same under each default as with the class, the same as Everyday with `composure-everyday`, and unchanged from 1.0.1 with no default set. A copy of the Elements note in a hover preview and under print media matches too. Not checked: a real PDF file, mobile.
+
 ## 2026-12-24
 
 - **On Obsidian 1.16 the theme keeps the look it was released with (COM-122; the owner chose the footnote look on 2026-12-24).** Obsidian 1.16.0 to 1.16.2 removed no selector the theme uses, but changed defaults under it. Compared on 1.15.1 and 1.16.2 side by side, every element of every fixture, the released theme differed in seven ways; five are put back by setting Obsidian's new variables, which earlier versions do not read, so nothing changes on 1.15.1 (measured: every element identical there).

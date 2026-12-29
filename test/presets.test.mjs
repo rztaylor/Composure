@@ -11,8 +11,13 @@ const PRESETS = ['editorial', 'technical', 'portfolio']; // priority order, lowe
 
 const presetCss = readFileSync(join(root, 'src/35-presets.css'), 'utf8');
 const presetRules = rules(presetCss).filter((r) => /\.composure-(editorial|technical|portfolio)\b/.test(r.selector));
-const isEditorial = (selector) => selector.includes('.composure-editorial');
-const isPortfolio = (selector) => selector.includes('.composure-portfolio');
+// Every style's selector also lists the other styles' classes, to leave a
+// note with one of them out of the default (COM-126), so the style is the
+// class that opens its :where().
+const styleOf = (selector) => selector.match(/:where\(\.composure-(editorial|technical|portfolio),/)?.[1] ?? 'everyday';
+const isEditorial = (selector) => styleOf(selector) === 'editorial';
+const isTechnical = (selector) => styleOf(selector) === 'technical';
+const isPortfolio = (selector) => styleOf(selector) === 'portfolio';
 const wrapperParts = (selector) => parts(selector).filter((p) => !/^body\b/.test(p));
 // Everyday (COM-92): the default for a note without a style class, the
 // token block on plain body. It has no class of its own.
@@ -37,7 +42,7 @@ test('no rule puts a preset class on body or html', () => {
 });
 
 test('each preset is one block, in priority order Editorial < Technical < Portfolio', () => {
-  const order = presetRules.map((r) => PRESETS.find((p) => r.selector.includes(`.composure-${p}`)));
+  const order = presetRules.map((r) => styleOf(r.selector));
   assert.deepEqual(order, PRESETS);
 });
 
@@ -85,7 +90,7 @@ test('headings take the note style heading font; only Technical reads the headin
     if (editorial || isPortfolio(selector)) assert.equal(value(body, '--composure-note-heading-font'), 'var(--composure-serif-font)', selector);
   }
   const readers = rules(css).filter((r) => r.body.includes('var(--composure-heading-font)'));
-  assert.deepEqual(readers.map((r) => r.selector), presetRules.filter((r) => r.selector.includes('.composure-technical')).map((r) => r.selector), 'blocks that read the Heading font');
+  assert.deepEqual(readers.map((r) => r.selector), presetRules.filter((r) => isTechnical(r.selector)).map((r) => r.selector), 'blocks that read the Heading font');
   for (const { body } of readers) {
     const uses = [...body.matchAll(/([\w-]+)\s*:[^;]*var\(--composure-heading-font\)/g)].map((m) => m[1]);
     assert.deepEqual(uses, ['--composure-note-heading-font']);
@@ -100,12 +105,41 @@ test('preset tokens on the wrapper skip nested (embedded) note wrappers', () => 
   }
 });
 
-// No vault default note style (removed in COM-92), and no setting that
+// The vault's default note style (COM-126): a note that names no style takes
+// the style's own block, through one more branch of the same selector, so the
+// default and the class can never differ. It reaches wrappers, not body: the
+// blocks read variables that are set on the wrapper. composure-everyday has
+// no rule of its own; it only keeps a note out of the default.
+const UNSTYLED = ':not(.composure-everyday, .composure-editorial, .composure-technical, .composure-portfolio)';
+const styled = (style) => `:where(.composure-${style}, body.composure-default-${style} ${UNSTYLED})`;
+const WRAPPER = ':where(.markdown-preview-view, .markdown-source-view)';
+const TOP_LEVEL = ':not(:where(.markdown-preview-view *, .markdown-source-view *))';
+
+test('the default note style shares the block of the style it names', () => {
+  assert.deepEqual(presetRules.map((r) => r.selector), PRESETS.map((p) => `${WRAPPER}${styled(p)}${TOP_LEVEL}`));
+});
+
+test('every other rule about one note style reaches the notes that have it by default', () => {
+  for (const { selector } of rules(build())) {
+    for (const p of PRESETS) {
+      const named = new RegExp(`\\.composure-${p}(?![\\w-])`);
+      if (named.test(selector.replaceAll(UNSTYLED, ''))) assert.ok(selector.includes(`body.composure-default-${p} ${UNSTYLED}`), `${p} only by class: ${selector}`);
+    }
+  }
+});
+
+test('no default class is set for Everyday, and composure-everyday only opts out', () => {
+  const css = builtCss();
+  assert.doesNotMatch(css, /composure-default-everyday/);
+  assert.doesNotMatch(css.replaceAll(UNSTYLED, ''), /\.composure-everyday(?![\w-])/);
+});
+
+// No setting that
 // overrides a note style's own look (removed in COM-113): per-style widths,
 // heading treatments, callout layout, table alignment, heading font and
 // Ruled title. Composure Companion may still put an old class on body from
 // its stored data; no rule may match it.
-const REMOVED = /composure-(default-|width-(everyday|editorial|technical|portfolio)-|h[1-6]-(preset|plain|rule-above|bottom-rule|band|left-border)\b|callouts-(boxed|bare|preset)\b|tables-(start|preset)\b|heading-font-|title-ruled\b)/;
+const REMOVED = /composure-(width-(everyday|editorial|technical|portfolio)-|h[1-6]-(preset|plain|rule-above|bottom-rule|band|left-border)\b|callouts-(boxed|bare|preset)\b|tables-(start|preset)\b|heading-font-|title-ruled\b)/;
 test('no rule names a removed setting class', () => {
   for (const { selector } of rules(build())) assert.doesNotMatch(selector, REMOVED, selector);
   for (const { selector } of presetRules) assert.ok(!parts(selector).includes('body'), `a preset block selects body: ${selector}`);
@@ -154,7 +188,7 @@ test('every width class sets the same tokens, from the width values', () => {
 
 test('every presentation sets its width from its own default token, and its own Standard', () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
-    const p = PRESETS.find((name) => selector.includes(`.composure-${name})`)) ?? 'everyday';
+    const p = styleOf(selector);
     assert.equal(value(body, '--composure-note-width'), `var(--composure-${p}-width)`);
     assert.equal(value(body, '--composure-note-standard-width'), STANDARD[p]);
     assert.equal(value(body, '--composure-width-scaled'), `var(--composure-${p}-width-scaled)`);
@@ -232,10 +266,10 @@ test('Reading View and Live Preview both draw each heading alignment and case to
 
 test("Technical's H2 has a rule above; no other style rules or shades a heading", () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
-    const technical = selector.includes('.composure-technical');
+    const technical = isTechnical(selector);
     assert.deepEqual(above(body, 2), technical ? RULE_ABOVE : NO_RULE_ABOVE, `H2 rule above in ${selector}`);
   }
-  const technical = presetRules.find((r) => r.selector.includes('.composure-technical')).body;
+  const technical = presetRules.find((r) => isTechnical(r.selector)).body;
   for (const level of LEVELS) assert.equal(value(technical, `--composure-h${level}-rule`), 'none', `Technical H${level} rule below`);
 });
 
@@ -244,7 +278,7 @@ test("Technical's H2 has a rule above; no other style rules or shades a heading"
 // on a note follows it, so it wins.
 test('tables sit at the start in Technical and centred elsewhere', () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
-    assert.equal(value(body, '--composure-table-margin'), selector.includes('.composure-technical') ? '0' : 'auto', selector);
+    assert.equal(value(body, '--composure-table-margin'), isTechnical(selector) ? '0' : 'auto', selector);
   }
   const css = partial('src/62-tables.css');
   const margins = rules(css).filter((r) => /margin-inline\s*:/.test(r.body)).map((r) => [r.selector.split(',')[0].trim(), value(r.body, 'margin-inline')]);
@@ -392,16 +426,17 @@ test('the body font is mapped once on the view, the size only where the style sc
 
 // Callout layout (COM-113): Editorial's callouts are bare unless the callout
 // has the option boxed; bare on a callout makes it bare in every style and
-// wins over boxed. No body class takes part.
+// wins over boxed. No body class but the default note style takes part.
 test('Editorial callouts are bare unless boxed; bare wins in every style', () => {
   const css = stripComments(partial('src/66-callouts.css'));
   const selector = css.match(/\.markdown-rendered \.callout:is\([^{]*\{\s*--composure-bare-icon/)?.[0];
   assert.ok(selector, 'the bare layout rule');
   const inner = selector.match(/\.callout:is\(([\s\S]*)\):not\(\.patchwork/)[1];
-  const arms = inner.split(/,(?![^()]*\))/).map((a) => a.trim());
+  const arms = parts(inner);
   assert.equal(arms.length, 2, arms.join(' | '));
   assert.equal(arms[0], '[data-callout-metadata~="bare" i]');
   assert.match(arms[1], /\.composure-editorial:not\(\.composure-technical, \.composure-portfolio\)/);
+  assert.ok(arms[1].includes(`body.composure-default-editorial ${UNSTYLED}`), 'and where Editorial is the default');
   assert.match(arms[1], /\*:not\(\[data-callout-metadata~="boxed" i\]\)$/);
-  assert.doesNotMatch(selector, /body\./);
+  assert.doesNotMatch(selector.replace('body.composure-default-editorial', ''), /body\./);
 });
