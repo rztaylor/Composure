@@ -84,6 +84,23 @@ test('a style toggle names a class for each note style it is offered for', () =>
     const styles = Object.keys(s.classes);
     assert.ok(styles.length > 0 && styles.every((x) => STYLES.includes(x)), `${s.id}: ${styles}`);
     for (const x of styles) assert.ok(s.classes[x].startsWith(`composure-${x}-`), `${s.id}: ${s.classes[x]} for ${x}`);
+    assert.deepEqual([...styles].sort(), [...STYLES].sort(), `${s.id} is offered for every style`);
+  }
+});
+
+// `default` lists the styles a look is on for by itself; the class is then
+// the one that switches it off (COM-128).
+test('a style toggle that is on by default names the class that switches it off', () => {
+  const of = (look) => settings.find((s) => s.id === `composure-style-table-${look}`);
+  assert.deepEqual(of('center').default, ['everyday', 'editorial', 'portfolio']);
+  assert.deepEqual(of('wide').default, ['portfolio']);
+  for (const s of ofKind('style-toggle')) {
+    for (const x of STYLES) {
+      const variable = s.classes[x].replace(/-(left|contained)$/, (m) => (m === '-left' ? '-center' : '-wide'));
+      const body = cssOnly.match(new RegExp(`body\\.${esc(s.classes[x])}\\s*\\{([^}]*)\\}`))[1];
+      const off = new RegExp(`--${esc(variable)}:\\s*initial`).test(body);
+      assert.equal(off, (s.default ?? []).includes(x), `${s.id} for ${x}`);
+    }
   }
 });
 

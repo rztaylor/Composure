@@ -7,7 +7,8 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 ### Added
 
 - A default note style for the whole vault: Everyday (as before), Technical, Editorial or Portfolio. Every note that names no style then looks exactly as if it named that one, its width included, and nothing is written to your notes. A note's own class still wins, and the new class `composure-everyday` keeps a note Everyday. It is the first setting in Composure Companion, from the plugin version that offers it.
-- Table looks and seamless embeds for a whole note style: row numbers, stripes, gridlines, aligned figures, small text, no wrapping, centred (Technical) and seamless embeds can each be switched on for every note of one style, so that a vault's technical notes, say, all have gridlines and stripes. A note's own classes add to them; the new classes `composure-table-plain` and `composure-embed-framed` leave the vault's choices out of one note.
+- Table looks and seamless embeds for a whole note style: row numbers, stripes, gridlines, aligned figures, small text, no wrapping and seamless embeds can each be switched on for every note of one style, so that a vault's technical notes, say, all have gridlines and stripes. A note's own classes add to them; the new classes `composure-table-plain` and `composure-embed-framed` leave the vault's choices out of one note.
+- Centred and wide tables are a choice in every note style. Until now Everyday, Editorial and Portfolio always centred their tables, and only Portfolio let a table with many columns grow wider than the text. Each can now be switched on or off for a whole style, or for one note with `composure-table-center` or `composure-table-left`, and `composure-table-wide` or `composure-table-contained`. A wide table grows only as far as it needs, up to 1100px (the whole pane in Technical). Nothing changes until you use them.
 
 ### Changed
 

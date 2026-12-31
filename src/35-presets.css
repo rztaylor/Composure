@@ -110,7 +110,7 @@ body {
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
-  --composure-table-margin: auto;        /* centred; 0 at the start */
+  --composure-table-wide-width: 1100px;  /* how far a wide table may grow */
   --composure-bullet-radius: 50%;
   --composure-print-bullet: initial; /* the export's own round marker */
 
@@ -136,7 +136,8 @@ body {
   --composure-table-tabular: var(--composure-everyday-table-tabular);
   --composure-table-small: var(--composure-everyday-table-small);
   --composure-table-nowrap: var(--composure-everyday-table-nowrap);
-  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-table-center: var(--composure-everyday-table-center);
+  --composure-table-wide: var(--composure-everyday-table-wide);
   --composure-embed-seamless: var(--composure-everyday-embed-seamless);
 }
 
@@ -218,7 +219,7 @@ body {
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
-  --composure-table-margin: auto;        /* centred; 0 at the start */
+  --composure-table-wide-width: 1100px;  /* how far a wide table may grow */
   --composure-bullet-radius: 50%;
   --composure-print-bullet: initial; /* the export's own round marker */
 
@@ -244,7 +245,8 @@ body {
   --composure-table-tabular: var(--composure-editorial-table-tabular);
   --composure-table-small: var(--composure-editorial-table-small);
   --composure-table-nowrap: var(--composure-editorial-table-nowrap);
-  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-table-center: var(--composure-editorial-table-center);
+  --composure-table-wide: var(--composure-editorial-table-wide);
   --composure-embed-seamless: var(--composure-editorial-embed-seamless);
 }
 
@@ -322,7 +324,7 @@ body {
   --composure-table-pad-block: 6px;
   --composure-table-pad-inline: 8px;
   --composure-table-scale: 0.9375;
-  --composure-table-margin: 0;
+  --composure-table-wide-width: 100cqi;  /* wide tables: the whole pane */
   --composure-bullet-radius: 50%;
   --composure-print-bullet: initial; /* the export's own round marker */
 
@@ -349,6 +351,7 @@ body {
   --composure-table-small: var(--composure-technical-table-small);
   --composure-table-nowrap: var(--composure-technical-table-nowrap);
   --composure-table-center: var(--composure-technical-table-center);
+  --composure-table-wide: var(--composure-technical-table-wide);
   --composure-embed-seamless: var(--composure-technical-embed-seamless);
 }
 
@@ -430,7 +433,7 @@ body {
   --composure-table-pad-block: 10px;
   --composure-table-pad-inline: 12px;
   --composure-table-scale: 1;
-  --composure-table-margin: auto;        /* centred; 0 at the start */
+  --composure-table-wide-width: 1100px;  /* how far a wide table may grow */
   --composure-bullet-radius: 50%;
   --composure-print-bullet: initial; /* the export's own round marker */
 
@@ -458,7 +461,8 @@ body {
   --composure-table-tabular: var(--composure-portfolio-table-tabular);
   --composure-table-small: var(--composure-portfolio-table-small);
   --composure-table-nowrap: var(--composure-portfolio-table-nowrap);
-  --composure-table-center: initial;   /* its tables are centred already */
+  --composure-table-center: var(--composure-portfolio-table-center);
+  --composure-table-wide: var(--composure-portfolio-table-wide);
   --composure-embed-seamless: var(--composure-portfolio-embed-seamless);
 }
 

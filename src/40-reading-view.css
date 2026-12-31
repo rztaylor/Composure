@@ -88,7 +88,7 @@ p:not(:has(.internal-embed, > br)) {
 }
 
 /* The note is an inline-size container, so 100cqi is the pane's content
-   width. Wide content uses it: the Portfolio canvas for images and tables
+   width. Wide content uses it: the Portfolio canvas for images, wide tables
    (70-images.css, 62-tables.css) and opt-in hero images in any preset.
    Only with readable line length on; with it off nothing is limited.
    Embedded notes are not containers. */

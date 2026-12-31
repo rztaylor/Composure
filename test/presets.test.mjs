@@ -273,16 +273,11 @@ test("Technical's H2 has a rule above; no other style rules or shades a heading"
   for (const level of LEVELS) assert.equal(value(technical, `--composure-h${level}-rule`), 'none', `Technical H${level} rule below`);
 });
 
-// Tables (COM-93): centred in every style but Technical, whose tables sit
-// at the start with the text, through a style token; the Centred look
-// (composure-table-center on a note, or the vault's choice) goes before it.
-test('tables sit at the start in Technical and centred elsewhere', () => {
-  for (const { selector, body } of [everydayRule, ...presetRules]) {
-    assert.equal(value(body, '--composure-table-margin'), isTechnical(selector) ? '0' : 'auto', selector);
-  }
-  const css = partial('src/62-tables.css');
-  const margins = rules(css).filter((r) => /margin-inline\s*:/.test(r.body)).map((r) => [r.selector.split(',')[0].trim(), value(r.body, 'margin-inline')]);
-  assert.deepEqual(margins.map(([, v]) => v), ['var(--composure-table-centred, var(--composure-table-margin))']);
+// Tables (COM-93, COM-128): where a narrow table sits is one flag, whose
+// default for each style is tested in table-styles.test.mjs.
+test('a table that is not centred sits at the start', () => {
+  const margins = rules(partial('src/62-tables.css')).map((r) => value(r.body, 'margin-inline')).filter(Boolean);
+  assert.deepEqual(margins, ['var(--composure-table-centred, 0)']);
 });
 
 // Editorial's Journal (COM-95): a standfirst, a centred serif title and

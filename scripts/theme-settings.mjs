@@ -32,7 +32,10 @@ export function settingJs(id, value) {
   }
   if (s.kind === 'toggle') return `(() => { document.body.classList.toggle(${JSON.stringify(s.class)}, ${!!value}); return 'ok'; })()`;
   if (s.kind === 'style-toggle') {
-    const on = value.map((style) => s.classes[style] ?? (() => { throw new Error(`${id} is not offered for ${style}`); })());
+// A class stands for the state that is not the style's default.
+    const unknown = value.find((style) => !s.classes[style]);
+    if (unknown) throw new Error(`${id} is not offered for ${unknown}`);
+    const on = Object.keys(s.classes).filter((style) => value.includes(style) !== (s.default ?? []).includes(style)).map((style) => s.classes[style]);
     return `(() => { document.body.classList.remove(...${JSON.stringify(Object.values(s.classes))}); document.body.classList.add(...${JSON.stringify(on)}); return 'ok'; })()`;
   }
   if (s.kind === 'variable-choice' || s.kind === 'themed-colour') {
