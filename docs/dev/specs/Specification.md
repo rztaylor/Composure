@@ -35,8 +35,8 @@ They share identity, not four independent themes. A note with none of the three 
 | Major section gap | 1.35em | 1.7em | 2.2em | 3em |
 | H1 and title | 26px, 720, text font, no rule | 30px, 760, no rule | 36–48px with the pane, 400, serif, centred, short 2.2em rule beneath (title and opening H1 only) | 42px, 400, serif italic, centred, no rule (title and every H1) |
 | H2 | 20px, 700, text font, plain | 22px, 740, 2px ink rule above | 28px, 400, serif, plain | 18px, 400, serif capitals tracked 0.14em, centred, plain |
-| H3 | 17px, 700, text font, plain | 18px, 720, plain | 13px, 700, text font, capitals tracked 0.09em, plain | 19px, 400, serif italic, centred, plain |
-| H4 | 16px, bold | 16px, bold | 21px, bold, serif | 17px, bold, serif |
+| H3 | 17px, 700, text font, plain | 18px, 720, plain | 15px, 700, text font, capitals tracked 0.09em, plain | 19px, 400, serif italic, centred, plain |
+| H4 | 16px, bold | 16px, bold | 16px, bold, serif | 17px, bold, serif |
 | H5 | 17px, small caps, tracked | 17px, small caps, tracked | same | same |
 | H6 | 16px, bold italic | same | same | same |
 | Tables | standard, centred | compact, at the left | standard, centred | standard, centred |
