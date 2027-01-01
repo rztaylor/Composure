@@ -6,13 +6,14 @@ Read `.agents/facts/*.md` for project facts before changing structure, docs, rel
 
 ## Commands
 
-- `npm run build`: build `theme.css` from `src/`.
-- `npm run vault`: build, then install the theme into `composure-test-vault/`.
-- `make run`: build and install the theme and the companion plugin from the branches checked out, then open the test vault (reloading it if it was open). `make install` stops before opening it.
-- `npm run vault:patchwork`: install the latest Patchwork release into `composure-test-vault/` (needs the network; keeps its settings).
-- `npm test`: build checks (deterministic, up to date, no network references) and any unit tests.
-- `npm run validate`: what CI runs (`build --check`, then tests).
-- `npm run bump -- <version>`: set the version in `manifest.json` and `package.json` together and rebuild `theme.css`, whose banner names it (a stable version also dates the changelog's Unreleased section). `npm run release:notes -- <version>` prints that version's release notes. Pushing the tag publishes the release; see `docs/dev/ops/release-governance.md`.
+`make` lists them. The Makefile is the only place they are defined; `package.json` has no scripts.
+
+- `make build`: build `theme.css` from `src/`.
+- `make run`: build and install the theme and the companion plugin from the branches checked out, then open the test vault (reloading it if it was open). `make install` stops before opening it; `make install-theme` leaves the plugin out.
+- `make install-patchwork`: install the latest Patchwork release into `composure-test-vault/` (needs the network; keeps its settings).
+- `make test`: build checks (deterministic, up to date, no network references) and any unit tests.
+- `make check`: what CI runs (`build --check`, then tests).
+- `make bump VERSION=<version>`: set the version in `manifest.json` and `package.json` together and rebuild `theme.css`, whose banner names it (a stable version also dates the changelog's Unreleased section). `make release-notes VERSION=<version>` prints that version's release notes. Pushing the tag publishes the release; see `docs/dev/ops/release-governance.md`.
 
 ## Rules
 
@@ -35,7 +36,7 @@ The companion plugin, Composure Companion, is checked out beside this repository
 - Before changing anything there, read `../composure-companion/AGENTS.md` and its `.agents/facts/*.md`: its rules apply to its files, and Claude does not load them by itself from an added folder.
 - It is its own git repository: its own feature branch, commits and pull request, stacked in that repository. A change to both is two pull requests that link each other; the theme must not depend on the plugin's.
 - Its tickets stay on its own board (key `CCP`); see `.agents/facts/planning.md` for using it from here.
-- Run its commands from that folder (`cd ../composure-companion && npm test`).
+- Run its commands from that folder (`cd ../composure-companion && make test`).
 - A worktree session isolates only this repository: the plugin folder is shared by every session, so only one session changes it at a time.
 
 ## Flashheart

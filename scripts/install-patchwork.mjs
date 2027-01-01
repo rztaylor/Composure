@@ -2,8 +2,8 @@
 // Installs the latest Patchwork release into the test vault, so the demos and
 // Patchwork fixtures are checked against the plugin users actually get.
 //
-//   npm run vault:patchwork              -> composure-test-vault/
-//   npm run vault:patchwork -- <vault>   -> another test vault (never a real one)
+//   make install-patchwork                       -> composure-test-vault/
+//   node scripts/install-patchwork.mjs <vault>   -> another test vault (never a real one)
 //
 // Downloads main.js, manifest.json and styles.css from the latest GitHub
 // release of rztaylor/Patchwork and checks each against the SHA-256 digest

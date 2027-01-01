@@ -14,7 +14,7 @@ Semver. The git tag equals `version` in `manifest.json` exactly, with no `v` pre
 
 A release is blocked until:
 
-- `npm run validate` passes on the tagged commit;
+- `make check` passes on the tagged commit;
 - the acceptance matrix in `docs/dev/specs/Acceptance.md` has recorded evidence from actual Obsidian, with untested platforms named;
 - the owner has approved the font, spacing and H2 treatment from real screenshots (done 2026-12-12, COM-33);
 - no private reference image or unlicensed asset is in the repository, and embedded fonts carry their licence notice.
@@ -27,14 +27,14 @@ Desktop on macOS is tested during development. Windows, Linux, iOS and Android a
 
 Pushing a version tag publishes the release. `.github/workflows/release.yml` runs on tags shaped `x.y.z` or `x.y.z-pre` (never with a `v`) and does two things in two jobs:
 
-1. **validate** (read-only): checks that the tag equals `version` in `manifest.json` and in `package.json` (`node scripts/version.mjs --check <tag>`), runs `npm run validate` on the tagged commit, and takes the release notes from the changelog (`node scripts/release-notes.mjs <tag>`). Any failure stops the run and nothing is published.
+1. **validate** (read-only): checks that the tag equals `version` in `manifest.json` and in `package.json` (`node scripts/version.mjs --check <tag>`), runs `make check` on the tagged commit, and takes the release notes from the changelog (`node scripts/release-notes.mjs <tag>`). Any failure stops the run and nothing is published.
 2. **publish** (`contents: write`, the only job with write access, and it runs no code from the repository): creates a GitHub release named after the tag with `theme.css` and `manifest.json` attached and the notes as its body. A tag with a pre-release part (`1.0.0-rc.1`) is published as a pre-release.
 
 Re-running the workflow, or deleting and pushing the same tag again, updates the existing release and replaces its two files; it never makes a second release. The release is created only if the tag exists on GitHub.
 
 ### Steps for a release
 
-1. On a branch: `npm run bump -- 1.0.0`. This sets the version in `manifest.json` and `package.json`, rebuilds `theme.css` (its banner names the version) and moves the changelog's Unreleased entries under `## [1.0.0] - <today>`. Read the section through: it becomes the release notes word for word. Add the support boundaries above if they are not there.
+1. On a branch: `make bump VERSION=1.0.0`. This sets the version in `manifest.json` and `package.json`, rebuilds `theme.css` (its banner names the version) and moves the changelog's Unreleased entries under `## [1.0.0] - <today>`. Read the section through: it becomes the release notes word for word. Add the support boundaries above if they are not there.
 2. Open the pull request, let CI pass, and have the owner merge it.
 3. Tag the merge commit on `main` with the bare version and push the tag: `git tag 1.0.0 && git push origin 1.0.0`. The owner does this, or asks for it; a tag is a publication.
 4. Watch the Release workflow, then read the release page: title, notes, two assets.
@@ -43,7 +43,7 @@ The community directory reads `manifest.json` at HEAD of the default branch and 
 
 ### Pre-releases and beta testers
 
-`npm run bump -- 1.0.0-rc.1` sets the two versions and leaves the changelog alone; a pre-release's notes are the Unreleased section. Tagging that commit publishes a GitHub pre-release, which is a named snapshot someone can install by hand (copy the two files into `<vault>/.obsidian/themes/Composure/`).
+`make bump VERSION=1.0.0-rc.1` sets the two versions and leaves the changelog alone; a pre-release's notes are the Unreleased section. Tagging that commit publishes a GitHub pre-release, which is a named snapshot someone can install by hand (copy the two files into `<vault>/.obsidian/themes/Composure/`).
 
 BRAT does not use releases for themes. It downloads `theme.css` (or `theme-beta.css`, if one exists) and `manifest.json` from the root of the default branch at HEAD, and notices an update when the CSS changes (BRAT 2.2.0 source, read 2026-12-14; see the decision log). So a tester who adds `rztaylor/Composure` in BRAT gets whatever is on `main`, with or without a tag, and cannot choose a version. To put a candidate in front of BRAT testers, merge it to `main`. A pre-release version in `manifest.json` on `main` is what the directory would read, so set the final version before the listing goes live.
 
@@ -116,4 +116,4 @@ Delete the release and the tag (`gh release delete <tag> --cleanup-tag`), fix, a
 
 ### Not used
 
-Checksums, signing, SBOM and attestation. The two assets are plain text built from the tagged commit, and the committed `theme.css` is checked against the sources by `npm run validate` before publishing. Actions are pinned to major versions (`actions/checkout@v4` and the like), not commit hashes.
+Checksums, signing, SBOM and attestation. The two assets are plain text built from the tagged commit, and the committed `theme.css` is checked against the sources by `make check` before publishing. Actions are pinned to major versions (`actions/checkout@v4` and the like), not commit hashes.
