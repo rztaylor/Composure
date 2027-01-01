@@ -24,7 +24,7 @@ The Style menu ticks the note's style, and Everyday when the note has no style c
 
 The Width menu ticks the width in effect: the note's own width class, or, for a note without one, its note style's default width. It has no item for the default; the command "Use the note style's default width" removes the width class. Their tooltips name what is in effect, for example "Style: Everyday" or "Width: Standard (default)".
 
-Note options starts from what the note has. The note changes on screen as you choose, and nothing is written until you choose Done. For Properties, List or Strip lays out this note's Properties that way whatever the [Properties display](settings.md#essentials) setting says, and Vault setting removes the class so the note follows the setting.
+Note options starts from what the note has. The note changes on screen as you choose, and nothing is written until you choose Done. For Properties, List or Strip lays out this note's Properties that way whatever the [Properties display](settings.md#essentials) setting says, and Default removes the class so the note follows the setting.
 
 ![The Style menu open from a note's header: Everyday, Technical, Editorial and Portfolio. The Width and Note options buttons are beside it](../media/guide/plugin-menu.jpg)
 *The Style menu on an Editorial note, Reading View, light. Obsidian's own menus (native menus off).*
@@ -39,7 +39,7 @@ The file menu (right-click a note in the file explorer, or the note's More optio
 - Set width: Wider
 - Set width: Full width
 - Use the note style's default width
-- Set Properties layout: Vault setting
+- Set Properties layout: Default
 - Set Properties layout: List
 - Set Properties layout: Strip
 - Choose note style and width…
