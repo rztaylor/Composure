@@ -72,6 +72,8 @@ div.markdown-source-view.mod-cm6
 - Source lines keep the blank lines of the Markdown, so vertical rhythm differs from Reading View unless compensated. Composure pads heading lines by `--heading-spacing` minus one body line.
 - A border and padding on the `.cm-line` itself left caret placement, selection, folding (`editor:toggle-fold`) and wrapping working in testing. Avoid transforms and positioning on lines.
 
+Text colour and emphasis (COM-130, 1.16.2): `.markdown-preview-view` has `color: var(--text-normal)`, but `.markdown-source-view` has no colour of its own and inherits the one resolved on `body`, so a `--text-normal` set on the note views reaches Live Preview's text only with a `color` beside it. `strong` and `.cm-strong` compute their weight from `--font-weight` plus `--bold-modifier` (200), not from `--bold-weight`. In a Live Preview quotation every span also has `.cm-quote`, whose colour (`--blockquote-color`) wins over `--bold-color` and `--italic-color`.
+
 ## The opening of a note (COM-95)
 
 How Editorial finds its first body block (Obsidian 1.15.1):

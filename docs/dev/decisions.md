@@ -4,6 +4,12 @@ Durable product and architecture decisions, newest first. "Owner" is the reposit
 
 ## 2027-01-01
 
+- **Bold and italic stand out by brightness and weight, not by colour (COM-130, owner, 2027-01-01).** In dark notes the text was already near white, so Obsidian's bold (600, same colour) hardly showed. The owner compared techniques and tints on a local page and chose: text quieter at weight 400 (the ink mixed 85% into the paper), bold brighter at 700, italics brighter. Seen so far by the owner in a browser sketch; the result in Obsidian is for the owner's review.
+  - *Tint.* The owner saw a tint of 0.006 (OKLab distance) as a colour and accepted 0.003. It follows the hue of each palette's own text: cool in Slate, none in Graphite, warm in Flexoki. A tint against the text's hue shows much sooner: ivory on Slate's blue-grey text was visible at 0.008.
+  - *Flexoki light* departs from the sketch: its ink is almost black, so bold is a little darker than sketched and italic is the ink itself.
+  - *Scope.* Notes only. The interface keeps the ink, and so do headings, highlights and the running text of a PDF or print. Words with a colour of their own (links, callout titles, done tasks) keep it in bold and italic.
+  - *Not chosen:* italics in the serif, a visible warm or accent tint, and text lighter than 400, which only Inter has.
+
 - **Commands are make commands, with the owner's standard names (COM-133, owner, 2027-01-01).** The owner uses make in other projects and wants the same names everywhere. The Makefile is the only place a command is defined and `package.json` has no scripts, so the two cannot drift. `npm run validate` is now `make check`, `vault` is `install`, `vault:patchwork` is `install-patchwork` and `release:notes` is `release-notes`. Entries below, the changelog and the acceptance evidence keep the names of their day.
 
 ## 2026-12-31

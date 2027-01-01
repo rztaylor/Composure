@@ -4,6 +4,12 @@
  * the body mode class. test/contrast.test.mjs parses the `--composure-*`
  * hex values below; keep them as six-digit hex.
  *
+ * Running text, bold and italic (COM-130): `text` is the ink mixed 85% into
+ * the paper, so that bold (`strong`) and italic (`emphasis`), a step brighter
+ * than the ink in dark mode and darker in light mode, stand out from it. They
+ * keep the hue of the text: a tint the eye can see reads as a colour, not as
+ * emphasis. They apply in notes only (30-typography.css).
+ *
  * Light link: #0066BC instead of the specified #006FCC, which falls below
  * 4.5:1 on the section and quote fills (see docs/dev/decisions.md).
  */
@@ -11,6 +17,9 @@
 .theme-light {
   --composure-paper: #F2F5F8;
   --composure-ink: #293C4D;
+  --composure-text: #475867;
+  --composure-strong: #18242E;
+  --composure-emphasis: #263746;
   --composure-muted: #4F6274;
   --composure-section-fill: #DFE7EE;
   --composure-quote-fill: #E9EEF3;
@@ -59,6 +68,9 @@
 .theme-dark {
   --composure-paper: #20252A;
   --composure-ink: #DCE3EA;
+  --composure-text: #C0C7CD;
+  --composure-strong: #F3F7FB;
+  --composure-emphasis: #E7EDF4;
   --composure-muted: #AAB8C4;
   --composure-section-fill: #333D46;
   --composure-quote-fill: #293138;
