@@ -14,16 +14,19 @@ The plugin works only while Composure is the active theme. With another theme it
 
 ## Choosing a note style and a width
 
-Every Markdown note gets two buttons in its header, **Style** and **Width**, each with its own menu:
+Every Markdown note gets three buttons in its header. **Style** and **Width** each have a menu, and **Note options** opens a small panel:
 
-- **Style**: Everyday, Technical, Editorial, Portfolio; then, under a Properties label, Vault setting, List, Strip; then Tables and embeds….
+- **Style**: Everyday, Technical, Editorial, Portfolio.
 - **Width**: Standard, Wider, Full width.
+- **Note options**: the layout of the note's Properties, the [table styles](writing.md#table-styles) and seamless embeds.
 
-The Style menu ticks the note's style, and Everyday when the note has no style class; choosing Everyday removes the style class. Under Properties, List or Strip lays out this note's Properties that way whatever the [Properties display](settings.md#essentials) setting says, and Vault setting removes the class so the note follows the setting. Tables and embeds… opens a small panel of switches for the [table styles](writing.md#table-styles) and seamless embeds: the note changes on screen as you switch, and nothing is written until you choose Done.
+The Style menu ticks the note's style, and Everyday when the note has no style class; choosing Everyday removes the style class.
 
-The Width menu ticks the width in effect: the note's own width class, or, for a note without one, its note style's default width. It has no item for the default; the command "Use the note style's default width" removes the width class. Each button's tooltip names what is in effect, for example "Style: Everyday" or "Width: Standard (default)".
+The Width menu ticks the width in effect: the note's own width class, or, for a note without one, its note style's default width. It has no item for the default; the command "Use the note style's default width" removes the width class. Their tooltips name what is in effect, for example "Style: Everyday" or "Width: Standard (default)".
 
-![The Style menu open from a note's header: Everyday, Technical, Editorial and Portfolio, then the Properties layouts and Tables and embeds](../media/guide/plugin-menu.jpg)
+Note options starts from what the note has. The note changes on screen as you choose, and nothing is written until you choose Done. For Properties, List or Strip lays out this note's Properties that way whatever the [Properties display](settings.md#essentials) setting says, and Vault setting removes the class so the note follows the setting.
+
+![The Style menu open from a note's header: Everyday, Technical, Editorial and Portfolio. The Width and Note options buttons are beside it](../media/guide/plugin-menu.jpg)
 *The Style menu on an Editorial note, Reading View, light. Obsidian's own menus (native menus off).*
 
 The file menu (right-click a note in the file explorer, or the note's More options menu) has the Style and Width choices at its end; select several notes first to change them all, after a confirmation. The command palette has:
@@ -40,7 +43,7 @@ The file menu (right-click a note in the file explorer, or the note's More optio
 - Set Properties layout: List
 - Set Properties layout: Strip
 - Choose note style and width…
-- Choose table styles and embeds…
+- Choose note options (tables, embeds, Properties)…
 - Check this note's Composure classes
 - Style this block…
 - Insert featured quote
