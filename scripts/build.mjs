@@ -68,7 +68,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
     const current = existsSync(outFile) ? readFileSync(outFile, 'utf8') : '';
     if (current !== css) {
-      console.error('theme.css is stale: run `npm run build` and commit the result.');
+      console.error('theme.css is stale: run `make build` and commit the result.');
       process.exit(1);
     }
     console.log('theme.css is up to date.');

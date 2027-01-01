@@ -9,12 +9,13 @@ No dependencies to install; Node 22 or later.
 | Command | What it does |
 |---|---|
 | `make run` | Builds and installs the theme and, when it is checked out beside this repository, the companion plugin, each from its current branch, uncommitted changes included. Then opens the test vault, or reloads it if it was open. From a git worktree it installs that worktree's theme into the main checkout's vault, the one Obsidian knows. `PLUGIN=<folder>` takes the plugin from elsewhere; `make install` installs without opening. |
-| `npm run build` | Builds `theme.css` from the partials in `src/`. Never edit `theme.css` by hand; commit the rebuilt file with the change. |
-| `npm run vault` | Builds, then copies the theme into `composure-test-vault/.obsidian/themes/Composure/`. |
-| `npm run vault:patchwork` | Installs the latest [Patchwork](https://github.com/rztaylor/Patchwork) release into the test vault, checking each file against the release's published SHA-256 digest and keeping Patchwork's settings. Run it again when Patchwork releases a new version, then reload Obsidian. Needs the network. |
-| `npm test` | Build checks (deterministic, up to date, no network references), contrast checks and unit tests. |
-| `npm run validate` | What CI runs: `build --check`, then the tests. |
-| `npm run bump -- <version>` | Sets the version in `manifest.json` and `package.json` together. |
+| `make build` | Builds `theme.css` from the partials in `src/`. Never edit `theme.css` by hand; commit the rebuilt file with the change. |
+| `make install-theme` | Builds, then copies only the theme into `composure-test-vault/.obsidian/themes/Composure/`. `make install-plugin` does the same for the plugin. |
+| `make install-patchwork` | Installs the latest [Patchwork](https://github.com/rztaylor/Patchwork) release into the test vault, checking each file against the release's published SHA-256 digest and keeping Patchwork's settings. Run it again when Patchwork releases a new version, then reload Obsidian. Needs the network. |
+| `make test` | Build checks (deterministic, up to date, no network references), contrast checks and unit tests. |
+| `make check` | What CI runs: `build --check`, then the tests. |
+| `make bump VERSION=<version>` | Sets the version in `manifest.json` and `package.json` together. |
+| `make release-notes VERSION=<version>` | Prints that version's release notes from the changelog. |
 
 Open `composure-test-vault/` as a vault in Obsidian and pick Composure under Settings → Appearance. `Start.md` links to every demo and fixture. The demos and the Patchwork fixtures use the Patchwork plugin. Test only in this vault.
 
@@ -58,4 +59,4 @@ Call the Obsidian CLI through the wrapper, never bare: `node scripts/obsidian.mj
 
 ## The companion plugin
 
-[Composure Companion](https://github.com/rztaylor/composure-companion) lives in its own repository and is versioned and released separately. Nothing here depends on it. Checked out beside this repository, its `npm run vault` installs it into this repository's test vault, and `make run` here installs both and opens the vault.
+[Composure Companion](https://github.com/rztaylor/composure-companion) lives in its own repository and is versioned and released separately. Nothing here depends on it. Checked out beside this repository, its `make install` installs it into this repository's test vault, and `make run` here installs both and opens the vault.

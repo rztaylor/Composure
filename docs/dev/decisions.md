@@ -2,6 +2,10 @@
 
 Durable product and architecture decisions, newest first. "Owner" is the repository owner. A default described as *proposed* has not been approved by the owner from real screenshots.
 
+## 2027-01-01
+
+- **Commands are make commands, with the owner's standard names (COM-133, owner, 2027-01-01).** The owner uses make in other projects and wants the same names everywhere. The Makefile is the only place a command is defined and `package.json` has no scripts, so the two cannot drift. `npm run validate` is now `make check`, `vault` is `install`, `vault:patchwork` is `install-patchwork` and `release:notes` is `release-notes`. Entries below, the changelog and the acceptance evidence keep the names of their day.
+
 ## 2026-12-31
 
 - **Centred and wide tables are a choice in every style and on every note (COM-128, owner, 2026-12-31).** The owner's rule: people adjust how tables and embeds look for each style, and override it on a single note. COM-127 fell short of it where a style has a look by itself: Everyday, Editorial and Portfolio centre their tables and could not stop. This replaces "Centred is offered for Technical only" (COM-127) and the part of COM-113 that kept table alignment out of the settings.

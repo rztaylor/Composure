@@ -44,5 +44,5 @@ Record every change in `CHANGELOG.md`, and a version increase in the decision lo
 1. Change the CSS that acts on it, in the partial of the feature it changes.
 2. Change `settings-contract.json` to match.
 3. Change `docs/user/settings.md`.
-4. Run `npm run validate`.
+4. Run `make check`.
 5. Tell the companion plugin: it pins a theme version of the contract and runs the same check against it.

@@ -135,7 +135,7 @@ The plugin also adds Style and Width buttons to each note's header, so you can p
 
 ## About this vault
 
-This is also the theme's test vault. The `Fixtures` folder holds the feature pages above; `Scratch` holds throwaway notes for individual tests and is not kept in the repository. Install the current build with `npm run vault` from the repository root.
+This is also the theme's test vault. The `Fixtures` folder holds the feature pages above; `Scratch` holds throwaway notes for individual tests and is not kept in the repository. Install the current build with `make install` from the repository root.
 
 ### Credits
 

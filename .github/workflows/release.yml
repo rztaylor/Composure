@@ -36,7 +36,7 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: node scripts/version.mjs --check "$TAG"
-      - run: npm run validate
+      - run: make check
       - name: Release notes from the changelog
         env:
           TAG: ${{ github.ref_name }}
