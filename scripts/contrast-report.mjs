@@ -23,7 +23,7 @@ function rows(mode, pal) {
   const out = [];
   const add = (group, fg, fgHex, bg, bgHex, min) => out.push({ group, fg, fgHex, bg, bgHex, min, ratio: contrast(fgHex, bgHex) });
 
-  for (const [name, label] of [['ink', 'Body text (ink)'], ['muted', 'Muted text'], ['link', 'Link'], ['link-hover', 'Link, hover'], ['code-ink', 'Inline code']]) {
+  for (const [name, label] of [['ink', 'Headings (ink)'], ['text', 'Body text'], ['strong', 'Bold'], ['emphasis', 'Italic'], ['muted', 'Muted text'], ['link', 'Link'], ['link-hover', 'Link, hover'], ['code-ink', 'Inline code']]) {
     for (const [bg, hex] of Object.entries(surfaces)) add('Text', label, palette[name], bg, hex, AA);
   }
   // Code blocks have their own surface (COM-26).
@@ -42,7 +42,8 @@ function rows(mode, pal) {
       add('Non-text', label, palette[name], bg, hex, NON_TEXT);
     }
   }
-  add('Selection', 'Body text (ink)', palette.ink, 'default selection', selection, AA);
+  add('Selection', 'Headings (ink)', palette.ink, 'default selection', selection, AA);
+  add('Selection', 'Body text', palette.text, 'default selection', selection, AA);
   add('Selection', 'Muted text', palette.muted, 'default selection', selection, NON_TEXT);
   add('Selection', 'Link', palette.link, 'default selection', selection, NON_TEXT);
   add('Tooltip', 'Tooltip text (paper)', palette.paper, 'tooltip (ink)', palette.ink, AA);

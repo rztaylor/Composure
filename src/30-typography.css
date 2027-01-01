@@ -144,6 +144,12 @@ body {
   --h5-color: var(--composure-ink);
   --h6-color: var(--composure-ink);
 
+  /* Running text steps back a little so that bold and italic stand out
+     (COM-130). Here and not on body, so the interface keeps the ink. */
+  --text-normal: var(--composure-text);
+  --bold-color: var(--composure-strong);
+  --italic-color: var(--composure-emphasis);
+
   /* The inline filename title is set as a page title, like H1 without its
      rule, so a note with both does not show two ruled titles. */
   --inline-title-font: var(--composure-note-heading-font);
@@ -164,6 +170,48 @@ body {
   --composure-title-mark-gap: var(--composure-h1-title-mark-gap);
   --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
   --composure-h1-title-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+}
+
+/* Obsidian colours the text of Reading View from --text-normal, but Live
+   Preview inherits the colour already worked out on body. */
+:where(.markdown-source-view) {
+  color: var(--text-normal);
+}
+
+/* Bold is 300 heavier than the text around it, 700 in running text, where
+   Obsidian adds 200 (COM-130). Bold italic takes the colour of bold. */
+:where(.markdown-preview-view, .markdown-source-view) :where(strong, b, .cm-strong) {
+  --bold-modifier: 300;
+  --italic-color: var(--bold-color);
+}
+
+/* Words that already have a colour of their own keep it when they are bold or
+   italic: headings, links, highlights, callout titles, attributions and done
+   tasks. `initial` leaves the variable empty, so the colour is inherited, as
+   it is by default in Obsidian. Headings and callout titles, already heavy,
+   also keep Obsidian's weight step. */
+:where(.markdown-preview-view, .markdown-source-view) :where(h1, h2, h3, h4, h5, h6, .HyperMD-header, a, mark, .callout-title, cite, .task-list-item[data-task="x" i], .HyperMD-task-line[data-task="x" i]) {
+  --bold-color: initial;
+  --italic-color: initial;
+}
+
+:where(.markdown-preview-view, .markdown-source-view) :where(h1, h2, h3, h4, h5, h6, .HyperMD-header, .callout-title) :where(strong, b, .cm-strong) {
+  --bold-modifier: 200;
+}
+
+/* A highlight keeps the full ink. */
+:where(.markdown-preview-view, .markdown-source-view) :where(mark, .cm-highlight) {
+  --text-normal: var(--composure-ink);
+}
+
+/* In a Live Preview quotation Obsidian gives every span the quotation's
+   colour, with a stronger selector than bold and italic have. */
+:where(.markdown-source-view) :where(.cm-quote.cm-em) {
+  --blockquote-color: var(--italic-color);
+}
+
+:where(.markdown-source-view) :where(.cm-quote.cm-strong) {
+  --blockquote-color: var(--bold-color);
 }
 
 /* The body size of a note style whose --composure-text-scale is not 1

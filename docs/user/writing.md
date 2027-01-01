@@ -16,6 +16,10 @@ Six heading levels are told apart by size, weight, case and rules, never by colo
 
 The file name above the note is Obsidian's inline title. [Settings](settings.md#essentials) can make it a small label; Obsidian's own **Show inline title** setting hides it.
 
+## Bold and italic
+
+Running text is set a little quieter than the headings, so that **bold** and *italic* stand out from it: both are brighter in dark notes and darker in light ones, and bold is heavier too. Inside a heading, a link, a highlight, a callout title or a done task, they keep the colour of the words around them. Printed text stays at full strength.
+
 ## Quotations
 
 A quotation sits on a light fill with a rule on its left. Portfolio sets it a little larger, in the serif's italic. A quote inside a quote keeps a plain rule.

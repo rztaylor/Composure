@@ -32,6 +32,9 @@
 body.composure-palette-light-graphite.theme-light {
   --composure-paper: #F5F5F5;
   --composure-ink: #1F1F1F;
+  --composure-text: #3F3F3F;
+  --composure-strong: #0C0C0C;
+  --composure-emphasis: #161616;
   --composure-muted: #5C5C5C;
   --composure-section-fill: #E6E6E6;
   --composure-quote-fill: #EEEEEE;
@@ -85,6 +88,9 @@ body.composure-palette-light-graphite.theme-light {
 body.composure-palette-dark-graphite.theme-dark {
   --composure-paper: #1E1E1E;
   --composure-ink: #E2E2E2;
+  --composure-text: #C5C5C5;
+  --composure-strong: #F6F6F6;
+  --composure-emphasis: #ECECEC;
   --composure-muted: #ADADAD;
   --composure-section-fill: #383838;
   --composure-quote-fill: #2A2A2A;
@@ -155,6 +161,9 @@ body.composure-palette-dark-graphite.theme-dark {
 body.composure-palette-light-flexoki.theme-light {
   --composure-paper: #FFFCF0;
   --composure-ink: #100F0F;
+  --composure-text: #343331;
+  --composure-strong: #0A0908;
+  --composure-emphasis: #100F0F;
   --composure-muted: #65645F;           /* was base-600 #6F6E69 */
   --composure-section-fill: #E6E4D9;
   --composure-quote-fill: #F2F0E5;
@@ -208,6 +217,9 @@ body.composure-palette-light-flexoki.theme-light {
 body.composure-palette-dark-flexoki.theme-dark {
   --composure-paper: #100F0F;
   --composure-ink: #CECDC3;
+  --composure-text: #B2B1A8;
+  --composure-strong: #F1F0EB;
+  --composure-emphasis: #E0DFD6;
   --composure-muted: #918F8B;           /* was base-500 #878580 */
   --composure-section-fill: #282726;
   --composure-quote-fill: #1C1B1A;

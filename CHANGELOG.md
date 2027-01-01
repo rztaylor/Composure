@@ -12,6 +12,7 @@ Notable user-facing and release changes. Format: [Keep a Changelog](https://keep
 
 ### Changed
 
+- Bold and italic stand out within text, above all in dark notes. Running text is a little quieter, bold is heavier (700) and brighter, and italics are brighter too (darker instead, in light notes). Headings, links, highlights, done tasks and Obsidian's own interface keep their colours. Every palette, light and dark, both views.
 - Seamless embedded notes is now chosen for each note style rather than for the whole vault at once. The class the setting put on `body` still works, so an older Composure Companion and any snippet that uses it keep every style seamless. The settings contract is version 2.
 - The theme's test notes were measured again on Obsidian's current installer (Electron 45) with Obsidian 1.16.2, and are the same there as on the older installer's engine. Settings, Properties and PDF export were not repeated on it.
 

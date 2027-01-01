@@ -12,7 +12,9 @@ import { stripComments, builtCss } from './css.mjs';
 // 21-palettes.css.
 const VARIANTS = PALETTES.flatMap((pal) => MODES.map((mode) => ({ pal, mode, ...paletteSources(pal) })));
 
-const TEXT = ['ink', 'muted', 'link', 'link-hover', 'code-ink'];
+// `text` is the running text of a note, a step quieter than the ink of headings
+// and the interface; `strong` and `emphasis` are its bold and italic (COM-130).
+const TEXT = ['ink', 'text', 'strong', 'emphasis', 'muted', 'link', 'link-hover', 'code-ink'];
 const SURFACES = ['paper', 'section-fill', 'quote-fill'];
 const AA = 4.5;
 
@@ -30,7 +32,7 @@ const codeSource = readSource('63-code.css');
 // (color-mix in srgb, 66-callouts.css). Title text and body text must reach
 // AA on that surface.
 const CALLOUT_HUES = ['blue', 'teal', 'green', 'ochre', 'orange', 'red', 'purple'];
-const CALLOUT_BODY_TEXT = ['ink', 'muted', 'link', 'code-ink'];
+const CALLOUT_BODY_TEXT = ['ink', 'text', 'strong', 'emphasis', 'muted', 'link', 'code-ink'];
 const calloutSource = readSource('66-callouts.css');
 
 test('the contrast formula matches known WCAG values', () => {
@@ -157,7 +159,7 @@ for (const { pal, mode, tokens: source, ramp, marks } of VARIANTS) {
   // The default accent; a user's own accent replaces it at run time.
   const selectionTint = readPercent(source, mode, 'selection-tint', pal);
   const selection = mix(readAccent(source, mode, pal), palette.paper, selectionTint);
-  for (const [text, min] of [['ink', AA], ['muted', NON_TEXT], ['link', NON_TEXT]]) {
+  for (const [text, min] of [['ink', AA], ['text', AA], ['strong', AA], ['emphasis', AA], ['muted', NON_TEXT], ['link', NON_TEXT]]) {
     test(`${label}: ${text} on the default text selection reaches ${min}:1`, () => {
       const ratio = contrast(palette[text], selection);
       assert.ok(ratio >= min, `${text} ${palette[text]} on selection ${selection} is ${ratio.toFixed(2)}:1`);

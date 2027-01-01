@@ -339,6 +339,12 @@ body.composure-serif-font-system {
  * the body mode class. test/contrast.test.mjs parses the `--composure-*`
  * hex values below; keep them as six-digit hex.
  *
+ * Running text, bold and italic (COM-130): `text` is the ink mixed 85% into
+ * the paper, so that bold (`strong`) and italic (`emphasis`), a step brighter
+ * than the ink in dark mode and darker in light mode, stand out from it. They
+ * keep the hue of the text: a tint the eye can see reads as a colour, not as
+ * emphasis. They apply in notes only (30-typography.css).
+ *
  * Light link: #0066BC instead of the specified #006FCC, which falls below
  * 4.5:1 on the section and quote fills (see docs/dev/decisions.md).
  */
@@ -346,6 +352,9 @@ body.composure-serif-font-system {
 .theme-light {
   --composure-paper: #F2F5F8;
   --composure-ink: #293C4D;
+  --composure-text: #475867;
+  --composure-strong: #18242E;
+  --composure-emphasis: #263746;
   --composure-muted: #4F6274;
   --composure-section-fill: #DFE7EE;
   --composure-quote-fill: #E9EEF3;
@@ -394,6 +403,9 @@ body.composure-serif-font-system {
 .theme-dark {
   --composure-paper: #20252A;
   --composure-ink: #DCE3EA;
+  --composure-text: #C0C7CD;
+  --composure-strong: #F3F7FB;
+  --composure-emphasis: #E7EDF4;
   --composure-muted: #AAB8C4;
   --composure-section-fill: #333D46;
   --composure-quote-fill: #293138;
@@ -495,6 +507,9 @@ body.composure-serif-font-system {
 body.composure-palette-light-graphite.theme-light {
   --composure-paper: #F5F5F5;
   --composure-ink: #1F1F1F;
+  --composure-text: #3F3F3F;
+  --composure-strong: #0C0C0C;
+  --composure-emphasis: #161616;
   --composure-muted: #5C5C5C;
   --composure-section-fill: #E6E6E6;
   --composure-quote-fill: #EEEEEE;
@@ -548,6 +563,9 @@ body.composure-palette-light-graphite.theme-light {
 body.composure-palette-dark-graphite.theme-dark {
   --composure-paper: #1E1E1E;
   --composure-ink: #E2E2E2;
+  --composure-text: #C5C5C5;
+  --composure-strong: #F6F6F6;
+  --composure-emphasis: #ECECEC;
   --composure-muted: #ADADAD;
   --composure-section-fill: #383838;
   --composure-quote-fill: #2A2A2A;
@@ -618,6 +636,9 @@ body.composure-palette-dark-graphite.theme-dark {
 body.composure-palette-light-flexoki.theme-light {
   --composure-paper: #FFFCF0;
   --composure-ink: #100F0F;
+  --composure-text: #343331;
+  --composure-strong: #0A0908;
+  --composure-emphasis: #100F0F;
   --composure-muted: #65645F;           /* was base-600 #6F6E69 */
   --composure-section-fill: #E6E4D9;
   --composure-quote-fill: #F2F0E5;
@@ -671,6 +692,9 @@ body.composure-palette-light-flexoki.theme-light {
 body.composure-palette-dark-flexoki.theme-dark {
   --composure-paper: #100F0F;
   --composure-ink: #CECDC3;
+  --composure-text: #B2B1A8;
+  --composure-strong: #F1F0EB;
+  --composure-emphasis: #E0DFD6;
   --composure-muted: #918F8B;           /* was base-500 #878580 */
   --composure-section-fill: #282726;
   --composure-quote-fill: #1C1B1A;
@@ -965,6 +989,12 @@ body {
   --h5-color: var(--composure-ink);
   --h6-color: var(--composure-ink);
 
+  /* Running text steps back a little so that bold and italic stand out
+     (COM-130). Here and not on body, so the interface keeps the ink. */
+  --text-normal: var(--composure-text);
+  --bold-color: var(--composure-strong);
+  --italic-color: var(--composure-emphasis);
+
   /* The inline filename title is set as a page title, like H1 without its
      rule, so a note with both does not show two ruled titles. */
   --inline-title-font: var(--composure-note-heading-font);
@@ -985,6 +1015,48 @@ body {
   --composure-title-mark-gap: var(--composure-h1-title-mark-gap);
   --composure-title-mark-room: calc(var(--composure-title-mark-gap) + min(var(--composure-title-mark-width), 1px));
   --composure-h1-title-mark-room: calc(var(--composure-h1-title-mark-gap) + min(var(--composure-h1-title-mark-width), 1px));
+}
+
+/* Obsidian colours the text of Reading View from --text-normal, but Live
+   Preview inherits the colour already worked out on body. */
+:where(.markdown-source-view) {
+  color: var(--text-normal);
+}
+
+/* Bold is 300 heavier than the text around it, 700 in running text, where
+   Obsidian adds 200 (COM-130). Bold italic takes the colour of bold. */
+:where(.markdown-preview-view, .markdown-source-view) :where(strong, b, .cm-strong) {
+  --bold-modifier: 300;
+  --italic-color: var(--bold-color);
+}
+
+/* Words that already have a colour of their own keep it when they are bold or
+   italic: headings, links, highlights, callout titles, attributions and done
+   tasks. `initial` leaves the variable empty, so the colour is inherited, as
+   it is by default in Obsidian. Headings and callout titles, already heavy,
+   also keep Obsidian's weight step. */
+:where(.markdown-preview-view, .markdown-source-view) :where(h1, h2, h3, h4, h5, h6, .HyperMD-header, a, mark, .callout-title, cite, .task-list-item[data-task="x" i], .HyperMD-task-line[data-task="x" i]) {
+  --bold-color: initial;
+  --italic-color: initial;
+}
+
+:where(.markdown-preview-view, .markdown-source-view) :where(h1, h2, h3, h4, h5, h6, .HyperMD-header, .callout-title) :where(strong, b, .cm-strong) {
+  --bold-modifier: 200;
+}
+
+/* A highlight keeps the full ink. */
+:where(.markdown-preview-view, .markdown-source-view) :where(mark, .cm-highlight) {
+  --text-normal: var(--composure-ink);
+}
+
+/* In a Live Preview quotation Obsidian gives every span the quotation's
+   colour, with a stronger selector than bold and italic have. */
+:where(.markdown-source-view) :where(.cm-quote.cm-em) {
+  --blockquote-color: var(--italic-color);
+}
+
+:where(.markdown-source-view) :where(.cm-quote.cm-strong) {
+  --blockquote-color: var(--bold-color);
 }
 
 /* The body size of a note style whose --composure-text-scale is not 1
