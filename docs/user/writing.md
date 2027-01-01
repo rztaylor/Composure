@@ -86,7 +86,10 @@ A note can change how all of its tables look by adding any of these classes to `
 | `composure-table-tabular` | Figures of equal width, so columns of numbers line up |
 | `composure-table-small` | Smaller text and tighter cells, to fit more columns |
 | `composure-table-nowrap` | Cells never wrap; a table too wide for the note scrolls sideways. In print and PDF export the cells wrap, so the table fits the page |
-| `composure-table-center` | A table narrower than the text stays centred, even in a Technical note |
+| `composure-table-center` | A table narrower than the text is centred, as it is in Everyday, Editorial and Portfolio |
+| `composure-table-left` | A table narrower than the text sits at the left, as it does in Technical |
+| `composure-table-wide` | A table that cannot fit the text may grow wider than it, as it does in Portfolio |
+| `composure-table-contained` | A table never grows wider than the text; one that cannot fit scrolls sideways |
 
 ```yaml
 ---
@@ -101,14 +104,16 @@ cssclasses:
 ![A table of figures with numbered rows, alternate rows shaded and the numbers aligned](../media/guide/table-styles.jpg)
 *Editorial with `composure-table-numbers`, `composure-table-striped`, `composure-table-tabular` and `composure-wide`, Reading View, light.*
 
-A table narrower than the text sits centred, or at the left in Technical notes; `composure-table-center` centres a Technical note's tables too.
+Where a narrow table sits and whether a wide one may leave the text column depend on the note style: Everyday, Editorial and Portfolio centre their tables, Technical has them at the left, and only Portfolio lets wide ones grow. The last four classes change that for one note.
 
-To give every note of a style the same tables, switch the looks on for that style in [Settings](settings.md#tables-and-embeds): gridlines and stripes for all Technical notes, say. A note's own classes then add to them. To leave the vault's looks out of one note, add `composure-table-plain`: its tables have only the looks the note names itself.
+A wide table grows only as far as its columns need: up to 1100px, or the whole pane in Technical, and never past the pane. If that is still too narrow, it scrolls sideways. A table that fits the text stays as it is. Wide tables need Obsidian's Readable line length on; print and PDF export fit every table to the page.
 
-These classes never change a table's width. They also reach tables that plugins draw as ordinary tables:
+To give every note of a style the same tables, switch the looks on for that style in [Settings](settings.md#tables-and-embeds): gridlines and stripes for all Technical notes, say. A note's own classes then add to them. To leave the vault's looks out of one note, add `composure-table-plain`: its tables have only the looks the note names itself. It does not change where tables sit or how wide they may be; the four classes above do.
 
-- A table from a Dataview `TABLE` query looks like the note's Markdown tables and takes every class except `composure-table-center`, because it always fills the width of the text.
-- Bases table views take the stripes, gridlines, aligned figures and small text. Row numbers, no-wrap and centring do not apply to them.
+These classes also reach tables that plugins draw as ordinary tables:
+
+- A table from a Dataview `TABLE` query looks like the note's Markdown tables and takes every class except the four for position and width, because it always fills the width of the text.
+- Bases table views take the stripes, gridlines, aligned figures and small text. The other classes do not apply to them.
 
 ## Code
 

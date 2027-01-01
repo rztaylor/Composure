@@ -10,8 +10,14 @@ import { root, builtCss, partial, rules, value } from './css.mjs';
 
 const css = builtCss();
 const guide = readFileSync(join(root, 'docs/user/writing.md'), 'utf8');
-const LOOKS = ['numbers', 'striped', 'grid', 'tabular', 'small', 'nowrap', 'center'];
-const CLASSES = [...LOOKS, 'plain'].map((n) => `composure-table-${n}`);
+const LOOKS = ['numbers', 'striped', 'grid', 'tabular', 'small', 'nowrap'];
+// Alignment and width (COM-128): some styles have them on by themselves, so
+// each has an off class of its own instead of composure-table-plain.
+const PAIRS = [
+  { look: 'center', off: 'left', on: ['everyday', 'editorial', 'portfolio'] },
+  { look: 'wide', off: 'contained', on: ['portfolio'] },
+];
+const CLASSES = [...LOOKS, 'plain', ...PAIRS.flatMap((p) => [p.look, p.off])].map((n) => `composure-table-${n}`);
 const STYLES = ['everyday', 'editorial', 'technical', 'portfolio'];
 const VIEWS = ':is(.markdown-preview-view, .markdown-source-view)';
 
@@ -77,12 +83,10 @@ for (const { look, off, file } of FLAGS) {
     const all = rules(partial(file));
     for (const s of STYLES) {
       const perStyle = `--composure-${s}-${look}`;
-      // Only Technical's tables are not centred already.
-      const offered = look !== 'table-center' || s === 'technical';
-      assert.equal(declared(styleBlocks[s], `--composure-${look}`), offered ? `var(${perStyle})` : 'initial', s);
+      assert.equal(declared(styleBlocks[s], `--composure-${look}`), `var(${perStyle})`, s);
       const setters = all.filter((r) => r.selector === `body.composure-${s}-${look}`);
-      assert.equal(setters.length, offered ? 1 : 0, `body.composure-${s}-${look}`);
-      if (offered) assert.equal(declared(setters[0].body, perStyle), '', 'on is empty');
+      assert.equal(setters.length, 1, `body.composure-${s}-${look}`);
+      assert.equal(declared(setters[0].body, perStyle), '', 'on is empty');
     }
     const at = (selector) => all.find((r) => r.selector === `${selector}${VIEWS}`);
     assert.equal(declared(at(`.${off}`).body, `--composure-${look}`), 'initial', `${off} switches it off`);
@@ -90,6 +94,33 @@ for (const { look, off, file } of FLAGS) {
     assert.ok(at(`.composure-${look}`).index > at(`.${off}`).index, 'the note class comes after the off class');
   });
 }
+
+for (const { look, off, on } of PAIRS) {
+  test(`${look}: the style's default, the vault's choice for the style, then the note's own class`, () => {
+    const all = rules(partial('src/62-tables.css'));
+    const defaults = all.find((r) => r.selector === 'body' && r.body.includes('-table-center:')).body;
+    for (const s of STYLES) {
+      const perStyle = `--composure-${s}-table-${look}`;
+      assert.equal(declared(styleBlocks[s], `--composure-table-${look}`), `var(${perStyle})`, s);
+      const isOn = on.includes(s);
+      assert.equal(declared(defaults, perStyle), isOn ? '' : undefined, `${s} by default`);
+      // The one body class is for the state that is not the default.
+      const setter = all.find((r) => r.selector === `body.composure-${s}-table-${isOn ? off : look}`);
+      assert.equal(declared(setter.body, perStyle), isOn ? 'initial' : '', s);
+      assert.ok(!all.some((r) => r.selector === `body.composure-${s}-table-${isOn ? look : off}`), s);
+    }
+    const at = (name) => all.find((r) => r.selector === `.composure-table-${name}${VIEWS}`).body;
+    assert.equal(declared(at(look), `--composure-table-${look}`), '');
+    assert.equal(declared(at(off), `--composure-table-${look}`), 'initial');
+    assert.equal(declared(at('plain'), `--composure-table-${look}`), undefined, 'plain leaves it alone');
+  });
+}
+
+test('a wide table uses its own limit, not the image canvas, and the measure when off', () => {
+  const breakouts = rules(partial('src/62-tables.css')).map((r) => value(r.body, '--composure-breakout')).filter(Boolean);
+  assert.deepEqual(breakouts, Array(2).fill('min(var(--composure-table-canvas, var(--composure-measure)), 100cqi)'));
+  for (const s of STYLES) assert.equal(value(styleBlocks[s], '--composure-table-wide-width'), s === 'technical' ? '100cqi' : '1100px', s);
+});
 
 test('the vault-wide seamless class of 1.0 still switches every style on', () => {
   const rule = rules(partial('src/68-embeds.css')).find((r) => r.selector === 'body.composure-embed-seamless');
@@ -102,7 +133,7 @@ test('composure-embed-framed is in the user guide', () => assert.ok(guide.includ
 // every value worked out from one is read with a fallback.
 test('a value that depends on a flag is always read with a fallback', () => {
   const derived = new Set();
-  for (const { body } of rules(css)) for (const m of body.matchAll(/(--composure-[\w-]+)\s*:\s*var\(--composure-(?:table-(?:numbers|striped|grid|tabular|small|nowrap|center)|embed-seamless)\)\s+\S/g)) derived.add(m[1]);
+  for (const { body } of rules(css)) for (const m of body.matchAll(/(--composure-[\w-]+)\s*:\s*var\(--composure-(?:table-(?:numbers|striped|grid|tabular|small|nowrap|center|wide)|embed-seamless)\)\s+\S/g)) derived.add(m[1]);
   assert.ok(derived.size >= 15, `${derived.size} values`);
   for (const token of derived) {
     const reads = [...css.matchAll(new RegExp(`var\\(${token}(?![\\w-])\\s*(,)?`, 'g'))];

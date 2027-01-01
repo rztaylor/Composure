@@ -84,18 +84,19 @@ body {
   border-inline-width: var(--composure-table-gridline, 0);
 }
 
-/* Wide tables may use the canvas (Portfolio): a table keeps the measure
-   unless its narrowest possible layout (its min-content width: long words,
-   addresses, many columns) is wider, and then grows only as far as it needs,
-   up to the canvas, centred on the prose column; beyond that it scrolls. A
-   small table keeps its own width at the start of the prose column.
+/* Wide tables (COM-6, COM-128): with the wide look on, a table keeps the
+   measure unless its narrowest possible layout (its min-content width: long
+   words, addresses, many columns) is wider, and then grows only as far as it
+   needs, up to the style's limit (--composure-table-wide-width) and never
+   past the pane, centred on the prose column; beyond that it scrolls. A
+   small table keeps its own width.
    `fit-content` gives exactly that: min(max-content, max(min-content, the
-   measure)). In Editorial and Technical the canvas is the measure, so
-   nothing changes. Only with readable line length on and only for the
-   note's own tables; the view is the size container (40-reading-view.css,
+   measure)). With the look off the limit is the measure, so nothing
+   changes. Only with readable line length on and only for the note's own
+   tables; the view is the size container (40-reading-view.css,
    50-editor.css). */
 :where(.markdown-preview-view.is-readable-line-width) > .markdown-preview-sizer > .el-table {
-  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  --composure-breakout: min(var(--composure-table-canvas, var(--composure-measure)), 100cqi);
   position: relative;
   width: fit-content;
   min-width: 100%;
@@ -109,7 +110,7 @@ body {
    Obsidian 1.15.1), so the same box is 32px wider and centred 16px further
    along to cancel the negative start margin. */
 :where(.markdown-source-view.is-live-preview.is-readable-line-width) .cm-content > .cm-table-widget {
-  --composure-breakout: min(var(--composure-canvas), 100cqi);
+  --composure-breakout: min(var(--composure-table-canvas, var(--composure-measure)), 100cqi);
   width: fit-content;
   min-width: calc(100% + 32px);
   max-width: calc(var(--composure-breakout) + 32px);
@@ -117,11 +118,11 @@ body {
   translate: -50% 0;
 }
 
-/* ---- Table looks (COM-67, COM-127) -------------------------------------
-   Seven looks a note can have for all its tables, chosen by the note with a
+/* ---- Table looks (COM-67, COM-127, COM-128) ----------------------------
+   Eight looks a note can have for all its tables, chosen by the note with a
    class in `cssclasses`, or by the vault for every note of a style with a
    class on body. Each works alone and they combine. They never set a
-   table's width (COM-46), and they reach Markdown tables, tables a plugin
+   width on a table (wide only lifts its limit), and they reach Markdown tables, tables a plugin
    renders as a <table> (Dataview) and, where it makes sense, Bases table
    views (.bases-view, a grid of divs with virtualised rows).
 
@@ -131,7 +132,8 @@ body {
    tabular   figures of equal width, so columns of numbers align
    small     smaller text and tighter cells
    nowrap    cells never wrap; the table scrolls sideways
-   center    a table narrower than the text sits centred, even in Technical
+   center    a table narrower than the text sits centred
+   wide      a table that cannot fit the text may grow past it
 
    Row lines only (no vertical borders) is Composure's default table, so it
    has no class.
@@ -142,11 +144,22 @@ body {
      (35-presets.css; the body classes are below), so it follows the style
      the note really has, embeds and the default note style included;
    - switched off by composure-table-plain on the note, which leaves only
-     the looks the note names itself;
+     the looks the note names itself (not center and wide, below);
    - switched on by the note's own class.
+   Center and wide are on by themselves in some styles, so they are declared
+   on for those here, the vault's class for such a style switches it off, and
+   a note has a class for each direction: -center and -left, -wide and
+   -contained.
    The view then works out values from the flags: `var(<flag>) <value>` is
    the value when the flag is empty and nothing at all when it is unset, so
    each place that reads it falls back to what it is without the look. */
+
+body {
+  --composure-everyday-table-center: ;
+  --composure-editorial-table-center: ;
+  --composure-portfolio-table-center: ;
+  --composure-portfolio-table-wide: ;
+}
 
 body.composure-everyday-table-numbers { --composure-everyday-table-numbers: ; }
 body.composure-everyday-table-striped { --composure-everyday-table-striped: ; }
@@ -154,6 +167,8 @@ body.composure-everyday-table-grid { --composure-everyday-table-grid: ; }
 body.composure-everyday-table-tabular { --composure-everyday-table-tabular: ; }
 body.composure-everyday-table-small { --composure-everyday-table-small: ; }
 body.composure-everyday-table-nowrap { --composure-everyday-table-nowrap: ; }
+body.composure-everyday-table-left { --composure-everyday-table-center: initial; }
+body.composure-everyday-table-wide { --composure-everyday-table-wide: ; }
 
 body.composure-editorial-table-numbers { --composure-editorial-table-numbers: ; }
 body.composure-editorial-table-striped { --composure-editorial-table-striped: ; }
@@ -161,6 +176,8 @@ body.composure-editorial-table-grid { --composure-editorial-table-grid: ; }
 body.composure-editorial-table-tabular { --composure-editorial-table-tabular: ; }
 body.composure-editorial-table-small { --composure-editorial-table-small: ; }
 body.composure-editorial-table-nowrap { --composure-editorial-table-nowrap: ; }
+body.composure-editorial-table-left { --composure-editorial-table-center: initial; }
+body.composure-editorial-table-wide { --composure-editorial-table-wide: ; }
 
 body.composure-technical-table-numbers { --composure-technical-table-numbers: ; }
 body.composure-technical-table-striped { --composure-technical-table-striped: ; }
@@ -169,6 +186,7 @@ body.composure-technical-table-tabular { --composure-technical-table-tabular: ; 
 body.composure-technical-table-small { --composure-technical-table-small: ; }
 body.composure-technical-table-nowrap { --composure-technical-table-nowrap: ; }
 body.composure-technical-table-center { --composure-technical-table-center: ; }
+body.composure-technical-table-wide { --composure-technical-table-wide: ; }
 
 body.composure-portfolio-table-numbers { --composure-portfolio-table-numbers: ; }
 body.composure-portfolio-table-striped { --composure-portfolio-table-striped: ; }
@@ -176,6 +194,8 @@ body.composure-portfolio-table-grid { --composure-portfolio-table-grid: ; }
 body.composure-portfolio-table-tabular { --composure-portfolio-table-tabular: ; }
 body.composure-portfolio-table-small { --composure-portfolio-table-small: ; }
 body.composure-portfolio-table-nowrap { --composure-portfolio-table-nowrap: ; }
+body.composure-portfolio-table-left { --composure-portfolio-table-center: initial; }
+body.composure-portfolio-table-contained { --composure-portfolio-table-wide: initial; }
 
 .composure-table-plain:is(.markdown-preview-view, .markdown-source-view) {
   --composure-table-numbers: initial;
@@ -184,7 +204,6 @@ body.composure-portfolio-table-nowrap { --composure-portfolio-table-nowrap: ; }
   --composure-table-tabular: initial;
   --composure-table-small: initial;
   --composure-table-nowrap: initial;
-  --composure-table-center: initial;
 }
 
 .composure-table-numbers:is(.markdown-preview-view, .markdown-source-view) { --composure-table-numbers: ; }
@@ -193,7 +212,10 @@ body.composure-portfolio-table-nowrap { --composure-portfolio-table-nowrap: ; }
 .composure-table-tabular:is(.markdown-preview-view, .markdown-source-view) { --composure-table-tabular: ; }
 .composure-table-small:is(.markdown-preview-view, .markdown-source-view) { --composure-table-small: ; }
 .composure-table-nowrap:is(.markdown-preview-view, .markdown-source-view) { --composure-table-nowrap: ; }
+.composure-table-left:is(.markdown-preview-view, .markdown-source-view) { --composure-table-center: initial; }
 .composure-table-center:is(.markdown-preview-view, .markdown-source-view) { --composure-table-center: ; }
+.composure-table-contained:is(.markdown-preview-view, .markdown-source-view) { --composure-table-wide: initial; }
+.composure-table-wide:is(.markdown-preview-view, .markdown-source-view) { --composure-table-wide: ; }
 
 :where(.markdown-preview-view, .markdown-source-view) {
   /* Row numbers. */
@@ -227,9 +249,11 @@ body.composure-portfolio-table-nowrap { --composure-portfolio-table-nowrap: ; }
   --composure-table-one-line: var(--composure-table-nowrap) nowrap;
   --table-white-space: var(--composure-table-one-line, var(--composure-base-white-space));
 
-  /* Centred in every note style but Technical (COM-81, COM-93), whose
-     --composure-table-margin is 0 (35-presets.css). */
+  /* Centred. */
   --composure-table-centred: var(--composure-table-center) auto;
+
+  /* Wide: the style's limit, or the measure where that is wider. */
+  --composure-table-canvas: var(--composure-table-wide) max(var(--composure-table-wide-width), var(--composure-measure));
 }
 
 /* Row numbers. A CSS counter drawn in a gutter at the start of each body
@@ -284,5 +308,5 @@ body.composure-portfolio-table-nowrap { --composure-portfolio-table-nowrap: ; }
    and column buttons, so that is what moves. */
 :where(.markdown-preview-view, .markdown-source-view) table:not(.table-editor),
 :where(.markdown-source-view.mod-cm6) .cm-table-widget > .table-wrapper {
-  margin-inline: var(--composure-table-centred, var(--composure-table-margin));
+  margin-inline: var(--composure-table-centred, 0);
 }

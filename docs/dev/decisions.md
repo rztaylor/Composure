@@ -2,6 +2,13 @@
 
 Durable product and architecture decisions, newest first. "Owner" is the repository owner. A default described as *proposed* has not been approved by the owner from real screenshots.
 
+## 2026-12-31
+
+- **Centred and wide tables are a choice in every style and on every note (COM-128, owner, 2026-12-31).** The owner's rule: people adjust how tables and embeds look for each style, and override it on a single note. COM-127 fell short of it where a style has a look by itself: Everyday, Editorial and Portfolio centre their tables and could not stop. This replaces "Centred is offered for Technical only" (COM-127) and the part of COM-113 that kept table alignment out of the settings.
+  - *Mechanism.* The flags of COM-127, declared on by default for the styles that have the look. A style's body class stands for the state that is not its default, so an untouched vault still has no class on `body`. The contract's style toggle gains `default`, the styles it is on for. The contract stays version 2, which has not been released.
+  - *Per note* there is a class for each direction, because "off" cannot be said by leaving a class out: `composure-table-center` and `-left`, `-wide` and `-contained`. The names are *proposed*. `composure-table-plain` no longer touches alignment: it leaves out the six looks and nothing else.
+  - *Wide tables* are Portfolio's rule (COM-6) with a limit of their own instead of the image canvas: 1100px, and the whole pane in Technical, whose text is already up to 1050px wide (*proposed*). The owner brought the table part of COM-46 forward; code and diagrams stay there, and per-block widths stay in COM-76.
+
 ## 2026-12-29
 
 - **A vault chooses table looks and seamless embeds for each note style (COM-127, owner, 2026-12-29).** The owner wants the technical notes of a vault to look alike (gridlines and stripes on) without a class in every note, and wants the choice made per style. The seven looks of COM-67 and seamless embeds (COM-69) can now each be switched on for one style from `body`.

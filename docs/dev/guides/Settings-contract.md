@@ -22,7 +22,7 @@ Sections and settings are in display order. Every setting has an `id` (stable; t
 |---|---|---|
 | `choice` | `options` (`label`, `value`), `default` | Add the chosen option's `value` as a class on `body`. At the default add nothing: a default class is either unused or sits beside plain `body` in the same rule (tested), so it changes nothing. |
 | `toggle` | `class`, `default` (always `false`) | Add `class` to `body` while on. |
-| `style-toggle` | `classes` (note style to class) | One switch for each note style named (`everyday`, `technical`, `editorial`, `portfolio`), all off by default. Add a style's class to `body` while its switch is on. The theme applies it to the notes of that style. |
+| `style-toggle` | `classes` (note style to class), `default` (the styles it is on for; left out when none) | One switch for each note style (`everyday`, `technical`, `editorial`, `portfolio`). Add a style's class to `body` while its switch is **not** at its default: the class switches the look on for a style that lacks it, and off for a style in `default`. The theme applies it to the notes of that style. |
 | `variable-choice` | `variable`, `options` (`label`, `value`), `default` | Set `variable` on `body` to the chosen value. At the default write nothing; the theme reads it as `var(--composure-user-x, <note style value>)`. |
 | `themed-colour` | `variable`, `default` (`light`, `dark`, hex) | Set `variable` to the light colour while `body` has `.theme-light` and the dark colour while it has `.theme-dark`. At the default write nothing. |
 | `info` | `description` | Help text only; nothing to apply. |
@@ -31,7 +31,7 @@ A plugin applies settings only while Composure is the active theme, and removes 
 
 ## Version
 
-`version` is a whole number. Version 1 is the contract of the theme's 1.0.0 and 1.0.1. Version 2 (COM-127) adds the kind `style-toggle` and replaces the setting `composure-embed-seamless` with `composure-style-embed-seamless`, chosen per note style.
+`version` is a whole number. Version 1 is the contract of the theme's 1.0.0 and 1.0.1. Version 2 (COM-127) adds the kind `style-toggle` and replaces the setting `composure-embed-seamless` with `composure-style-embed-seamless`, chosen per note style, and the `default` of a style toggle (COM-128, before version 2 was released).
 
 Increase it when a change would make a plugin built against the old contract wrong: a class, variable, setting id or option value removed or renamed; a default changed; an option given a different meaning; or a new kind of setting. Adding a setting or an option, or rewording a title, label or description, keeps the number, because an older plugin then only misses the new choice.
 
