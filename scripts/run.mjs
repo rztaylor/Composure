@@ -14,11 +14,12 @@ export const run = (command, args, { timeout = 60000, ...options } = {}) =>
 // Call the obsidian CLI on the test vault. A call that fails or runs past its
 // limit is retried; after the last attempt the run stops with a clear message.
 // `label` (such as the shot being taken) starts the retry and failure messages.
-export const obsidian = (args, { timeout = 30000, attempts = 3, label } = {}) => {
+// `quiet` hides the tool's own error output, for a caller that expects it to fail.
+export const obsidian = (args, { timeout = 30000, attempts = 3, label, quiet = false } = {}) => {
   const what = `${label ? `${label}: ` : ""}obsidian ${args[0]}`;
   for (let attempt = 1; ; attempt++) {
     try {
-      return run("obsidian", ["vault=composure-test-vault", ...args], { timeout }).trim();
+      return run("obsidian", ["vault=composure-test-vault", ...args], { timeout, ...(quiet && { stdio: ["ignore", "pipe", "ignore"] }) }).trim();
     } catch (error) {
       const why = error.signal === "SIGKILL" ? `no answer within ${timeout / 1000} s` : error.message.split("\n")[0];
       if (attempt >= attempts) {

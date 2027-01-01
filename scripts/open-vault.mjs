@@ -16,7 +16,7 @@ run(opener, ["obsidian://open?vault=composure-test-vault"], { stdio: "ignore" })
 // When the vault's window loaded, in ms, or null while Obsidian is starting or does not answer.
 const loadedAt = () => {
   try {
-    return Number(obsidian(["eval", "code=performance.timeOrigin"], { timeout: 5000, attempts: 1 }).replace(/^=> /, "")) || null;
+    return Number(obsidian(["eval", "code=performance.timeOrigin"], { timeout: 5000, attempts: 1, quiet: true }).replace(/^=> /, "")) || null;
   } catch {
     return null;
   }

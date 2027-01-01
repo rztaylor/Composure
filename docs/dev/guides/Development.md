@@ -8,7 +8,7 @@ No dependencies to install; Node 22 or later.
 
 | Command | What it does |
 |---|---|
-| `make run` | Builds and installs the theme and, when it is checked out beside this repository, the companion plugin, each from its current branch, uncommitted changes included. Then opens the test vault, or reloads it if it was open. `PLUGIN=<folder>` takes the plugin from elsewhere; `make install` installs without opening. |
+| `make run` | Builds and installs the theme and, when it is checked out beside this repository, the companion plugin, each from its current branch, uncommitted changes included. Then opens the test vault, or reloads it if it was open. From a git worktree it installs that worktree's theme into the main checkout's vault, the one Obsidian knows. `PLUGIN=<folder>` takes the plugin from elsewhere; `make install` installs without opening. |
 | `npm run build` | Builds `theme.css` from the partials in `src/`. Never edit `theme.css` by hand; commit the rebuilt file with the change. |
 | `npm run vault` | Builds, then copies the theme into `composure-test-vault/.obsidian/themes/Composure/`. |
 | `npm run vault:patchwork` | Installs the latest [Patchwork](https://github.com/rztaylor/Patchwork) release into the test vault, checking each file against the release's published SHA-256 digest and keeping Patchwork's settings. Run it again when Patchwork releases a new version, then reload Obsidian. Needs the network. |
