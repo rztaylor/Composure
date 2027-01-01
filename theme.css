@@ -1290,8 +1290,8 @@ body {
   --composure-note-heading-font: var(--composure-serif-font);
   --composure-h1-size: clamp(2.25em, 1.6em + 3.5cqi, 3em);
   --composure-h2-size: 1.75em;
-  --composure-h3-size: 0.8125em;
-  --composure-h4-size: 1.3125em;
+  --composure-h3-size: 0.9375em;   /* capitals: a little taller than H4's */
+  --composure-h4-size: 1em;
   --composure-h1-weight: 400;
   --composure-h2-weight: 400;
   --composure-h3-weight: 700;

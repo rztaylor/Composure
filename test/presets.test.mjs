@@ -325,13 +325,24 @@ test('in Live Preview a closed comment does not stop the standfirst, but one tha
   assert.equal(line.selector.match(/cm-comment-start/g).length, 1, 'no other condition mentions comments');
 });
 
+test("no style's H4 has taller capitals than its H3 (COM-134)", () => {
+  // Capital height as a share of the font size: Inter (Obsidian's default
+  // text font) 0.727, Source Serif 4 0.67. Only Editorial's H3 is in another
+  // font than its H4, so elsewhere the sizes compare directly.
+  for (const { selector, body } of [everydayRule, ...presetRules]) {
+    const size = (level) => parseFloat(value(body, `--composure-h${level}-size`));
+    const [h3, h4] = isEditorial(selector) ? [0.727, 0.67] : [1, 1];
+    assert.ok(size(3) * h3 > size(4) * h4, `${selector}: H3 ${size(3)}em, H4 ${size(4)}em`);
+  }
+});
+
 test("Editorial's title and opening H1 are centred, H3 is a capital label and no heading is ruled; the short rule's room is worked out once", () => {
   for (const { selector, body } of [everydayRule, ...presetRules]) {
     const editorial = isEditorial(selector);
     assert.equal(value(body, '--composure-h1-align'), editorial || isPortfolio(selector) ? 'center' : 'start', selector);
     assert.equal(value(body, '--composure-h3-transform'), editorial ? 'uppercase' : 'none', selector);
   }
-  for (const [k, v] of [['h1-weight', '400'], ['h2-weight', '400'], ['h3-weight', '700'], ['h2-size', '1.75em'], ['h3-size', '0.8125em'], ['h3-tracking', '0.09em']]) {
+  for (const [k, v] of [['h1-weight', '400'], ['h2-weight', '400'], ['h3-weight', '700'], ['h2-size', '1.75em'], ['h3-size', '0.9375em'], ['h3-tracking', '0.09em']]) {
     assert.equal(value(editorialRule.body, `--composure-${k}`), v, `Editorial ${k}`);
   }
   for (const level of LEVELS) {
